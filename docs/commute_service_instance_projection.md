@@ -220,14 +220,18 @@ still need separate coverage. The artificial-cost native pass does not validate
 normal Python itinerary dates, waiting times, walking legs or production routing.
 Keep PR #5 in draft while those boundaries are addressed.
 
-The next implementation boundary is a separate Python itinerary integration
-experiment for the existing **twelve-case, two-stop** service-day fixture.
-The Python timestamp base and native projected offsets must use the same anchor,
-with the original civil query retained separately. Acceptance must exercise the
-actual pinned serializer and independently check civil dates, original identity,
-leg chronology, waits, duration accounting and the existing walking geometry
-checks. The [source review](commute_service_day_selection_review.md) explains the
-one-day timestamp error that changing only native request fields can introduce.
+The separate [Python itinerary integration](commute_python_itinerary_projection.md)
+now passes the existing **twelve-case, two-stop** service-day fixture on Linux,
+with **326 complete serialized itineraries** and the existing walking checks.
+It aligns the Python timestamp base and native projected offsets, retains the
+original civil query, and checks dates, chronology, waits and duration accounting.
+Trip/service-date identity is explicitly inferred from a unique match to the
+independently validated native timetable because the serializer does not emit
+those fields. This has its own retained evidence; it does not broaden the
+twenty-case native checkpoint above. Windows verification of the serialized
+experiment is next. The [source review](commute_service_day_selection_review.md)
+explains the one-day timestamp error that changing only native request fields
+can introduce.
 
 Preserve the existing two-stop walking guards and the twenty-case native
 checkpoint. The three-stop transfer fixture needs its own walking acceptance

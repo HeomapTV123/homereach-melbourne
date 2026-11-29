@@ -482,10 +482,18 @@ searching one temporary timetable with unchanged native R5. All 1,200 samples,
 confirms exact equality of all native cases and nine projection ledgers, with
 matching 24 execution-source and 21 staged-input fingerprints. Both validators
 reproduce the pass; differences are confined to runtime and execution metadata.
-This uses artificial endpoint costs; normal Python itinerary serialization,
-physical walking and production routing remain unvalidated. The next bounded
-integration check will exercise the existing twelve-case, two-stop fixture
-through the Python serializer with independently checked dates and walking legs.
+This native experiment uses artificial endpoint costs. A separate
+[Python itinerary integration](docs/commute_python_itinerary_projection.md)
+now passes **12/12 cases on Linux** using the existing two-stop walking guards
+and actual pinned serializer: eight positive cases return **326 itineraries
+(978 legs)**, and four negative controls remain empty. Both request clocks share
+the projection anchor while the original civil query is retained. Original trip
+and service-date identity is explicitly inferred by a unique match to the
+independently validated native timetable; returned rows are unchanged.
+The complete suite passes **1,946 tests**. Windows verification of this new
+serialized experiment is next; the completed native checkpoint needs no rerun.
+Three-stop walking, general date/DST handling and production routing remain
+unvalidated; PR #5 stays draft and routing readiness remains false.
 
 ## Sources, attribution and project ownership
 

@@ -13,6 +13,13 @@ timetable/calendar expectations under an artificial endpoint-cost model. All
 20 native case records, nine projection ledgers and source/input fingerprints
 match across platforms. The broader integration requirements below remain open.
 
+The separate [two-stop Python itinerary experiment](commute_python_itinerary_projection.md)
+now passes all twelve cases on Linux, retaining actual walking geometry and
+duration checks, civil timestamps, waits and complete duration accounting.
+Its 326 serialized itineraries have explicitly inferred original trip/date
+bindings to an independently validated native timetable. Windows verification
+of this serialized experiment remains pending.
+
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
 samples, 190 native paths and 570 state snapshots match; source/input hashes and
@@ -114,14 +121,14 @@ expectations and cover overlapping service instances, midnight-spanning query
 windows, calendar exceptions on both dates, date/DST boundaries and the full
 source time range. Preserve the frozen source GTFS and its audited fingerprints.
 
-Keep the work in the draft feature PR. The fixed-date projection is a native
-prototype; general combined-service-day integration, Python itinerary
-serialization and real Melbourne routing remain separate acceptance steps.
+Keep the work in the draft feature PR. The fixed-date native projection and
+separate two-stop Python itinerary experiment are bounded prototypes. General
+combined-service-day integration and real Melbourne routing remain separate
+acceptance steps.
 
-The next bounded integration experiment should exercise the actual Python
-serializer on the existing twelve-case, two-stop projected service-day fixture.
-Keep its Python timestamp base consistent with the native anchor while retaining
-the original civil query. Require independently correct dates, original
-service-instance identity, leg chronology, waits, duration accounting and the
-existing two-stop walking checks. Preserve the frozen two-stop guards; extending
-physical walking acceptance to the three-stop transfer fixture is separate work.
+Next, verify the new serialized experiment on Windows using the existing runtime
+and reviewed JAR. Its Linux evidence aligns both request clocks, retains the
+original civil query, and passes the original two-stop walking guards together
+with the new clock, identity and accounting oracle. Preserve those frozen guards;
+extending physical walking acceptance to the three-stop transfer fixture is
+separate work.
