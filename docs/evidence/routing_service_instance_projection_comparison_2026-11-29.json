@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "evidence_type": "bounded_native_service_instance_projection_comparison",
+  "reviewed_on": "2026-11-29",
+  "reports": {
+    "candidate": {
+      "path": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+      "bytes": 1072503,
+      "sha256": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448",
+      "started_at_utc": "2026-11-29T09:26:30.638706+00:00",
+      "elapsed_seconds": 14.717
+    },
+    "baseline": {
+      "path": "docs/evidence/routing_service_day_transfer_shared_worker_linux_2026-11-29.json",
+      "bytes": 204579,
+      "sha256": "7b0459f32940c36cfeffdb98b9bf9f3287704e43845a41be76cb46670c6d4244",
+      "started_at_utc": "2026-11-29T09:23:33.053692+00:00",
+      "elapsed_seconds": 12.365
+    },
+    "previous_baseline": {
+      "path": "docs/evidence/routing_service_day_transfer_refactored_linux_2026-11-28.json",
+      "bytes": 204351,
+      "sha256": "e4eaf3725ffa3599af26bdcad26d54c4bfca3d32f2bdce4c4b9c1d765b891116",
+      "started_at_utc": "2026-11-28T13:24:51.215870+00:00",
+      "elapsed_seconds": 10.175
+    },
+    "original_service_day": {
+      "path": "docs/evidence/routing_service_day_runner_refactor_linux_2026-11-28.json",
+      "bytes": 850256,
+      "sha256": "205e8e832c3a6e1ad11bd2cd0f3cb92b2f7cf903110d16fcd899a13b44003321",
+      "started_at_utc": "2026-11-28T13:24:51.217636+00:00",
+      "elapsed_seconds": 6.412
+    }
+  },
+  "candidate": {
+    "status": "passed",
+    "cases_passed": 20,
+    "transfer_cases_passed": 8,
+    "service_day_cases_passed": 12,
+    "samples": 1200,
+    "native_paths": 402,
+    "native_states": 1282,
+    "execution_sources": 24,
+    "staged_inputs": 21,
+    "projection_input_fingerprints_verified": true,
+    "all_execution_sources_match_reviewed_checkout": true,
+    "parent_validator_replay_matches": true,
+    "case_diagnostics": [
+      {
+        "id": "mixed_day_transfer",
+        "family": "transfer",
+        "projection_key": "mixed_day_transfer",
+        "expected_trip_ids": [
+          "TRANSFER_AB",
+          "TRANSFER_BC"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "same_day_transfer",
+        "family": "transfer",
+        "projection_key": "same_day_transfer",
+        "expected_trip_ids": [
+          "TRANSFER_AB",
+          "TRANSFER_BC"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "mixed_remove_first",
+        "family": "transfer",
+        "projection_key": "mixed_remove_first",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "family": "transfer",
+        "projection_key": "mixed_remove_second",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "family": "transfer",
+        "projection_key": "mixed_impossible_connection",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "family": "transfer",
+        "projection_key": "same_day_remove_first",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "family": "transfer",
+        "projection_key": "same_day_remove_second",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "family": "transfer",
+        "projection_key": "same_day_impossible_connection",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "daytime_control",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_DAY"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "next_date_daytime_control",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_WEDNESDAY"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "daytime_calendar_addition",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_ADDED_DAY"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "daytime_calendar_removal",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "midnight_crossing",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_CROSS"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 60,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "previous_service_24h",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_24"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "previous_service_25h",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_25"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "previous_service_32h",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_32"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "calendar_addition",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [
+          "SD_TRIP_ADDED"
+        ],
+        "native_samples_checked": 60,
+        "native_paths_checked": 38,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "calendar_removal",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "same_date_must_not_wrap",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      },
+      {
+        "id": "inactive_date",
+        "family": "service_day",
+        "projection_key": "service_day",
+        "expected_trip_ids": [],
+        "native_samples_checked": 60,
+        "native_paths_checked": 0,
+        "problems": [],
+        "status": "passed",
+        "problem_count": 0
+      }
+    ]
+  },
+  "shared_worker_regression": {
+    "uncorrected_baseline_status": "failed",
+    "cases_passed": 7,
+    "sole_problem": [
+      "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+    ],
+    "native_cases_diagnostics_and_input_hashes_exactly_match_previous_run": true,
+    "execution_sources": 20,
+    "all_execution_sources_match_reviewed_checkout": true,
+    "parent_validator_replay_matches": true
+  },
+  "source_archive_preservation": {
+    "eight_transfer_source_hashes_equal_uncorrected_baseline": true,
+    "service_day_source_hash_equal_original_twelve_case_baseline": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspaces_removed": true
+  },
+  "scope": {
+    "synthetic_fixture_only": true,
+    "native_transit_algorithm_modified": false,
+    "date_service_projection_used": true,
+    "production_correction": false,
+    "routing_ready": false,
+    "physical_walking_validated": false,
+    "python_transit_serialization_validated": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "windows_candidate_report_reviewed": false
+  },
+  "limits": [
+    "The native twelve-case arm preserves original timetable/calendar expectations with artificial twelve-second endpoint costs; it is not a passing rerun of the original walking/serialized baseline.",
+    "The projected fixtures use fixed non-DST dates and a reviewed 32:47 source-time cap; arbitrary feeds, overlapping recurring instances, general DST and midnight-spanning query windows remain outside acceptance.",
+    "Observed path counts do not establish exhaustive departure or alternative coverage."
+  ]
+}

@@ -171,47 +171,53 @@ execution dependencies remain unchanged, so the reviewed Windows anchor
 comparison remains valid. These runs used the runtime listed above; elapsed
 times are observations, not a controlled performance comparison.
 
-## Supplied Windows terminal checkpoint
+## Full Windows report review
 
-The terminal transcript received on **29 November 2026** associates the run with
-checkout `135cede`. Its printed result matches the retained Linux baseline:
-**seven cases passed, one failed, exit 1**. The same-day control passes with
-**38 paths**; the mixed-day positive has zero paths; all six negative controls
-pass with zero paths. The sole printed problem is:
+The supplied `routing-transfer-23300-5769.json` has now been reviewed in full.
+Its [original bytes](evidence/routing_service_day_transfer_windows_2026-11-29.json)
+are retained: **211,809 bytes**, **7,386 CRLF line endings**, SHA-256
+`4202be08b6e63b4e226311572e26b18e0a59f43a40148e32c38572af41cf6c97`.
+The report starts at `2026-11-29T08:38:02.336179+00:00` and records 56.078 seconds.
+
+The [platform comparison](evidence/routing_service_day_transfer_platform_comparison_2026-11-29.json)
+replays both the parent validator and independent case oracle from frozen
+`f0ea037` on Windows and the retained Linux report. All four replays reconstruct
+seven passing cases and the same sole failure:
 
 ```text
 mixed_day_transfer: The required two-bus transfer itinerary is missing.
 ```
 
-The summary reports protected inputs unchanged and temporary workspace removed.
-The Conda error line reports the command's expected nonzero diagnostic exit;
-the transcript contains no additional environment failure. The compatibility
-gate remains failed and `routing_ready` remains `false`.
+All **8 native cases, 480 samples, 38 paths and 152 state snapshots** match with
+type-sensitive comparison. All paths belong to the same-day control. Request
+fields, active services, original schedules, artificial endpoint costs and
+transfer inventories match; before/after snapshots remain unchanged. Every
+original, scoped and restored interstop-transfer inventory was already empty.
+All **18 normalized execution-source fingerprints**, **10 staged-input
+fingerprints** and both request-source pins match. The eight GTFS ZIPs and tracked
+street PBF were independently regenerated or checked against their fingerprints.
 
-[The summary checkpoint](evidence/routing_service_day_transfer_windows_checkpoint_2026-11-29.json)
-records all eight printed outcomes, their path counts and the evidence limits.
-The full Windows JSON has **not yet been supplied or replayed**. The transcript
-does not expose runtime versions, source/input fingerprints, sampled departures,
-native chains, detailed transfer-table restoration or execution timestamps. The
-displayed Git HEAD also does not establish a clean working tree or exact executed
-source bytes. Matching printed results do not establish complete report equivalence.
+The 14 parsed report differences are confined to runtime identity, paths, start
+time and elapsed time. Windows reports Python 3.12.16, Java 21.0.10, pandas 3.0.3
+and NumPy 2.3.5; Linux reports Python 3.12.14, Java 21.0.13.1, pandas 3.1.1 and
+NumPy 2.5.4. Both use r5py 1.1.7 and the reviewed R5 JAR fingerprint. The
+[updated checkpoint](evidence/routing_service_day_transfer_windows_checkpoint_2026-11-29.json)
+preserves the earlier terminal evidence and adds the full-report review.
 
-The existing report to supply is:
-
-```text
-D:\homereach-conda\tmp\routing-transfer-23300-5769.json
-```
-
-No rerun or reinstall is needed to supply that file. After its full provenance
-and native observations are reviewed, continue the combined-service-day
-correction under the existing contract.
+The terminal associates the Windows run with `135cede`; the reported 18 source
+hashes match that commit and the frozen review commit. The report does not embed
+a Git commit or independently attest to a clean working tree. Reported Windows
+cleanup, runtime identity and input preservation are supplied run evidence. This
+review did not rerun the engine on the Windows host. The failed baseline remains
+useful evidence and `routing_ready` remains `false`.
 
 ## Windows command for reproducibility
 
 The full Windows anchor report has been reviewed and matches the earlier Linux
-anchor observations. The transfer command below is retained for reproducibility;
-the current handoff is the existing JSON named above. It uses the existing
-routing environment from Windows CMD:
+anchor observations. The transfer command below preserves the uncorrected
+baseline for reproducibility. The full Windows transfer report is already
+reviewed; no baseline rerun is needed. It uses the existing routing environment
+from Windows CMD:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -230,10 +236,12 @@ inputs, failed cleanup or a failing same-day control need separate investigation
 
 ## Next implementation boundary
 
-Keep the feature PR in draft. The next repair must make both original service
-instances available on one coherent search timeline and pass this mixed-day
-transfer while retaining the same-day and negative controls. It must also
-preserve the original twelve-case expectations and independently verify Python
-itinerary serialization. Overlapping services, cross-midnight sampling, calendar
+Keep the feature PR in draft. The separate
+[service-instance projection](commute_service_instance_projection.md) now makes
+both original instances available on one coherent native timeline. All eight
+transfer cases and the original twelve timetable/calendar expectations pass on
+Linux under explicit artificial endpoint costs. The original baseline remains
+failed. The candidate needs Windows verification and independent validation of
+normal Python itinerary serialization. Overlapping services, cross-midnight sampling, calendar
 exceptions, the full source time range and date/DST boundaries remain broader
 acceptance work. This baseline does not authorize a Melbourne travel-time claim.

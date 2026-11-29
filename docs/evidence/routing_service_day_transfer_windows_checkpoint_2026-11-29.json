@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "evidence_type": "supplied_windows_terminal_summary",
+  "evidence_type": "supplied_windows_terminal_and_full_report_review",
   "received_on": "2026-11-29",
   "receipt_timezone": "Asia/Saigon",
-  "execution_timestamp_supplied": false,
+  "execution_timestamp_supplied": true,
   "reported_checkout": "135cede",
   "matching_repository_commit": "135cede6fcb28357f0228c148581bf60665c9a0e",
-  "checkout_association": "Terminal git log only; a clean working tree and execution-source hashes were not printed.",
+  "checkout_association": "Terminal HEAD associates the run with 135cede; all 18 reported execution-source hashes match that commit and the frozen f0ea037 review. The report does not embed a Git commit or attest to an otherwise clean working tree.",
   "branch": "feat/commute-location-review",
   "source_attachment": {
     "filename": "Pasted text.txt",
@@ -17,8 +17,8 @@
   },
   "command": "conda run --no-capture-output --prefix \"D:\\homereach-conda\\envs\\homereach-routing\" python -B scripts/run_routing_service_day_transfer_test.py --jar \"D:\\homereach-conda\\r5-engine\\r5-v7.5.1-r5py-all.jar\" --work-root \"D:\\homereach-conda\\tmp\" --json > \"%HOMEREACH_TRANSFER_REPORT%\"",
   "reported_output_path": "D:\\homereach-conda\\tmp\\routing-transfer-23300-5769.json",
-  "full_windows_json_received": false,
-  "raw_report_sha256": null,
+  "full_windows_json_received": true,
+  "raw_report_sha256": "4202be08b6e63b4e226311572e26b18e0a59f43a40148e32c38572af41cf6c97",
   "observed": {
     "exit_code": 1,
     "overall_status": "failed",
@@ -77,7 +77,15 @@
     "printed_case_ids_statuses_and_path_counts_equal": true,
     "printed_overall_status_and_control_flag_equal": true,
     "printed_preservation_cleanup_and_problem_list_equal": true,
-    "full_native_report_comparison_completed": false
+    "full_native_report_comparison_completed": true,
+    "comparison_path": "docs/evidence/routing_service_day_transfer_platform_comparison_2026-11-29.json",
+    "native_cases_samples_chains_states_exactly_equal": true,
+    "samples": 480,
+    "native_paths": 38,
+    "native_state_snapshots": 152,
+    "execution_source_fingerprints_equal": 18,
+    "staged_input_fingerprints_equal": 10,
+    "parsed_runtime_and_execution_metadata_differences": 14
   },
   "interpretation": {
     "conda_wrapper_reports_expected_nonzero_diagnostic_exit": true,
@@ -86,18 +94,31 @@
     "routing_ready": false
   },
   "limitations": [
-    "The terminal summary matches the Linux baseline, but the full Windows JSON has not been supplied or replayed.",
-    "The receipt date does not establish execution date or runtime duration.",
-    "The transcript does not supply runtime/JVM versions, execution-source/request-source/JAR/fixture fingerprints, sampled departures, native state chains or detailed transfer-table restoration evidence.",
-    "The displayed HEAD associates this run with a checkout but does not prove the exact executed source bytes.",
-    "The thirty-eight same-day paths are an observed count, not proof of exhaustive departure coverage.",
-    "The experiment uses artificial endpoint costs and an empty interstop-transfer model; it does not validate physical walking or real Melbourne routing."
+    "The supplied reports substantiate matching native observations and fingerprints; no independent observer attests to every action on the Windows host.",
+    "The displayed HEAD and matching execution inventory do not establish an otherwise clean working tree.",
+    "The thirty-eight same-day paths are observed results, not proof of exhaustive departure coverage.",
+    "The experiment uses artificial endpoint costs and an empty interstop-transfer model; physical walking, itinerary serialization and real Melbourne routing remain unvalidated."
   ],
   "next_evidence": {
-    "existing_filename": "routing-transfer-23300-5769.json",
+    "full_report_review_completed": true,
     "rerun_required": false,
     "environment_reinstall_required": false,
-    "review": "Receive and replay the full Windows JSON, verify its provenance and detailed native observations, then continue the combined-service-day correction."
+    "review": "Continue a separate bounded service-instance projection candidate while preserving this failed baseline."
   },
-  "implementation_contract": "docs/commute_service_day_combined_contract.md"
+  "implementation_contract": "docs/commute_service_day_combined_contract.md",
+  "raw_report": {
+    "path": "docs/evidence/routing_service_day_transfer_windows_2026-11-29.json",
+    "uploaded_filename": "routing-transfer-23300-5769.json",
+    "bytes": 211809,
+    "crlf_line_endings": 7386,
+    "sha256": "4202be08b6e63b4e226311572e26b18e0a59f43a40148e32c38572af41cf6c97",
+    "started_at_utc": "2026-11-29T08:38:02.336179+00:00",
+    "elapsed_seconds": 56.078
+  },
+  "validator_replay": {
+    "frozen_source_commit": "f0ea037bfe99b9cb1c0c7fac8d0b01407e29d29b",
+    "parent_and_case_oracle_replayed_on_both_reports": true,
+    "stored_diagnostics_reproduced": true,
+    "sole_problem": "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+  }
 }

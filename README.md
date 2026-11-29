@@ -466,11 +466,20 @@ but the required mixed-day journey is missing. All 480 samples are retained,
 with 38 same-day native paths and no query errors. This transit-only experiment
 uses explicit artificial endpoint costs and an empty interstop-transfer model;
 it does not validate physical walking or implement a service-day correction.
-The [supplied Windows terminal checkpoint](docs/commute_service_day_transfer_check.md#supplied-windows-terminal-checkpoint)
-at `135cede` matches all eight case statuses and path counts, the sole missing
-mixed-day transfer, and the printed preservation/cleanup results. The full
-Windows transfer JSON remains pending review; runtime/source fingerprints and
-native state equivalence are not established by this summary.
+The [full Windows transfer review](docs/commute_service_day_transfer_check.md#full-windows-report-review)
+confirms the same failure: all eight native cases, 480 samples, 38 paths and
+152 state snapshots match Linux exactly. All 18 execution-source and 10 input
+fingerprints match; validator replay reproduces the sole missing mixed-day
+journey. Runtime identity and execution metadata differ. The original JSON is
+retained byte-for-byte; this baseline remains failed.
+A separate [bounded service-instance projection](docs/commute_service_instance_projection.md)
+now passes all **20 fictional native cases** on Linux: the mixed-day two-bus
+journey, all transfer controls and the twelve original timetable/calendar
+expectations. It retains original source bytes and service-date mappings while
+searching one temporary timetable with unchanged native R5. All 1,200 samples,
+402 paths and 1,282 states are retained. This uses artificial endpoint costs;
+normal Python itinerary serialization, physical walking and production routing
+remain unvalidated. The new candidate awaits its own Windows verification.
 
 ## Sources, attribution and project ownership
 

@@ -17,6 +17,7 @@ if __name__ == "__main__":
 import check_routing_runtime as runtime
 import routing_diagnostic_runner as runner
 import routing_service_day_transfer as fixture
+from routing_native_validation import REQUEST_SOURCE_SHA256, validate_native_runtime
 import run_routing_smoke_test as smoke
 
 
@@ -24,12 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKER = ROOT / "scripts" / "_routing_service_day_transfer_worker.py"
 TIMEOUT_SECONDS = 240
 REPORT_LIMIT_BYTES = 8_000_000
-REQUEST_SOURCE_SHA256 = {
-    "r5/regional_task.py": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
-    "r5/trip_planner.py": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7",
-}
 SOURCE_PATHS = (
     "scripts/routing_diagnostic_runner.py",
+    "scripts/routing_native_validation.py",
+    "scripts/routing_native_transit_worker.py",
     "scripts/run_routing_service_day_transfer_test.py",
     "scripts/_routing_service_day_transfer_worker.py",
     "scripts/routing_service_day_transfer.py",
@@ -50,42 +49,7 @@ def _source_hashes() -> dict:
 
 def validate_result(report: dict) -> list[str]:
     """Require native provenance and every control; missing mixed paths fail."""
-    problems = []
-    if report.get("status") != "completed":
-        problems.append(str(report.get("error", "Worker did not complete the native transfer baseline.")))
-    scope = {
-        "transit_itinerary_serialization_used": False,
-        "native_transit_router_modified": False,
-        "fixed_artificial_access_egress_costs": True,
-        "interstop_transfer_model": "scoped_empty_street_transfers",
-        "physical_walking_validated": False,
-    }
-    if any(report.get(key) != value or type(report.get(key)) is not type(value)
-           for key, value in scope.items()):
-        problems.append("Native-only algorithm and explicitly artificial transfer-model scope were not verified.")
-    if report.get("request_source_sha256") != REQUEST_SOURCE_SHA256:
-        problems.append("The pinned request and planner source fingerprints were not verified.")
-    engine = report.get("engine")
-    if not isinstance(engine, dict):
-        problems.append("Missing engine identity.")
-        engine = {}
-    expected = {"r5py": runtime.BASELINE_R5PY, "sha256": smoke.ENGINE_SHA256,
-                "jvm_started": True, "classpath_verified": True,
-                "temporary_directory_verified": True, "python_routing_jobs": 1,
-                "default_configuration_files": []}
-    if any(engine.get(key) != value or type(engine.get(key)) is not type(value)
-           for key, value in expected.items()):
-        problems.append("Engine identity, isolation or execution settings were not verified.")
-    if not isinstance(engine.get("java_version"), str) or not engine["java_version"].startswith("21."):
-        problems.append("Embedded JVM is not the reviewed Java 21 baseline.")
-    heap = engine.get("max_heap_bytes")
-    if type(heap) is not int or not 0 < heap <= smoke.HEAP_BYTES:
-        problems.append("Embedded Java heap was not bounded to 1 GiB.")
-    for field in ("networks_attempted", "queries_attempted"):
-        if type(report.get(field)) is not int or report[field] != len(fixture.CASES):
-            problems.append("Not all eight separate networks and native queries were attempted.")
-    if type(report.get("walking_queries_attempted")) is not int or report["walking_queries_attempted"] != 0:
-        problems.append("The transit-only baseline unexpectedly attempted a walking query.")
+    problems = validate_native_runtime(report, case_count=len(fixture.CASES))
     problems.extend(fixture.validate_cases(report))
     return sorted(set(problems))
 

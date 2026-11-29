@@ -2,10 +2,15 @@
 
 ## Decision and evidence boundary
 
-This contract is now exercised by a separate
-[three-stop native transfer baseline](commute_service_day_transfer_check.md).
-The baseline preserves the original service dates and timetable seconds. It
-does not implement a timetable transformation or service-day correction.
+This contract is exercised by the preserved failing
+[three-stop native transfer baseline](commute_service_day_transfer_check.md) and
+a separate [bounded service-instance projection](commute_service_instance_projection.md).
+The baseline preserves the original dates and clocks. The candidate explicitly
+creates temporary projected schedules, retains the original service-date mapping,
+and recovers one native mixed-day transfer. Its Linux run also preserves the
+other seven transfer cases and the twelve original timetable/calendar
+expectations under an artificial endpoint-cost model. The broader integration
+requirements below remain open.
 
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
@@ -108,5 +113,6 @@ expectations and cover overlapping service instances, midnight-spanning query
 windows, calendar exceptions on both dates, date/DST boundaries and the full
 source time range. Preserve the frozen source GTFS and its audited fingerprints.
 
-Keep the work in the draft feature PR. A combined-service-day implementation and
-real Melbourne routing remain separate steps after these evidence boundaries.
+Keep the work in the draft feature PR. The fixed-date projection is a native
+prototype; general combined-service-day integration, Python itinerary
+serialization and real Melbourne routing remain separate acceptance steps.
