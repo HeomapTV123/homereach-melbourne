@@ -171,12 +171,47 @@ execution dependencies remain unchanged, so the reviewed Windows anchor
 comparison remains valid. These runs used the runtime listed above; elapsed
 times are observations, not a controlled performance comparison.
 
-## Windows continuation
+## Supplied Windows terminal checkpoint
+
+The terminal transcript received on **29 November 2026** associates the run with
+checkout `135cede`. Its printed result matches the retained Linux baseline:
+**seven cases passed, one failed, exit 1**. The same-day control passes with
+**38 paths**; the mixed-day positive has zero paths; all six negative controls
+pass with zero paths. The sole printed problem is:
+
+```text
+mixed_day_transfer: The required two-bus transfer itinerary is missing.
+```
+
+The summary reports protected inputs unchanged and temporary workspace removed.
+The Conda error line reports the command's expected nonzero diagnostic exit;
+the transcript contains no additional environment failure. The compatibility
+gate remains failed and `routing_ready` remains `false`.
+
+[The summary checkpoint](evidence/routing_service_day_transfer_windows_checkpoint_2026-11-29.json)
+records all eight printed outcomes, their path counts and the evidence limits.
+The full Windows JSON has **not yet been supplied or replayed**. The transcript
+does not expose runtime versions, source/input fingerprints, sampled departures,
+native chains, detailed transfer-table restoration or execution timestamps. The
+displayed Git HEAD also does not establish a clean working tree or exact executed
+source bytes. Matching printed results do not establish complete report equivalence.
+
+The existing report to supply is:
+
+```text
+D:\homereach-conda\tmp\routing-transfer-23300-5769.json
+```
+
+No rerun or reinstall is needed to supply that file. After its full provenance
+and native observations are reviewed, continue the combined-service-day
+correction under the existing contract.
+
+## Windows command for reproducibility
 
 The full Windows anchor report has been reviewed and matches the earlier Linux
-anchor observations. There is no need to reinstall that environment or repeat
-the paired-anchor run. After updating `feat/commute-location-review`, run this
-new baseline in the existing routing environment from Windows CMD:
+anchor observations. The transfer command below is retained for reproducibility;
+the current handoff is the existing JSON named above. It uses the existing
+routing environment from Windows CMD:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"

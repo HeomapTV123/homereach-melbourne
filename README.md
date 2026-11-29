@@ -466,6 +466,11 @@ but the required mixed-day journey is missing. All 480 samples are retained,
 with 38 same-day native paths and no query errors. This transit-only experiment
 uses explicit artificial endpoint costs and an empty interstop-transfer model;
 it does not validate physical walking or implement a service-day correction.
+The [supplied Windows terminal checkpoint](docs/commute_service_day_transfer_check.md#supplied-windows-terminal-checkpoint)
+at `135cede` matches all eight case statuses and path counts, the sole missing
+mixed-day transfer, and the printed preservation/cleanup results. The full
+Windows transfer JSON remains pending review; runtime/source fingerprints and
+native state equivalence are not established by this summary.
 
 ## Sources, attribution and project ownership
 
