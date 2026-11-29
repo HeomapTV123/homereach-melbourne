@@ -7,10 +7,11 @@ This contract is exercised by the preserved failing
 a separate [bounded service-instance projection](commute_service_instance_projection.md).
 The baseline preserves the original dates and clocks. The candidate explicitly
 creates temporary projected schedules, retains the original service-date mapping,
-and recovers one native mixed-day transfer. Its Linux run also preserves the
-other seven transfer cases and the twelve original timetable/calendar
-expectations under an artificial endpoint-cost model. The broader integration
-requirements below remain open.
+and recovers one native mixed-day transfer. Its Linux and fully reviewed Windows
+runs also preserve the other seven transfer cases and the twelve original
+timetable/calendar expectations under an artificial endpoint-cost model. All
+20 native case records, nine projection ledgers and source/input fingerprints
+match across platforms. The broader integration requirements below remain open.
 
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
@@ -116,3 +117,11 @@ source time range. Preserve the frozen source GTFS and its audited fingerprints.
 Keep the work in the draft feature PR. The fixed-date projection is a native
 prototype; general combined-service-day integration, Python itinerary
 serialization and real Melbourne routing remain separate acceptance steps.
+
+The next bounded integration experiment should exercise the actual Python
+serializer on the existing twelve-case, two-stop projected service-day fixture.
+Keep its Python timestamp base consistent with the native anchor while retaining
+the original civil query. Require independently correct dates, original
+service-instance identity, leg chronology, waits, duration accounting and the
+existing two-stop walking checks. Preserve the frozen two-stop guards; extending
+physical walking acceptance to the three-stop transfer fixture is separate work.

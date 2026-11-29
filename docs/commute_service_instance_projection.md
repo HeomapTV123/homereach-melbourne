@@ -4,10 +4,14 @@
 
 The new fictional native experiment recovers a continuous two-bus journey that
 uses Tuesday's `25:05` service followed by Wednesday's `01:15` service. All
-**20 cases pass on Linux**: eight transfer cases and the twelve original
-service-day timetable/calendar expectations. The run retains **1,200 samples,
-402 native paths and 1,282 native state snapshots**. Its full report is retained
-in [Linux evidence](evidence/routing_service_instance_projection_linux_2026-11-29.json).
+**20 cases pass on Linux and Windows**: eight transfer cases and the twelve
+original service-day timetable/calendar expectations. Each run retains
+**1,200 samples, 402 native paths and 1,282 native state snapshots**. The complete
+[Linux evidence](evidence/routing_service_instance_projection_linux_2026-11-29.json)
+and [supplied Windows evidence](evidence/routing_service_instance_projection_windows_2026-11-29.json)
+have identical native observations, projection ledgers and source/input hashes.
+The [full report review](#full-windows-report-review) records the validator replay
+and the remaining runtime metadata differences.
 
 This is a separate, bounded native experiment. The original uncorrected
 [transfer baseline](commute_service_day_transfer_check.md) still fails its
@@ -21,8 +25,8 @@ is read and no Melbourne journey is computed.
 The full supplied Windows transfer baseline has now been reviewed. Its eight
 native cases, source/input fingerprints and all 152 state snapshots match Linux.
 The [platform comparison](evidence/routing_service_day_transfer_platform_comparison_2026-11-29.json)
-retains the exact evidence boundary. The new projection candidate still needs
-its own Windows run.
+retains the exact evidence boundary. That uncorrected baseline is separate from
+the passing projection candidate reviewed here.
 
 ## What changes
 
@@ -90,11 +94,11 @@ input hashes. A successful worker exit alone cannot produce a passing result.
 Source/input mutation, provenance mismatch, failed cleanup or a missing case
 fails the experiment.
 
-## Observed Linux case results
+## Observed Linux and Windows case results
 
 Each case builds a fresh native network and retains 60 samples. Counts below
-describe this run; the oracle does not require a positive to have exactly 38
-paths or claim exhaustive departure coverage.
+match both retained runs; the oracle does not require a positive to have exactly
+38 paths or claim exhaustive departure coverage.
 
 | Case | Result | Native paths |
 |---|---|---:|
@@ -128,7 +132,7 @@ and [candidate comparison](evidence/routing_service_instance_projection_comparis
 
 ## Recorded validation checkpoint
 
-The final native run uses r5py **1.1.7**, reviewed R5 **v7.5.1-r5py** and Java
+The retained Linux native run uses r5py **1.1.7**, reviewed R5 **v7.5.1-r5py** and Java
 **21.0.13.1**, with a **1 GiB** heap and one Python routing job. Its **24 execution
 source hashes** match the reviewed checkout; its **21 staged input hashes** cover
 the engine, streets, nine original archives, nine projections and the sidecar.
@@ -137,12 +141,63 @@ successfully. Original source archive hashes agree with the earlier baseline
 reports. The raw candidate report is **1,072,503 bytes**, SHA-256
 `d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448`.
 
-The complete local regression suite passes: **1,791 tests in 37.85 seconds**.
+At implementation checkpoint `c1df946`, the complete local regression suite
+passed: **1,791 tests in 37.85 seconds**.
 This includes **213 new tests** for frozen source validation, projection ledgers,
 calendar/date identity, native path mutations, process boundaries, fingerprint
 binding and restoration on failure. Unit tests use declared observations and
 fake native objects; the separate retained native run establishes actual engine
 behavior. Test counts do not measure code coverage.
+
+## Full Windows report review
+
+The supplied `routing-projection-22767-19470.json` is preserved byte-for-byte in
+[Windows evidence](evidence/routing_service_instance_projection_windows_2026-11-29.json).
+It is **1,110,162 bytes**, with **37,587 CRLF line endings** and SHA-256
+`8368e756c09d965e51fa0646742d220c5bdc45db4b5f78058218bb2491292323`.
+A per-file Git attribute preserves those original bytes. The
+[Windows checkpoint](evidence/routing_service_instance_projection_windows_checkpoint_2026-11-29.json)
+records the supplied CMD output, and the
+[platform comparison](evidence/routing_service_instance_projection_platform_comparison_2026-11-29.json)
+records the detailed offline review.
+
+| Evidence | Windows/Linux comparison |
+|---|---|
+| Execution-source fingerprints | All 24 match each other and frozen commit `c1df946`; source comparison normalizes CRLF to LF only. |
+| Staged-input fingerprints | All 21 match, including the engine, streets, nine source archives, nine projected archives and sidecar. |
+| Projection audits | All nine complete calendars, exclusions, original-date identities and timetable mappings match. |
+| Native observations | All 20 case records, 1,200 samples, 402 path instances and 1,282 state snapshots match exactly after JSON parsing. |
+| Derived diagnostics | Both reports reproduce 20 total passes, eight transfer passes, twelve service-day passes and no problems. |
+| Request/planner pins and execution scope | Match the reviewed sources and declared native-only scope. |
+
+The review used unchanged validator modules from `c1df946`, independently checked
+against their Git blobs. Deep copies restored the worker's pre-parent status
+`completed` and removed all four stored diagnostic fields before replay. The
+parent validator, independent case oracle, native runtime validator and staged
+projection binding checks all return no problems on both reports. Recomputed
+diagnostics exactly match the retained results; the original reports retain
+their final `passed` status.
+
+The nine source archives, nine projected archives and sidecar were also
+regenerated in a disposable local directory using those frozen modules. All
+19 hashes match both reports. The sidecar reconstructed from each report's
+projection ledger matches its staged hash; the street bytes and engine hash
+match their reviewed pins. The review directory was removed. This offline
+review did not rerun the native routing engine.
+
+Exactly **14 parsed differences** concern start/elapsed time and runtime
+metadata. Windows reports Python **3.12.16**, Java **21.0.10**, pandas **3.0.3**
+and NumPy **2.3.5**; Linux reports Python **3.12.14**, Java **21.0.13.1**, pandas
+**3.1.1** and NumPy **2.5.4**. Both retain r5py **1.1.7**, the same reviewed R5
+JAR, a **1 GiB** heap and one Python routing job. No native observation or
+projection-ledger difference is present.
+
+The supplied terminal associates the Windows run with `c1df946`; its 24 source
+fingerprints independently match that commit. The JSON does not embed a Git
+commit or attest to an otherwise clean working tree. Cleanup and unchanged-input
+fields retain the checks reported during the original Windows run; this review
+does not recreate its removed temporary workspace. No rerun or environment
+reinstall is needed for this completed checkpoint.
 
 ## Explicit bounds and remaining work
 
@@ -165,10 +220,27 @@ still need separate coverage. The artificial-cost native pass does not validate
 normal Python itinerary dates, waiting times, walking legs or production routing.
 Keep PR #5 in draft while those boundaries are addressed.
 
+The next implementation boundary is a separate Python itinerary integration
+experiment for the existing **twelve-case, two-stop** service-day fixture.
+The Python timestamp base and native projected offsets must use the same anchor,
+with the original civil query retained separately. Acceptance must exercise the
+actual pinned serializer and independently check civil dates, original identity,
+leg chronology, waits, duration accounting and the existing walking geometry
+checks. The [source review](commute_service_day_selection_review.md) explains the
+one-day timestamp error that changing only native request fields can introduce.
+
+Preserve the existing two-stop walking guards and the twenty-case native
+checkpoint. The three-stop transfer fixture needs its own walking acceptance
+before it can claim a physical access/transfer/egress result. A passing two-stop
+serialized experiment would not by itself establish production routing or
+general date/DST handling.
+
 ## Windows verification
 
-Use the existing routing environment and reviewed JAR. Run from **Windows CMD**
-after updating the feature branch:
+The full Windows report has been reviewed successfully; no repeat run is needed.
+The command below remains available for reproducibility with the existing routing
+environment and reviewed JAR. Run from **Windows CMD** after updating the feature
+branch:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -182,8 +254,7 @@ echo Report saved at: "%HOMEREACH_PROJECTION_REPORT%"
 conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); print('Overall:',r['status']); print('Cases passed:',r.get('cases_passed')); print('Transfer cases:',r.get('transfer_cases_passed')); print('Service-day cases:',r.get('service_day_cases_passed')); [print(c['id'],c['status'],'paths=',c['native_paths_checked']) for c in r.get('case_diagnostics',[])]; print('Projection fingerprints:',r.get('projection_input_fingerprints_verified')); print('Inputs unchanged:',r.get('protected_inputs_unchanged')); print('Temporary workspace removed:',r.get('temporary_workspace_removed')); print('Problems:',r.get('problems',[]))" "%HOMEREACH_PROJECTION_REPORT%"
 ```
 
-The Linux candidate exits **0**, with `20` total cases passed, `8` transfer cases,
-`12` service-day cases, verified projection fingerprints, unchanged protected
-inputs and successful cleanup. Preserve the full JSON so its provenance, ledgers
-and raw native chains can be compared with Linux. A terminal summary alone is
-not the complete cross-platform evidence.
+Both retained candidates exit **0**, with `20` total cases passed, `8` transfer
+cases, `12` service-day cases, verified projection fingerprints, unchanged
+protected inputs and successful cleanup. A future rerun should retain its full
+JSON for comparison; a terminal summary alone is not the complete evidence.

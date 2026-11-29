@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "evidence_type": "supplied_windows_terminal_and_full_report_review",
+  "received_on": "2026-11-29",
+  "receipt_timezone": "Asia/Saigon",
+  "reported_checkout": "c1df946",
+  "matching_repository_commit": "c1df9468b772d6170d1198631b743efb3a475128",
+  "checkout_association": "The supplied terminal HEAD associates the Windows run with c1df946. All 24 normalized execution-source hashes independently match that commit; the report does not embed a Git commit or attest to an otherwise clean working tree.",
+  "branch": "feat/commute-location-review",
+  "terminal_evidence_source": "User-pasted CMD output in the conversation; no separate transcript file supplied.",
+  "command": "conda run --no-capture-output --prefix \"D:\\homereach-conda\\envs\\homereach-routing\" python -B scripts/run_routing_service_day_projection_test.py --jar \"D:\\homereach-conda\\r5-engine\\r5-v7.5.1-r5py-all.jar\" --work-root \"D:\\homereach-conda\\tmp\" --json > \"%HOMEREACH_PROJECTION_REPORT%\"",
+  "reported_output_path": "D:\\homereach-conda\\tmp\\routing-projection-22767-19470.json",
+  "full_windows_json_received": true,
+  "raw_report": {
+    "path": "docs/evidence/routing_service_instance_projection_windows_2026-11-29.json",
+    "bytes": 1110162,
+    "sha256": "8368e756c09d965e51fa0646742d220c5bdc45db4b5f78058218bb2491292323",
+    "crlf_count": 37587,
+    "lf_count": 37587,
+    "bare_lf_count": 0,
+    "utf8_bom": false,
+    "sha256_after_crlf_to_lf": "1bcf6bde34e5e10dff74c72c2567fd1ce947fba3753fc238dd13e1d26a5ffb7c",
+    "uploaded_filename": "routing-projection-22767-19470.json",
+    "started_at_utc": "2026-11-29T10:54:41.032235+00:00",
+    "elapsed_seconds": 15.328
+  },
+  "observed": {
+    "exit_code_from_terminal": 0,
+    "overall_status": "passed",
+    "cases_passed": 20,
+    "transfer_cases_passed": 8,
+    "service_day_cases_passed": 12,
+    "case_summaries_printed": [
+      {
+        "id": "mixed_day_transfer",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "same_day_transfer",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "mixed_remove_first",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "daytime_control",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "next_date_daytime_control",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "daytime_calendar_addition",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "daytime_calendar_removal",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "midnight_crossing",
+        "status": "passed",
+        "native_paths_checked": 60
+      },
+      {
+        "id": "previous_service_24h",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "previous_service_25h",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "previous_service_32h",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "calendar_addition",
+        "status": "passed",
+        "native_paths_checked": 38
+      },
+      {
+        "id": "calendar_removal",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "same_date_must_not_wrap",
+        "status": "passed",
+        "native_paths_checked": 0
+      },
+      {
+        "id": "inactive_date",
+        "status": "passed",
+        "native_paths_checked": 0
+      }
+    ],
+    "projection_input_fingerprints_verified": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_created": true,
+    "temporary_workspace_removed": true,
+    "problems": []
+  },
+  "comparison_with_linux": {
+    "path": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+    "comparison_path": "docs/evidence/routing_service_instance_projection_platform_comparison_2026-11-29.json",
+    "full_native_report_comparison_completed": true,
+    "all_cases_and_projection_ledgers_equal": true,
+    "samples": 1200,
+    "native_paths": 402,
+    "native_state_snapshots": 1282,
+    "execution_source_fingerprints_equal": 24,
+    "staged_input_fingerprints_equal": 21,
+    "parsed_runtime_and_execution_metadata_differences": 14
+  },
+  "validator_replay": {
+    "frozen_source_commit": "c1df9468b772d6170d1198631b743efb3a475128",
+    "parent_and_case_oracle_replayed_on_both_reports": true,
+    "stored_diagnostics_reproduced": true,
+    "staged_projection_bindings_and_regenerated_inputs_verified": true,
+    "problems": []
+  },
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "date_service_projection_used": true,
+    "fixed_artificial_access_egress_costs": true,
+    "interstop_transfer_model": "scoped_empty_street_transfers",
+    "physical_walking_validated": false,
+    "transit_itinerary_serialization_used": false,
+    "native_transit_router_modified": false
+  },
+  "next_evidence": {
+    "full_report_review_completed": true,
+    "rerun_required": false,
+    "environment_reinstall_required": false,
+    "review": "Create a separate bounded Python itinerary integration check for the existing twelve-case, two-stop service-day fixture. Align the Python timestamp base and native projected anchor; retain the original civil query and verify dates, identity, leg chronology, waits and the existing independently checked walking geometry/durations. Preserve the twenty-case native checkpoint and frozen two-stop walking guards. Three-stop transfer walking, broader date/DST handling and production routing remain separate acceptance work."
+  },
+  "implementation_contract": "docs/commute_service_day_combined_contract.md"
+}

@@ -240,8 +240,11 @@ Keep the feature PR in draft. The separate
 [service-instance projection](commute_service_instance_projection.md) now makes
 both original instances available on one coherent native timeline. All eight
 transfer cases and the original twelve timetable/calendar expectations pass on
-Linux under explicit artificial endpoint costs. The original baseline remains
-failed. The candidate needs Windows verification and independent validation of
-normal Python itinerary serialization. Overlapping services, cross-midnight sampling, calendar
-exceptions, the full source time range and date/DST boundaries remain broader
-acceptance work. This baseline does not authorize a Melbourne travel-time claim.
+Linux and in the fully reviewed Windows report under explicit artificial endpoint
+costs. All twenty native cases and projection ledgers match across platforms.
+The original baseline remains failed. The next bounded integration checks normal
+Python itinerary serialization for the existing twelve-case, two-stop fixture,
+including civil dates, waits and independently checked walking legs. Overlapping
+services, cross-midnight sampling, calendar exceptions, the full source time
+range and date/DST boundaries remain broader acceptance work. This baseline does
+not authorize a Melbourne travel-time claim.

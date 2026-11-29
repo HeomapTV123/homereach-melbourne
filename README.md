@@ -473,13 +473,19 @@ fingerprints match; validator replay reproduces the sole missing mixed-day
 journey. Runtime identity and execution metadata differ. The original JSON is
 retained byte-for-byte; this baseline remains failed.
 A separate [bounded service-instance projection](docs/commute_service_instance_projection.md)
-now passes all **20 fictional native cases** on Linux: the mixed-day two-bus
+now passes all **20 fictional native cases** on Linux and Windows: the mixed-day two-bus
 journey, all transfer controls and the twelve original timetable/calendar
 expectations. It retains original source bytes and service-date mappings while
 searching one temporary timetable with unchanged native R5. All 1,200 samples,
-402 paths and 1,282 states are retained. This uses artificial endpoint costs;
-normal Python itinerary serialization, physical walking and production routing
-remain unvalidated. The new candidate awaits its own Windows verification.
+402 paths and 1,282 states are retained in each run. The
+[full Windows projection review](docs/commute_service_instance_projection.md#full-windows-report-review)
+confirms exact equality of all native cases and nine projection ledgers, with
+matching 24 execution-source and 21 staged-input fingerprints. Both validators
+reproduce the pass; differences are confined to runtime and execution metadata.
+This uses artificial endpoint costs; normal Python itinerary serialization,
+physical walking and production routing remain unvalidated. The next bounded
+integration check will exercise the existing twelve-case, two-stop fixture
+through the Python serializer with independently checked dates and walking legs.
 
 ## Sources, attribution and project ownership
 
