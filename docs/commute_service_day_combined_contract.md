@@ -14,11 +14,15 @@ timetable/calendar expectations under an artificial endpoint-cost model. All
 match across platforms. The broader integration requirements below remain open.
 
 The separate [two-stop Python itinerary experiment](commute_python_itinerary_projection.md)
-now passes all twelve cases on Linux, retaining actual walking geometry and
+now passes all twelve cases on Linux and Windows, retaining actual walking geometry and
 duration checks, civil timestamps, waits and complete duration accounting.
 Its 326 serialized itineraries have explicitly inferred original trip/date
-bindings to an independently validated native timetable. Windows verification
-of this serialized experiment remains pending.
+bindings to an independently validated native timetable. The
+[full Windows review](commute_python_itinerary_projection.md#full-windows-report-review)
+at `0eb3610` reproduces the complete pass with matching source/input fingerprints
+and all derived diagnostics. Every returned query field and geometry agrees
+except negligible BUS-distance rounding; runtime and execution metadata also
+differ. The completed checkpoint needs no native rerun or environment reinstall.
 
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
@@ -126,9 +130,11 @@ separate two-stop Python itinerary experiment are bounded prototypes. General
 combined-service-day integration and real Melbourne routing remain separate
 acceptance steps.
 
-Next, verify the new serialized experiment on Windows using the existing runtime
-and reviewed JAR. Its Linux evidence aligns both request clocks, retains the
-original civil query, and passes the original two-stop walking guards together
-with the new clock, identity and accounting oracle. Preserve those frozen guards;
-extending physical walking acceptance to the three-stop transfer fixture is
-separate work.
+Next, design a separate three-stop walking contract and exercise the actual
+Python serializer for the mixed-service-day two-bus itinerary. Independently
+check access, transfer and egress geometry and durations, both ordered rides,
+original service-date identities, civil timestamps, waits and total duration.
+Preserve the frozen two-stop guards and the twenty-case native checkpoint;
+neither increasing their ride limit nor relaxing their fixture checks supplies
+the separate acceptance needed here. Keep PR #5 in draft with `routing_ready`
+and `production_correction` both `false`.

@@ -3,14 +3,17 @@
 ## Result and scope
 
 The separate Python itinerary experiment passes **all twelve fictional cases on
-Linux**: eight positive timetable/calendar cases and four negative controls. The
+Linux and Windows**: eight positive timetable/calendar cases and four negative controls. The
 actual pinned `r5py.DetailedItineraries` pipeline returns **326 complete
 WALK/BUS/WALK itineraries**, comprising **978 legs**, plus one
 independent direct-walking control. The
 [complete Linux report](evidence/routing_python_itinerary_projection_linux_2026-11-29.json)
-retains the returned rows, walking geometry, request snapshots, projection ledger
-and independently recomputed diagnostics. Windows verification of this new
-experiment remains the next checkpoint.
+and [supplied Windows report](evidence/routing_python_itinerary_projection_windows_2026-12-06.json)
+retain the returned rows, walking geometry, request snapshots, projection ledger
+and independently recomputed diagnostics. The
+[full Windows review](#full-windows-report-review) confirms the same acceptance
+result and records the small BUS-distance difference separately from runtime
+metadata. No repeat run or environment reinstall is needed for this checkpoint.
 
 This establishes correct civil dates, leg order, waiting times and duration
 accounting for the exact projected **two-stop fixture** with the existing scoped
@@ -24,7 +27,7 @@ The earlier experiments retain their separate results:
 |---|---|---|
 | [Original serialized service-day baseline](commute_routing_service_day_check.md) | Failed: eight of twelve cases pass. | The original timetable and ordinary civil-date request miss four preceding-service-day positive cases. |
 | [Native service-instance projection](commute_service_instance_projection.md) | Twenty of twenty cases pass on Linux and Windows. | Native timetable/calendar and mixed-day transfer search under artificial endpoint costs; Python serialization was not invoked. |
-| This Python itinerary integration | Twelve of twelve cases pass on Linux; Windows pending. | Actual Python itinerary serialization and existing walking acceptance on the bounded two-stop projected fixture. |
+| This Python itinerary integration | Twelve of twelve cases pass on Linux and Windows. | Actual Python itinerary serialization and existing walking acceptance on the bounded two-stop projected fixture. |
 
 The new pass does not overwrite either retained baseline or extend the
 three-stop transfer result to physical walking.
@@ -136,7 +139,9 @@ schedule binding identifies original trip `SD_TRIP_25` on service date
 **2026-10-13**, whose original clock is 25:05–25:10. The actual serialized dates
 remain Wednesday, 2026-10-14.
 
-## Observed Linux cases
+## Observed Linux and Windows cases
+
+The following case outcomes and complete-itinerary counts match both reports.
 
 | Case | Result | Complete itineraries |
 |---|---|---:|
@@ -182,11 +187,13 @@ input immutability, and removes its disposable workspace. The retained Linux
 report records verified projection fingerprints, unchanged protected inputs,
 successful cleanup, restored adapters and no problems.
 
-The retained final report is **1,928,405 bytes**, SHA-256
+The retained Linux report is **1,928,405 bytes**, SHA-256
 `9b7652f8aed98cbe51c879954c261857a3451313fec95a0c80db2e9124655c32`.
-The complete local regression suite passes **1,946 tests in 41.36 seconds**,
+At implementation checkpoint `0eb3610`, the recorded complete local regression
+suite passed **1,946 tests in 41.36 seconds**,
 including **155 new tests**: 62 clock-adapter tests, 62 independent-oracle tests
-and 31 runner/process tests.
+and 31 runner/process tests. This historical implementation result is separate
+from the offline Windows evidence review below.
 
 Focused regression tests cover clock alignment and restoration, original-date
 identity, missing positives and unexpected negative results, malformed
@@ -201,7 +208,79 @@ transformation deprecation and calendar-coverage warnings for October 14/15 from
 the initial ordinary civil-date request construction. The scoped adapter then
 aligns the planner's cloned request to October 13; the recorded Python/native
 request snapshots and independent date checks verify that actual routing axis.
-The warnings are not suppressed or used as substitutes for result validation.
+The same warnings appear in both platform reports. They are not suppressed or
+used as substitutes for result validation.
+
+## Full Windows report review
+
+The full supplied `routing-itinerary-30694-25097.json` was reviewed on
+**6 December 2026** and is preserved byte-for-byte in
+the [Windows evidence](evidence/routing_python_itinerary_projection_windows_2026-12-06.json).
+It is **1,994,968 bytes**, with **66,492 CRLF line endings** and SHA-256
+`07377c0bb8bbc717de1578516c2e3fd1733e5b430b99f6597dae0fc1c75917e4`.
+The [Windows checkpoint](evidence/routing_python_itinerary_projection_windows_checkpoint_2026-12-06.json)
+records the supplied terminal evidence, and the
+[platform comparison](evidence/routing_python_itinerary_projection_platform_comparison_2026-12-06.json)
+retains the detailed offline review against frozen implementation
+`0eb36106c1ee534434e83f683d1aa567c58e890d`.
+
+| Evidence | Windows/Linux comparison |
+|---|---|
+| Case outcomes | All twelve pass: eight positives and four negatives, with no query errors or validator problems. |
+| Complete itineraries | Both retain 326 itineraries and 978 WALK/BUS/WALK legs, with identical option/segment inventories and civil clocks. |
+| Returned query fields | All fields, including walking and BUS geometry, agree except the 326 BUS `distance_m` values described below. |
+| Walking control | The complete independent direct-walking record agrees, including geometry, distance and duration. |
+| Projection and native catalog | Complete calendar decisions, original-date ledger, before/after catalog and active-service bits agree. |
+| Identity and accounting diagnostics | All 326 inferred identity bindings and 326 duration-accounting records agree exactly. |
+| Execution-source fingerprints | All 24 match Linux and the frozen implementation's Git blobs; only source-text CRLF-to-LF normalization is used for this source comparison. |
+| Staged-input fingerprints | All five match, covering the engine, streets, original timetable, projected timetable and complete sidecar. |
+| Independent validator replay | Both reports reproduce the full pass and all stored derived diagnostics exactly after those diagnostics are cleared and recomputed. |
+
+There are **341 parsed differences** in total. Exactly **326** are BUS-distance
+values: Linux records `2674.2445432959166` metres and Windows records
+`2674.2445432960913` metres. The maximum absolute difference is
+**1.7462298274040222e-10 metres**. The BUS geometry coordinates and all other
+returned query fields match. The original numerical values remain in their
+respective reports; neither report is normalized to conceal this difference.
+
+The other **15 parsed differences** concern start/elapsed time and runtime or
+compiler metadata. Actual reported versions are:
+
+| Component | Windows | Linux |
+|---|---|---|
+| Python | 3.12.16 | 3.12.14 |
+| Java | 21.0.10 | 21.0.13.1 |
+| pandas | 3.0.3 | 3.1.1 |
+| NumPy | 2.3.5 | 2.5.4 |
+
+Both runs use r5py **1.1.7**, the same reviewed R5 JAR, one Python routing job
+and a **1 GiB** Java heap. The compiled walking-helper class fingerprint also
+matches. Their recorded elapsed times are **28.219 seconds** on Windows and
+**8.562 seconds** on Linux. These separate executions are not a controlled
+performance benchmark.
+
+The offline review used the unchanged validator sources from the frozen
+implementation. It restored the worker's pre-parent `completed` status on deep
+copies and removed stored derived diagnostics before replaying the existing
+service-day/walking validator, the independent projection itinerary oracle and
+the parent-owned fingerprint-binding checks. Every validator returned no
+problems, and the recomputed diagnostics exactly reproduce both retained
+reports. The original reports retain their final `passed` status.
+
+The original timetable, projected timetable and complete sidecar were also
+regenerated in a disposable local directory using the frozen implementation.
+All three fingerprints reproduce the corresponding staged hashes in both
+reports. The street fixture was rehashed and the recorded JAR hash matches its
+reviewed pin. The review did not download or load the JAR, import a native
+routing runtime, rerun the engine or alter the user's installed environment.
+
+The supplied terminal associates the Windows run with `0eb3610`, and its 24
+execution-source hashes independently match that commit. The JSON does not
+embed a Git commit or attest to an otherwise clean working tree. Unchanged-input,
+adapter-restoration and temporary-cleanup fields retain what the original
+Windows execution reported; the review does not recreate that removed temporary
+workspace. The preserved failed baseline and production-readiness boundary
+remain unchanged.
 
 ## Bounds and next checkpoint
 
@@ -218,12 +297,20 @@ access, accessibility or three-stop physical transfers. The separate native
 mixed-day transfer result remains useful evidence within its own stated model.
 Production routing remains unvalidated.
 
-Next, run this **new Python itinerary experiment on Windows** using the existing
-routing environment and reviewed JAR. The completed twenty-case native Windows
-checkpoint requires no repeat run or environment reinstall.
+Next, design **separate three-stop walking acceptance** and an actual Python
+itinerary experiment for the mixed-service-day two-bus journey. Its access,
+transfer and egress geometry, durations, waits, identities and complete leg
+chronology need independent acceptance. Preserve the frozen two-stop guards and
+the twenty-case native checkpoint while defining that distinct fixture and
+contract. The completed Windows two-stop and native checkpoints need no repeat
+run or environment reinstall.
 
-Run the following from **Windows CMD** after the implementation is available on
-the feature branch:
+## Windows reproducibility command
+
+The full Windows report has been reviewed successfully. The command below is
+retained for reproducibility with the existing environment and reviewed JAR;
+it is not a request to rerun this completed checkpoint. Run it from
+**Windows CMD** after updating the feature branch:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -237,12 +324,12 @@ echo Report saved at: "%HOMEREACH_ITINERARY_REPORT%"
 conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); print('Overall:',r['status']); print('Cases passed:',r.get('cases_passed')); print('Positive cases:',r.get('positive_cases_passed')); print('Negative cases:',r.get('negative_cases_passed')); [print(c['id'],c['status'],'itineraries=',c['options_checked']) for c in r.get('case_diagnostics',[])]; print('Projection catalog:',r.get('projection_catalog_verified')); print('Projection fingerprints:',r.get('projection_input_fingerprints_verified')); print('Inputs unchanged:',r.get('protected_inputs_unchanged')); print('Temporary workspace removed:',r.get('temporary_workspace_removed')); print('Problems:',r.get('problems',[]))" "%HOMEREACH_ITINERARY_REPORT%"
 ```
 
-Expected acceptance is exit code **0**, overall `passed`, **12** cases passed,
+Both retained executions meet acceptance: exit code **0**, overall `passed`, **12** cases passed,
 **8** positive cases and **4** negative cases. Projection catalog verification,
 projection fingerprint verification, unchanged inputs and temporary-workspace
-removal should all be `True`, with `Problems: []`.
+removal are all `True`, with `Problems: []`.
 
-Retain the command output, including the checkout commit, and **upload the full
-JSON file named by `Report saved at` for review**. The terminal summary alone
-does not contain the rows, walking geometry, source fingerprints or request
-snapshots needed for the platform comparison.
+For any future rerun, retain its command output, checkout commit and **complete
+JSON file named by `Report saved at`**. A terminal summary alone does not contain
+the rows, walking geometry, source fingerprints or request snapshots required
+for a new comparison.

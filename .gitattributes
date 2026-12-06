@@ -11,3 +11,5 @@ docs/evidence/routing_service_day_transfer_windows_2026-11-29.json -text whitesp
 docs/evidence/routing_service_instance_projection_linux_2026-11-29.json -text
 docs/evidence/routing_service_day_transfer_shared_worker_linux_2026-11-29.json -text
 docs/evidence/routing_service_instance_projection_windows_2026-11-29.json -text whitespace=cr-at-eol
+docs/evidence/routing_python_itinerary_projection_linux_2026-11-29.json -text
+docs/evidence/routing_python_itinerary_projection_windows_2026-12-06.json -text whitespace=cr-at-eol

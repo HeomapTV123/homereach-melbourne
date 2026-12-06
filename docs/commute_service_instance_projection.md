@@ -221,23 +221,31 @@ normal Python itinerary dates, waiting times, walking legs or production routing
 Keep PR #5 in draft while those boundaries are addressed.
 
 The separate [Python itinerary integration](commute_python_itinerary_projection.md)
-now passes the existing **twelve-case, two-stop** service-day fixture on Linux,
+now passes the existing **twelve-case, two-stop** service-day fixture on Linux and Windows,
 with **326 complete serialized itineraries** and the existing walking checks.
 It aligns the Python timestamp base and native projected offsets, retains the
 original civil query, and checks dates, chronology, waits and duration accounting.
 Trip/service-date identity is explicitly inferred from a unique match to the
 independently validated native timetable because the serializer does not emit
 those fields. This has its own retained evidence; it does not broaden the
-twenty-case native checkpoint above. Windows verification of the serialized
-experiment is next. The [source review](commute_service_day_selection_review.md)
+twenty-case native checkpoint above. The
+[full Windows itinerary review](commute_python_itinerary_projection.md#full-windows-report-review)
+at `0eb3610` reproduces the pass, with matching 24 execution-source and five
+staged-input fingerprints, complete calendars/catalogs and all derived
+diagnostics. Returned fields and geometry agree except negligible BUS-distance
+rounding; the remaining differences concern runtime and execution metadata.
+That serialized checkpoint needs no repeat run or environment reinstall.
+The [source review](commute_service_day_selection_review.md)
 explains the one-day timestamp error that changing only native request fields
 can introduce.
 
 Preserve the existing two-stop walking guards and the twenty-case native
-checkpoint. The three-stop transfer fixture needs its own walking acceptance
-before it can claim a physical access/transfer/egress result. A passing two-stop
-serialized experiment would not by itself establish production routing or
-general date/DST handling.
+checkpoint. The next bounded task is to design separate three-stop walking
+acceptance and an actual Python mixed-service-day two-bus itinerary experiment.
+The three-stop fixture needs independent access, transfer and egress geometry,
+duration and chronology checks before it can claim physical walking acceptance.
+The passing two-stop serialized experiment does not by itself establish
+production routing or general date/DST handling.
 
 ## Windows verification
 
