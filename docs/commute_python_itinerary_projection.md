@@ -297,13 +297,23 @@ access, accessibility or three-stop physical transfers. The separate native
 mixed-day transfer result remains useful evidence within its own stated model.
 Production routing remains unvalidated.
 
-Next, design **separate three-stop walking acceptance** and an actual Python
-itinerary experiment for the mixed-service-day two-bus journey. Its access,
-transfer and egress geometry, durations, waits, identities and complete leg
-chronology need independent acceptance. Preserve the frozen two-stop guards and
-the twenty-case native checkpoint while defining that distinct fixture and
-contract. The completed Windows two-stop and native checkpoints need no repeat
-run or environment reinstall.
+The separate [three-stop Python transfer experiment](commute_python_transfer_itinerary.md)
+now supplies its own bounded Linux acceptance: **8/8 cases**, **76 complete
+WALK/BUS/BUS/WALK itineraries**, **304 legs** and **32 independent walking
+controls**. A separate graph guard accepts exactly three declared connectors;
+actual endpoint searches are bounded to five minutes. Both ordered rides,
+original service-date bindings, civil chronology, waits and complete duration
+accounting are checked independently. The connection stays at the same stop B
+with zero transfer walking. A short street probe through B does not establish
+walking between separate stops, platforms or stations.
+
+All 24 execution sources of this two-stop checkpoint remain unchanged. A fresh
+Linux regression on 2026-12-08 reproduces all twelve outcomes, 326 itineraries,
+complete raw query arrays, projection diagnostics and source/input fingerprints.
+Only execution time and runtime inventory fields differ from the retained
+Linux reference. The next checkpoint is the new three-stop Windows test in its
+own guide. The completed Windows two-stop and native checkpoints need no repeat
+run or environment reinstall; both readiness flags remain `false`.
 
 ## Windows reproducibility command
 

@@ -497,12 +497,25 @@ duration-accounting records. Returned query fields and geometry agree except
 for negligible rounding in 326 BUS distances (maximum difference
 `1.7462298274040222e-10` metres); fifteen other differences concern execution and
 runtime metadata. The raw evidence is preserved unchanged.
-The implementation checkpoint recorded **1,946 passing tests**. This completed
-Windows review needs no native rerun or environment reinstall. Next, design
-separate three-stop walking acceptance and an actual Python mixed-service-day
-two-bus itinerary experiment while preserving the frozen two-stop guards.
-General date/DST handling and production routing remain unvalidated; PR #5 stays
-draft, and `routing_ready` and `production_correction` remain `false`.
+The two-stop implementation checkpoint recorded **1,946 passing tests**. Its
+completed Windows review needs no native rerun or environment reinstall.
+
+A separate [three-stop Python transfer experiment](docs/commute_python_transfer_itinerary.md)
+now passes **8/8 fictional cases on Linux**: the mixed-day and same-day positives
+return **76 complete WALK/BUS/BUS/WALK itineraries (304 legs)**, and six calendar
+removal or impossible-connection controls remain empty. It checks **32 actual
+walking controls**, independently guarded three-stop topology, real five-minute
+endpoint searches, both civil bus intervals, explicitly inferred original
+service-date identities, waits and complete duration accounting. Native transit
+routing, serializers, transfer lists and returned rows remain unchanged. The
+connection is at the same physical stop B, with zero transfer walking and a
+five-minute wait; the short street-walking probe through B does not certify a
+platform or station transfer. All frozen two-stop and native-checkpoint sources
+remain unchanged, and a fresh two-stop regression reproduces all 326 itineraries.
+The next checkpoint is the **new three-stop Windows diagnostic** in the linked
+guide, using the existing environment and JAR. General date/DST handling,
+nonzero physical transfers and production routing remain unvalidated; PR #5
+stays draft, and `routing_ready` and `production_correction` remain `false`.
 
 ## Sources, attribution and project ownership
 

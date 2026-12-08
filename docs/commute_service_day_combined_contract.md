@@ -24,6 +24,14 @@ and all derived diagnostics. Every returned query field and geometry agrees
 except negligible BUS-distance rounding; runtime and execution metadata also
 differ. The completed checkpoint needs no native rerun or environment reinstall.
 
+The separate [three-stop Python transfer experiment](commute_python_transfer_itinerary.md)
+now passes all eight cases on Linux through actual Python serialization and
+bounded street searches. It retains 76 complete WALK/BUS/BUS/WALK itineraries,
+304 legs and 32 independent walking controls. Both buses connect at the same
+physical B stop, so physical transfer walking is zero; a separate street probe
+through B checks the street path only. The Windows checkpoint for this new
+experiment is pending.
+
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
 samples, 190 native paths and 570 state snapshots match; source/input hashes and
@@ -98,7 +106,7 @@ deliberately bounded to two stops and one ride. Preserve those fixtures,
 fingerprints and guards. Increasing the ride limit alone does not supply a
 reviewed third stop, its connector or a transfer oracle.
 
-The implemented experiment selects the explicitly transit-only boundary:
+The preserved native baseline selects the explicitly transit-only boundary:
 artificial access to A and egress from C each cost twelve seconds; no other stop
 is present in those maps. Interstop street transfers are temporarily replaced
 with empty lists, with before/during/after snapshots and restoration checks.
@@ -130,11 +138,17 @@ separate two-stop Python itinerary experiment are bounded prototypes. General
 combined-service-day integration and real Melbourne routing remain separate
 acceptance steps.
 
-Next, design a separate three-stop walking contract and exercise the actual
-Python serializer for the mixed-service-day two-bus itinerary. Independently
-check access, transfer and egress geometry and durations, both ordered rides,
-original service-date identities, civil timestamps, waits and total duration.
-Preserve the frozen two-stop guards and the twenty-case native checkpoint;
-neither increasing their ride limit nor relaxing their fixture checks supplies
-the separate acceptance needed here. Keep PR #5 in draft with `routing_ready`
-and `production_correction` both `false`.
+The new three-stop serialized experiment defines separate acceptance for the
+fixed 52-vertex/174-directed-edge graph, actual access and egress paths, direct
+walking and a short walking probe through B. It bounds the upstream endpoint
+searches to 300 seconds, preserves native transfer lists and checks both
+ordered rides, inferred original service-date identities, civil timestamps,
+waits and complete duration accounting. The same-stop B connection requires no
+physical transfer walk. Nonzero transfer geometry, station access and platform
+connections remain outside this fixture's acceptance.
+
+Next, run and review the new Windows three-stop diagnostic in its own guide.
+Preserve the frozen two-stop guards and twenty-case native checkpoint; all of
+their execution sources remain unchanged. Keep PR #5 in draft with
+`routing_ready` and `production_correction` both `false`. Broader source periods,
+overlapping instances, midnight-spanning windows and DST need further contracts.
