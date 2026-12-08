@@ -240,19 +240,25 @@ explains the one-day timestamp error that changing only native request fields
 can introduce.
 
 The separate [three-stop Python transfer experiment](commute_python_transfer_itinerary.md)
-now passes **8/8 cases on Linux**, retaining **76 complete four-leg itineraries**,
+now passes **8/8 cases on Linux and Windows**, retaining **76 complete four-leg itineraries**,
 **304 legs** and **32 WALK controls**. Its own topology guard and actual
 five-minute endpoint searches support independently checked access/egress,
 ordered rides, civil chronology, original service-date bindings and full
 duration accounting. It uses unchanged native transfer lists and a same-stop B
 connection with zero physical transfer walking. The short street probe through
-B does not validate a nonzero station or platform transfer.
+B does not validate a nonzero station or platform transfer. The
+[full Windows review](commute_python_transfer_itinerary.md#full-windows-report-review)
+at `1674d2f` reproduces its complete pass and all derived diagnostics, with
+matching 30 source and 19 input fingerprints. Every returned query field and
+geometry matches except negligible rounding in 152 BUS distances; 14 other
+differences concern runtime and execution metadata.
 
 All 24 execution sources of this twenty-case native checkpoint remain unchanged;
 its earlier accepted Linux/Windows reports retain their original scope. The
-next bounded checkpoint is the new three-stop Windows diagnostic using the
-existing environment and JAR. Production routing, general date/DST handling and
-broader physical transfer acceptance remain unvalidated.
+completed Windows checkpoints need no repeat run or environment reinstall.
+Next, define the separate four-stop inter-stop walking-transfer baseline while
+preserving these frozen fixtures and guards. Production routing, general
+date/DST handling and broader physical transfer acceptance remain unvalidated.
 
 ## Windows verification
 

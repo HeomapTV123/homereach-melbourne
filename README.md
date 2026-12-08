@@ -501,7 +501,7 @@ The two-stop implementation checkpoint recorded **1,946 passing tests**. Its
 completed Windows review needs no native rerun or environment reinstall.
 
 A separate [three-stop Python transfer experiment](docs/commute_python_transfer_itinerary.md)
-now passes **8/8 fictional cases on Linux**: the mixed-day and same-day positives
+now passes **8/8 fictional cases on Linux and Windows**: the mixed-day and same-day positives
 return **76 complete WALK/BUS/BUS/WALK itineraries (304 legs)**, and six calendar
 removal or impossible-connection controls remain empty. It checks **32 actual
 walking controls**, independently guarded three-stop topology, real five-minute
@@ -512,10 +512,18 @@ connection is at the same physical stop B, with zero transfer walking and a
 five-minute wait; the short street-walking probe through B does not certify a
 platform or station transfer. All frozen two-stop and native-checkpoint sources
 remain unchanged, and a fresh two-stop regression reproduces all 326 itineraries.
-The next checkpoint is the **new three-stop Windows diagnostic** in the linked
-guide, using the existing environment and JAR. General date/DST handling,
-nonzero physical transfers and production routing remain unvalidated; PR #5
-stays draft, and `routing_ready` and `production_correction` remain `false`.
+The [full Windows transfer-itinerary review](docs/commute_python_transfer_itinerary.md#full-windows-report-review)
+at frozen implementation `1674d2f` reproduces all acceptance diagnostics, with
+matching 30 execution-source and 19 staged-input fingerprints. Returned query
+fields and geometry agree except for negligible rounding in 152 BUS distances
+(maximum `1.1641532182693481e-10` metres); 14 other differences concern runtime
+and execution metadata. The original Windows JSON is preserved byte-for-byte.
+This completed checkpoint needs no repeat run or environment reinstall.
+Next, define a separate **four-stop inter-stop walking-transfer baseline** with
+two distinct B stops, actual native transfer generation and independently checked
+walking feasibility and transfer chronology. General date/DST handling, nonzero
+physical transfers and production routing remain unvalidated; PR #5 stays draft,
+and `routing_ready` and `production_correction` remain `false`.
 
 ## Sources, attribution and project ownership
 

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "checkpoint": "windows_python_transfer_itinerary",
+  "review_date": "2026-12-08",
+  "status": "passed",
+  "evidence_level": "supplied_terminal_and_complete_raw_JSON_with_frozen_validator_replay",
+  "implementation_commit": "1674d2f7c4720ef600531c16c6af31fc3e8bb554",
+  "branch": "feat/commute-location-review",
+  "supplied_terminal": {
+    "git_pull_from": "61926b7cbf5ebfe8004ce147fb255b58e8e9e09f",
+    "git_pull_to": "1674d2f7c4720ef600531c16c6af31fc3e8bb554",
+    "git_pull_result": "Fast-forward",
+    "git_log_line": "1674d2f (HEAD -> feat/commute-location-review, origin/feat/commute-location-review) feat: validate three-stop Python transfer itineraries",
+    "command": "conda run --no-capture-output --prefix \"D:\\homereach-conda\\envs\\homereach-routing\" python -B scripts/run_routing_transfer_itinerary_test.py --jar \"D:\\homereach-conda\\r5-engine\\r5-v7.5.1-r5py-all.jar\" --work-root \"D:\\homereach-conda\\tmp\" --json > \"%HOMEREACH_TRANSFER_ITINERARY_REPORT%\"",
+    "exit_code": 0,
+    "reported_output_path": "D:\\homereach-conda\\tmp\\routing-transfer-itinerary-23378-23929.json",
+    "overall": "passed",
+    "cases_passed": 8,
+    "positive_cases": 2,
+    "negative_cases": 6,
+    "projection_fingerprints": true,
+    "adapter_fingerprints": true,
+    "inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "problems": []
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_python_transfer_itinerary_windows_2026-12-08.json",
+    "bytes": 727304,
+    "sha256": "2dc15a1c674dc7f5994e54b2150b63ea99a2556390de7c0ce48008d3736ec552",
+    "crlf_line_endings": 23021,
+    "lf_line_endings": 23021,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-08T14:22:47.438749+00:00",
+    "elapsed_seconds": 33.688
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "result_counts": {
+    "status": "passed",
+    "cases_passed": 8,
+    "positive_cases_passed": 2,
+    "negative_cases_passed": 6,
+    "query_count": 8,
+    "serialized_itineraries": 76,
+    "raw_row_count": 304,
+    "row_modes": {
+      "WALK": 152,
+      "BUS": 152
+    },
+    "walking_controls": 32,
+    "clock_audits": 8,
+    "identity_bindings": 152,
+    "duration_accounts": 76,
+    "walking_observations": 200,
+    "source_hashes": 30,
+    "input_hashes": 19,
+    "projections": 8,
+    "case_results": [
+      {
+        "id": "mixed_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "same_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "mixed_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "r5py": "1.1.7",
+    "java": "21.0.10",
+    "pandas": "3.0.3",
+    "numpy": "2.3.5",
+    "engine_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+    "max_heap_bytes": 1073741824,
+    "python_routing_jobs": 1
+  },
+  "platform_comparison": "docs/evidence/routing_python_transfer_itinerary_platform_comparison_2026-12-08.json",
+  "validator_problems": [],
+  "production_correction": false,
+  "routing_ready": false,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "next_bounded_work": "Define and capture a separate four-stop fictional inter-stop walking transfer baseline with two distinct B stops, actual native transfer generation and independently checked transfer chronology, preserving all existing fixtures and guards.",
+  "evidence_limits": [
+    "The supplied terminal associates the Windows run with 1674d2f; the JSON contains no Git commit or attestation of an otherwise clean original working tree. Its source fingerprints independently match the frozen commit.",
+    "Protected-input and removed-workspace fields preserve the checks reported during the original Windows execution; this offline review does not recreate its removed temporary workspace.",
+    "The original Windows and Linux report bytes and their numeric values remain unchanged. Their BUS-distance differences are recorded, not rounded away, and no acceptance tolerance was changed.",
+    "The two elapsed durations come from different runtimes and machines; they are not a controlled performance benchmark.",
+    "Acceptance remains limited to the exact fictional fixture, fixed non-DST dates and same-stop B connection with zero physical transfer walking."
+  ]
+}

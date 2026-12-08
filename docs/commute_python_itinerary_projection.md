@@ -298,22 +298,27 @@ mixed-day transfer result remains useful evidence within its own stated model.
 Production routing remains unvalidated.
 
 The separate [three-stop Python transfer experiment](commute_python_transfer_itinerary.md)
-now supplies its own bounded Linux acceptance: **8/8 cases**, **76 complete
+now supplies its own bounded Linux and Windows acceptance: **8/8 cases**, **76 complete
 WALK/BUS/BUS/WALK itineraries**, **304 legs** and **32 independent walking
 controls**. A separate graph guard accepts exactly three declared connectors;
 actual endpoint searches are bounded to five minutes. Both ordered rides,
 original service-date bindings, civil chronology, waits and complete duration
 accounting are checked independently. The connection stays at the same stop B
 with zero transfer walking. A short street probe through B does not establish
-walking between separate stops, platforms or stations.
+walking between separate stops, platforms or stations. Its
+[full Windows review](commute_python_transfer_itinerary.md#full-windows-report-review)
+at `1674d2f` reproduces all derived diagnostics, with matching 30 source and
+19 input fingerprints. Query fields and geometry agree except negligible
+rounding in 152 BUS distances; 14 other differences concern runtime metadata.
 
 All 24 execution sources of this two-stop checkpoint remain unchanged. A fresh
 Linux regression on 2026-12-08 reproduces all twelve outcomes, 326 itineraries,
 complete raw query arrays, projection diagnostics and source/input fingerprints.
 Only execution time and runtime inventory fields differ from the retained
-Linux reference. The next checkpoint is the new three-stop Windows test in its
-own guide. The completed Windows two-stop and native checkpoints need no repeat
-run or environment reinstall; both readiness flags remain `false`.
+Linux reference. The next bounded task is the separate four-stop inter-stop
+walking-transfer baseline described in the three-stop guide. The completed
+Windows two-stop, three-stop and native checkpoints need no repeat run or
+environment reinstall; both readiness flags remain `false`.
 
 ## Windows reproducibility command
 

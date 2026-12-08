@@ -25,12 +25,16 @@ except negligible BUS-distance rounding; runtime and execution metadata also
 differ. The completed checkpoint needs no native rerun or environment reinstall.
 
 The separate [three-stop Python transfer experiment](commute_python_transfer_itinerary.md)
-now passes all eight cases on Linux through actual Python serialization and
+now passes all eight cases on Linux and Windows through actual Python serialization and
 bounded street searches. It retains 76 complete WALK/BUS/BUS/WALK itineraries,
 304 legs and 32 independent walking controls. Both buses connect at the same
 physical B stop, so physical transfer walking is zero; a separate street probe
-through B checks the street path only. The Windows checkpoint for this new
-experiment is pending.
+through B checks the street path only. Its
+[full Windows review](commute_python_transfer_itinerary.md#full-windows-report-review)
+at `1674d2f` replays the complete pass and all diagnostics, with matching
+30 execution-source and 19 staged-input fingerprints. All returned query fields
+and geometry match except negligible rounding in 152 BUS distances; 14 other
+differences concern runtime and execution metadata. No repeat run is needed.
 
 The [paired anchor probe](commute_service_day_anchor_probe.md) passes on Linux
 and in the fully reviewed Windows report at `c8f8130`. All seven pairs, 840
@@ -147,8 +151,11 @@ waits and complete duration accounting. The same-stop B connection requires no
 physical transfer walk. Nonzero transfer geometry, station access and platform
 connections remain outside this fixture's acceptance.
 
-Next, run and review the new Windows three-stop diagnostic in its own guide.
-Preserve the frozen two-stop guards and twenty-case native checkpoint; all of
-their execution sources remain unchanged. Keep PR #5 in draft with
-`routing_ready` and `production_correction` both `false`. Broader source periods,
-overlapping instances, midnight-spanning windows and DST need further contracts.
+Next, define a separate four-stop inter-stop walking-transfer baseline with
+two distinct B stops and a real nonzero walking connection. Capture the native
+generated transfer inventory and serialized chronology, and independently prove
+the walking path, costs and walk-plus-boarding-slack boundary. Preserve the
+current two-stop, same-stop three-stop and twenty-case native fixtures and
+guards. Keep PR #5 in draft with `routing_ready` and `production_correction`
+both `false`. Broader source periods, overlapping instances, midnight-spanning
+windows and DST need further contracts.
