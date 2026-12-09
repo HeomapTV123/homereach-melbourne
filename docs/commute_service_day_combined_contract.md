@@ -152,7 +152,7 @@ physical transfer walk. Nonzero transfer geometry, station access and platform
 connections remain outside this fixture's acceptance.
 
 The separate [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
-now retains complete Linux native and Python observations with two distinct B
+now retains complete Linux and Windows native/Python observations with two distinct B
 stops. Native acceptance is 8/8; Python acceptance is 6/8 because both feasible
 positives violate transfer chronology and strict boarding slack. The native
 666-second transfer and rerouted 667-second WALK are checked independently;
@@ -161,9 +161,14 @@ their generated costs are never injected or replaced. A negative control with a
 insufficient when walking is required. Raw aggregate travel plus waits balances
 despite per-leg contradictions, so totals alone cannot establish acceptance.
 
-The next checkpoint is a full Windows comparison of that known failure, followed
-by a separately reviewed correction experiment. The current two-stop, same-stop
-three-stop and twenty-case native fixtures and guards remain frozen. PR #5 stays
+The [full Windows review](commute_python_interstop_transfer.md#full-windows-report-review)
+reproduces all native cases, derived diagnostics and 304 problems at `926e484`.
+All 35 source and 19 input hashes match. Raw observations agree except negligible
+rounding in 152 BUS distances; 14 other differences concern runtime/execution
+metadata. The next bounded work is a separately guarded transfer-chronology
+correction experiment, with explicit physical-walk, wait, integer-rounding and
+boarding-slack checks. The current two-stop, same-stop three-stop, four-stop
+baseline and twenty-case native fixtures and guards remain frozen. PR #5 stays
 draft, with both readiness flags `false`. Broader source periods, overlapping
 instances, midnight-spanning windows, disconnected streets and DST need further
 contracts.

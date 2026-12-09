@@ -520,16 +520,22 @@ fields and geometry agree except for negligible rounding in 152 BUS distances
 and execution metadata. The original Windows JSON is preserved byte-for-byte.
 This completed checkpoint needs no repeat run or environment reinstall.
 The separate [four-stop walking-transfer baseline](docs/commute_python_interstop_transfer.md)
-now captures a **failed Linux Python compatibility result** with native acceptance
+now retains the same **failed Python compatibility result on Linux and Windows** with native acceptance
 **8/8** and Python acceptance **6/8**. Both positives retain 38 native paths and
 38 five-leg Python options each; all six negative controls remain empty. Native
 transfers are generated from the unchanged fictional street graph. The serialized
 667-second transfer walk ends at 01:22:07 before a 01:23 bus, but the bus reports
 114 seconds of waiting; the actual 53-second gap also violates boarding slack.
 Per-leg checks expose this error even though aggregate travel plus returned waits
-balances. All raw states and rows are retained, with 35 execution-source and
-19 staged-input fingerprints. The next checkpoint is the **full Windows comparison
-of this known failure**, using the existing environment and the new guide's command.
+balances. The [full Windows review](docs/commute_python_interstop_transfer.md#full-windows-report-review)
+reproduces every derived diagnostic and all 304 findings at frozen implementation
+`926e484`. All 35 execution-source and 19 staged-input fingerprints match;
+offline regeneration reproduces all 17 timetable/sidecar inputs. All native
+observations, geometry and timing match exactly. Differences are limited to
+negligible rounding in 152 BUS distances and 14 runtime/execution metadata fields.
+The original Windows report is preserved unchanged. This checkpoint needs no
+repeat run or environment reinstall. The next bounded development is a separate
+transfer-chronology correction experiment that preserves this failed baseline.
 Earlier accepted checkpoints stay frozen. General date/DST handling, accepted
 Python walking transfers and production routing remain unfinished; PR #5 stays
 draft, and both readiness flags remain `false`.

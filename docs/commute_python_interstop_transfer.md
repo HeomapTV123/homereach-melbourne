@@ -2,8 +2,8 @@
 
 ## Result and boundary
 
-The separate Linux experiment on **9 December 2026** records a **failed Python
-compatibility baseline**. Native routing satisfies all eight fictional cases:
+The separate Linux and Windows experiments on **9 December 2026** record the
+same **failed Python compatibility baseline**. Native routing satisfies all eight fictional cases:
 both feasible journeys exist and all six calendar/connection controls stay
 empty. The unchanged Python serializer returns the feasible journeys, but their
 transfer timestamps, waits and boarding slack are inconsistent. Those two cases
@@ -12,10 +12,11 @@ removed to produce a pass.
 
 The [raw Linux report](evidence/routing_python_interstop_transfer_linux_2026-12-09.json)
 contains the complete native states, Python rows and execution audits. The
-[review record](evidence/routing_python_interstop_transfer_review_2026-12-09.json)
+[initial Linux review record](evidence/routing_python_interstop_transfer_review_2026-12-09.json)
 records independent replay, source/input preservation and automated validation.
-**Windows comparison is pending.** The expected diagnostic exit code for the
-observed baseline is **1**, with native acceptance **8/8** and Python acceptance
+The [full Windows review](#full-windows-report-review) is complete: all native
+states and derived diagnostics match, with only negligible BUS-distance rounding
+and runtime metadata differences. Both diagnostic runs exit **1**, with native acceptance **8/8** and Python acceptance
 **6/8**. A green automated test suite verifies that this defect is detected; it
 does not make the compatibility experiment pass.
 
@@ -247,10 +248,88 @@ The independently checked native catalog, active-service bits and aligned
 request snapshots establish the actual routing date. Neither warning is used
 to excuse the serialized timing failures.
 
-## Windows comparison
+## Full Windows report review
 
-Use the existing routing environment and reviewed JAR. Run these commands in
-**Windows CMD** after updating the feature branch:
+The complete supplied `routing-interstop-13018-2049.json` is preserved in the
+[Windows evidence](evidence/routing_python_interstop_transfer_windows_2026-12-09.json).
+The [checkpoint record](evidence/routing_python_interstop_transfer_windows_checkpoint_2026-12-09.json)
+associates the supplied terminal with frozen implementation
+`926e4846cd49a71b242409e7f909ce97d147b35d`, and the
+[platform comparison](evidence/routing_python_interstop_transfer_platform_comparison_2026-12-09.json)
+retains every parsed difference and the independent replay results. The original
+Linux report and its implementation-time review remain unchanged.
+
+The Windows original is **1,281,696 bytes**, including **38,000 CRLF line endings**,
+with SHA-256
+`960a53d42a2c3042a5a867553ad73b2a3ecbae3f669b7d69d0f0621472e3c9d0`.
+Git attributes preserve its exact bytes. Both platforms retain **480 native
+samples, 76 native paths, 76 complete Python options, 380 legs, 32 WALK controls,
+eight clock audits, 152 inferred original identity bindings and 76 duration
+accounts**. Native acceptance is **8/8** and Python acceptance **6/8**. Every
+derived diagnostic and all **304 problems** match exactly.
+
+There are exactly **166 parsed differences**: **152 raw BUS distances** and
+**14 runtime/execution metadata fields**. The distance differences are:
+
+| Route | Rows | Linux metres | Windows metres | Absolute difference, metres |
+|---|---:|---:|---:|---:|
+| A–B_in | 76 | `668.5666471481375` | `668.5666471481957` | `5.820766091346741e-11` |
+| B_out–C | 76 | `1337.1149281634666` | `1337.114928163583` | `1.1641532182693481e-10` |
+
+Every other raw query field matches exactly: native requests, actual cost maps,
+all departure samples and state chains, native catalogs, active services,
+generated transfer inventories, timestamps, waits, WALK distances/durations,
+all geometry coordinates, walking controls, cached endpoint paths and scoped
+index/clock/walking-bound audits. All six negative query records match in full.
+The eight complete projection ledgers, warnings and empty worker-log tails also
+match. Original numeric values and acceptance tolerances remain unchanged.
+
+All **35 execution-source fingerprints** match both reports and the frozen Git
+blobs after CRLF-to-LF source normalization. All **19 staged-input fingerprints**
+agree. Offline regeneration reproduces the **17 original/projected/sidecar
+files**; the available JAR and committed street PBF also match their pins. The
+offline review removes the stored case diagnostics and five pass counts, resets
+status to `completed`, clears the retained problem list and runs the unchanged
+oracle plus parent binding checks. Both reports reproduce every derived field
+and all 304 problems, with no parent binding problems and no raw observation
+changes. The review workspace is removed. No native engine is rerun.
+
+Independent timestamp calculations across all **76 positive options** confirm
+the same **0, −1, +61, −60-second** wait-minus-gap residuals. The displayed
+transfer walk lasts **667 seconds** and ends at **01:22:07** before the **01:23**
+bus. Its actual bus gap remains **53 seconds**, while its reported wait remains
+**114 seconds**. Total walking is **691 seconds**. The raw total balances only
+because local errors cancel; including the explicit egress pad overcounts it by
+60 seconds. This establishes reproducibility of the defect, not its correction.
+
+Both reports use Python **3.12.16**, r5py **1.1.7**, the same pinned JAR, one
+Python routing job and a 1 GiB heap. Windows uses Java **21.0.10**, pandas
+**3.0.3** and NumPy **2.3.5**; Linux uses Java **21.0.13.1**, pandas **3.1.1** and
+NumPy **2.5.4**. The helper class fingerprint matches despite compiler-version
+metadata differences. Other differences concern execution times and environment
+identity/paths. The observed **30.922-second Windows** and **13.602-second Linux**
+durations are not a controlled performance benchmark.
+
+For this documentation/evidence checkpoint, the unchanged locked Linux suite
+passes **2,520 tests in 45.12 seconds**, with no failures, errors or skips.
+Dependency checks, offline project-wheel build/install and compilation of all
+89 Python sources pass. This verification does not constitute another native or
+Windows run. All implementation and test files remain frozen at `926e484`.
+
+The terminal associates the Windows run with that commit; the JSON itself does
+not attest to a Git HEAD or otherwise clean original checkout. Its source hashes
+independently match the frozen implementation. Protection, restoration and
+cleanup fields preserve observations from the original Windows execution;
+offline replay does not recreate the removed Windows workspace. This checkpoint
+changes documentation and retained evidence only. **No repeat Windows run or
+environment reinstall is required.** The failed baseline and both `false`
+readiness flags remain intact.
+
+## Windows reproducibility command
+
+The complete Windows report has been reviewed. These commands remain available
+for reproducibility with the existing environment and reviewed JAR; they are not
+a request to repeat the completed checkpoint. Use **Windows CMD**:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -261,23 +340,31 @@ set "HOMEREACH_INTERSTOP_REPORT=D:\homereach-conda\tmp\routing-interstop-%RANDOM
 conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B scripts/run_routing_interstop_transfer_test.py --jar "D:\homereach-conda\r5-engine\r5-v7.5.1-r5py-all.jar" --work-root "D:\homereach-conda\tmp" --json > "%HOMEREACH_INTERSTOP_REPORT%"
 echo Exit code: %ERRORLEVEL%
 echo Report saved at: "%HOMEREACH_INTERSTOP_REPORT%"
-conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); print('Overall:',r['status']); print('Native cases passed:',r.get('native_cases_passed')); print('Python cases passed:',r.get('python_cases_passed')); [print(c['id'],'native=',c.get('native_status'),'python=',c.get('python_status'),'itineraries=',c.get('options_checked')) for c in r.get('case_diagnostics',[])]; print('Projection fingerprints:',r.get('projection_input_fingerprints_verified')); print('Adapter fingerprints:',r.get('adapter_source_fingerprints_verified')); print('Inputs unchanged:',r.get('protected_inputs_unchanged')); print('Temporary workspace removed:',r.get('temporary_workspace_removed')); print('Problems:',r.get('problems',[]))" "%HOMEREACH_INTERSTOP_REPORT%"
+conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); print('Overall:',r['status']); print('Native cases passed:',r.get('native_cases_passed')); print('Python cases passed:',r.get('python_cases_passed')); [print(c['id'],'native=',c.get('native_status'),'python=',c.get('python_status'),'itineraries=',c.get('options_checked')) for c in r.get('case_diagnostics',[])]; print('Projection fingerprints:',r.get('projection_input_fingerprints_verified')); print('Adapter fingerprints:',r.get('adapter_source_fingerprints_verified')); print('Inputs unchanged:',r.get('protected_inputs_unchanged')); print('Temporary workspace removed:',r.get('temporary_workspace_removed')); print('Problem count:',len(r.get('problems',[]))); [print('Example:',p) for p in r.get('problems',[])[:4]]" "%HOMEREACH_INTERSTOP_REPORT%"
 ```
 
-The Linux reference exits **1** with overall `failed`, **8 native cases passed**,
+Both retained executions exit **1** with overall `failed`, **8 native cases passed**,
 **6 Python cases passed**, both fingerprint checks `True`, unchanged inputs and
 successful cleanup. The two positive cases report transfer-chronology problems;
-the six negative controls remain empty. Retain the terminal output and the
-**complete JSON file** for the Windows review. A matching known failure is useful
-cross-platform evidence, but it is not a passing itinerary checkpoint.
+the six negative controls remain empty. For any future rerun, retain the terminal
+output and **complete JSON file**. Matching this known failure establishes
+cross-platform reproducibility; Python itinerary acceptance remains failed.
 
 ## Next development boundary
 
-First compare the complete Windows baseline against these Linux native states,
-raw rows, diagnostics and fingerprints. After that comparison, a separately
-reviewed experimental correction can address the transfer serializer's civil
-chronology, waits, integer rounding and boarding slack. Preserve this failed
-baseline and the earlier accepted checkpoints while testing any correction.
+The complete Windows comparison is finished. The next bounded development is a
+**separately guarded transfer-chronology correction experiment** for these fixed
+fictional inputs. Address the transfer WALK timestamp and following BUS wait
+using the actual physical walking duration, while checking integer-rounding
+boundaries and strict boarding slack explicitly. Declare the treatment of the
+existing final egress padding and require each wait to agree with its adjacent
+timestamps as well as complete duration accounting.
+
+Preserve this failed baseline and all earlier accepted fixtures, source guards
+and reports. Keep native route selection, generated transfer costs, actual
+endpoint maps, street geometry and original service-date identities unchanged.
+Capture any corrected behavior separately and validate it on both platforms;
+do not rewrite baseline rows or change timetables to hide the discrepancy.
 
 This experiment covers only the fixed fictional dates without a DST transition and one street
 connection. It does not establish station accessibility, platform interchange,

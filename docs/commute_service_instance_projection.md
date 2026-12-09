@@ -258,11 +258,15 @@ its earlier accepted Linux/Windows reports retain their original scope. The
 completed Windows checkpoints need no repeat run or environment reinstall.
 The separate [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
 now preserves those fixtures and guards while recording native acceptance 8/8
-and Python acceptance 6/8 on Linux. Both feasible positives expose inconsistent
+and Python acceptance 6/8 on Linux and Windows. Both feasible positives expose inconsistent
 serialized transfer waits and insufficient displayed boarding slack; all six
-negative controls stay empty. The complete failed baseline is retained. Its
-full Windows comparison is next; production routing, general date/DST handling
-and accepted Python physical transfers remain unfinished.
+negative controls stay empty. Its [full Windows review](commute_python_interstop_transfer.md#full-windows-report-review)
+reproduces all 304 findings and derived diagnostics at `926e484`, with matching
+35 source and 19 input hashes. Native observations, geometry and clocks match;
+only negligible BUS-distance rounding and runtime metadata differ. The failed
+baseline is retained while the next bounded work addresses transfer chronology
+in a separate correction experiment. Production routing, general date/DST
+handling and accepted Python physical transfers remain unfinished.
 
 ## Windows verification
 

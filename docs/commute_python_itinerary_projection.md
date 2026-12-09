@@ -316,11 +316,14 @@ Linux regression on 2026-12-08 reproduces all twelve outcomes, 326 itineraries,
 complete raw query arrays, projection diagnostics and source/input fingerprints.
 Only execution time and runtime inventory fields differ from the retained
 Linux reference. The separate [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
-now records a failed Linux compatibility result: all eight native cases pass,
+now records the same failed compatibility result on Linux and Windows: all eight native cases pass,
 but both feasible Python positives have inconsistent transfer chronology and
 boarding slack, while all six negative controls stay empty. Native states and
-all five-leg options remain intact. Its full Windows comparison is the next
-checkpoint. The completed Windows two-stop, three-stop and native checkpoints
+all five-leg options remain intact. Its [full Windows review](commute_python_interstop_transfer.md#full-windows-report-review)
+reproduces every derived diagnostic and all 304 findings, with matching 35 source
+and 19 input hashes. Native observations and geometry match exactly; differences
+are confined to negligible BUS-distance rounding and runtime metadata. A separate
+transfer-chronology correction experiment is next. The completed Windows two-stop, three-stop and native checkpoints
 need no repeat run or environment reinstall; both readiness flags remain `false`.
 
 ## Windows reproducibility command

@@ -311,7 +311,7 @@ adds documentation and evidence only. Production readiness remains `false`.
 ## Separate four-stop baseline and next checkpoint
 
 The [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
-has now been captured on Linux. It retains this completed three-stop contract
+has now been captured on Linux and Windows. It retains this completed three-stop contract
 unchanged, but uses separate B_in and B_out stops, a generated native transfer
 of 666799 millimetres and a 667-second physical street walk. All eight native
 cases pass; the unchanged Python serializer fails both feasible positives while
@@ -323,9 +323,14 @@ The failed report preserves all native states and five-leg Python options.
 The four-stop contract adds explicit transfer-boundary checks; the earlier
 aggregate duration formula alone cannot establish acceptance. Compensating
 per-leg errors can make a raw total appear correct.
-Next, compare the full Windows four-stop baseline before developing a separate
-experimental correction. No repeat of this completed three-stop checkpoint is
-needed. General feed periods, overlapping instances, midnight-spanning windows,
+The [full Windows four-stop review](commute_python_interstop_transfer.md#full-windows-report-review)
+now reproduces all diagnostics and 304 problems at frozen implementation
+`926e484`, with matching 35 source and 19 input hashes. Every native observation
+and geometry matches; differences are confined to negligible rounding in 152
+BUS distances and 14 runtime/execution metadata fields. The next bounded work is
+a separate transfer-chronology correction experiment that preserves both this
+accepted three-stop checkpoint and the failed four-stop baseline. No repeat of
+either completed Windows review is needed. General feed periods, overlapping instances, midnight-spanning windows,
 DST, station/public access and real Melbourne routing remain separate acceptance
 work. PR #5 stays draft and unmerged, with both readiness flags `false`.
 
