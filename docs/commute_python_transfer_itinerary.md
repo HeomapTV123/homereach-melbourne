@@ -327,10 +327,13 @@ The [full Windows four-stop review](commute_python_interstop_transfer.md#full-wi
 now reproduces all diagnostics and 304 problems at frozen implementation
 `926e484`, with matching 35 source and 19 input hashes. Every native observation
 and geometry matches; differences are confined to negligible rounding in 152
-BUS distances and 14 runtime/execution metadata fields. The next bounded work is
-a separate transfer-chronology correction experiment that preserves both this
-accepted three-stop checkpoint and the failed four-stop baseline. No repeat of
-either completed Windows review is needed. General feed periods, overlapping instances, midnight-spanning windows,
+BUS distances and 14 runtime/execution metadata fields. The separate
+[transfer-chronology correction](commute_python_interstop_chronology.md) now
+passes all eight native and corrected Python cases on Linux, retaining the same
+76 options and native observations while reproducing all 304 original failures.
+It preserves both this accepted three-stop checkpoint and the failed four-stop
+baseline. The next checkpoint is the new complete Windows correction report.
+No repeat of either completed Windows review is needed. General feed periods, overlapping instances, midnight-spanning windows,
 DST, station/public access and real Melbourne routing remain separate acceptance
 work. PR #5 stays draft and unmerged, with both readiness flags `false`.
 

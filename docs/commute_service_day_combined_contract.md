@@ -165,10 +165,14 @@ The [full Windows review](commute_python_interstop_transfer.md#full-windows-repo
 reproduces all native cases, derived diagnostics and 304 problems at `926e484`.
 All 35 source and 19 input hashes match. Raw observations agree except negligible
 rounding in 152 BUS distances; 14 other differences concern runtime/execution
-metadata. The next bounded work is a separately guarded transfer-chronology
-correction experiment, with explicit physical-walk, wait, integer-rounding and
-boarding-slack checks. The current two-stop, same-stop three-stop, four-stop
-baseline and twenty-case native fixtures and guards remain frozen. PR #5 stays
+metadata. The separate [transfer-chronology correction](commute_python_interstop_chronology.md)
+now passes all eight native and corrected Python cases on Linux, with the same
+76 complete options and native observations. Its retained original output
+reproduces all 304 baseline failures. Physical-walk, wait, complete accounting,
+integer-rounding and strict boarding-slack checks remain explicit; final egress
+retains its separately accounted 60-second pad. The next checkpoint is the
+complete Windows correction report. The current two-stop, same-stop three-stop,
+four-stop baseline and twenty-case native fixtures and guards remain frozen. PR #5 stays
 draft, with both readiness flags `false`. Broader source periods, overlapping
 instances, midnight-spanning windows, disconnected streets and DST need further
 contracts.

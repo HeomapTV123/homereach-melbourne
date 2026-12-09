@@ -534,11 +534,19 @@ offline regeneration reproduces all 17 timetable/sidecar inputs. All native
 observations, geometry and timing match exactly. Differences are limited to
 negligible rounding in 152 BUS distances and 14 runtime/execution metadata fields.
 The original Windows report is preserved unchanged. This checkpoint needs no
-repeat run or environment reinstall. The next bounded development is a separate
-transfer-chronology correction experiment that preserves this failed baseline.
-Earlier accepted checkpoints stay frozen. General date/DST handling, accepted
-Python walking transfers and production routing remain unfinished; PR #5 stays
-draft, and both readiness flags remain `false`.
+repeat run or environment reinstall. The separate
+[transfer-chronology correction](docs/commute_python_interstop_chronology.md) now
+passes **8/8 native and 8/8 corrected Python cases on Linux**. Its complete
+original output still reproduces all 304 failures. It retains the same 76
+options and native observations, changing only the transfer departure, its wait
+and the following BUS wait: the 667-second walk now arrives at 01:21:07, leaving
+113 seconds before the 01:23 bus. The final 60-second egress pad remains explicit.
+All 39 execution-source and 19 input fingerprints verify; the locked suite
+passes **2,920 tests**, including 400 new correction/audit/lifecycle cases.
+The next checkpoint is the **new Windows correction report**. Earlier accepted
+checkpoints and the failed baseline stay frozen. Corrected cross-platform
+acceptance, general date/DST handling and production routing remain unfinished;
+PR #5 stays draft, and both readiness flags remain `false`.
 
 ## Sources, attribution and project ownership
 

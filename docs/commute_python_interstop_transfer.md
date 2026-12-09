@@ -352,13 +352,19 @@ cross-platform reproducibility; Python itinerary acceptance remains failed.
 
 ## Next development boundary
 
-The complete Windows comparison is finished. The next bounded development is a
-**separately guarded transfer-chronology correction experiment** for these fixed
-fictional inputs. Address the transfer WALK timestamp and following BUS wait
-using the actual physical walking duration, while checking integer-rounding
-boundaries and strict boarding slack explicitly. Declare the treatment of the
-existing final egress padding and require each wait to agree with its adjacent
-timestamps as well as complete duration accounting.
+The complete Windows baseline comparison is finished. A separate
+[guarded transfer-chronology correction experiment](commute_python_interstop_chronology.md)
+now passes all eight native and corrected Python cases on Linux. It preserves
+this baseline, retains the complete original output and reproduces its 304
+problems in the same run. The candidate uses the actual physical walking
+duration, changes three serialized fields per positive option, and keeps the
+final egress pad explicit. Integer-rounding and strict boarding-slack boundaries
+have separate declared tests; the actual fixed native timetable has a
+113-second corrected transfer gap.
+
+The next checkpoint is the **complete Windows correction report**, using the
+new guide's command. This frozen baseline runner still fails as documented and
+does not need another Windows run.
 
 Preserve this failed baseline and all earlier accepted fixtures, source guards
 and reports. Keep native route selection, generated transfer costs, actual

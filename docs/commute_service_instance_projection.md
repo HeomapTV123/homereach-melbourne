@@ -264,9 +264,12 @@ negative controls stay empty. Its [full Windows review](commute_python_interstop
 reproduces all 304 findings and derived diagnostics at `926e484`, with matching
 35 source and 19 input hashes. Native observations, geometry and clocks match;
 only negligible BUS-distance rounding and runtime metadata differ. The failed
-baseline is retained while the next bounded work addresses transfer chronology
-in a separate correction experiment. Production routing, general date/DST
-handling and accepted Python physical transfers remain unfinished.
+baseline remains retained. The separate
+[transfer-chronology correction](commute_python_interstop_chronology.md) passes
+all eight native and corrected Python cases on Linux, preserving the same 76
+options and native observations while reproducing all 304 original failures.
+The next checkpoint is its complete Windows report. Corrected cross-platform
+acceptance, production routing and general date/DST handling remain unfinished.
 
 ## Windows verification
 

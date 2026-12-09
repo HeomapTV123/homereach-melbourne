@@ -322,9 +322,14 @@ boarding slack, while all six negative controls stay empty. Native states and
 all five-leg options remain intact. Its [full Windows review](commute_python_interstop_transfer.md#full-windows-report-review)
 reproduces every derived diagnostic and all 304 findings, with matching 35 source
 and 19 input hashes. Native observations and geometry match exactly; differences
-are confined to negligible BUS-distance rounding and runtime metadata. A separate
-transfer-chronology correction experiment is next. The completed Windows two-stop, three-stop and native checkpoints
-need no repeat run or environment reinstall; both readiness flags remain `false`.
+are confined to negligible BUS-distance rounding and runtime metadata. The
+separate [transfer-chronology correction](commute_python_interstop_chronology.md)
+now passes all eight native and corrected Python cases on Linux, preserving the
+same native observations and 76 options while retaining the complete original
+output and its 304 failures. Its complete Windows correction report is the next
+checkpoint. The completed Windows two-stop, three-stop, native and four-stop
+baseline reviews need no repeat run or environment reinstall; both readiness
+flags remain `false`.
 
 ## Windows reproducibility command
 
