@@ -256,9 +256,13 @@ differences concern runtime and execution metadata.
 All 24 execution sources of this twenty-case native checkpoint remain unchanged;
 its earlier accepted Linux/Windows reports retain their original scope. The
 completed Windows checkpoints need no repeat run or environment reinstall.
-Next, define the separate four-stop inter-stop walking-transfer baseline while
-preserving these frozen fixtures and guards. Production routing, general
-date/DST handling and broader physical transfer acceptance remain unvalidated.
+The separate [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
+now preserves those fixtures and guards while recording native acceptance 8/8
+and Python acceptance 6/8 on Linux. Both feasible positives expose inconsistent
+serialized transfer waits and insufficient displayed boarding slack; all six
+negative controls stay empty. The complete failed baseline is retained. Its
+full Windows comparison is next; production routing, general date/DST handling
+and accepted Python physical transfers remain unfinished.
 
 ## Windows verification
 

@@ -151,11 +151,19 @@ waits and complete duration accounting. The same-stop B connection requires no
 physical transfer walk. Nonzero transfer geometry, station access and platform
 connections remain outside this fixture's acceptance.
 
-Next, define a separate four-stop inter-stop walking-transfer baseline with
-two distinct B stops and a real nonzero walking connection. Capture the native
-generated transfer inventory and serialized chronology, and independently prove
-the walking path, costs and walk-plus-boarding-slack boundary. Preserve the
-current two-stop, same-stop three-stop and twenty-case native fixtures and
-guards. Keep PR #5 in draft with `routing_ready` and `production_correction`
-both `false`. Broader source periods, overlapping instances, midnight-spanning
-windows and DST need further contracts.
+The separate [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
+now retains complete Linux native and Python observations with two distinct B
+stops. Native acceptance is 8/8; Python acceptance is 6/8 because both feasible
+positives violate transfer chronology and strict boarding slack. The native
+666-second transfer and rerouted 667-second WALK are checked independently;
+their generated costs are never injected or replaced. A negative control with a
+120-second positive connection gap proves that departing after the first bus arrives is
+insufficient when walking is required. Raw aggregate travel plus waits balances
+despite per-leg contradictions, so totals alone cannot establish acceptance.
+
+The next checkpoint is a full Windows comparison of that known failure, followed
+by a separately reviewed correction experiment. The current two-stop, same-stop
+three-stop and twenty-case native fixtures and guards remain frozen. PR #5 stays
+draft, with both readiness flags `false`. Broader source periods, overlapping
+instances, midnight-spanning windows, disconnected streets and DST need further
+contracts.

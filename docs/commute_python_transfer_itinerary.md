@@ -308,23 +308,24 @@ scope-restoration and cleanup fields retain checks reported during the original
 execution; replay does not recreate the removed Windows workspace. This review
 adds documentation and evidence only. Production readiness remains `false`.
 
-## Next development boundary
+## Separate four-stop baseline and next checkpoint
 
-The next bounded milestone is a **separate four-stop inter-stop walking-transfer
-baseline**: bus A–B_in, an actual nonzero street walk B_in–B_out, then bus B_out–C.
-Keep the current fixed non-DST dates and mixed-day/same-day distinction while
-preserving all existing fixtures, execution sources and acceptance guards.
+The [four-stop walking-transfer baseline](commute_python_interstop_transfer.md)
+has now been captured on Linux. It retains this completed three-stop contract
+unchanged, but uses separate B_in and B_out stops, a generated native transfer
+of 666799 millimetres and a 667-second physical street walk. All eight native
+cases pass; the unchanged Python serializer fails both feasible positives while
+the six negative controls stay empty. Its next-bus wait is 114 seconds despite
+only 53 seconds between the displayed walk arrival and bus departure. The
+displayed connection also fails strict boarding slack.
 
-Independently establish the real walking path, native generated transfer costs
-and the walk-plus-boarding-slack boundary. Endpoint searches must not bypass
-either required bus. Capture the unmodified native and serialized baseline and
-check transfer-specific timestamps, waiting and padding; the present four-leg
-duration formula is not yet a physical-transfer contract. Include a connection
-that departs after the first bus arrives but too soon for the actual walk and
-boarding slack. Retain a failed baseline if observed, with its native evidence.
-
-This is a proposed next experiment, not a completed physical-transfer result.
-General feed periods, overlapping instances, midnight-spanning query windows,
+The failed report preserves all native states and five-leg Python options.
+The four-stop contract adds explicit transfer-boundary checks; the earlier
+aggregate duration formula alone cannot establish acceptance. Compensating
+per-leg errors can make a raw total appear correct.
+Next, compare the full Windows four-stop baseline before developing a separate
+experimental correction. No repeat of this completed three-stop checkpoint is
+needed. General feed periods, overlapping instances, midnight-spanning windows,
 DST, station/public access and real Melbourne routing remain separate acceptance
 work. PR #5 stays draft and unmerged, with both readiness flags `false`.
 
