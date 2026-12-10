@@ -354,23 +354,18 @@ cross-platform reproducibility; Python itinerary acceptance remains failed.
 
 The complete Windows baseline comparison is finished. A separate
 [guarded transfer-chronology correction experiment](commute_python_interstop_chronology.md)
-now passes all eight native and corrected Python cases on Linux. It preserves
-this baseline, retains the complete original output and reproduces its 304
-problems in the same run. The candidate uses the actual physical walking
-duration, changes three serialized fields per positive option, and keeps the
-final egress pad explicit. Integer-rounding and strict boarding-slack boundaries
-have separate declared tests; the actual fixed native timetable has a
-113-second corrected transfer gap.
+passes all eight native and corrected Python cases on Linux and Windows.
+It retains the complete original output and reproduces all 304 problems on
+each platform. The candidate uses actual walking time, changes three serialized
+fields per positive option and counts the final egress allowance once.
+The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
+reproduced all eight original Windows queries from this baseline. Neither
+experiment needs a repeat run.
 
-The next checkpoint is the **complete Windows correction report**, using the
-new guide's command. This frozen baseline runner still fails as documented and
-does not need another Windows run.
-
-Preserve this failed baseline and all earlier accepted fixtures, source guards
-and reports. Keep native route selection, generated transfer costs, actual
-endpoint maps, street geometry and original service-date identities unchanged.
-Capture any corrected behavior separately and validate it on both platforms;
-do not rewrite baseline rows or change timetables to hide the discrepancy.
+The corrected physical transfer gap is 113 seconds. A separate native experiment
+should exercise the 59-, 60- and 61-second boundaries already covered by unit
+tests. Preserve both fixtures, native route selection, generated transfer costs,
+walking geometry, service-date identities and all earlier reports.
 
 This experiment covers only the fixed fictional dates without a DST transition and one street
 connection. It does not establish station accessibility, platform interchange,

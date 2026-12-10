@@ -266,10 +266,11 @@ reproduces all 304 findings and derived diagnostics at `926e484`, with matching
 only negligible BUS-distance rounding and runtime metadata differ. The failed
 baseline remains retained. The separate
 [transfer-chronology correction](commute_python_interstop_chronology.md) passes
-all eight native and corrected Python cases on Linux, preserving the same 76
-options and native observations while reproducing all 304 original failures.
-The next checkpoint is its complete Windows report. Corrected cross-platform
-acceptance, production routing and general date/DST handling remain unfinished.
+all eight native and corrected Python cases on Linux and Windows.
+The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
+verified all 76 options, unchanged native observations and all 304 original
+failures. Near-threshold native boarding behavior, production routing and general
+date and DST handling require further validation.
 
 ## Windows verification
 

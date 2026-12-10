@@ -2,15 +2,16 @@
 
 ## Result and boundary
 
-The separate Linux experiment on **9 December 2026** passes **8/8 native cases
-and 8/8 corrected Python cases**, with zero acceptance problems. Both positive
-cases retain 38 complete five-leg options each; all six negative cases remain
-empty. The complete original output in the same run still reproduces **6/8
-Python cases and all 304 baseline problems**. Windows acceptance remains pending
-the complete new report. The original [failed Linux/Windows baseline](commute_python_interstop_transfer.md)
-and all earlier accepted fixtures, implementation files and evidence remain
-frozen. PR #5 stays draft and unmerged, with `routing_ready=false` and
-`production_correction=false`.
+The fictional four-stop experiment at `ec4139f` passed on **Linux (9 December
+2026)** and **Windows (10 December 2026)**. Both platforms passed
+**8/8 native cases and 8/8 corrected Python cases** with zero current problems.
+The two feasible cases retained 38 complete five-leg options each. All six
+negative cases stayed empty. Each run also reproduced the original **6/8 Python
+result and all 304 problems** from the [failed baseline](commute_python_interstop_transfer.md).
+The [full Windows review](#full-windows-report-review) is complete.
+
+Earlier implementations and evidence remain frozen. PR #5 stays draft and
+unmerged, with `routing_ready=false` and `production_correction=false`.
 
 The candidate preserves the existing eight cases, native route search,
 generated transfer distances, actual access/egress paths, physical walking
@@ -195,10 +196,100 @@ The actual eight-case fixture has a 113-second corrected transfer gap. Its
 native run does not establish engine behavior on every slack boundary. The
 declared boundary tests and the actual native evidence are reported separately.
 
+## Full Windows report review
+
+The supplied terminal records a fast-forward from `6c790e9` to
+`ec4139f9a9d1aa9c6ab5ade846ecc91c950f65a9` and exit code **0**. The
+[complete Windows report](evidence/routing_python_interstop_chronology_windows_2026-12-10.json)
+preserves all **2,847,943 bytes** of `routing-interstop-chronology-26788-24017.json`,
+including **87,423 CRLF line endings**. Its SHA-256 is
+`7aaace33ab667400f282afb0087a003bfca17b2aa01579ff5cb1e6833a9aec3e`.
+Git attributes protect those bytes. The [checkpoint](evidence/routing_python_interstop_chronology_windows_checkpoint_2026-12-10.json)
+records the terminal, fingerprints, case results and regression checks. The
+[platform comparison](evidence/routing_python_interstop_chronology_platform_comparison_2026-12-10.json)
+records every differing field and independent Windows duration calculation.
+
+| Observed result | Linux | Windows |
+|---|---:|---:|
+| Native / corrected Python / chronology cases passed | 8 / 8 / 8 | 8 / 8 / 8 |
+| Original Python cases passed | 6 | 6 |
+| Original / corrected problems | 304 / 0 | 304 / 0 |
+| Native samples / feasible paths | 480 / 76 | 480 / 76 |
+| Mixed-day / same-day options | 38 / 38 | 38 / 38 |
+| Options across six negative controls | 0 | 0 |
+| Rows per original or corrected view | 380 | 380 |
+| Independent WALK controls | 32 | 32 |
+| Inferred BUS trip and service-date bindings | 152 | 152 |
+
+### Replay and timing
+
+For both reports the review removed all 21 derived fields listed in the
+comparison, reset status to `completed`, cleared the problem list and ran
+`validate_result` followed by the parent binding checks. All fields were
+reproduced exactly, with no binding errors. Replaying the Windows observations
+in worker-before-parent order gave the same complete parsed result. Removing
+only the correction audit and substituting its original rows reproduced each
+platform's eight frozen baseline queries in full. The original diagnostics and
+304 messages also match both earlier baselines.
+
+All 39 source fingerprints match the Git blobs at `ec4139f` after normalizing
+CRLF to LF. Offline regeneration reproduced the 16 timetable archives and
+sidecar, including all eight projection ledgers. The committed street PBF and
+a separately obtained copy of the pinned R5 release JAR matched their recorded
+hashes. All 19 input fingerprints match both platforms and both baselines.
+
+Independent row calculations found exactly three table changes per option and
+one corresponding internal WALK arrival change. All 76 departures match the
+native feasible inventory. All 152 BUS identities have unique schedule and
+projection matches. Each option retains **1,291 seconds of travel**, including
+**691 seconds of walking**. Corrected waits total 180–397 seconds. Adding the
+60-second final egress allowance once gives **1,531–1,748 seconds elapsed**,
+unchanged from the original timestamps. All 76 accounting errors are zero.
+
+### Platform differences
+
+There are **470 differences** across the complete parsed reports. Of these,
+**456** are the same **152 BUS distances** recorded in each of three arrays
+(`rows`, `chronology_correction.raw_rows` and `chronology_correction.corrected_rows`).
+These are 152 distinct legs across the 76 options.
+
+| Route | Distinct legs | Linux metres | Windows metres | Absolute difference in metres |
+|---|---:|---:|---:|---:|
+| A to B_IN | 76 | `668.5666471481375` | `668.5666471481957` | `5.820766091346741e-11` |
+| B_OUT to C | 76 | `1337.1149281634666` | `1337.114928163583` | `1.1641532182693481e-10` |
+
+Every other query field agrees exactly, including all native states, geometry,
+walking distances, times, waits, service bindings and scope audits. All six
+negative query records match in full. No numeric value or tolerance was changed.
+The other **14** differences concern environment identity, paths, versions,
+the suggested inventory command and execution times. Both runs used Python
+3.12.16 and r5py 1.1.7. Windows used Java 21.0.10, pandas 3.0.3 and NumPy 2.3.5.
+Linux used Java 21.0.13.1, pandas 3.1.1 and NumPy 2.5.4. The helper class hash
+and both upstream warnings match. The observed 32.984 seconds on Windows and
+16.124 seconds on Linux were measured on different systems.
+
+### Scope of the review
+
+The reports record successful restoration of the index, endpoint limit, clock
+and chronology scopes in all eight queries, plus leg isolation, walking origin
+and geometry restoration. Protected inputs remained unchanged and the Windows
+runner removed its temporary workspace. The terminal associates the run with
+the commit. The JSON cannot establish that the entire Windows checkout was clean.
+This review rechecked the retained observations without rerunning Windows or R5.
+
+A fresh Linux regression run on an isolated archive of `ec4139f` passed
+**2,920 tests in 78.26 seconds** with zero failures, errors or skips.
+The locked installation, offline project wheel build and install, dependency
+check and compilation of 93 Python sources passed. All 151 tracked files under
+`app`, `src`, `scripts` and `tests` matched the frozen tree and stayed unchanged.
+This checkpoint adds documentation and evidence only. All 60 prior evidence
+files retain their original bytes.
+
 ## Windows verification
 
-Use the existing reviewed Windows routing environment and local JAR. The new
-runner is separate from the preserved failing baseline command:
+**No repeat run or environment reinstall is needed.** For reproducibility,
+the command below uses Windows CMD, the existing routing environment and the
+reviewed local JAR.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -214,12 +305,8 @@ echo Report saved at: "%HOMEREACH_CHRONOLOGY_REPORT%"
 conda run --no-capture-output --prefix "D:\homereach-conda\envs\homereach-routing" python -B -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); print('Overall:',r['status']); print('Native cases passed:',r.get('native_cases_passed')); print('Corrected Python cases passed:',r.get('python_cases_passed')); print('Original Python cases passed:',r.get('original_python_cases_passed')); [print(c['id'],'native=',c.get('native_status'),'python=',c.get('python_status'),'itineraries=',c.get('options_checked')) for c in r.get('case_diagnostics',[])]; print('Original problem count:',len(r.get('original_problems',[]))); print('Projection fingerprints:',r.get('projection_input_fingerprints_verified')); print('Adapter fingerprints:',r.get('adapter_source_fingerprints_verified')); print('Chronology fingerprints:',r.get('chronology_source_fingerprints_verified')); print('Inputs unchanged:',r.get('protected_inputs_unchanged')); print('Temporary workspace removed:',r.get('temporary_workspace_removed')); print('Problems:',r.get('problems',[]))" "%HOMEREACH_CHRONOLOGY_REPORT%"
 ```
 
-Retain and upload the **complete JSON file** along with the exit code and short
-terminal summary. Windows acceptance requires review of the actual report;
-successful Linux validation alone does not establish it. The completed Windows
-baseline and earlier checkpoint commands do not need to be repeated.
-
-The expected candidate result is exit **0**, `status=passed`, native **8/8**,
+For any future comparison retain the complete JSON, terminal summary and exit
+code. The verified result is exit **0**, `status=passed`, native **8/8**,
 corrected Python **8/8**, original Python **6/8**, original problem count **304**,
 all fingerprint/protection/cleanup flags true, and an empty current `problems`
 list. Retaining the original failure is an explicit part of the successful
@@ -233,9 +320,15 @@ query. Service dates have constant UTC+11 with daylight saving active and no
 DST transition. Real Melbourne datasets read and Melbourne journeys computed
 remain zero.
 
-The next checkpoint is the complete Windows correction report and a comparison
-of native observations, original/corrected rows, physical timing, fingerprints
-and restoration. General feeds, overlapping service instances, arbitrary dates,
+The next proposed experiment uses a separate fictional timetable with **59, 60
+and 61 seconds** between physical WALK arrival and second BUS departure. Compare
+the native path inventory with the strict physical boarding rule in each case.
+In particular, a 666-second native cost can leave 61 seconds while a 667-second
+physical walk leaves only 60. Preserve the native result and record rejection
+of an insufficient physical gap without dropping options or changing the
+timetable to force acceptance. Keep the existing eight-case fixtures frozen.
+
+General feeds, overlapping service instances, arbitrary dates,
 midnight-spanning query windows, DST transitions, disconnected streets, station
 or platform access, accessibility and production routing require separate
 acceptance. Both readiness flags remain false.

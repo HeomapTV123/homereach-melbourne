@@ -324,12 +324,12 @@ reproduces every derived diagnostic and all 304 findings, with matching 35 sourc
 and 19 input hashes. Native observations and geometry match exactly; differences
 are confined to negligible BUS-distance rounding and runtime metadata. The
 separate [transfer-chronology correction](commute_python_interstop_chronology.md)
-now passes all eight native and corrected Python cases on Linux, preserving the
-same native observations and 76 options while retaining the complete original
-output and its 304 failures. Its complete Windows correction report is the next
-checkpoint. The completed Windows two-stop, three-stop, native and four-stop
-baseline reviews need no repeat run or environment reinstall; both readiness
-flags remain `false`.
+passes all eight native and corrected Python cases on Linux and Windows.
+It preserves all 76 options and native observations and reproduces the 304
+original failures. The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
+verified all 21 derived fields. No repeat runs or environment changes are needed.
+The next proposed experiment tests native behavior near the 60-second boarding
+threshold. Both readiness flags remain `false`.
 
 ## Windows reproducibility command
 
