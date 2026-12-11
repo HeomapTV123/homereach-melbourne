@@ -551,7 +551,7 @@ in 152 BUS distances, each recorded three times. All **2,920 regression tests**
 pass. No further Windows run is needed for this checkpoint.
 
 The [boarding boundary experiment](docs/commute_boarding_boundary.md) passed
-**6/6 cases on Linux**. A separate set of fictional timetables tests the same
+**6/6 cases on Linux and Windows**. Six fictional timetables test the same
 street walk with 59, 60 and 61 seconds available before the second bus.
 R5 uses 666 seconds for this transfer. The measured walk takes 667 seconds.
 
@@ -561,10 +561,10 @@ R5 uses 666 seconds for this transfer. The measured walk takes 667 seconds.
 | 60 seconds | 38 | Reject all 38 because boarding requires more than 60 seconds |
 | 61 seconds | 38 | Accept all 38 with the checked chronology |
 
-Both service-day scenarios agreed. The report preserves all 152 original
-options, including all 76 rejections. The 113-second checkpoint remains
-unchanged. The [Windows run](docs/commute_boarding_boundary.md#windows-verification)
-is pending for the six new cases. General date handling, DST transitions and
+The [Windows review](docs/commute_boarding_boundary.md#windows-verification)
+confirmed that all 360 departure samples and 152 boarding decisions matched
+Linux. Both reports retain all 76 refusals and their reasons. The 113-second
+checkpoint remains unchanged. General date handling, DST transitions and
 production routing remain open. PR #5 stays draft and both readiness flags
 remain `false`.
 

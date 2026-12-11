@@ -321,12 +321,11 @@ DST transition. Real Melbourne datasets read and Melbourne journeys computed
 remain zero.
 
 The [boarding boundary experiment](commute_boarding_boundary.md) now exercises
-**59, 60 and 61 seconds** on separate fictional timetables. Linux passed all
-six cases. At exactly 60 seconds after the physical walk, R5 sees 61 seconds
-of slack. The chronology check rejected all 76 such options across both
-service-day scenarios. All original options and reasons remain available.
-The new experiment awaits Windows verification. The eight cases above and
-their reports remain frozen.
+**59, 60 and 61 seconds** on separate fictional timetables. Linux and Windows
+passed all six cases. At exactly 60 seconds after the physical walk, R5 sees
+61 seconds of slack. On each platform the chronology check rejected all 76
+such options across both service-day scenarios. All original options and
+reasons remain available. The eight cases above and their reports remain frozen.
 
 General feeds, overlapping service instances, arbitrary dates,
 midnight-spanning query windows, DST transitions, disconnected streets, station

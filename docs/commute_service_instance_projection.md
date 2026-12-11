@@ -270,9 +270,9 @@ all eight native and corrected Python cases on Linux and Windows.
 The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
 verified all 76 options, unchanged native observations and all 304 original
 failures. The [boarding boundary experiment](commute_boarding_boundary.md)
-passed all six Linux cases, including the expected refusal of connections
-with exactly 60 seconds after the walk. Windows verification of those cases,
-production routing and general date and DST handling remain open.
+passed all six cases on Linux and Windows, including the expected refusal
+of connections with exactly 60 seconds after the walk. Production routing
+and general date and DST handling remain open.
 
 ## Windows verification
 

@@ -229,11 +229,12 @@ All 2,920 regression tests passed at that checkpoint. No repeat Windows run
 is required for the 113-second connection.
 
 The [boarding boundary experiment](commute_boarding_boundary.md) uses the same
-runtime and six separate fictional timetables. Its Linux run checked 360
+runtime and six fictional timetables. Linux and Windows each checked 360
 native departure samples. Of 152 original options, 76 had exactly 60 seconds
 after the measured walk and were rejected. All 76 with 61 seconds were accepted.
-Both 59-second cases yielded no native path. Windows verification of these
-six cases, general date and DST handling and production routing remain open.
+Both 59-second cases yielded no native path. The [Windows replay](commute_boarding_boundary.md#windows-verification)
+matched all six Linux decisions. General date and DST handling and production
+routing remain open.
 PR #5 stays draft with both readiness flags `false`.
 
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.

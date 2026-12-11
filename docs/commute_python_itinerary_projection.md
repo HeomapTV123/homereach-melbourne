@@ -329,8 +329,8 @@ It preserves all 76 options and native observations and reproduces the 304
 original failures. The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
 verified all 21 derived fields. No repeat runs or environment changes are needed.
 The [boarding boundary experiment](commute_boarding_boundary.md) passed all six
-Linux cases around the strict 60-second threshold. Windows verification of those
-new cases is pending. Both readiness flags remain `false`.
+cases around the strict 60-second threshold on Linux and Windows. Both
+readiness flags remain `false`.
 
 ## Windows reproducibility command
 

@@ -1,6 +1,6 @@
 # Four-stop boarding boundary
 
-**Linux passed all six fictional cases on 11 December 2026. Windows verification is pending.**
+**Linux and Windows passed all six fictional cases on 11 December 2026.**
 The physical boarding rule requires **more than 60 seconds** after walking.
 At exactly 60 seconds, R5 returned a connection in both service-day scenarios.
 The physical check rejected every one of those options.
@@ -160,9 +160,33 @@ objects. The retained report comes from a separate run with the actual JVM.
 
 ## Windows verification
 
-Use the existing routing environment in Command Prompt. First update the
-feature branch and confirm the runner exists. A missing file means the
-experiment has not started.
+The [Windows checkpoint](evidence/routing_boarding_boundary_windows_checkpoint_2026-12-11.json)
+records commit `5a791fb` and exit code **0** from the terminal. The
+[original Windows report](evidence/routing_boarding_boundary_windows_2026-12-11.json)
+retains all 3,101,250 bytes, including 96,487 CRLF line endings. Its SHA-256 is
+`79952eef9a1c438b36e6b4bd3e46690ba6adf9414303c8271c0c08b3c8182591`.
+The run took 33.078 seconds. Both warnings match Linux.
+
+The offline review removed 13 derived fields from each report and reran the
+validators and parent checks on the retained observations. It reproduced both
+parsed reports exactly. All 44 source hashes matched the commit. Rebuilding the
+12 timetable archives and projection ledger and hashing the street PBF and a
+separate copy of the R5 JAR accounted for all 15 input hashes. Both runs
+reported unchanged protected inputs and successful workspace cleanup.
+
+The [platform comparison](evidence/routing_boarding_boundary_platform_comparison_2026-12-11.json)
+lists all 470 differing fields. Fourteen concern runtime metadata and execution
+times. The other 456 record BUS distance rounding on 304 original legs and
+152 accepted copies. The largest difference was below `1.17e-10` metres.
+All 360 departure samples, 24 walking controls, service bindings, geometries,
+timings and boarding decisions matched exactly. The independent calculation
+confirmed 228 serialized edits and 76 internal WALK arrival changes. For all
+76 accepted options the corrected time budget balanced to the second.
+
+### Reproducing the Windows run
+
+No repeat run is needed for this checkpoint. To reproduce it in Command
+Prompt, use the existing routing environment and confirm the runner exists.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -196,10 +220,6 @@ Exit 1 indicates failure and exit 2 a blocked run. An empty redirected file
 contains no evidence.
 
 ## Remaining work
-
-Windows replay is the next check. Compare the full sample and option
-inventories, service bindings, timings, geometry, changes, refusals and
-runtime metadata. Preserve the original bytes on each platform.
 
 A separate future experiment could provide a later feasible connection
 alongside the one at equality. It would need to establish which alternatives

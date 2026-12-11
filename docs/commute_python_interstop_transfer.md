@@ -364,9 +364,9 @@ experiment needs a repeat run.
 
 The corrected physical transfer gap is 113 seconds. The separate
 [boarding boundary experiment](commute_boarding_boundary.md) tested 59, 60 and
-61 seconds on Linux. At 60 seconds the engine returned paths that failed the
-physical boarding rule. The experiment preserves every rejection and awaits
-its own Windows run. Both previous fixtures and their reports remain frozen.
+61 seconds on Linux and Windows. At 60 seconds the engine returned paths that
+failed the physical boarding rule. Both reports preserve every rejection.
+Both previous fixtures and their reports remain frozen.
 
 This experiment covers only the fixed fictional dates without a DST transition and one street
 connection. It does not establish station accessibility, platform interchange,
