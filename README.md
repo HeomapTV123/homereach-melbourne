@@ -550,10 +550,23 @@ agree across platforms. The only query differences are tiny rounding differences
 in 152 BUS distances, each recorded three times. All **2,920 regression tests**
 pass. No further Windows run is needed for this checkpoint.
 
-The next experiment should exercise actual native transfers around the strict
-60-second boarding threshold. The fixed fictional timetable leaves 113 seconds.
-General date handling, DST transitions and production routing remain open.
-PR #5 stays draft and both readiness flags remain `false`.
+The [boarding boundary experiment](docs/commute_boarding_boundary.md) passed
+**6/6 cases on Linux**. A separate set of fictional timetables tests the same
+street walk with 59, 60 and 61 seconds available before the second bus.
+R5 uses 666 seconds for this transfer. The measured walk takes 667 seconds.
+
+| Time left after walking | Native paths per service-day scenario | Physical decision |
+|---:|---:|---|
+| 59 seconds | 0 | No path to assess |
+| 60 seconds | 38 | Reject all 38 because boarding requires more than 60 seconds |
+| 61 seconds | 38 | Accept all 38 with the checked chronology |
+
+Both service-day scenarios agreed. The report preserves all 152 original
+options, including all 76 rejections. The 113-second checkpoint remains
+unchanged. The [Windows run](docs/commute_boarding_boundary.md#windows-verification)
+is pending for the six new cases. General date handling, DST transitions and
+production routing remain open. PR #5 stays draft and both readiness flags
+remain `false`.
 
 ## Sources, attribution and project ownership
 

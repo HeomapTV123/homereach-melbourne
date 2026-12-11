@@ -362,10 +362,11 @@ The [Windows correction review](commute_python_interstop_chronology.md#full-wind
 reproduced all eight original Windows queries from this baseline. Neither
 experiment needs a repeat run.
 
-The corrected physical transfer gap is 113 seconds. A separate native experiment
-should exercise the 59-, 60- and 61-second boundaries already covered by unit
-tests. Preserve both fixtures, native route selection, generated transfer costs,
-walking geometry, service-date identities and all earlier reports.
+The corrected physical transfer gap is 113 seconds. The separate
+[boarding boundary experiment](commute_boarding_boundary.md) tested 59, 60 and
+61 seconds on Linux. At 60 seconds the engine returned paths that failed the
+physical boarding rule. The experiment preserves every rejection and awaits
+its own Windows run. Both previous fixtures and their reports remain frozen.
 
 This experiment covers only the fixed fictional dates without a DST transition and one street
 connection. It does not establish station accessibility, platform interchange,

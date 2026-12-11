@@ -225,9 +225,15 @@ reproduced all 21 derived fields at `ec4139f` and verified 39 execution-source
 and 19 input fingerprints. Each of 152 BUS distances appears in three arrays,
 accounting for 456 negligible rounding differences. All other query fields
 match. Fourteen additional differences concern runtime and execution metadata.
-All 2,920 regression tests passed. No repeat Windows run is required. Native
-behavior near the strict boarding threshold, general date and DST handling
-and production routing remain open. PR #5 stays draft with both readiness
-flags `false`.
+All 2,920 regression tests passed at that checkpoint. No repeat Windows run
+is required for the 113-second connection.
+
+The [boarding boundary experiment](commute_boarding_boundary.md) uses the same
+runtime and six separate fictional timetables. Its Linux run checked 360
+native departure samples. Of 152 original options, 76 had exactly 60 seconds
+after the measured walk and were rejected. All 76 with 61 seconds were accepted.
+Both 59-second cases yielded no native path. Windows verification of these
+six cases, general date and DST handling and production routing remain open.
+PR #5 stays draft with both readiness flags `false`.
 
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.

@@ -269,8 +269,10 @@ baseline remains retained. The separate
 all eight native and corrected Python cases on Linux and Windows.
 The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
 verified all 76 options, unchanged native observations and all 304 original
-failures. Near-threshold native boarding behavior, production routing and general
-date and DST handling require further validation.
+failures. The [boarding boundary experiment](commute_boarding_boundary.md)
+passed all six Linux cases, including the expected refusal of connections
+with exactly 60 seconds after the walk. Windows verification of those cases,
+production routing and general date and DST handling remain open.
 
 ## Windows verification
 

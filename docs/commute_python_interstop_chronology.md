@@ -320,13 +320,13 @@ query. Service dates have constant UTC+11 with daylight saving active and no
 DST transition. Real Melbourne datasets read and Melbourne journeys computed
 remain zero.
 
-The next proposed experiment uses a separate fictional timetable with **59, 60
-and 61 seconds** between physical WALK arrival and second BUS departure. Compare
-the native path inventory with the strict physical boarding rule in each case.
-In particular, a 666-second native cost can leave 61 seconds while a 667-second
-physical walk leaves only 60. Preserve the native result and record rejection
-of an insufficient physical gap without dropping options or changing the
-timetable to force acceptance. Keep the existing eight-case fixtures frozen.
+The [boarding boundary experiment](commute_boarding_boundary.md) now exercises
+**59, 60 and 61 seconds** on separate fictional timetables. Linux passed all
+six cases. At exactly 60 seconds after the physical walk, R5 sees 61 seconds
+of slack. The chronology check rejected all 76 such options across both
+service-day scenarios. All original options and reasons remain available.
+The new experiment awaits Windows verification. The eight cases above and
+their reports remain frozen.
 
 General feeds, overlapping service instances, arbitrary dates,
 midnight-spanning query windows, DST transitions, disconnected streets, station

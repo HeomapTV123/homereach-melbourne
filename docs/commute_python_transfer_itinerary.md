@@ -333,8 +333,10 @@ passes all eight native and corrected Python cases on Linux and Windows.
 The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
 confirmed the same 76 options and native observations and reproduced all
 304 original failures. This three-stop checkpoint and the failed four-stop
-baseline remain unchanged. No repeat runs are needed. Native boarding
-boundaries, general feed periods, overlapping instances, midnight-spanning windows,
+baseline remain unchanged. No repeat runs are needed for those checkpoints.
+The [boarding boundary experiment](commute_boarding_boundary.md) passed six
+Linux cases and awaits Windows verification. General feed periods, overlapping
+instances, midnight-spanning windows,
 DST, station/public access and real Melbourne routing remain separate acceptance
 work. PR #5 stays draft and unmerged, with both readiness flags `false`.
 

@@ -170,9 +170,11 @@ passes all eight native and corrected Python cases on Linux and Windows.
 Both runs preserve 76 options and the original native observations and
 reproduce all 304 original failures. The [Windows correction review](commute_python_interstop_chronology.md#full-windows-report-review)
 confirms a physical boarding gap and reported wait of 113 seconds and a
-separate 60-second final egress allowance. A future native experiment should
-test physical gaps of 59, 60 and 61 seconds independently of the current
-unit tests. The accepted two-stop, same-stop three-stop and twenty-case native
+separate 60-second final egress allowance. The independent
+[boarding boundary experiment](commute_boarding_boundary.md) passed six Linux
+cases at physical gaps of 59, 60 and 61 seconds. At equality R5 returned paths
+and the physical check rejected each one. Windows verification of the six cases
+is pending. The accepted two-stop, same-stop three-stop and twenty-case native
 fixtures and both four-stop reports remain frozen. PR #5 stays
 draft, with both readiness flags `false`. Broader source periods, overlapping
 instances, midnight-spanning windows, disconnected streets and DST need further
