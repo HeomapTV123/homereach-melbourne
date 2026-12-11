@@ -221,10 +221,11 @@ contains no evidence.
 
 ## Remaining work
 
-A separate future experiment could provide a later feasible connection
-alongside the one at equality. It would need to establish which alternatives
-survive native selection and how to report an unusable best path. This
-single-connection experiment leaves that question open. General feeds,
-arbitrary dates, overlapping instances, midnight-spanning windows, DST
-transitions, disconnected streets, platform access, accessibility and
-production routing still require separate validation. PR #5 remains draft.
+The [alternative connection experiment](commute_alternatives.md) now
+checks the bus at equality alongside two later valid departures. On Linux,
+R5 returned only the tight connection on the first search. One retry on a
+fresh fixture recovered the earliest feasible later bus. Windows verification
+of the alternative experiment is pending. General feeds, arbitrary dates,
+overlapping instances, midnight-spanning windows, DST transitions, disconnected
+streets, platform access, accessibility and production routing still require
+separate validation. PR #5 remains draft.

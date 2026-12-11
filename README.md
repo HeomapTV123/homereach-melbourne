@@ -568,6 +568,14 @@ checkpoint remains unchanged. General date handling, DST transitions and
 production routing remain open. PR #5 stays draft and both readiness flags
 remain `false`.
 
+The [alternative connection experiment](docs/commute_alternatives.md)
+passed **12/12 searches on Linux**. When the original search returned only
+the bus at the 60-second limit, a single retry on a fresh fictional network
+omitted that bus. It recovered 76 options one minute later and confirmed
+that 76 had no feasible alternative. All 3,660 tests passed. The
+[Windows check](docs/commute_alternatives.md#windows-verification) is pending.
+Production routing remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department

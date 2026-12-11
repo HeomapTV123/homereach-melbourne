@@ -237,4 +237,10 @@ matched all six Linux decisions. General date and DST handling and production
 routing remain open.
 PR #5 stays draft with both readiness flags `false`.
 
+The [alternative connection experiment](commute_alternatives.md) passed all
+12 Linux searches with the same pinned environment. Eight original queries
+triggered four retries on fresh fictional networks. Two recovered a later
+bus and two correctly returned no path. The Windows run is pending. Rebuilding
+a fixture for each retry remains a diagnostic technique.
+
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.
