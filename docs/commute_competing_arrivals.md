@@ -1,9 +1,9 @@
 # When a later bus arrives sooner
 
 **The first retry missed the earliest arrival for 22 sampled departures.**
-A second private search recovered all 22 on Linux. The other 206 successful
+A second private search recovered all 22 on Linux and Windows. The other 206 successful
 journeys kept their original choices. These results cover six fictional
-timetables. Windows verification is pending.
+timetables.
 
 ## A one-second difference changes the right bus
 
@@ -89,8 +89,41 @@ checked active services and original dates for each case.
 
 ## Windows verification
 
+The [Windows checkpoint](evidence/routing_competing_arrivals_windows_checkpoint_2026-12-12.json)
+records exit code 0 at `347cf04` on 12 December 2026. The run took
+16.594 seconds with Python 3.12.16, r5py 1.1.7 and Java 21.0.10.
+The [original Windows report](evidence/routing_competing_arrivals_windows_2026-12-12.json)
+retains all 11,173,561 bytes and 361,868 CRLF line endings.
+Its SHA-256 is
+`a6273463e632f3d98d8a208521733d1b0c20aeb681daca4cf772f4c647764937`.
+
+The two platforms agreed on 840 native departure samples across six
+original searches and eight private searches. All 360 single-retry
+decisions and all 360 final decisions matched. The independent review
+enumerated 2,160 feeder and onward pairs and verified each of the 1,140
+legs in the 228 final itineraries. The later departure saved one second
+for 22 journeys. Another 22 kept the earlier departure on an arrival tie.
+
+The [platform comparison](evidence/routing_competing_arrivals_platform_comparison_2026-12-12.json)
+accounts for all 2,466 differing fields. Fourteen concern the runtime
+or execution. The other 2,452 are repeated bus distance values across
+raw, corrected and final rows. The maximum difference was below
+`1.17e-10` metres. No service identity, departure time, wait, walking
+geometry, arrival time or boarding decision changed.
+
+Offline validation regenerated 12 derived fields for each platform and
+reproduced both parsed reports exactly. All 61 execution files matched
+the tested commit. All 15 staged inputs and six projection ledgers
+matched after reconstruction. The two warnings matched Linux. Both
+platforms reported unchanged inputs and successful cleanup. All
+152 focused Linux tests for this experiment passed again.
+
+### Reproducing the Windows check
+
+The checkpoint is complete. No repeat run is needed.
+
 Use Anaconda Prompt with the existing routing environment and reviewed
-JAR. The commands below run both pending experiments on one checkout.
+JAR. The commands below run both experiments on one checkout.
 Run each line separately and retain both exit codes. If the pull fails,
 resolve that before running the scripts.
 

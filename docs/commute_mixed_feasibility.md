@@ -1,6 +1,6 @@
 # Keeping valid transfers when only some departures need a retry
 
-**Linux passed all six synthetic cases on 12 December 2026. Windows verification is pending.**
+**Linux and Windows passed all six synthetic cases on 12 December 2026.**
 
 One search returned both valid and missed transfers to the **same bus**.
 The selector retained 184 original options and recovered 22 more. The final
@@ -100,6 +100,40 @@ previous service day. The checks verified native dates and active services.
 All 4,119 local tests passed, including 282 new tests for this experiment.
 
 ## Windows verification
+
+The [Windows checkpoint](evidence/routing_mixed_feasibility_windows_checkpoint_2026-12-12.json)
+records exit code 0 at `347cf04` on 12 December 2026. The run took
+16.062 seconds with Python 3.12.16, r5py 1.1.7 and Java 21.0.10.
+The [original Windows report](evidence/routing_mixed_feasibility_windows_2026-12-12.json)
+retains all 6,648,442 bytes and 219,972 CRLF line endings.
+Its SHA-256 is
+`86fec4c84c7e3231dd69216162be93e78659eb343c843e60f5e0b185142ea06a`.
+
+The two platforms agreed on 600 native departure samples across six
+original searches and four private retries. Of 360 original departures,
+184 kept their first connection and 22 recovered a later one. Another
+22 had no feasible connection and 132 missed both feeders. The checks
+matched all 206 final itineraries and 1,030 legs. In particular, the
+retry could have delayed 54 valid options and lost another 54. All 108
+kept the original service.
+
+The [platform comparison](evidence/routing_mixed_feasibility_platform_comparison_2026-12-12.json)
+accounts for all 1,554 differing fields. Fourteen concern the runtime
+or execution. The other 1,540 are repeated bus distance values across
+raw, corrected and final rows. The maximum difference was below
+`1.17e-10` metres. No service identity, departure time, wait, walking
+geometry, arrival time or boarding decision changed.
+
+Offline validation regenerated 12 derived fields for each platform and
+reproduced both parsed reports exactly. All 57 execution files matched
+the tested commit. All 15 staged inputs and six projection ledgers
+matched after reconstruction. The two warnings matched Linux. Both
+platforms reported unchanged inputs and successful cleanup. All
+282 focused Linux tests for this experiment passed again.
+
+### Reproducing the Windows check
+
+The checkpoint is complete. No repeat run is needed.
 
 Use Anaconda Prompt. Run each command on its own line.
 
