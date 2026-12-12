@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "stage": "synthetic_valid_alternatives_linux_review",
+  "review_date": "2026-12-12",
+  "parent_commit": "7ce6fb54b007cdf27e7194b12d149d16316252fa",
+  "status": "passed",
+  "scope": "Check a later bus against physically valid originals in each of two service-day families. Test a minute saved, a second saved, a tie and a second lost.",
+  "windows_checkpoint": "pending",
+  "routing_ready": false,
+  "production_correction": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "report": {
+    "path": "docs/evidence/routing_valid_alternatives_linux_2026-12-12.json",
+    "bytes": 10153150,
+    "lines": 345835,
+    "line_endings": "LF",
+    "sha256": "7412bfda0f2d215c89b0a7096e0f98a45e15d96dd1d987dfa8a39dc6367fb131",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-12T14:08:51.396545+00:00",
+    "elapsed_seconds": 19.536,
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ],
+    "warnings_match_linux_competing_arrivals": true
+  },
+  "offline_replay": {
+    "status": "passed",
+    "method": "Reject duplicate keys and nonfinite numbers. Remove the derived fields, reset the worker status and replay the independent validator and parent bindings. Compare all fields with strict JSON types.",
+    "matching_derived_fields": [
+      "valid_alternatives_verified",
+      "case_diagnostics",
+      "cases_passed",
+      "retries_checked",
+      "searches_avoided",
+      "original_options",
+      "retained_options",
+      "improved_options",
+      "no_native_samples",
+      "final_options",
+      "baseline_suboptimal_options",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "reports_replayed": 2,
+    "execution_source_hashes_matched": 65,
+    "unchanged_competing_arrivals_source_hashes": 61,
+    "staged_inputs_rebuilt_and_matched": 19,
+    "projection_ledgers_matched": 8,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "search_controls": {
+    "status": "passed",
+    "method": "Run all eight original queries without retries and again with a private search in every case. Verify the private observations, align each pair by departure second and choose the earlier end of the final walk, keeping the first bus on a tie. Compare every choice and complete leg to the selective run.",
+    "scope": "The two exploratory runs are summarized here. The raw Linux report contains all original queries and the four private queries the timetable check requested.",
+    "native_transit_searches": {
+      "original_only": 8,
+      "selective": 12,
+      "always_retry": 16
+    },
+    "private_queries_avoided": 4,
+    "identical_original_queries_in_each_control": 8,
+    "identical_private_queries_on_overlap": 4,
+    "verified_forced_private_queries": 8,
+    "same_departure_decisions": 480,
+    "same_no_path_decisions": 176,
+    "same_final_legs": 1520,
+    "observed_original_minus_alternative_seconds": {
+      "60": 76,
+      "1": 76,
+      "0": 76,
+      "-1": 76
+    }
+  },
+  "case_diagnostics": [
+    {
+      "id": "mixed_express",
+      "status": "passed",
+      "retries_checked": 1,
+      "searches_avoided": 0,
+      "original_options": 38,
+      "retained_options": 0,
+      "improved_options": 38,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 38,
+      "saved_seconds_per_journey": 60
+    },
+    {
+      "id": "mixed_faster",
+      "status": "passed",
+      "retries_checked": 1,
+      "searches_avoided": 0,
+      "original_options": 38,
+      "retained_options": 0,
+      "improved_options": 38,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 38,
+      "saved_seconds_per_journey": 1
+    },
+    {
+      "id": "mixed_tied",
+      "status": "passed",
+      "retries_checked": 0,
+      "searches_avoided": 1,
+      "original_options": 38,
+      "retained_options": 38,
+      "improved_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 0,
+      "saved_seconds_per_journey": 0
+    },
+    {
+      "id": "mixed_slower",
+      "status": "passed",
+      "retries_checked": 0,
+      "searches_avoided": 1,
+      "original_options": 38,
+      "retained_options": 38,
+      "improved_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 0,
+      "saved_seconds_per_journey": 0
+    },
+    {
+      "id": "same_day_express",
+      "status": "passed",
+      "retries_checked": 1,
+      "searches_avoided": 0,
+      "original_options": 38,
+      "retained_options": 0,
+      "improved_options": 38,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 38,
+      "saved_seconds_per_journey": 60
+    },
+    {
+      "id": "same_day_faster",
+      "status": "passed",
+      "retries_checked": 1,
+      "searches_avoided": 0,
+      "original_options": 38,
+      "retained_options": 0,
+      "improved_options": 38,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 38,
+      "saved_seconds_per_journey": 1
+    },
+    {
+      "id": "same_day_tied",
+      "status": "passed",
+      "retries_checked": 0,
+      "searches_avoided": 1,
+      "original_options": 38,
+      "retained_options": 38,
+      "improved_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 0,
+      "saved_seconds_per_journey": 0
+    },
+    {
+      "id": "same_day_slower",
+      "status": "passed",
+      "retries_checked": 0,
+      "searches_avoided": 1,
+      "original_options": 38,
+      "retained_options": 38,
+      "improved_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "baseline_suboptimal_options": 0,
+      "saved_seconds_per_journey": 0
+    }
+  ],
+  "independent_observation_review": {
+    "report_sha256": "7412bfda0f2d215c89b0a7096e0f98a45e15d96dd1d987dfa8a39dc6367fb131",
+    "status": "passed",
+    "cases": 8,
+    "service_instances": 128,
+    "active_instances": 32,
+    "native_samples": 720,
+    "native_paths": 456,
+    "accepted_observations": 456,
+    "refused_observations": 0,
+    "pairs_examined": 1920,
+    "feasible_pairs": 1040,
+    "sample_decisions": 480,
+    "final_legs": 1520,
+    "tied_arrivals_earlier_boarding": 76,
+    "slower_alternative_retained_original": 76,
+    "retries_checked": 4,
+    "searches_avoided": 4,
+    "original_options": 304,
+    "baseline_suboptimal_options": 152,
+    "improved_options": 152,
+    "retained_options": 152,
+    "final_options": 304,
+    "no_native_samples": 176,
+    "elapsed_range_seconds": [
+      1419,
+      1696
+    ],
+    "improved_options_by_seconds_saved": {
+      "1": 76,
+      "60": 76
+    },
+    "total_gain_seconds": 4636,
+    "method": "Standard-library audit of both reports with no project imports. Rebuild service identities, dates and clocks. Check all native schedules and chains, enumerate every feeder and onward pair using the measured walk and strict boarding rule, and compare every original and final decision. Bind each final leg to the observed source and count the egress allowance once.",
+    "scope": "Checks recorded observations. Only the live worker observed Java object identity."
+  },
+  "repeat_linux_run": {
+    "status": "passed",
+    "method": "All 65 execution files used CRLF line endings. Both the checkout and the work root contained spaces. The operating system was Linux.",
+    "bytes": 10153150,
+    "lines": 345835,
+    "line_endings": "LF",
+    "sha256": "bc68aa77940839188a989288d63002c49fb231de6ebba4cb0bbcc50dbf9c4c87",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-12T14:12:48.518744+00:00",
+    "elapsed_seconds": 19.904,
+    "different_fields": [
+      "started_at_utc",
+      "elapsed_seconds"
+    ],
+    "identical_other_fields": true
+  },
+  "regression": {
+    "status": "passed",
+    "tests": 4450,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "pytest_summary": "4450 passed in 117.76s (0:01:57)",
+    "new_tests_by_module": {
+      "test_routing_valid_alternatives": 85,
+      "test_routing_valid_alternatives_fixture": 42,
+      "test_routing_valid_alternatives_runner": 52
+    },
+    "new_tests": 179,
+    "compiled_python_sources": 119,
+    "pip_check": [
+      "test environment passed",
+      "routing environment passed"
+    ]
+  },
+  "limits": [
+    "Two ordered feeders, two reachable onward buses on a single pattern and identical egress.",
+    "Different boarding stops, different final walks and additional onward trips require separate tests.",
+    "Sequential synthetic searches only. No performance claims for a city network."
+  ]
+}

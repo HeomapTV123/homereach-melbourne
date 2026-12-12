@@ -165,3 +165,6 @@ private search still scans the full six-minute window.
 The experiment reads no real project datasets and computes no Melbourne
 journeys. The app, production routing and all prior execution files are
 unchanged. Both `routing_ready` and `production_correction` remain `false`.
+
+The [next experiment](commute_valid_alternatives.md) checks whether
+waiting for a later bus can improve an already feasible first choice.
