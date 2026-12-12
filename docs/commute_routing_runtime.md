@@ -245,4 +245,11 @@ at `42c2da3` matched all eight decisions, 49 source hashes and 27 staged
 input hashes. This checkpoint needs no repeat run. Rebuilding a fixture for
 each retry remains a diagnostic technique.
 
+The [query isolation experiment](commute_query_isolation.md) passed on
+Linux using eight original networks and four private R5 scenarios.
+The scenarios reused the street data, kept the earlier bus available to
+a second passenger in all 12 controls and reproduced the prior retry
+results. [Windows verification](commute_query_isolation.md#windows-verification)
+is pending. These serial checks leave concurrency and city-scale costs open.
+
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.

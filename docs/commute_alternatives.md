@@ -167,9 +167,11 @@ feasibility from each run.
 
 ## Scope and next check
 
-The next check is whether a single request can avoid a rejected connection
-on a shared network while another request still catches that bus. This
-experiment covers one onward route with equal ride times and a single
+The [shared-network experiment](commute_query_isolation.md) subsequently
+reproduced all four retries on Linux using private R5 scenarios. A second
+passenger could still catch the original bus in all 12 control searches.
+
+The fresh-network experiment covers one onward route with equal ride times and a single
 refused service per query. It leaves mixed outcomes, multiple routes,
 overtaking, competing transfers, DST changes, general feeds and platform
 access open. It reads no real datasets and computes no Melbourne journeys.

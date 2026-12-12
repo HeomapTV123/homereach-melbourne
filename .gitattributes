@@ -23,3 +23,4 @@ docs/evidence/routing_boarding_boundary_linux_2026-12-11.json -text
 docs/evidence/routing_boarding_boundary_windows_2026-12-11.json -text whitespace=cr-at-eol
 docs/evidence/routing_alternatives_linux_2026-12-11.json -text
 docs/evidence/routing_alternatives_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_query_isolation_linux_2026-12-12.json -text

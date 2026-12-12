@@ -578,6 +578,13 @@ matched all 720 departure samples and eight final decisions to Linux.
 The Linux suite passed all 3,660 tests at this checkpoint. Production
 routing remains disabled.
 
+The [shared-network retry](docs/commute_query_isolation.md) passed on Linux.
+Four private R5 scenarios recovered the same 76 options or confirmed there
+was no connection. A second passenger could still take the earlier bus in
+all 12 checks on the original networks. The
+[Windows check](docs/commute_query_isolation.md#windows-verification)
+is pending. These were sequential searches on fictional timetables.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
