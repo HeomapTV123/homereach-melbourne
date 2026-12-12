@@ -175,9 +175,10 @@ on this four-stop fixture. Each scenario still has copying and indexing
 costs. The experiment does not establish thread safety, resource use at city
 scale or correctness for mixed outcomes within one query.
 
-The next experiment should test a single search where one arrival can
-catch a bus and a different arrival must wait. Removing that bus from an
-entire query could discard valid options. Keep the real Melbourne pilot
-separate until the walking, date and timetable integration is ready.
+The [mixed transfer experiment](commute_mixed_feasibility.md) now tests
+a single search where one arrival can catch a bus and another must wait.
+The Linux run retained every valid original option, including those where
+the private search was slower or returned no path. The real Melbourne pilot
+remains separate until the walking, date and timetable integration is ready.
 No real datasets were read and no Melbourne journeys were computed.
 Both `routing_ready` and `production_correction` remain `false`.

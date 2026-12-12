@@ -583,8 +583,16 @@ The [shared-network retry](docs/commute_query_isolation.md) passed on
 Two others confirmed that no feasible connection remained. The second
 passenger could still take the earlier bus in all 12 checks on the original
 networks. The [Windows review](docs/commute_query_isolation.md#windows-verification)
-matched all 1,440 sampled departures across both passengers. The next
-experiment will test a single search with both valid and missed transfers.
+matched all 1,440 sampled departures across both passengers.
+
+The [mixed transfer experiment](docs/commute_mixed_feasibility.md) passed
+all six synthetic cases on Linux. When a search returned both valid and
+missed transfers, it retried the full departure window and used the new
+results only for missed connections.
+Across all six searches it retained 184 original options and recovered 22.
+Another 22 missed connections had no feasible fallback. The
+[Windows check](docs/commute_mixed_feasibility.md#windows-verification)
+is pending.
 
 ## Sources, attribution and project ownership
 

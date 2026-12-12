@@ -254,4 +254,11 @@ at `f4396c8` matched all 1,440 sampled departures, 52 source fingerprints
 and 19 staged inputs. These serial checks leave concurrency and city-scale
 costs open.
 
+The [mixed transfer experiment](commute_mixed_feasibility.md) passed on
+Linux with six original networks and four private retries. It kept 184 valid
+originals and recovered 22 missed transfers, with a complete accounting of
+all 360 original departure samples. The
+[Windows comparison](commute_mixed_feasibility.md#windows-verification)
+is pending.
+
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.
