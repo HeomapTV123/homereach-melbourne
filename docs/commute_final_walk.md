@@ -80,6 +80,47 @@ deprecation warning. All five inputs and all 69 execution files verified.
 
 ## Windows verification
 
+**The same 81 local alternatives disappeared on Windows and Linux.**
+The [original Windows report](evidence/routing_final_walk_windows_2026-12-12.json)
+passed all three destinations. At the third destination the omitted local
+arrived one second earlier on 27 departures. At the middle destination the
+two routes tied on 27 departures. The local won those ties because it left
+first. These ties do not count as time losses.
+
+The [Windows review](evidence/routing_final_walk_windows_checkpoint_2026-12-12.json)
+matched all 114 choices to complete three-leg control itineraries, including
+60 express and 54 local journeys. All 69 execution files matched `d6f7692`.
+The review verified all five inputs and reproduced the 13 derived fields in
+each report. The terminal showed the intended filename but omitted the
+final-walk invocation and exit code. The review leaves the exit code unknown.
+The original JSON and the independent replay both passed.
+
+The [platform comparison](evidence/routing_final_walk_platform_comparison_2026-12-12.json)
+records 309 bus distance differences below `1.75e-10` metres and 16 runtime
+or execution differences. All 540 native departure samples across the three
+calendars matched, including every chain and final walking cost. Both runs
+recorded the same warning, unchanged inputs and successful cleanup. All
+281 focused Linux tests for the two experiments passed.
+
+### Acceptance criteria for the next experiment
+
+Use the combined timetable alone for each destination. Keep every distinct
+native path through conversion to Python. Expect 65 candidate itineraries
+per destination across the 60 sampled departure times. Compare them with
+the existing independent controls only after selection.
+
+- Preserve both buses for 27 departures, only the express for 11, and
+  empty results for 22 at each destination.
+- Match the 114 winning itineraries across all three destinations,
+  including each route identity, walk, wait, geometry and arrival.
+- Apply the final 60-second allowance once. Reversing the order of the
+  native paths must leave every choice unchanged.
+- Retain the current baseline so the 81 omissions can be reproduced.
+
+### Reproducing both Windows runs
+
+Both reviews are complete. No repeat run is needed.
+
 Run the following in Anaconda Prompt. Use the existing routing environment
 and JAR. Check that the pull succeeded before running the experiments.
 

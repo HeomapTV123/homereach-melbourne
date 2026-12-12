@@ -1,0 +1,2689 @@
+{
+  "schema_version": 1,
+  "comparison_date": "2026-12-12",
+  "review_status": "passed",
+  "status": "passed",
+  "frozen_implementation_commit": "d6f7692d5f2886f96bee73041045a5cf2297f6c5",
+  "stage": "synthetic_final_walk",
+  "linux_report": {
+    "path": "docs/evidence/routing_final_walk_linux_2026-12-12.json",
+    "bytes": 1789735,
+    "sha256": "52f023288093b0915ee395506f8705d543fe099208273e3d609198c00ae5a223",
+    "lf_bytes": 55912,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T14:55:31.135828+00:00",
+    "elapsed_seconds": 10.45
+  },
+  "windows_report": {
+    "path": "docs/evidence/routing_final_walk_windows_2026-12-12.json",
+    "bytes": 1845845,
+    "sha256": "da55429907b338b2fdbccafe3420c8011fbe3ae78c0e8f5648dfc67cd1ec277b",
+    "lf_bytes": 55912,
+    "crlf_line_endings": 55912,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T15:12:02.294024+00:00",
+    "elapsed_seconds": 13.062
+  },
+  "native_samples": 540,
+  "native_paths": 390,
+  "serialized_legs_across_searches": 927,
+  "final_departure_decisions": 180,
+  "final_options": 114,
+  "final_legs": 342,
+  "counts": {
+    "total_parsed_differences": 325,
+    "bus_distance_fields": 309,
+    "bus_distance_fields_by_array": {
+      "rows": 309
+    },
+    "runtime_or_execution_metadata_fields": 16,
+    "unclassified_differences": 0
+  },
+  "bus_distance_rounding_groups": [
+    {
+      "route_id": "EXPRESS",
+      "linux_m": 2674.2445432959166,
+      "windows_m": 2674.2445432960913,
+      "absolute_difference_m": 1.7462298274040222e-10,
+      "rows": 228
+    },
+    {
+      "route_id": "LOCAL",
+      "linux_m": 2005.677896147779,
+      "windows_m": 2005.6778961478954,
+      "absolute_difference_m": 1.1641532182693481e-10,
+      "rows": 81
+    }
+  ],
+  "maximum_bus_distance_difference_m": 1.7462298274040222e-10,
+  "comparison_method": "Compare every field including JSON types, array order and nulls. Reconstruct the entire parsed Windows report by applying only the recorded changes to the Linux report. All travel time, geometry, walking, schedule, decision and service identity fields must match exactly.",
+  "top_level_sections_exactly_equal": [
+    "both_reachable_samples",
+    "case_diagnostics",
+    "cases_passed",
+    "date_service_projection_used",
+    "destination_ties",
+    "execution_source_sha256",
+    "explicit_egress_pad_seconds",
+    "final_options",
+    "final_walk_verified",
+    "fixed_artificial_access_egress_costs",
+    "fixed_fixture_walking_correction",
+    "fixture_sha256",
+    "input_fingerprints_verified",
+    "itinerary_adapter",
+    "melbourne_journeys_computed",
+    "native_queries_attempted",
+    "native_transit_router_modified",
+    "no_path_samples",
+    "omitted_native_options",
+    "problems",
+    "production_correction",
+    "protected_inputs_unchanged",
+    "python_slower_options",
+    "python_tie_break_differences",
+    "real_project_datasets_read",
+    "request_source_sha256",
+    "routing_ready",
+    "schema_version",
+    "source_fingerprints_verified",
+    "stage",
+    "status",
+    "stop_only_mistakes",
+    "synthetic_fixture_only",
+    "temporary_workspace_created",
+    "temporary_workspace_removed",
+    "warnings"
+  ],
+  "all_native_chains_exactly_equal": true,
+  "all_departure_decisions_exactly_equal": true,
+  "runtime_or_execution_fields": [
+    "/started_at_utc",
+    "/runtime_inventory/python/executable",
+    "/runtime_inventory/python/platform",
+    "/runtime_inventory/python/prefix",
+    "/runtime_inventory/python/conda_prefix",
+    "/runtime_inventory/python/conda_environment",
+    "/runtime_inventory/packages/jpype1/version",
+    "/runtime_inventory/packages/geopandas/version",
+    "/runtime_inventory/packages/pandas/version",
+    "/runtime_inventory/packages/numpy/version",
+    "/runtime_inventory/java/executable",
+    "/runtime_inventory/java/version_output",
+    "/runtime_inventory/next_check_command",
+    "/engine/java_version",
+    "/walking_correction/origin/helper/compiler_java_version",
+    "/elapsed_seconds"
+  ],
+  "differences": [
+    {
+      "path": "/started_at_utc",
+      "linux": "2026-12-12T14:55:31.135828+00:00",
+      "windows": "2026-12-12T15:12:02.294024+00:00",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/python/executable",
+      "linux": "/workspace/scratch/fb1a6f465793/routing/bin/python",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/python/platform",
+      "linux": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "windows": "Windows-11-10.0.26300-SP0",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/python/prefix",
+      "linux": "/workspace/scratch/fb1a6f465793/routing",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/python/conda_prefix",
+      "linux": null,
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/python/conda_environment",
+      "linux": null,
+      "windows": "homereach-routing",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/packages/jpype1/version",
+      "linux": "1.8.1",
+      "windows": "1.7.1",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/packages/geopandas/version",
+      "linux": "1.2.1",
+      "windows": "1.2.0",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/packages/pandas/version",
+      "linux": "3.1.2",
+      "windows": "3.0.3",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/packages/numpy/version",
+      "linux": "2.5.5",
+      "windows": "2.3.5",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/java/executable",
+      "linux": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing\\Library\\bin\\java.exe",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/java/version_output",
+      "linux": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "windows": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Zulu21.48+17-CA (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Zulu21.48+17-CA (build 21.0.10+7-LTS, mixed mode, sharing)",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/runtime_inventory/next_check_command",
+      "linux": "conda run --no-capture-output -n homereach-routing python scripts/check_routing_runtime.py",
+      "windows": "conda run --no-capture-output --prefix D:\\homereach-conda\\envs\\homereach-routing python scripts/check_routing_runtime.py",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/networks/0/queries/0/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/0/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/1/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/0/queries/2/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/1/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/4/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/7/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/10/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/13/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/16/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/19/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/22/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/25/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/28/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/31/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/34/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/37/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/40/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/43/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/46/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/49/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/52/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/55/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/58/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/61/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/64/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/67/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/70/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/73/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/76/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/0/rows/79/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/1/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/4/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/7/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/10/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/13/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/16/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/19/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/22/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/25/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/28/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/31/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/34/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/37/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/40/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/43/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/46/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/49/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/52/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/55/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/58/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/61/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/64/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/67/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/70/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/73/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/76/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/1/rows/79/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/1/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/4/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/7/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/10/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/13/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/16/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/19/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/22/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/25/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/28/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/31/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/34/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/37/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/40/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/43/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/46/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/49/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/52/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/55/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/58/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/61/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/64/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/67/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/70/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/73/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/76/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/1/queries/2/rows/79/distance_m",
+      "linux": 2005.677896147779,
+      "windows": 2005.6778961478954,
+      "category": "bus_distance_rounding",
+      "route_id": "LOCAL",
+      "absolute_difference_m": 1.1641532182693481e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/0/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/1/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/1/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/4/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/7/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/10/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/13/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/16/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/19/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/22/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/25/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/28/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/31/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/34/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/37/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/40/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/43/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/46/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/49/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/52/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/55/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/58/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/61/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/64/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/67/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/70/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/73/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/76/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/79/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/82/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/85/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/88/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/91/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/94/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/97/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/100/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/103/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/106/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/109/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/networks/2/queries/2/rows/112/distance_m",
+      "linux": 2674.2445432959166,
+      "windows": 2674.2445432960913,
+      "category": "bus_distance_rounding",
+      "route_id": "EXPRESS",
+      "absolute_difference_m": 1.7462298274040222e-10
+    },
+    {
+      "path": "/engine/java_version",
+      "linux": "21.0.13.1",
+      "windows": "21.0.10",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/walking_correction/origin/helper/compiler_java_version",
+      "linux": "21.0.13.1",
+      "windows": "21.0.10",
+      "category": "runtime_or_execution_metadata"
+    },
+    {
+      "path": "/elapsed_seconds",
+      "linux": 10.45,
+      "windows": 13.062,
+      "category": "runtime_or_execution_metadata"
+    }
+  ]
+}

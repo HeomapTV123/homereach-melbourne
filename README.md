@@ -591,18 +591,20 @@ on Linux and Windows. The first retained 184 journeys and recovered 22
 missed connections. Another 22 had no feasible fallback. The second found
 22 departures where waiting for the next bus saved one second.
 
-The [valid transfer check](docs/commute_valid_alternatives.md) showed that
-a later bus can also beat a feasible first choice. It improved 152 of 304
-fictional journeys on Linux. Both buses had the same final walk.
+The [valid transfer check](docs/commute_valid_alternatives.md#windows-verification)
+showed that a later bus can beat a feasible first choice. Both platforms
+found the same 152 improvements among 304 fictional journeys. Each pair of
+buses shared the same final walk.
 
-The [final walk experiment](docs/commute_final_walk.md) compared two routes
-ending at different stops. Across three destinations the native engine
-returned both options for 81 departure and destination pairs. The Python
-table retained only the express for those pairs and missed 27 faster
-local journeys on Linux. The experiment ranks all observed native paths
-and checks each winner against a separate single-service search.
-[Windows verification for both experiments](docs/commute_final_walk.md#windows-verification)
-is pending. Production routing remains disabled.
+The [final walk experiment](docs/commute_final_walk.md#windows-verification)
+tested two routes ending at different stops. Both Linux and Windows
+reproduced the same loss of alternatives. R5 returned both routes for 81
+departure and destination pairs. Python retained only the express. Of
+the omitted local buses, 27 finished sooner, 27 tied and 27 finished later.
+
+Both platforms agreed on all 114 final choices when ranking the native
+paths. The next step is to preserve both alternatives in a single Python
+search. Production routing remains disabled.
 
 ## Sources, attribution and project ownership
 

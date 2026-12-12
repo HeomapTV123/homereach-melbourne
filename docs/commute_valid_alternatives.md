@@ -90,7 +90,32 @@ the active services against their original dates.
 
 ## Windows verification
 
-Windows verification is pending. Use Anaconda Prompt with the existing
+**Windows and Linux agreed on all 480 departure decisions.** The
+[Windows report](evidence/routing_valid_alternatives_windows_2026-12-12.json)
+passed all eight cases at `d6f7692`. The supplied terminal recorded exit
+code 0. Of the 304 journeys, 76 saved a minute and 76 saved a second.
+The other 152 kept the original bus. The two searches per calendar that
+could not improve arrival were skipped on both platforms.
+
+The [independent review](evidence/routing_valid_alternatives_windows_checkpoint_2026-12-12.json)
+checked 1,920 possible pairs, found 1,040 feasible pairs and traced all
+1,520 final legs to observed options. Replaying both reports reproduced
+all 13 derived fields per report. All 65 execution files matched the
+tested commit. Rebuilding the fixtures verified the eight projection
+ledgers and all 19 input hashes, including the pinned engine and streets.
+
+The [platform comparison](evidence/routing_valid_alternatives_platform_comparison_2026-12-12.json)
+accounts for 2,432 bus distance fields and 14 runtime or execution fields.
+The largest distance difference was below `1.17e-10` metres. Every sampled
+native path, geometry, departure, walking time and arrival agreed. The
+warnings matched those described above. Both reports recorded unchanged
+inputs and successful cleanup.
+
+### Reproducing the Windows run
+
+The review is complete. No repeat run is needed.
+
+Use Anaconda Prompt with the existing
 routing environment and reviewed JAR. Run each line separately. Check
 that the pull succeeded before starting the experiment.
 
