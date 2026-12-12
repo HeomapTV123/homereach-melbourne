@@ -1,6 +1,7 @@
 # Choosing a later bus after a rejected transfer
 
-**Linux passed all 12 searches on 11 December 2026. Windows verification is pending.**
+**All 12 searches passed on Linux on 11 December 2026 and on Windows on
+12 December 2026.** Both runs reached the same eight final decisions.
 On both service-day patterns R5 returned only the bus leaving at 01:22:07,
 even with two feasible later buses in the timetable. The transfer walk ended
 at 01:21:07. The [physical boarding rule](commute_boarding_boundary.md)
@@ -100,8 +101,35 @@ Active service bits, actual schedules and aligned native requests were checked.
 
 ## Windows verification
 
-Run these commands in Command Prompt from the existing setup. Confirm that
-the feature branch contains the new runner before saving the report.
+The [Windows checkpoint](evidence/routing_alternatives_windows_checkpoint_2026-12-12.json)
+records commit `42c2da3` and exit code **0** from the supplied terminal.
+The [original Windows report](evidence/routing_alternatives_windows_2026-12-12.json)
+preserves all 6,639,923 bytes, including 216,629 CRLF line endings. Its
+SHA-256 is `18d42e645caf30b25a27131fd5c6c7738e1548fefef9bf785676a4f57a2f6662`.
+The run took 54.407 seconds with Python 3.12.16, r5py 1.1.7 and Java 21.0.10.
+Both warnings match Linux.
+
+Offline replay removed 16 derived fields and reran the validators and parent
+checks on the retained observations. It reproduced both parsed reports
+exactly. All 49 source hashes matched the commit. Rebuilding the 24 timetable
+archives and projection ledger and hashing the street grid and a separate
+copy of the R5 JAR verified all 27 input hashes. Both runs reported unchanged
+inputs and successful cleanup.
+
+The [platform comparison](evidence/routing_alternatives_platform_comparison_2026-12-12.json)
+lists all 1,230 differences. Fourteen concern runtime and execution metadata.
+The other 1,216 record BUS distance rounding on 760 original legs and 456
+corrected copies. The largest difference was below `1.17e-10` metres.
+All 720 native samples, 48 walking controls, service identities, geometries,
+timings and retry decisions matched exactly. Independent calculations on
+both reports rechecked all 152 refusals. The 76 recoveries selected the
+earliest feasible bus in the original timetable. The other 76 had no
+feasible connection. All 228 accepted itineraries balanced to the second.
+
+### Reproducing the Windows run
+
+This checkpoint needs no repeat run. To reproduce it, use Command Prompt
+with the existing routing environment and confirm the runner exists.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -139,9 +167,9 @@ feasibility from each run.
 
 ## Scope and next check
 
-The next check after Windows is whether a trip can be excluded for a single
-query without rebuilding the network or removing a useful trip from other
-journeys. This experiment covers one route with equal ride times and a single
+The next check is whether a single request can avoid a rejected connection
+on a shared network while another request still catches that bus. This
+experiment covers one onward route with equal ride times and a single
 refused service per query. It leaves mixed outcomes, multiple routes,
 overtaking, competing transfers, DST changes, general feeds and platform
 access open. It reads no real datasets and computes no Melbourne journeys.

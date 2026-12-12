@@ -569,12 +569,14 @@ production routing remain open. PR #5 stays draft and both readiness flags
 remain `false`.
 
 The [alternative connection experiment](docs/commute_alternatives.md)
-passed **12/12 searches on Linux**. When the original search returned only
-the bus at the 60-second limit, a single retry on a fresh fictional network
-omitted that bus. It recovered 76 options one minute later and confirmed
-that 76 had no feasible alternative. All 3,660 tests passed. The
-[Windows check](docs/commute_alternatives.md#windows-verification) is pending.
-Production routing remains disabled.
+passed **12/12 searches on Linux and Windows**. When the original search
+returned only the bus at the 60-second limit, a single retry on a fresh
+fictional network omitted that bus. It recovered 76 options one minute later
+and confirmed that 76 had no feasible alternative. The
+[Windows review](docs/commute_alternatives.md#windows-verification)
+matched all 720 departure samples and eight final decisions to Linux.
+The Linux suite passed all 3,660 tests at this checkpoint. Production
+routing remains disabled.
 
 ## Sources, attribution and project ownership
 

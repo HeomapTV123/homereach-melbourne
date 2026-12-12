@@ -238,9 +238,11 @@ routing remain open.
 PR #5 stays draft with both readiness flags `false`.
 
 The [alternative connection experiment](commute_alternatives.md) passed all
-12 Linux searches with the same pinned environment. Eight original queries
-triggered four retries on fresh fictional networks. Two recovered a later
-bus and two correctly returned no path. The Windows run is pending. Rebuilding
-a fixture for each retry remains a diagnostic technique.
+12 searches on Linux and Windows. Eight original queries triggered four
+retries on fresh fictional networks. Two recovered a later bus and two
+correctly returned no path. The [Windows review](commute_alternatives.md#windows-verification)
+at `42c2da3` matched all eight decisions, 49 source hashes and 27 staged
+input hashes. This checkpoint needs no repeat run. Rebuilding a fixture for
+each retry remains a diagnostic technique.
 
 A later explicitly labelled development itinerary can provide evidence about coordinate linkage, walking access, paid barriers, platform access and timing once the remaining integration requirements are met. The provisional coordinates can support that investigation without treating those itinerary-dependent properties as already proved.

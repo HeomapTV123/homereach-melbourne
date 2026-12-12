@@ -222,10 +222,10 @@ contains no evidence.
 ## Remaining work
 
 The [alternative connection experiment](commute_alternatives.md) now
-checks the bus at equality alongside two later valid departures. On Linux,
-R5 returned only the tight connection on the first search. One retry on a
-fresh fixture recovered the earliest feasible later bus. Windows verification
-of the alternative experiment is pending. General feeds, arbitrary dates,
+checks the bus at equality alongside two later valid departures. On Linux
+and [Windows](commute_alternatives.md#windows-verification), R5 returned
+only the tight connection on the first search. One retry on a fresh fixture
+recovered the earliest feasible later bus. General feeds, arbitrary dates,
 overlapping instances, midnight-spanning windows, DST transitions, disconnected
 streets, platform access, accessibility and production routing still require
 separate validation. PR #5 remains draft.
