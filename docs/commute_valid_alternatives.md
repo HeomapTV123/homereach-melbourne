@@ -117,9 +117,10 @@ Both fingerprint checks, input protection and cleanup should pass.
 ## Limits
 
 This test assumes two ordered feeders and two scheduled onward trips on
-one pattern. A different final walk could reverse the result even when
-a bus reaches its stop earlier. Comparing different stops needs a
-separate test. The experiment uses synthetic data, reads no real project
-datasets and computes no Melbourne journeys. Production routing and the
+one pattern. The [final walk experiment](commute_final_walk.md) tests two different
+stops and finds 27 cases where the earlier stop arrival loses. Its
+[Windows instructions](commute_final_walk.md#windows-verification) run both checks.
+The experiment uses synthetic data, reads no real project datasets and
+computes no Melbourne journeys. Production routing and the
 app are unchanged. Both `routing_ready` and `production_correction`
 remain `false`.

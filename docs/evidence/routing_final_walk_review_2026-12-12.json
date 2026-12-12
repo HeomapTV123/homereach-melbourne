@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "stage": "synthetic_final_walk_linux_review",
+  "review_date": "2026-12-12",
+  "parent_commit": "6dc715a6de543dd24f4adcd6e734dcf4823ec26e",
+  "status": "passed",
+  "scope": "Verify ranking of all native paths and measure choices lost from the Python itinerary table.",
+  "windows_checkpoint": "pending",
+  "routing_ready": false,
+  "production_correction": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "report": {
+    "path": "docs/evidence/routing_final_walk_linux_2026-12-12.json",
+    "bytes": 1789735,
+    "lines": 55912,
+    "sha256": "52f023288093b0915ee395506f8705d543fe099208273e3d609198c00ae5a223",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-12T14:55:31.135828+00:00",
+    "elapsed_seconds": 10.45,
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details."
+    ]
+  },
+  "offline_replay": {
+    "status": "passed",
+    "reports_reproduced": 2,
+    "derived_fields_per_report": 13,
+    "matching_execution_sources": 69,
+    "unchanged_prior_sources": 65,
+    "verified_inputs": 5,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "repeat_linux_run": {
+    "bytes": 1789736,
+    "lines": 55912,
+    "sha256": "ebc36f7142b32f9869db02d1f9e833fdc9af9a64747328c6ec886adc8c48fb16",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-12T14:56:13.406990+00:00",
+    "elapsed_seconds": 10.836,
+    "source_line_endings": "CRLF",
+    "paths_with_spaces": true,
+    "different_fields": [
+      "elapsed_seconds",
+      "started_at_utc"
+    ]
+  },
+  "independent_review": {
+    "method": "Standard-library audit of service calendars, departures, native chains, all serialized legs, arrival times, selected single-service references and the second Linux report.",
+    "queries": 9,
+    "departure_samples_including_controls": 540,
+    "active_service_opportunities": 720,
+    "native_paths_including_controls": 390,
+    "empty_samples_including_controls": 231,
+    "python_options_including_controls": 309,
+    "python_legs_including_controls": 927,
+    "both_services_calendar": {
+      "samples": 180,
+      "native_paths": 195,
+      "python_options": 114,
+      "omitted_local_options": 81,
+      "local_faster": 27,
+      "local_tied": 27,
+      "local_slower": 27,
+      "verified_control_references": 114,
+      "earliest_arrivals_by_route": {
+        "EXPRESS": 60,
+        "LOCAL": 54
+      },
+      "seconds_saved_per_strict_improvement": 1,
+      "both_reachable_samples": 81,
+      "stop_only_mistakes": 27,
+      "destination_ties": 27,
+      "no_path_samples": 66,
+      "final_options": 114,
+      "python_slower_options": 27,
+      "python_tie_break_differences": 27,
+      "omitted_native_options": 81
+    }
+  },
+  "destinations": [
+    {
+      "destination_lon": 0.009266,
+      "express_walk_seconds": 363,
+      "local_walk_seconds": 304,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 0,
+      "destination_ties": 0,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 0,
+      "python_tie_break_differences": 0,
+      "omitted_native_options": 27
+    },
+    {
+      "destination_lon": 0.00927,
+      "express_walk_seconds": 364,
+      "local_walk_seconds": 304,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 0,
+      "destination_ties": 27,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 0,
+      "python_tie_break_differences": 27,
+      "omitted_native_options": 27
+    },
+    {
+      "destination_lon": 0.009275,
+      "express_walk_seconds": 364,
+      "local_walk_seconds": 303,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 27,
+      "destination_ties": 0,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 27,
+      "python_tie_break_differences": 0,
+      "omitted_native_options": 27
+    }
+  ],
+  "regression": {
+    "status": "passed",
+    "focused_tests": 102,
+    "full_suite": 4552,
+    "failures": 0,
+    "skips": 0,
+    "pytest_summary": "4552 passed in 113.30s (0:01:53)",
+    "compilation": "passed",
+    "pip_check": "passed"
+  },
+  "limits": [
+    "One fictional grid, two scheduled buses and three nearby destinations on a Tuesday morning.",
+    "Each native control and Python planner performs its own search using the same request and cached walks.",
+    "The original Python output still drops alternatives. The ranked native paths and control references are diagnostic only."
+  ]
+}

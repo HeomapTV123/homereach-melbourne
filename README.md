@@ -585,21 +585,24 @@ passenger could still take the earlier bus in all 12 checks on the original
 networks. The [Windows review](docs/commute_query_isolation.md#windows-verification)
 matched all 1,440 sampled departures across both passengers.
 
-The [mixed transfer experiment](docs/commute_mixed_feasibility.md) passed
-all six synthetic cases on Linux. When a search returned both valid and
-missed transfers, it retried the full departure window and used the new
-results only for missed connections.
-Across all six searches it retained 184 original options and recovered 22.
-Another 22 missed connections had no feasible fallback. The
-[Windows check](docs/commute_mixed_feasibility.md#windows-verification)
-is pending.
+The [mixed transfer experiment](docs/commute_mixed_feasibility.md) and
+[competing arrivals check](docs/commute_competing_arrivals.md) both passed
+on Linux and Windows. The first retained 184 journeys and recovered 22
+missed connections. Another 22 had no feasible fallback. The second found
+22 departures where waiting for the next bus saved one second.
 
-The [competing arrivals check](docs/commute_competing_arrivals.md) found
-22 sampled departures where the first fallback bus arrived a second later
-than the next one. The second private search recovered all 22 on Linux,
-while the earlier bus won all 22 ties. The six synthetic timetables produced
-228 final itineraries. The [Windows commands](docs/commute_competing_arrivals.md#windows-verification)
-run both pending checks. Production routing remains disabled.
+The [valid transfer check](docs/commute_valid_alternatives.md) showed that
+a later bus can also beat a feasible first choice. It improved 152 of 304
+fictional journeys on Linux. Both buses had the same final walk.
+
+The [final walk experiment](docs/commute_final_walk.md) compared two routes
+ending at different stops. Across three destinations the native engine
+returned both options for 81 departure and destination pairs. The Python
+table retained only the express for those pairs and missed 27 faster
+local journeys on Linux. The experiment ranks all observed native paths
+and checks each winner against a separate single-service search.
+[Windows verification for both experiments](docs/commute_final_walk.md#windows-verification)
+is pending. Production routing remains disabled.
 
 ## Sources, attribution and project ownership
 
