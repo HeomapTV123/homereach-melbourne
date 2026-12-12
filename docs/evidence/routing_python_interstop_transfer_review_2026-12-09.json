@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "implementation_parent_commit": "5beb387cbd5d11bcb9b1ea859e3bdbab31a1e55b",
+  "status": "verified_failed_python_compatibility_baseline",
+  "native_acceptance": "passed",
+  "python_acceptance": "failed",
+  "expected_diagnostic_exit_code": 1,
+  "windows_checkpoint": "pending",
+  "routing_ready": false,
+  "production_correction": false,
+  "raw_report": {
+    "path": "docs/evidence/routing_python_interstop_transfer_linux_2026-12-09.json",
+    "bytes": 1243714,
+    "sha256": "5787f4cf299771823aedcf9a8c15846e21e86f3731b44506cb76301eb76122a8",
+    "lf_count": 38000,
+    "crlf_count": 0,
+    "unchanged_by_review": true
+  },
+  "counts": {
+    "cases_passed": 6,
+    "positive_cases_passed": 0,
+    "negative_cases_passed": 6,
+    "native_cases_passed": 8,
+    "python_cases_passed": 6,
+    "native_samples": 480,
+    "native_paths": 76,
+    "python_options": 76,
+    "python_legs": 380,
+    "leg_modes": {
+      "WALK": 228,
+      "BUS": 152
+    },
+    "walking_controls": 32,
+    "execution_source_hashes": 35,
+    "staged_input_hashes": 19
+  },
+  "offline_replay": {
+    "derived_fields_cleared_before_replay": [
+      "case_diagnostics",
+      "cases_passed",
+      "positive_cases_passed",
+      "negative_cases_passed",
+      "native_cases_passed",
+      "python_cases_passed"
+    ],
+    "status_reset_to_completed": true,
+    "problems_reproduced_exactly": true,
+    "derived_diagnostics_reproduced_exactly": true,
+    "raw_queries_unchanged": true,
+    "parent_fingerprint_binding_problems": [],
+    "native_engine_rerun": false,
+    "regenerated_files": {
+      "source-mixed_day_transfer.gtfs.zip": "8ffbc75722a9cdb304e738e8d5ce4345e104b18159ada140052492aff9faa4e5",
+      "projected-mixed_day_transfer.gtfs.zip": "7ba009ccfb962aa8f8c2ba78b582f9fc52fadf3bd88f3c758c0bda017b656e03",
+      "source-same_day_transfer.gtfs.zip": "9342a39edc51f2003a231fc1b1043642ed336804ef4210b3a6ff2036fa48b408",
+      "projected-same_day_transfer.gtfs.zip": "0d0bc34f9f86a0e9085227089161a52ea4c1b9a1aae49ef7f134bb30bc13938a",
+      "source-mixed_remove_first.gtfs.zip": "7a7449a4655565e0d590b9aed8c6c0b7ae8d08f9851115dbfd9574a8c63db885",
+      "projected-mixed_remove_first.gtfs.zip": "8b9364f5709fd300523be0431d23ef7bc58f23d20de7032cb3c5057365f2b11a",
+      "source-mixed_remove_second.gtfs.zip": "8403f2d5f83f2f8c0272da86982ebc616437873d11c2ab835e22185f66e3c226",
+      "projected-mixed_remove_second.gtfs.zip": "75432bb5c0814b393259c000640cb12651163f4b860fb24b20cf7fe6d92447e8",
+      "source-mixed_too_short_walk.gtfs.zip": "3c66e4d9d86f95e278bd21b5c09b546c112e1db62007dd99679f4b42407c1d57",
+      "projected-mixed_too_short_walk.gtfs.zip": "e5b9715ba56513bc444ace8a3e55bb08469886960cddb9605ae79659bdb9ff6d",
+      "source-same_day_remove_first.gtfs.zip": "751dbbc21ebf13bd461ac852b7313f6d203a31d09560412edc76ce88390b4740",
+      "projected-same_day_remove_first.gtfs.zip": "f33004bcccfc67f48a55d4434d5ff4f761ce3e9447bba3302d3b70fd45e5e102",
+      "source-same_day_remove_second.gtfs.zip": "08b39aa98344b56c73bb6f8d58b8cde496811f893ee6d6daac17c173a9ab6269",
+      "projected-same_day_remove_second.gtfs.zip": "e51a675a80a41fd181bd69e0af1cdc87042495af048be73d43394260cc439b58",
+      "source-same_day_too_short_walk.gtfs.zip": "e3f79163ec8a74b0ba0a83d3090f847beebd55dd8731c0b686629cc3eb5a1b2e",
+      "projected-same_day_too_short_walk.gtfs.zip": "7d0268227d8c09b8fcfb5f9612e767c9544dfbd37f146cb27c753622c7f93b49",
+      "interstop-transfer-projections.json": "f41f5b19434f69d2765e7126b3f662b0b2ae4a34e7176b0d7b95dc68625ed168"
+    },
+    "jar_and_street_pbf_rehashed": true,
+    "temporary_workspace_removed": true
+  },
+  "frozen_checkpoints": [
+    {
+      "report": "docs/evidence/routing_python_transfer_itinerary_linux_2026-12-08.json",
+      "sha256": "519c7d7895828d295e7b6c02d2e3b441326410446f88954eee3779e16e5ad930",
+      "execution_sources_verified_unchanged": 30,
+      "native_engine_rerun": false
+    },
+    {
+      "report": "docs/evidence/routing_python_itinerary_projection_linux_2026-11-29.json",
+      "sha256": "9b7652f8aed98cbe51c879954c261857a3451313fec95a0c80db2e9124655c32",
+      "execution_sources_verified_unchanged": 24,
+      "native_engine_rerun": false
+    },
+    {
+      "report": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+      "sha256": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448",
+      "execution_sources_verified_unchanged": 24,
+      "native_engine_rerun": false
+    }
+  ],
+  "all_prior_evidence_files_verified_byte_for_byte": 53,
+  "chronology": {
+    "positive_options_independently_checked": 76,
+    "native_transfer_distance_mm": 666799,
+    "native_transfer_seconds": 666,
+    "python_transfer_seconds": 667,
+    "python_transfer_distance_m": 667.059,
+    "transfer_departure": "2026-10-14T01:11:00",
+    "transfer_arrival": "2026-10-14T01:22:07",
+    "second_bus_departure": "2026-10-14T01:23:00",
+    "second_bus_chronological_gap_seconds": 53,
+    "second_bus_reported_wait_seconds": 114,
+    "wait_minus_chronological_gap_by_segment_1_2_3_4": [
+      0.0,
+      -1.0,
+      61.0,
+      -60.0
+    ],
+    "residuals_cancel_in_all_positive_options": true,
+    "raw_travel_plus_wait_equals_elapsed_in_all_positive_options": true,
+    "raw_aggregate_equality_is_not_acceptance": true,
+    "strict_60_second_boarding_slack_violated_in_python": true
+  },
+  "pinned_native_classes_sha256": {
+    "com/conveyal/r5/transit/TransferFinder.class": "36ab0243955048050885f23aa89efb6de488055f6691bcbba612487c1d4b6ad1",
+    "com/conveyal/r5/profile/McRaptorSuboptimalPathProfileRouter.class": "b7611207dc50aadeb038e45153c37a087940e52f4d9164da6fbea930852905fb",
+    "com/conveyal/r5/streets/StreetRouter.class": "d9c937e24afd9cd5d5932e7db92235e613e9a58b343f4422ca39583de5ac018c",
+    "com/conveyal/r5/streets/StreetLayer.class": "bd1c51fb93fdf8676d12755d86c7bfb89ce5599177c853091372b11eb1ddeb32"
+  },
+  "newly_exercised_python_sources_sha256": {
+    "r5/transfer_leg.py": "36516659d0defcce9f4e59716efa2214e770d75438a020dfc751113432d16ee1",
+    "r5/direct_leg.py": "8b25383a67eec7434d37931a2ef5055a03cc21aa6b9d191ffdadaeb6950bad1e",
+    "r5/transport_network.py": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1"
+  },
+  "automated_validation": {
+    "runtime": "isolated hash-locked Linux Python 3.12.16",
+    "full_suite": {
+      "tests": 2520,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "new_tests_by_module": {
+      "tests.test_routing_interstop_transfer_adapter": 46,
+      "tests.test_routing_interstop_transfer_fixture": 53,
+      "tests.test_routing_interstop_transfer_oracle": 126,
+      "tests.test_routing_interstop_transfer_test": 36
+    },
+    "new_test_count": 261,
+    "python_sources_compiled_without_bytecode": 89,
+    "pytest_suite_seconds": 50.244,
+    "tests_are_not_native_or_cross_platform_evidence": true
+  },
+  "review_findings": [
+    "A caught duplicate planner-constructor attempt is rejected on scope exit; regression test added.",
+    "Native and Python sampled-departure multisets agree; each native sample has the independently expected 0 or 1 complete paths.",
+    "Native generated transfer inventories vary correctly with removed target patterns and remain unchanged during queries.",
+    "Per-leg chronology catches compensating wait discrepancies that a whole-journey raw total misses.",
+    "The failed baseline remains failed; no raw itinerary correction, native transfer injection or production readiness change was made."
+  ],
+  "next_checkpoint": "Review the complete Windows four-stop baseline before a separate serializer correction experiment."
+}

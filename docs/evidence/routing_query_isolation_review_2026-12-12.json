@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "stage": "synthetic_query_isolation_linux_review",
+  "review_date": "2026-12-12",
+  "parent_tree": "939497dca3d07d7f2047a67225bc0280fee18a35",
+  "alternatives_implementation_commit": "42c2da3a621d99e836d8a651c4c728ce32bda512",
+  "status": "passed",
+  "scope": "Eight fictional networks with four private R5 scenarios and twelve serial base-network controls.",
+  "windows_checkpoint": "pending",
+  "routing_ready": false,
+  "production_correction": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "report": {
+    "path": "docs/evidence/routing_query_isolation_linux_2026-12-12.json",
+    "bytes": 6952680,
+    "sha256": "3829c02ea2f947a928bcce6ed1b491505865ac9c49b1b0b860c9fafcc97d375c",
+    "lines": 229606,
+    "line_endings": "LF",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-12T08:12:01.597130+00:00",
+    "elapsed_seconds": 14.83,
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ],
+    "warnings_match_linux_alternatives": true
+  },
+  "offline_replay": {
+    "status": "passed",
+    "method": "Remove 19 derived fields and reset status to completed. Replay the validators and parent checks, then compare every field with strict JSON types.",
+    "matching_derived_fields": [
+      "case_diagnostics",
+      "retry_diagnostics",
+      "decisions",
+      "query_isolation_verified",
+      "retries_checked",
+      "controls_checked",
+      "control_paths_using_excluded_trip",
+      "recovered_options",
+      "no_feasible_cases",
+      "cases_passed",
+      "native_cases_passed",
+      "physical_cases_passed",
+      "native_samples",
+      "native_paths",
+      "options_checked",
+      "accepted_options",
+      "rejected_options",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "complete_replay_matches": true,
+    "duplicate_json_keys": 0,
+    "execution_sources_rehashed": 52,
+    "prior_source_fingerprints_preserved": 49,
+    "staged_inputs_rehashed": 19,
+    "regenerated_gtfs_archives": 16,
+    "regenerated_projection_ledgers": 8,
+    "street_and_jar_rehashed": true,
+    "original_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "independent_observation_review": {
+    "status": "passed",
+    "method": "Separate standard-library reconstruction from projections, timetable snapshots, walks, raw chains and leg arrays. No project code or engine invocation. Compare retained observations first and check the derived totals last.",
+    "report_sha256": "3829c02ea2f947a928bcce6ed1b491505865ac9c49b1b0b860c9fafcc97d375c",
+    "rebuilt_network_comparison": {
+      "reference_commit": "42c2da3a621d99e836d8a651c4c728ce32bda512",
+      "reference_report_sha256": "6d1f89160a6912c80a0dfcef29dd9b546d67a3b55c72157517e2895d4e77c2e3",
+      "entire_original_queries_equal": 8,
+      "entire_original_projection_ledgers_equal": 8,
+      "private_queries_equal_after_identity_changes": 4,
+      "allowed_identity_field_changes": {
+        "case_id": 8,
+        "scoped_stop_id": 32,
+        "scoped_trip_id": 20,
+        "feed": 304
+      },
+      "other_query_differences": 0,
+      "method": "Compare each full private query to its matching earlier rebuilt-network query. Adjust only the case labels and expected feed names on the reference side, preserving all stop and trip identifiers."
+    },
+    "passenger_a": {
+      "counts": {
+        "network_views": 12,
+        "walking_controls": 48,
+        "active_schedules": 36,
+        "samples": 720,
+        "native_paths": 380,
+        "raw_legs": 1900,
+        "raw_bus_bindings": 760,
+        "accepted": 228,
+        "rejected": 152,
+        "accepted_legs": 1140,
+        "accepted_bus_bindings": 456,
+        "serialized_edits": 684,
+        "internal_edits": 228,
+        "retries": 4,
+        "matched_samples": 240,
+        "refused_rechecked": 152,
+        "recovered": 76,
+        "unrecoverable": 76
+      },
+      "native_states": 1900,
+      "accepted_elapsed_s": [
+        1479,
+        1755
+      ],
+      "recovery_delay_s": [
+        60,
+        60
+      ],
+      "max_corrected_error_s": 0.0,
+      "decisions": [
+        {
+          "id": "mixed_tight",
+          "first_trip_id": "INTERSTOP_BC_60",
+          "retried": true,
+          "outcome": "recovered",
+          "selected_trip_id": "INTERSTOP_BC_120",
+          "boarding_time": "2026-10-14T01:23:07",
+          "options": 38
+        },
+        {
+          "id": "mixed_valid",
+          "first_trip_id": "INTERSTOP_BC_61",
+          "retried": false,
+          "outcome": "accepted_first_search",
+          "selected_trip_id": "INTERSTOP_BC_61",
+          "boarding_time": "2026-10-14T01:22:08",
+          "options": 38
+        },
+        {
+          "id": "mixed_none",
+          "first_trip_id": "INTERSTOP_BC_60",
+          "retried": true,
+          "outcome": "no_feasible_connection",
+          "selected_trip_id": null,
+          "boarding_time": null,
+          "options": 0
+        },
+        {
+          "id": "mixed_native_skip",
+          "first_trip_id": "INTERSTOP_BC_120",
+          "retried": false,
+          "outcome": "accepted_first_search",
+          "selected_trip_id": "INTERSTOP_BC_120",
+          "boarding_time": "2026-10-14T01:23:07",
+          "options": 38
+        },
+        {
+          "id": "same_day_tight",
+          "first_trip_id": "INTERSTOP_BC_60",
+          "retried": true,
+          "outcome": "recovered",
+          "selected_trip_id": "INTERSTOP_BC_120",
+          "boarding_time": "2026-10-14T01:23:07",
+          "options": 38
+        },
+        {
+          "id": "same_day_valid",
+          "first_trip_id": "INTERSTOP_BC_61",
+          "retried": false,
+          "outcome": "accepted_first_search",
+          "selected_trip_id": "INTERSTOP_BC_61",
+          "boarding_time": "2026-10-14T01:22:08",
+          "options": 38
+        },
+        {
+          "id": "same_day_none",
+          "first_trip_id": "INTERSTOP_BC_60",
+          "retried": true,
+          "outcome": "no_feasible_connection",
+          "selected_trip_id": null,
+          "boarding_time": null,
+          "options": 0
+        },
+        {
+          "id": "same_day_native_skip",
+          "first_trip_id": "INTERSTOP_BC_120",
+          "retried": false,
+          "outcome": "accepted_first_search",
+          "selected_trip_id": "INTERSTOP_BC_120",
+          "boarding_time": "2026-10-14T01:23:07",
+          "options": 38
+        }
+      ]
+    },
+    "passenger_b": {
+      "counts": {
+        "queries": 12,
+        "endpoint_walks": 24,
+        "samples": 720,
+        "native_paths": 96,
+        "native_states": 288,
+        "paths_on_excluded_trip": 12,
+        "samples_without_path": 624
+      },
+      "all_three_observations_identical_per_case": true,
+      "paths_on_excluded_trip_by_phase": {
+        "before_copy": 4,
+        "private_ready": 4,
+        "after_retry": 4
+      },
+      "trip_counts": {
+        "HRP_20261014_INTERSTOP_BC_60": 12,
+        "HRP_20261014_INTERSTOP_BC_120": 60,
+        "HRP_20261014_INTERSTOP_BC_150": 24
+      },
+      "by_case": [
+        {
+          "case": "mixed_tight",
+          "excluded_scoped_trip_id": "projected-mixed_tight.gtfs:HRP_20261014_INTERSTOP_BC_60",
+          "trips_across_three_controls": {
+            "HRP_20261014_INTERSTOP_BC_60": 3,
+            "HRP_20261014_INTERSTOP_BC_120": 30,
+            "HRP_20261014_INTERSTOP_BC_150": 12
+          }
+        },
+        {
+          "case": "mixed_none",
+          "excluded_scoped_trip_id": "projected-mixed_none.gtfs:HRP_20261014_INTERSTOP_BC_60",
+          "trips_across_three_controls": {
+            "HRP_20261014_INTERSTOP_BC_60": 3
+          }
+        },
+        {
+          "case": "same_day_tight",
+          "excluded_scoped_trip_id": "projected-same_day_tight.gtfs:HRP_20261014_INTERSTOP_BC_60",
+          "trips_across_three_controls": {
+            "HRP_20261014_INTERSTOP_BC_60": 3,
+            "HRP_20261014_INTERSTOP_BC_120": 30,
+            "HRP_20261014_INTERSTOP_BC_150": 12
+          }
+        },
+        {
+          "case": "same_day_none",
+          "excluded_scoped_trip_id": "projected-same_day_none.gtfs:HRP_20261014_INTERSTOP_BC_60",
+          "trips_across_three_controls": {
+            "HRP_20261014_INTERSTOP_BC_60": 3
+          }
+        }
+      ],
+      "wait_range_s": [
+        61,
+        114
+      ],
+      "native_elapsed_range_s": [
+        385,
+        438
+      ],
+      "excluded_trip_control": {
+        "departure": "2026-10-14T01:20:54",
+        "at_stop": "2026-10-14T01:21:06",
+        "board": "2026-10-14T01:22:07",
+        "alight": "2026-10-14T01:27:07",
+        "native_end": "2026-10-14T01:27:19",
+        "wait_s": 61
+      },
+      "timing": "Native endpoint times use the measured planner access and egress costs. No Python itinerary or display allowance is applied to the one-ride controls."
+    },
+    "caveat": "Java object identity and phase order are recorded by the worker. The replay checks observable snapshots and routing outcomes, without independently observing live Java references."
+  },
+  "crlf_linux_repeat": {
+    "status": "passed",
+    "exit_code": 0,
+    "crlf_execution_sources": 52,
+    "spaces_in_checkout_and_work_paths": true,
+    "elapsed_seconds": 15.079,
+    "parsed_differences": [
+      "started_at_utc",
+      "elapsed_seconds"
+    ],
+    "complete_replay_matches": true
+  },
+  "regression": {
+    "pytest_summary": "3837 passed in 73.48s (0:01:13)",
+    "tests": 3837,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "new_tests": 177,
+    "by_module": {
+      "test_routing_query_isolation_oracle": 74,
+      "test_routing_query_isolation_passenger": 28,
+      "test_routing_query_isolation_runner": 36,
+      "test_routing_query_isolation_worker": 39
+    },
+    "compiled_app_src_script_sources": 106,
+    "pip_check_ci": "passed",
+    "pip_check_routing": "passed",
+    "native_runtime_required_for_pytest": false
+  },
+  "limits": [
+    "One refused trip on one onward pattern, one retry and homogeneous outcomes per initial search.",
+    "Serial requests on a fixed synthetic grid. Thread safety and Melbourne-scale performance remain unverified.",
+    "R5 creates a scenario network, updates indexes and reuses street storage. No claim of constant time or zero copying.",
+    "The second passenger is a native one-ride control with measured planner walks. No five-leg display check applies to that control."
+  ],
+  "problems": []
+}

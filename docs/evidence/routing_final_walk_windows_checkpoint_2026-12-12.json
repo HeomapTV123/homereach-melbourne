@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "checkpoint": "routing_final_walk_windows",
+  "review_date": "2026-12-12",
+  "review_timezone": "Asia/Saigon",
+  "review_status": "passed",
+  "status": "passed",
+  "implementation_commit": "d6f7692d5f2886f96bee73041045a5cf2297f6c5",
+  "branch": "feat/commute-location-review",
+  "supplied_terminal": {
+    "git_pull_from": "7ce6fb54b007cdf27e7194b12d149d16316252fa",
+    "git_pull_to": "d6f7692d5f2886f96bee73041045a5cf2297f6c5",
+    "git_pull_result": "Fast-forward",
+    "git_status_short_branch": null,
+    "script_invocation_shown": false,
+    "exit_code": null,
+    "reported_output_filename": "routing-final-walk-6159-7682.json"
+  },
+  "report_summary": {
+    "final_walk_verified": true,
+    "cases_passed": 3,
+    "both_reachable_samples": 81,
+    "stop_only_mistakes": 27,
+    "destination_ties": 27,
+    "no_path_samples": 66,
+    "final_options": 114,
+    "python_slower_options": 27,
+    "python_tie_break_differences": 27,
+    "omitted_native_options": 81,
+    "input_fingerprints_verified": true,
+    "source_fingerprints_verified": true,
+    "status": "passed",
+    "temporary_workspace_removed": true,
+    "protected_inputs_unchanged": true,
+    "problems": []
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_final_walk_windows_2026-12-12.json",
+    "bytes": 1845845,
+    "sha256": "da55429907b338b2fdbccafe3420c8011fbe3ae78c0e8f5648dfc67cd1ec277b",
+    "lf_bytes": 55912,
+    "crlf_line_endings": 55912,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T15:12:02.294024+00:00",
+    "elapsed_seconds": 13.062
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "linux_report": {
+    "path": "docs/evidence/routing_final_walk_linux_2026-12-12.json",
+    "bytes": 1789735,
+    "sha256": "52f023288093b0915ee395506f8705d543fe099208273e3d609198c00ae5a223",
+    "lf_bytes": 55912,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T14:55:31.135828+00:00",
+    "elapsed_seconds": 10.45
+  },
+  "linux_implementation_review": "docs/evidence/routing_final_walk_review_2026-12-12.json",
+  "platform_comparison": "docs/evidence/routing_final_walk_platform_comparison_2026-12-12.json",
+  "platform_comparison_sha256": "71fcb9a240f733d92c55330e0b67114f97aaf180360b9d64c361f65ebcc9785e",
+  "platform_comparison_counts": {
+    "total_parsed_differences": 325,
+    "bus_distance_fields": 309,
+    "bus_distance_fields_by_array": {
+      "rows": 309
+    },
+    "runtime_or_execution_metadata_fields": 16,
+    "unclassified_differences": 0
+  },
+  "case_diagnostics": [
+    {
+      "destination_lon": 0.009266,
+      "express_walk_seconds": 363,
+      "local_walk_seconds": 304,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 0,
+      "destination_ties": 0,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 0,
+      "python_tie_break_differences": 0,
+      "omitted_native_options": 27
+    },
+    {
+      "destination_lon": 0.00927,
+      "express_walk_seconds": 364,
+      "local_walk_seconds": 304,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 0,
+      "destination_ties": 27,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 0,
+      "python_tie_break_differences": 27,
+      "omitted_native_options": 27
+    },
+    {
+      "destination_lon": 0.009275,
+      "express_walk_seconds": 364,
+      "local_walk_seconds": 303,
+      "both_reachable_samples": 27,
+      "stop_only_mistakes": 27,
+      "destination_ties": 0,
+      "no_path_samples": 22,
+      "final_options": 38,
+      "python_slower_options": 27,
+      "python_tie_break_differences": 0,
+      "omitted_native_options": 27
+    }
+  ],
+  "warnings": [
+    "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details."
+  ],
+  "warnings_match_linux": true,
+  "replay": {
+    "reports_replayed": 2,
+    "matching_derived_fields": [
+      "final_walk_verified",
+      "case_diagnostics",
+      "cases_passed",
+      "both_reachable_samples",
+      "stop_only_mistakes",
+      "destination_ties",
+      "no_path_samples",
+      "final_options",
+      "python_slower_options",
+      "python_tie_break_differences",
+      "omitted_native_options",
+      "input_fingerprints_verified",
+      "source_fingerprints_verified"
+    ],
+    "strict_parsed_report_matches": true,
+    "execution_files_verified_against_commit": 69,
+    "staged_input_hashes_verified": 5,
+    "regenerated_fixture_files": 3,
+    "projection_ledgers_rebuilt_and_matched": 0,
+    "native_samples": 540,
+    "native_paths": 390,
+    "serialized_legs_across_searches": 927,
+    "final_departure_decisions": 180,
+    "final_options": 114,
+    "final_legs": 342
+  },
+  "independent_observation_review": {
+    "status": "passed",
+    "method": "Separate standard-library calculation from observations, with no project imports. Reconstruct feasible services, compare the end of the final walk, resolve ties by earlier boarding and trace each selection to the observed legs.",
+    "active_service_opportunities": 720,
+    "empty_samples_including_controls": 231,
+    "python_options_including_controls": 309,
+    "combined_samples": 180,
+    "combined_native_paths": 195,
+    "combined_python_options": 114,
+    "combined_empty_samples": 66,
+    "omitted_locals": 81,
+    "omitted_faster": 27,
+    "omitted_tied": 27,
+    "omitted_slower": 27,
+    "selected_express": 60,
+    "selected_local": 54,
+    "matched_control_references": 114
+  },
+  "focused_linux_regression": {
+    "status": "passed",
+    "tests_across_both_experiments": 281
+  },
+  "production_correction": false,
+  "routing_ready": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "evidence_limits": [
+    "The JSON records execution file hashes and does not attest a clean Git checkout. The terminal shows the branch at d6f7692.",
+    "Offline replay verifies recorded observations. It cannot recreate the deleted workspace or inspect the original Java process.",
+    "Synthetic data only. Elapsed time is not a controlled performance comparison.",
+    "The terminal shows the expected output filename. The final walk invocation and shell exit code were not supplied. The full JSON reports a pass and replays successfully."
+  ]
+}

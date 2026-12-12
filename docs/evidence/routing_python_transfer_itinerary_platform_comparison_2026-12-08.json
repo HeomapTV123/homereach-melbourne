@@ -1,0 +1,2163 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-08",
+  "reviewed_at_utc": "2026-12-08T14:34:29.487678+00:00",
+  "status": "passed",
+  "review_type": "full_raw_platform_comparison_with_frozen_validator_replay_and_input_regeneration",
+  "frozen_implementation_commit": "1674d2f7c4720ef600531c16c6af31fc3e8bb554",
+  "reports": {
+    "windows": {
+      "path": "docs/evidence/routing_python_transfer_itinerary_windows_2026-12-08.json",
+      "bytes": 727304,
+      "sha256": "2dc15a1c674dc7f5994e54b2150b63ea99a2556390de7c0ce48008d3736ec552",
+      "crlf_line_endings": 23021,
+      "lf_line_endings": 23021,
+      "utf8_bom": false,
+      "started_at_utc": "2026-12-08T14:22:47.438749+00:00",
+      "elapsed_seconds": 33.688
+    },
+    "linux": {
+      "path": "docs/evidence/routing_python_transfer_itinerary_linux_2026-12-08.json",
+      "bytes": 704377,
+      "sha256": "519c7d7895828d295e7b6c02d2e3b441326410446f88954eee3779e16e5ad930",
+      "crlf_line_endings": 0,
+      "lf_line_endings": 23021,
+      "utf8_bom": false,
+      "started_at_utc": "2026-12-08T13:58:17.468057+00:00",
+      "elapsed_seconds": 17.584
+    }
+  },
+  "result_counts": {
+    "status": "passed",
+    "cases_passed": 8,
+    "positive_cases_passed": 2,
+    "negative_cases_passed": 6,
+    "query_count": 8,
+    "serialized_itineraries": 76,
+    "raw_row_count": 304,
+    "row_modes": {
+      "WALK": 152,
+      "BUS": 152
+    },
+    "walking_controls": 32,
+    "clock_audits": 8,
+    "identity_bindings": 152,
+    "duration_accounts": 76,
+    "walking_observations": 200,
+    "source_hashes": 30,
+    "input_hashes": 19,
+    "projections": 8,
+    "case_results": [
+      {
+        "id": "mixed_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "same_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "mixed_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      }
+    ]
+  },
+  "provenance": {
+    "strict_JSON_duplicate_keys_and_nonfinite_numbers_rejected": true,
+    "source_inventory_count": 30,
+    "source_inventory_keys_match_runner": true,
+    "source_inventory_matches_linux": true,
+    "source_verification": {
+      "scripts/routing_diagnostic_runner.py": {
+        "reported_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "local_normalized_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "frozen_git_blob_normalized_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/run_routing_service_day_test.py": {
+        "reported_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "local_normalized_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "frozen_git_blob_normalized_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/_routing_service_day_worker.py": {
+        "reported_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "local_normalized_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "frozen_git_blob_normalized_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_service_day_fixture.py": {
+        "reported_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "local_normalized_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "frozen_git_blob_normalized_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/run_routing_smoke_test.py": {
+        "reported_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "local_normalized_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "frozen_git_blob_normalized_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/_routing_smoke_worker.py": {
+        "reported_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "local_normalized_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "frozen_git_blob_normalized_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_smoke_fixture.py": {
+        "reported_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "local_normalized_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "frozen_git_blob_normalized_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_walk_geometry.py": {
+        "reported_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "local_normalized_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "frozen_git_blob_normalized_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_leg_isolation.py": {
+        "reported_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "local_normalized_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "frozen_git_blob_normalized_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_street_index_correction.py": {
+        "reported_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "local_normalized_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "frozen_git_blob_normalized_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_street_origin_correction.py": {
+        "reported_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "local_normalized_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "frozen_git_blob_normalized_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_street_geometry_correction.py": {
+        "reported_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "local_normalized_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "frozen_git_blob_normalized_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_native/HomeReachStreetOrigins.java": {
+        "reported_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "local_normalized_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "frozen_git_blob_normalized_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/check_routing_runtime.py": {
+        "reported_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "local_normalized_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "frozen_git_blob_normalized_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/_routing_service_day_anchor_worker.py": {
+        "reported_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "local_normalized_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "frozen_git_blob_normalized_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_service_day_anchor.py": {
+        "reported_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "local_normalized_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "frozen_git_blob_normalized_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_native_transit_worker.py": {
+        "reported_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "local_normalized_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "frozen_git_blob_normalized_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_service_day_transfer.py": {
+        "reported_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "local_normalized_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "frozen_git_blob_normalized_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_service_day_projection.py": {
+        "reported_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "local_normalized_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "frozen_git_blob_normalized_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_service_day_projection_oracle.py": {
+        "reported_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "local_normalized_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "frozen_git_blob_normalized_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_itinerary_projection_adapter.py": {
+        "reported_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "local_normalized_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "frozen_git_blob_normalized_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_itinerary_projection_oracle.py": {
+        "reported_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "local_normalized_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "frozen_git_blob_normalized_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/_routing_itinerary_projection_worker.py": {
+        "reported_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "local_normalized_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "frozen_git_blob_normalized_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/run_routing_itinerary_projection_test.py": {
+        "reported_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "local_normalized_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "frozen_git_blob_normalized_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "tests/fixtures/routing_smoke/streets.osm": {
+        "reported_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "local_normalized_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "frozen_git_blob_normalized_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_transfer_itinerary_fixture.py": {
+        "reported_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "local_normalized_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "frozen_git_blob_normalized_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_transfer_itinerary_adapter.py": {
+        "reported_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "local_normalized_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "frozen_git_blob_normalized_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/routing_transfer_itinerary_oracle.py": {
+        "reported_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "local_normalized_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "frozen_git_blob_normalized_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/_routing_transfer_itinerary_worker.py": {
+        "reported_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "local_normalized_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "frozen_git_blob_normalized_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      },
+      "scripts/run_routing_transfer_itinerary_test.py": {
+        "reported_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "local_normalized_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "frozen_git_blob_normalized_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "reported_equals_local": true,
+        "reported_equals_frozen_git": true,
+        "local_bytes_equal_frozen_git": true
+      }
+    },
+    "staged_input_count": 19,
+    "input_inventory_matches_linux": true,
+    "regenerated_input_count": 17,
+    "regenerated_inputs": {
+      "source-mixed_day_transfer.gtfs.zip": {
+        "sha256": "fffe475c3cc628cbad5335367aa3cadbb5744d55175c42479f3885a2b184133e",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-mixed_day_transfer.gtfs.zip": {
+        "sha256": "f4ae4112596752d61329348cc0bcd8eb8e576373dfece9e68da73aefd10ce5a7",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-same_day_transfer.gtfs.zip": {
+        "sha256": "8785924315f2a8bea31123f191c75b088b844c8139e70a0b89e69507d77c3c1c",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-same_day_transfer.gtfs.zip": {
+        "sha256": "7e744f7d8428d17bbc337d05c1d71f4ef49476449bd95514e670e45e69df312b",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-mixed_remove_first.gtfs.zip": {
+        "sha256": "d962ed32f8462eab580aa1a561b1e047d6e004028a85f909089d072dea7b1658",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-mixed_remove_first.gtfs.zip": {
+        "sha256": "64652f2bee87f11348dc657c8b581f382180e5993d0acb176bb35d62c7ba2ae0",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-mixed_remove_second.gtfs.zip": {
+        "sha256": "8294646979c5f529df92397f6dc2f7026ac78c2778b4f66b4009c5047e639349",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-mixed_remove_second.gtfs.zip": {
+        "sha256": "b24463f16036460f7988d602c197b209b5093c8ffda161ce4c63918184ee45b9",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-mixed_impossible_connection.gtfs.zip": {
+        "sha256": "b27b6740f341b647a412db45c840657dab64486244d82cac7f3eef3aad12d88b",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-mixed_impossible_connection.gtfs.zip": {
+        "sha256": "a92fc73961142440629d14cc48b8378e62cac40538e8f41f87a58f2d0bd4e001",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-same_day_remove_first.gtfs.zip": {
+        "sha256": "7be34ded957dd4cab2c80958416b5a689b09fb990f2816e129bec363d548596c",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-same_day_remove_first.gtfs.zip": {
+        "sha256": "77ac2f5d1298d83578fbe9a8ac183a441257b65d41d7fcfb57d994bf06c7842f",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-same_day_remove_second.gtfs.zip": {
+        "sha256": "bc4c5c4191026a81a968d6f3cf2454bdd283012c4b20fbc1f721dfb3ab81a2ca",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-same_day_remove_second.gtfs.zip": {
+        "sha256": "49757e2ab8ae9570b7d06cfc7a998b1f8fd063bdf7c67020609eada4db80be3d",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "source-same_day_impossible_connection.gtfs.zip": {
+        "sha256": "7331e900f1f0b20086cbc499fa2d68cc8abcbbc7ada69bc999bf1b894e1f0ff7",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "projected-same_day_impossible_connection.gtfs.zip": {
+        "sha256": "9c51ff757406ec174f82869aff630430b59838e4fea122ef22f97b4a796fb455",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "transfer-itinerary-projections.json": {
+        "sha256": "ef0cc0ce9d0df2c11d1cb7629a601231914089d72b24c35be50c2cd9ee3893a0",
+        "matches_windows": true,
+        "matches_linux": true
+      }
+    },
+    "regenerated_sidecar_equals_complete_ledgers": true,
+    "jar_and_street_checks": {
+      "r5-v7.5.1-r5py-all.jar": {
+        "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "streets.osm.pbf": {
+        "sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+        "matches_windows": true,
+        "matches_linux": true
+      }
+    },
+    "review_temporary_directory_removed": true,
+    "original_attachment_unchanged": true,
+    "source_files_unchanged": {
+      "scripts/routing_diagnostic_runner.py": true,
+      "scripts/run_routing_service_day_test.py": true,
+      "scripts/_routing_service_day_worker.py": true,
+      "scripts/routing_service_day_fixture.py": true,
+      "scripts/run_routing_smoke_test.py": true,
+      "scripts/_routing_smoke_worker.py": true,
+      "scripts/routing_smoke_fixture.py": true,
+      "scripts/routing_walk_geometry.py": true,
+      "scripts/routing_leg_isolation.py": true,
+      "scripts/routing_street_index_correction.py": true,
+      "scripts/routing_street_origin_correction.py": true,
+      "scripts/routing_street_geometry_correction.py": true,
+      "scripts/routing_native/HomeReachStreetOrigins.java": true,
+      "scripts/check_routing_runtime.py": true,
+      "scripts/_routing_service_day_anchor_worker.py": true,
+      "scripts/routing_service_day_anchor.py": true,
+      "scripts/routing_native_transit_worker.py": true,
+      "scripts/routing_service_day_transfer.py": true,
+      "scripts/routing_service_day_projection.py": true,
+      "scripts/routing_service_day_projection_oracle.py": true,
+      "scripts/routing_itinerary_projection_adapter.py": true,
+      "scripts/routing_itinerary_projection_oracle.py": true,
+      "scripts/_routing_itinerary_projection_worker.py": true,
+      "scripts/run_routing_itinerary_projection_test.py": true,
+      "tests/fixtures/routing_smoke/streets.osm": true,
+      "scripts/routing_transfer_itinerary_fixture.py": true,
+      "scripts/routing_transfer_itinerary_adapter.py": true,
+      "scripts/routing_transfer_itinerary_oracle.py": true,
+      "scripts/_routing_transfer_itinerary_worker.py": true,
+      "scripts/run_routing_transfer_itinerary_test.py": true
+    }
+  },
+  "validator_replay": {
+    "windows": {
+      "status": "passed",
+      "worker_status_for_replay": "completed",
+      "derived_fields_removed": [
+        "case_diagnostics",
+        "cases_passed",
+        "positive_cases_passed",
+        "negative_cases_passed"
+      ],
+      "oracle_problems": [],
+      "staged_binding_problems": [],
+      "adapter_source_binding_problems": [],
+      "derived_fields_match_retained": {
+        "case_diagnostics": true,
+        "cases_passed": true,
+        "positive_cases_passed": true,
+        "negative_cases_passed": true
+      },
+      "all_raw_observations_unchanged": true,
+      "raw_observation_fields_checked": [
+        "adapter_source_fingerprints_verified",
+        "case_definitions",
+        "date_service_projection_used",
+        "elapsed_seconds",
+        "engine",
+        "execution_source_sha256",
+        "fixed_artificial_access_egress_costs",
+        "fixed_fixture_walking_correction",
+        "fixture_sha256",
+        "interstop_transfer_model",
+        "itinerary_adapter",
+        "itinerary_mode",
+        "melbourne_journeys_computed",
+        "native_transit_router_modified",
+        "networks_attempted",
+        "physical_transfer_model",
+        "problems",
+        "production_correction",
+        "projection_input_fingerprints_verified",
+        "projections",
+        "protected_inputs_unchanged",
+        "queries",
+        "queries_attempted",
+        "real_project_datasets_read",
+        "request_source_sha256",
+        "requested_itinerary_mode",
+        "routing_ready",
+        "runtime_inventory",
+        "schema_version",
+        "stage",
+        "started_at_utc",
+        "synthetic_fixture_only",
+        "temporary_workspace_created",
+        "temporary_workspace_removed",
+        "transit_itinerary_serialization_used",
+        "walking_correction",
+        "walking_queries_attempted",
+        "warnings"
+      ]
+    },
+    "linux": {
+      "status": "passed",
+      "worker_status_for_replay": "completed",
+      "derived_fields_removed": [
+        "case_diagnostics",
+        "cases_passed",
+        "positive_cases_passed",
+        "negative_cases_passed"
+      ],
+      "oracle_problems": [],
+      "staged_binding_problems": [],
+      "adapter_source_binding_problems": [],
+      "derived_fields_match_retained": {
+        "case_diagnostics": true,
+        "cases_passed": true,
+        "positive_cases_passed": true,
+        "negative_cases_passed": true
+      },
+      "all_raw_observations_unchanged": true,
+      "raw_observation_fields_checked": [
+        "adapter_source_fingerprints_verified",
+        "case_definitions",
+        "date_service_projection_used",
+        "elapsed_seconds",
+        "engine",
+        "execution_source_sha256",
+        "fixed_artificial_access_egress_costs",
+        "fixed_fixture_walking_correction",
+        "fixture_sha256",
+        "interstop_transfer_model",
+        "itinerary_adapter",
+        "itinerary_mode",
+        "melbourne_journeys_computed",
+        "native_transit_router_modified",
+        "networks_attempted",
+        "physical_transfer_model",
+        "problems",
+        "production_correction",
+        "projection_input_fingerprints_verified",
+        "projections",
+        "protected_inputs_unchanged",
+        "queries",
+        "queries_attempted",
+        "real_project_datasets_read",
+        "request_source_sha256",
+        "requested_itinerary_mode",
+        "routing_ready",
+        "runtime_inventory",
+        "schema_version",
+        "stage",
+        "started_at_utc",
+        "synthetic_fixture_only",
+        "temporary_workspace_created",
+        "temporary_workspace_removed",
+        "transit_itinerary_serialization_used",
+        "walking_correction",
+        "walking_queries_attempted",
+        "warnings"
+      ]
+    }
+  },
+  "comparison": {
+    "parsed_difference_count": 166,
+    "BUS_distance_differences": 152,
+    "runtime_or_execution_metadata_differences": 14,
+    "maximum_BUS_distance_difference_m": 1.1641532182693481e-10,
+    "BUS_distance_groups": [
+      {
+        "route": "TRANSFER_ROUTE_AB",
+        "linux_distance_m": 1337.1296151324498,
+        "windows_distance_m": 1337.129615132508,
+        "absolute_difference_m": 5.820766091346741e-11,
+        "rows": 76
+      },
+      {
+        "route": "TRANSFER_ROUTE_BC",
+        "linux_distance_m": 1337.1149281634666,
+        "windows_distance_m": 1337.114928163583,
+        "absolute_difference_m": 1.1641532182693481e-10,
+        "rows": 76
+      }
+    ],
+    "top_level_equality": {
+      "adapter_source_fingerprints_verified": true,
+      "case_definitions": true,
+      "case_diagnostics": true,
+      "cases_passed": true,
+      "date_service_projection_used": true,
+      "elapsed_seconds": false,
+      "engine": false,
+      "execution_source_sha256": true,
+      "fixed_artificial_access_egress_costs": true,
+      "fixed_fixture_walking_correction": true,
+      "fixture_sha256": true,
+      "interstop_transfer_model": true,
+      "itinerary_adapter": true,
+      "itinerary_mode": true,
+      "melbourne_journeys_computed": true,
+      "native_transit_router_modified": true,
+      "negative_cases_passed": true,
+      "networks_attempted": true,
+      "physical_transfer_model": true,
+      "positive_cases_passed": true,
+      "problems": true,
+      "production_correction": true,
+      "projection_input_fingerprints_verified": true,
+      "projections": true,
+      "protected_inputs_unchanged": true,
+      "queries": false,
+      "queries_attempted": true,
+      "real_project_datasets_read": true,
+      "request_source_sha256": true,
+      "requested_itinerary_mode": true,
+      "routing_ready": true,
+      "runtime_inventory": false,
+      "schema_version": true,
+      "stage": true,
+      "started_at_utc": false,
+      "status": true,
+      "synthetic_fixture_only": true,
+      "temporary_workspace_created": true,
+      "temporary_workspace_removed": true,
+      "transit_itinerary_serialization_used": true,
+      "walking_correction": false,
+      "walking_queries_attempted": true,
+      "warnings": true
+    },
+    "per_query": [
+      {
+        "id": "mixed_day_transfer",
+        "all_fields_equal": false,
+        "raw_rows_equal": false,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "same_day_transfer",
+        "all_fields_equal": false,
+        "raw_rows_equal": false,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "mixed_remove_first",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "mixed_remove_second",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "same_day_remove_first",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "same_day_remove_second",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "all_fields_equal": true,
+        "raw_rows_equal": true,
+        "all_geometries_equal": true,
+        "walking_controls_equal": true,
+        "clock_alignment_equal": true,
+        "catalog_before_equal": true,
+        "catalog_after_equal": true,
+        "native_transfers_before_equal": true,
+        "native_transfers_after_equal": true,
+        "active_services_equal": true,
+        "walking_index_equal": true,
+        "walking_bounds_equal": true
+      }
+    ],
+    "query_equivalence_except_recorded_BUS_distances": [
+      {
+        "id": "mixed_day_transfer",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "same_day_transfer",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "mixed_remove_first",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "mixed_remove_second",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "same_day_remove_first",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "same_day_remove_second",
+        "all_query_fields_equal_except_BUS_distance": true
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "all_query_fields_equal_except_BUS_distance": true
+      }
+    ],
+    "differences": [
+      {
+        "path": "$.elapsed_seconds",
+        "linux": 17.584,
+        "windows": 33.688,
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.engine.java_version",
+        "linux": "21.0.13.1",
+        "windows": "21.0.10",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.queries[0].rows[101].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[102].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[105].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[106].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[109].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[10].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[110].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[113].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[114].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[117].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[118].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[121].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[122].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[125].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[126].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[129].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[130].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[133].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[134].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[137].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[138].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[13].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[141].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[142].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[145].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[146].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[149].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[14].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[150].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[17].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[18].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[1].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[21].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[22].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[25].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[26].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[29].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[2].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[30].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[33].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[34].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[37].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[38].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[41].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[42].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[45].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[46].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[49].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[50].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[53].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[54].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[57].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[58].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[5].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[61].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[62].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[65].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[66].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[69].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[6].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[70].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[73].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[74].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[77].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[78].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[81].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[82].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[85].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[86].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[89].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[90].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[93].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[94].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[97].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[0].rows[98].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[0].rows[9].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[101].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[102].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[105].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[106].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[109].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[10].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[110].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[113].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[114].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[117].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[118].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[121].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[122].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[125].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[126].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[129].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[130].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[133].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[134].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[137].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[138].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[13].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[141].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[142].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[145].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[146].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[149].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[14].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[150].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[17].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[18].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[1].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[21].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[22].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[25].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[26].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[29].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[2].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[30].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[33].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[34].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[37].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[38].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[41].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[42].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[45].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[46].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[49].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[50].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[53].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[54].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[57].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[58].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[5].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[61].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[62].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[65].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[66].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[69].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[6].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[70].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[73].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[74].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[77].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[78].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[81].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[82].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[85].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[86].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[89].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[90].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[93].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[94].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[97].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.queries[1].rows[98].distance_m",
+        "linux": 1337.1149281634666,
+        "windows": 1337.114928163583,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 1.1641532182693481e-10
+      },
+      {
+        "path": "$.queries[1].rows[9].distance_m",
+        "linux": 1337.1296151324498,
+        "windows": 1337.129615132508,
+        "kind": "value",
+        "classification": "serialized_distance",
+        "absolute_difference": 5.820766091346741e-11
+      },
+      {
+        "path": "$.runtime_inventory.java.executable",
+        "linux": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing\\Library\\bin\\java.exe",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.java.version_output",
+        "linux": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+        "windows": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Zulu21.48+17-CA (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Zulu21.48+17-CA (build 21.0.10+7-LTS, mixed mode, sharing)",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.next_check_command",
+        "linux": "conda run --no-capture-output --prefix /workspace/scratch/97970248c8cf/homereach-routing python scripts/check_routing_runtime.py",
+        "windows": "conda run --no-capture-output --prefix D:\\homereach-conda\\envs\\homereach-routing python scripts/check_routing_runtime.py",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.packages.numpy.version",
+        "linux": "2.5.4",
+        "windows": "2.3.5",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.packages.pandas.version",
+        "linux": "3.1.1",
+        "windows": "3.0.3",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.python.conda_environment",
+        "linux": null,
+        "windows": "homereach-routing",
+        "kind": "type",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.python.conda_prefix",
+        "linux": null,
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+        "kind": "type",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.python.executable",
+        "linux": "/workspace/scratch/97970248c8cf/homereach-routing/bin/python",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.python.platform",
+        "linux": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "windows": "Windows-11-10.0.26300-SP0",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.runtime_inventory.python.prefix",
+        "linux": "/workspace/scratch/97970248c8cf/homereach-routing",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.started_at_utc",
+        "linux": "2026-12-08T13:58:17.468057+00:00",
+        "windows": "2026-12-08T14:22:47.438749+00:00",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      },
+      {
+        "path": "$.walking_correction.origin.helper.compiler_java_version",
+        "linux": "21.0.13.1",
+        "windows": "21.0.10",
+        "kind": "value",
+        "classification": "runtime_or_execution_metadata"
+      }
+    ]
+  },
+  "scope": {
+    "native_engine_rerun_for_review": false,
+    "production_correction": false,
+    "routing_ready": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "physical_transfer_model": "same_stop_B_zero_distance",
+    "nonzero_physical_transfer_validated": false
+  },
+  "evidence_limits": [
+    "The supplied terminal associates the Windows run with 1674d2f; the JSON contains no Git commit or attestation of an otherwise clean original working tree. Its source fingerprints independently match the frozen commit.",
+    "Protected-input and removed-workspace fields preserve the checks reported during the original Windows execution; this offline review does not recreate its removed temporary workspace.",
+    "The original Windows and Linux report bytes and their numeric values remain unchanged. Their BUS-distance differences are recorded, not rounded away, and no acceptance tolerance was changed.",
+    "The two elapsed durations come from different runtimes and machines; they are not a controlled performance benchmark.",
+    "Acceptance remains limited to the exact fictional fixture, fixed non-DST dates and same-stop B connection with zero physical transfer walking."
+  ]
+}

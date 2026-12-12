@@ -432,6 +432,180 @@ original local GTFS archive against the audited snapshot and reports missing
 routing prerequisites. Street-network data and verified origin/destination
 coordinates are not yet configured; no journey times have been produced.
 
+The [complete GTFS timetable audit](docs/commute_gtfs_timetable_audit.md) passed
+on the maintainer's Windows archive: **11,847,183 source rows** and **1,311,746
+active-service rows**, with no reported issues, unchanged protected inputs and
+successful temporary cleanup. The supplied JSON is preserved with its checksum.
+It includes **8,430 active rows** at or beyond `24:00:00`; the maximum over all
+source rows is `32:47:00`. These are timetable observations, not journey estimates.
+The [fictional service-day compatibility experiment](docs/commute_routing_service_day_check.md)
+checks midnight crossings, previous-service-day trips and calendar exceptions
+while retaining the existing walking and timing checks. Its Linux run completes
+all twelve BUS queries but misses four expected previous-service-day trips.
+The ordinary daytime, same-day exception and midnight-crossing controls pass;
+the overall compatibility gate correctly fails. The complete supplied Windows
+report at `3dab578` confirms all twelve outcomes, matching execution-source and
+fixture hashes, unchanged inputs and successful cleanup. Returned clocks,
+identities and geometry match Linux; the only row difference is negligible BUS
+distance rounding. A [review of service-day selection](docs/commute_service_day_selection_review.md)
+identifies the mechanism. The [paired native anchor experiment](docs/commute_service_day_anchor_probe.md)
+recovers all four missing trips under their previous service date, while that
+same change excludes the ordinary current-day control. Its seven Linux pairs
+pass with identical civil sample times and unchanged walking costs. The complete
+[Windows probe review](docs/commute_service_day_anchor_probe.md#supplied-windows-terminal-checkpoint)
+at `c8f8130` confirms seven passing pairs: all 840 samples, 190 native paths and
+570 state snapshots match Linux exactly, with matching normalized source/input
+fingerprints, unchanged inputs and successful cleanup. Runtime versions and
+execution metadata differ. This diagnostic result preserves the failed
+compatibility baseline. The [transfer regression contract](docs/commute_service_day_combined_contract.md)
+requires a continuous journey transferring between previous-day and current-day
+services in a separate three-stop fixture. Its
+[native transfer baseline](docs/commute_service_day_transfer_check.md) now completes
+eight Linux cases: the same-day two-bus journey and six negative controls pass,
+but the required mixed-day journey is missing. All 480 samples are retained,
+with 38 same-day native paths and no query errors. This transit-only experiment
+uses explicit artificial endpoint costs and an empty interstop-transfer model;
+it does not validate physical walking or implement a service-day correction.
+The [full Windows transfer review](docs/commute_service_day_transfer_check.md#full-windows-report-review)
+confirms the same failure: all eight native cases, 480 samples, 38 paths and
+152 state snapshots match Linux exactly. All 18 execution-source and 10 input
+fingerprints match; validator replay reproduces the sole missing mixed-day
+journey. Runtime identity and execution metadata differ. The original JSON is
+retained byte-for-byte; this baseline remains failed.
+A separate [bounded service-instance projection](docs/commute_service_instance_projection.md)
+now passes all **20 fictional native cases** on Linux and Windows: the mixed-day two-bus
+journey, all transfer controls and the twelve original timetable/calendar
+expectations. It retains original source bytes and service-date mappings while
+searching one temporary timetable with unchanged native R5. All 1,200 samples,
+402 paths and 1,282 states are retained in each run. The
+[full Windows projection review](docs/commute_service_instance_projection.md#full-windows-report-review)
+confirms exact equality of all native cases and nine projection ledgers, with
+matching 24 execution-source and 21 staged-input fingerprints. Both validators
+reproduce the pass; differences are confined to runtime and execution metadata.
+This native experiment uses artificial endpoint costs. A separate
+[Python itinerary integration](docs/commute_python_itinerary_projection.md)
+now passes **12/12 cases on Linux and Windows** using the existing two-stop walking guards
+and actual pinned serializer: eight positive cases return **326 itineraries
+(978 legs)**, and four negative controls remain empty. Both request clocks share
+the projection anchor while the original civil query is retained. Original trip
+and service-date identity is explicitly inferred by a unique match to the
+independently validated native timetable; returned rows are unchanged.
+The [full Windows itinerary review](docs/commute_python_itinerary_projection.md#full-windows-report-review)
+at frozen implementation `0eb3610` reproduces the pass, with matching 24 source
+fingerprints, five staged-input fingerprints, 326 identity bindings and 326
+duration-accounting records. Returned query fields and geometry agree except
+for negligible rounding in 326 BUS distances (maximum difference
+`1.7462298274040222e-10` metres); fifteen other differences concern execution and
+runtime metadata. The raw evidence is preserved unchanged.
+The two-stop implementation checkpoint recorded **1,946 passing tests**. Its
+completed Windows review needs no native rerun or environment reinstall.
+
+A separate [three-stop Python transfer experiment](docs/commute_python_transfer_itinerary.md)
+now passes **8/8 fictional cases on Linux and Windows**: the mixed-day and same-day positives
+return **76 complete WALK/BUS/BUS/WALK itineraries (304 legs)**, and six calendar
+removal or impossible-connection controls remain empty. It checks **32 actual
+walking controls**, independently guarded three-stop topology, real five-minute
+endpoint searches, both civil bus intervals, explicitly inferred original
+service-date identities, waits and complete duration accounting. Native transit
+routing, serializers, transfer lists and returned rows remain unchanged. The
+connection is at the same physical stop B, with zero transfer walking and a
+five-minute wait; the short street-walking probe through B does not certify a
+platform or station transfer. All frozen two-stop and native-checkpoint sources
+remain unchanged, and a fresh two-stop regression reproduces all 326 itineraries.
+The [full Windows transfer-itinerary review](docs/commute_python_transfer_itinerary.md#full-windows-report-review)
+at frozen implementation `1674d2f` reproduces all acceptance diagnostics, with
+matching 30 execution-source and 19 staged-input fingerprints. Returned query
+fields and geometry agree except for negligible rounding in 152 BUS distances
+(maximum `1.1641532182693481e-10` metres); 14 other differences concern runtime
+and execution metadata. The original Windows JSON is preserved byte-for-byte.
+This completed checkpoint needs no repeat run or environment reinstall.
+The separate [four-stop walking-transfer baseline](docs/commute_python_interstop_transfer.md)
+now retains the same **failed Python compatibility result on Linux and Windows** with native acceptance
+**8/8** and Python acceptance **6/8**. Both positives retain 38 native paths and
+38 five-leg Python options each; all six negative controls remain empty. Native
+transfers are generated from the unchanged fictional street graph. The serialized
+667-second transfer walk ends at 01:22:07 before a 01:23 bus, but the bus reports
+114 seconds of waiting; the actual 53-second gap also violates boarding slack.
+Per-leg checks expose this error even though aggregate travel plus returned waits
+balances. The [full Windows review](docs/commute_python_interstop_transfer.md#full-windows-report-review)
+reproduces every derived diagnostic and all 304 findings at frozen implementation
+`926e484`. All 35 execution-source and 19 staged-input fingerprints match;
+offline regeneration reproduces all 17 timetable/sidecar inputs. All native
+observations, geometry and timing match exactly. Differences are limited to
+negligible rounding in 152 BUS distances and 14 runtime/execution metadata fields.
+The original Windows report is preserved unchanged. This checkpoint needs no
+repeat run or environment reinstall.
+
+The separate [transfer-chronology correction](docs/commute_python_interstop_chronology.md)
+passes **8/8 native and 8/8 corrected Python cases on Linux and Windows**.
+Both runs reproduce the original 304 problems and retain all 76 options.
+The 667-second transfer walk now starts as the first bus arrives and ends at
+01:21:07. The second bus still departs at 01:23, so the gap and reported wait
+both equal 113 seconds. The final 60-second egress allowance is counted once.
+
+The [Windows review](docs/commute_python_interstop_chronology.md#full-windows-report-review)
+reproduced all 21 derived fields and verified 39 source and 19 input fingerprints
+at `ec4139f`. All native observations, timing, geometry and service identities
+agree across platforms. The only query differences are tiny rounding differences
+in 152 BUS distances, each recorded three times. All **2,920 regression tests**
+pass. No further Windows run is needed for this checkpoint.
+
+The [boarding boundary experiment](docs/commute_boarding_boundary.md) passed
+**6/6 cases on Linux and Windows**. Six fictional timetables test the same
+street walk with 59, 60 and 61 seconds available before the second bus.
+R5 uses 666 seconds for this transfer. The measured walk takes 667 seconds.
+
+| Time left after walking | Native paths per service-day scenario | Physical decision |
+|---:|---:|---|
+| 59 seconds | 0 | No path to assess |
+| 60 seconds | 38 | Reject all 38 because boarding requires more than 60 seconds |
+| 61 seconds | 38 | Accept all 38 with the checked chronology |
+
+The [Windows review](docs/commute_boarding_boundary.md#windows-verification)
+confirmed that all 360 departure samples and 152 boarding decisions matched
+Linux. Both reports retain all 76 refusals and their reasons. The 113-second
+checkpoint remains unchanged. General date handling, DST transitions and
+production routing remain open. PR #5 stays draft and both readiness flags
+remain `false`.
+
+The [alternative connection experiment](docs/commute_alternatives.md)
+passed **12/12 searches on Linux and Windows**. When the original search
+returned only the bus at the 60-second limit, a single retry on a fresh
+fictional network omitted that bus. It recovered 76 options one minute later
+and confirmed that 76 had no feasible alternative. The
+[Windows review](docs/commute_alternatives.md#windows-verification)
+matched all 720 departure samples and eight final decisions to Linux.
+The Linux suite passed all 3,660 tests at this checkpoint. Production
+routing remains disabled.
+
+The [shared-network retry](docs/commute_query_isolation.md) passed on
+**Linux and Windows**. Two private R5 scenarios recovered 76 options.
+Two others confirmed that no feasible connection remained. The second
+passenger could still take the earlier bus in all 12 checks on the original
+networks. The [Windows review](docs/commute_query_isolation.md#windows-verification)
+matched all 1,440 sampled departures across both passengers.
+
+The [mixed transfer experiment](docs/commute_mixed_feasibility.md) and
+[competing arrivals check](docs/commute_competing_arrivals.md) both passed
+on Linux and Windows. The first retained 184 journeys and recovered 22
+missed connections. Another 22 had no feasible fallback. The second found
+22 departures where waiting for the next bus saved one second.
+
+The [valid transfer check](docs/commute_valid_alternatives.md#windows-verification)
+showed that a later bus can beat a feasible first choice. Both platforms
+found the same 152 improvements among 304 fictional journeys. Each pair of
+buses shared the same final walk.
+
+The [final walk experiment](docs/commute_final_walk.md#windows-verification)
+tested two routes ending at different stops. Both Linux and Windows
+reproduced the same loss of alternatives. R5 returned both routes for 81
+departure and destination pairs. Python retained only the express. Of
+the omitted local buses, 27 finished sooner, 27 tied and 27 finished later.
+
+Both platforms agreed on all 114 final choices when ranking the native
+paths. The next step is to preserve both alternatives in a single Python
+search. Production routing remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department

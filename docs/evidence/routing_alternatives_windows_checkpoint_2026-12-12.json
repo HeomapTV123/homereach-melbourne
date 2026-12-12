@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "checkpoint": "routing_alternatives_windows",
+  "review_date": "2026-12-12",
+  "review_timezone": "Asia/Saigon",
+  "review_status": "passed",
+  "status": "passed",
+  "implementation_commit": "42c2da3a621d99e836d8a651c4c728ce32bda512",
+  "branch": "feat/commute-location-review",
+  "evidence_level": "supplied_terminal_and_complete_raw_JSON_with_frozen_validator_replay",
+  "supplied_terminal": {
+    "git_pull_from": "5a791fb9ac897bd1e5acf54cb00da05e99b5f50a",
+    "git_pull_to": "42c2da3a621d99e836d8a651c4c728ce32bda512",
+    "git_pull_result": "Fast-forward",
+    "git_log_line": "42c2da3 (HEAD -> feat/commute-location-review, origin/feat/commute-location-review) feat: verify later bus selection and a bounded transfer retry on synthetic timetables",
+    "git_status_short_branch": null,
+    "command": "conda run --no-capture-output --prefix \"D:\\homereach-conda\\envs\\homereach-routing\" python -B scripts/run_routing_alternatives_test.py --jar \"D:\\homereach-conda\\r5-engine\\r5-v7.5.1-r5py-all.jar\" --work-root \"D:\\homereach-conda\\tmp\" --json > \"%HOMEREACH_ALT_REPORT%\"",
+    "exit_code": 0,
+    "reported_output_path": "D:\\homereach-conda\\tmp\\routing-alternatives-23287-13002.json",
+    "reported_output_bytes": 6639923,
+    "overall": "passed",
+    "cases_passed": 12,
+    "native_cases_passed": 12,
+    "physical_cases_passed": 12,
+    "native_samples": 720,
+    "native_paths": 380,
+    "options_checked": 380,
+    "accepted_options": 228,
+    "rejected_options": 152,
+    "retries_checked": 4,
+    "recovered_options": 76,
+    "no_feasible_cases": 2,
+    "alternatives_verified": true,
+    "projection_input_fingerprints_verified": true,
+    "adapter_source_fingerprints_verified": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "problems": []
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_alternatives_windows_2026-12-12.json",
+    "bytes": 6639923,
+    "sha256": "18d42e645caf30b25a27131fd5c6c7738e1548fefef9bf785676a4f57a2f6662",
+    "lf_bytes": 216629,
+    "crlf_line_endings": 216629,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T07:32:01.479441+00:00",
+    "elapsed_seconds": 54.407
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "linux_report": {
+    "path": "docs/evidence/routing_alternatives_linux_2026-12-11.json",
+    "bytes": 6423814,
+    "sha256": "6d1f89160a6912c80a0dfcef29dd9b546d67a3b55c72157517e2895d4e77c2e3",
+    "lf_bytes": 216629,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-11T15:48:28.032323+00:00",
+    "elapsed_seconds": 19.796
+  },
+  "linux_implementation_review": "docs/evidence/routing_alternatives_review_2026-12-11.json",
+  "platform_comparison": "docs/evidence/routing_alternatives_platform_comparison_2026-12-12.json",
+  "platform_comparison_sha256": "0f630b9a4f5f78067ef7af59e9e5959f63c28c30fad8df22b05cbd4fc250fd23",
+  "platform_comparison_counts": {
+    "total_parsed_differences": 1230,
+    "bus_distance_fields": 1216,
+    "distinct_bus_legs": 760,
+    "bus_distance_fields_by_array": {
+      "rows": 760,
+      "corrected_rows": 456
+    },
+    "runtime_or_execution_metadata_fields": 14,
+    "unclassified_differences": 0
+  },
+  "result_counts": {
+    "cases_passed": 12,
+    "native_cases_passed": 12,
+    "physical_cases_passed": 12,
+    "native_samples": 720,
+    "native_paths": 380,
+    "options_checked": 380,
+    "accepted_options": 228,
+    "rejected_options": 152,
+    "retries_checked": 4,
+    "recovered_options": 76,
+    "no_feasible_cases": 2,
+    "alternatives_verified": true
+  },
+  "case_results": [
+    {
+      "id": "mixed_tight",
+      "scheduled_gaps_seconds": [
+        60,
+        120,
+        150
+      ],
+      "selected_gap_seconds": 60,
+      "native_path_count": 38,
+      "outcome": "rejected",
+      "accepted_options": 0,
+      "rejected_options": 38,
+      "status": "passed"
+    },
+    {
+      "id": "mixed_tight_retry",
+      "scheduled_gaps_seconds": [
+        120,
+        150
+      ],
+      "selected_gap_seconds": 120,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "mixed_valid",
+      "scheduled_gaps_seconds": [
+        61,
+        120
+      ],
+      "selected_gap_seconds": 61,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "mixed_none",
+      "scheduled_gaps_seconds": [
+        59,
+        60
+      ],
+      "selected_gap_seconds": 60,
+      "native_path_count": 38,
+      "outcome": "rejected",
+      "accepted_options": 0,
+      "rejected_options": 38,
+      "status": "passed"
+    },
+    {
+      "id": "mixed_none_retry",
+      "scheduled_gaps_seconds": [
+        59
+      ],
+      "selected_gap_seconds": null,
+      "native_path_count": 0,
+      "outcome": "no_native_path",
+      "accepted_options": 0,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "mixed_native_skip",
+      "scheduled_gaps_seconds": [
+        59,
+        120
+      ],
+      "selected_gap_seconds": 120,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_tight",
+      "scheduled_gaps_seconds": [
+        60,
+        120,
+        150
+      ],
+      "selected_gap_seconds": 60,
+      "native_path_count": 38,
+      "outcome": "rejected",
+      "accepted_options": 0,
+      "rejected_options": 38,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_tight_retry",
+      "scheduled_gaps_seconds": [
+        120,
+        150
+      ],
+      "selected_gap_seconds": 120,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_valid",
+      "scheduled_gaps_seconds": [
+        61,
+        120
+      ],
+      "selected_gap_seconds": 61,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_none",
+      "scheduled_gaps_seconds": [
+        59,
+        60
+      ],
+      "selected_gap_seconds": 60,
+      "native_path_count": 38,
+      "outcome": "rejected",
+      "accepted_options": 0,
+      "rejected_options": 38,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_none_retry",
+      "scheduled_gaps_seconds": [
+        59
+      ],
+      "selected_gap_seconds": null,
+      "native_path_count": 0,
+      "outcome": "no_native_path",
+      "accepted_options": 0,
+      "rejected_options": 0,
+      "status": "passed"
+    },
+    {
+      "id": "same_day_native_skip",
+      "scheduled_gaps_seconds": [
+        59,
+        120
+      ],
+      "selected_gap_seconds": 120,
+      "native_path_count": 38,
+      "outcome": "accepted",
+      "accepted_options": 38,
+      "rejected_options": 0,
+      "status": "passed"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "mixed_tight",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retry_id": "mixed_tight_retry",
+      "outcome": "recovered",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "mixed_valid",
+      "first_trip_id": "INTERSTOP_BC_61",
+      "retry_id": null,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_61",
+      "boarding_time": "2026-10-14T01:22:08",
+      "options": 38
+    },
+    {
+      "id": "mixed_none",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retry_id": "mixed_none_retry",
+      "outcome": "no_feasible_connection",
+      "selected_trip_id": null,
+      "boarding_time": null,
+      "options": 0
+    },
+    {
+      "id": "mixed_native_skip",
+      "first_trip_id": "INTERSTOP_BC_120",
+      "retry_id": null,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "same_day_tight",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retry_id": "same_day_tight_retry",
+      "outcome": "recovered",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "same_day_valid",
+      "first_trip_id": "INTERSTOP_BC_61",
+      "retry_id": null,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_61",
+      "boarding_time": "2026-10-14T01:22:08",
+      "options": 38
+    },
+    {
+      "id": "same_day_none",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retry_id": "same_day_none_retry",
+      "outcome": "no_feasible_connection",
+      "selected_trip_id": null,
+      "boarding_time": null,
+      "options": 0
+    },
+    {
+      "id": "same_day_native_skip",
+      "first_trip_id": "INTERSTOP_BC_120",
+      "retry_id": null,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "java": "21.0.10",
+    "packages": {
+      "r5py": "1.1.7",
+      "jpype1": "1.7.1",
+      "geopandas": "1.2.0",
+      "pandas": "3.0.3",
+      "numpy": "2.3.5",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "rasterio": "1.5.2"
+    },
+    "warnings_match_linux": true,
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ]
+  },
+  "offline_replay": {
+    "derived_fields_removed_and_recomputed": [
+      "case_diagnostics",
+      "decisions",
+      "alternatives_verified",
+      "retries_checked",
+      "recovered_options",
+      "no_feasible_cases",
+      "cases_passed",
+      "native_cases_passed",
+      "physical_cases_passed",
+      "native_samples",
+      "native_paths",
+      "options_checked",
+      "accepted_options",
+      "rejected_options",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "windows_report_reproduced": true,
+    "linux_report_reproduced": true,
+    "method": "Recompute the derived fields from retained observations and apply both parent checks. Compare the entire parsed JSON with strict types, keys, values and list order. Reject duplicate keys and nonfinite numbers.",
+    "source_digests_checked_against_git_blobs": 49,
+    "source_line_endings": "CRLF normalized to LF for source identity only",
+    "verified_inputs": 27,
+    "rebuilt_gtfs_archives": 24,
+    "regenerated_sidecar_matches": true,
+    "regenerated_projection_ledgers": 12,
+    "native_jar_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+    "street_pbf_sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+    "regenerated_ledger_sha256": "2c73b501791986bf7c754b5b851975a43f54dcbc81fa7578cf14cf37c49e6d95",
+    "temporary_replay_workspace_removed": true,
+    "replay_problems": []
+  },
+  "independent_checks": {
+    "native_catalog_and_transfer_snapshots_stable": true,
+    "active_schedules_match_projected_services": true,
+    "raw_departures_match_native_feasible_multisets": true,
+    "refused_service_removed_once_per_retry": true,
+    "remaining_services_unchanged": true,
+    "original_and_retry_departure_grids_match": true,
+    "selected_buses_match_earliest_feasible_original_departures": true,
+    "refused_options_have_no_corrected_rows": true,
+    "accepted_duration_accounts_balanced": true
+  },
+  "independent_counts": {
+    "timetables": 12,
+    "walking_controls": 48,
+    "active_schedules": 36,
+    "samples": 720,
+    "native_paths": 380,
+    "raw_legs": 1900,
+    "raw_bus_bindings": 760,
+    "accepted": 228,
+    "rejected": 152,
+    "accepted_legs": 1140,
+    "accepted_bus_bindings": 456,
+    "serialized_edits": 684,
+    "internal_edits": 228,
+    "retries": 4,
+    "matched_samples": 240,
+    "refused_rechecked": 152,
+    "recovered": 76,
+    "unrecoverable": 76
+  },
+  "recorded_scope_checks": {
+    "isolation_restored": true,
+    "legs_snapshotted": 1900,
+    "walking_origins_restored": true,
+    "walking_geometry_restored": true,
+    "helper_loader_closed": true,
+    "helper_class_sha256": "093ddfa98e0e22484bdc8fdb533e494b22350784b948109b94dde13742811755",
+    "per_query_restored": {
+      "walking_index": 12,
+      "walking_limits": 12,
+      "clock_alignment": 12
+    },
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "production_correction": false,
+  "routing_ready": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "next_bounded_work": "Test whether a rejected connection can be avoided for a single request on a shared synthetic network while another request can still use the earlier bus.",
+  "evidence_limits": [
+    "The supplied terminal shows the commit, fast-forward, command and exit code. It contains no git status output. The report records fingerprints for the 49 execution files.",
+    "The review uses offline replay. Windows input protection, restoration and cleanup are reported by the original run. The independent JAR hash uses a separate copy.",
+    "The two environments differ. The elapsed times describe separate executions and cannot establish relative performance.",
+    "The retry rebuilds a fictional network for a single refused trip. General request-level handling and real Melbourne journeys remain outside this checkpoint."
+  ],
+  "previous_linux_regression": {
+    "source": "docs/evidence/routing_alternatives_review_2026-12-11.json",
+    "tests": 3660,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "pytest_summary": "3660 passed in 64.80s (0:01:04)",
+    "alternatives_tests": 301,
+    "compiled_python_sources": 103
+  }
+}
