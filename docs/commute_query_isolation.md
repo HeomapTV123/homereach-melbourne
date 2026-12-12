@@ -1,6 +1,6 @@
 # Keeping a transfer retry local to one passenger
 
-**Linux passed on 12 December 2026. Windows verification is pending.**
+**Linux and Windows passed on 12 December 2026.**
 The synthetic experiment recovered all 76 eligible options while keeping the
 earlier bus available to a passenger who could catch it. It loaded eight
 original networks from files. Four retries used R5 scenario copies of those
@@ -106,7 +106,36 @@ start time and elapsed time.
 
 ## Windows verification
 
-Run the new check once in Anaconda Prompt using the existing environment.
+The [Windows checkpoint](evidence/routing_query_isolation_windows_checkpoint_2026-12-12.json)
+records a successful run at `f4396c8`. The command exited 0 in 63.594
+seconds with Python 3.12.16, r5py 1.1.7 and Java 21.0.10. The
+[original Windows JSON](evidence/routing_query_isolation_windows_2026-12-12.json)
+retains all 7,181,787 bytes and 229,606 CRLF line endings. Its SHA-256 is
+`b69d1fab51924dcac390f5bc6ae6b2f6e6e8bd255dad57457a34d977a8be8ce0`.
+
+The [platform comparison](evidence/routing_query_isolation_platform_comparison_2026-12-12.json)
+matched all eight decisions, four retries and twelve controls. A reached
+B_OUT at 01:21:07 and needed the later departure. B reached the same stop
+one second earlier and caught the 01:22:07 bus in every control. Both
+platforms recorded the same native paths and empty samples for all 1,440
+departures. All 228 accepted five-leg options balanced exactly.
+
+The comparison accounts for all 1,230 differing fields. Fourteen describe
+the runtime or execution. The other 1,216 are BUS distance values across
+760 original legs and 456 corrected copies. The largest difference was
+below `1.17e-10` metres. The warnings matched. Both runs reported unchanged
+inputs and successful cleanup.
+
+Offline review discarded and recomputed 19 derived fields on each
+platform, reproducing both parsed reports exactly. All 52 execution files
+matched the commit. Regenerating the timetable archives and ledger and
+hashing the street grid and an independent copy of the R5 JAR verified
+all 19 staged inputs. The 177 focused tests passed again on Linux.
+
+### Reproducing the Windows check
+
+The checkpoint needs no repeat run. To reproduce it in Anaconda Prompt,
+run each command on its own line.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -146,7 +175,7 @@ on this four-stop fixture. Each scenario still has copying and indexing
 costs. The experiment does not establish thread safety, resource use at city
 scale or correctness for mixed outcomes within one query.
 
-After Windows verification, test a single search where one arrival can
+The next experiment should test a single search where one arrival can
 catch a bus and a different arrival must wait. Removing that bus from an
 entire query could discard valid options. Keep the real Melbourne pilot
 separate until the walking, date and timetable integration is ready.
