@@ -594,6 +594,13 @@ Another 22 missed connections had no feasible fallback. The
 [Windows check](docs/commute_mixed_feasibility.md#windows-verification)
 is pending.
 
+The [competing arrivals check](docs/commute_competing_arrivals.md) found
+22 sampled departures where the first fallback bus arrived a second later
+than the next one. The second private search recovered all 22 on Linux,
+while the earlier bus won all 22 ties. The six synthetic timetables produced
+228 final itineraries. The [Windows commands](docs/commute_competing_arrivals.md#windows-verification)
+run both pending checks. Production routing remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department

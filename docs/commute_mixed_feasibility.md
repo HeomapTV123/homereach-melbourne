@@ -136,8 +136,11 @@ private and final option on the two platforms.
 The experiment uses one two-ride corridor with a unique path per sampled
 departure, two non-overtaking feeders and a single disputed onward trip.
 It runs sequentially. A retry still incurs a scenario copy and a full
-window search. An important next check is whether the policy still selects
-the earliest arrival when competing services have different ride times.
+window search. The [competing arrivals check](commute_competing_arrivals.md)
+tested different ride times. The first retry missed 22 better arrivals.
+A second private search recovered those journeys in the new experiment.
+The [combined Windows commands](commute_competing_arrivals.md#windows-verification)
+run both experiments on one checkout.
 
 No real project data or Melbourne journeys were used. The app and production
 routing remain unchanged. Both `routing_ready` and `production_correction`
