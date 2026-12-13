@@ -62,8 +62,9 @@ combined Python rows remain intact.
 
 **A pass verifies the experiment and the native ranking.** The single-service
 calendars provide diagnostic evidence. They are not a production workaround.
-The next step is to preserve both itineraries in a single Python search and
-reproduce the 114 choices without consulting those controls.
+The [single-search follow-up](commute_all_paths.md) preserved both
+itineraries on Linux and reproduced all 114 choices from the combined
+calendar alone. The original experiment below remains reproducible.
 
 ## Linux verification
 
@@ -102,7 +103,7 @@ calendars matched, including every chain and final walking cost. Both runs
 recorded the same warning, unchanged inputs and successful cleanup. All
 281 focused Linux tests for the two experiments passed.
 
-### Acceptance criteria for the next experiment
+### Acceptance criteria for the single-search experiment
 
 Use the combined timetable alone for each destination. Keep every distinct
 native path through conversion to Python. Expect 65 candidate itineraries
