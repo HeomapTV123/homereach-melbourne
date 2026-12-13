@@ -1,12 +1,12 @@
 # Keeping both buses in a single search
 
-**Python kept all 195 journeys in the Linux run.** The previous combined
+**Python kept all 195 journeys on Windows and Linux.** The previous combined
 search produced 114 Python itineraries. This experiment recovered all
 81 missing local buses. Of those, 27 got the passenger to the door one
 second sooner, 27 tied the express and 27 arrived one second later.
 
 [Linux report](evidence/routing_all_paths_linux_2026-12-13.json) ·
-[Review](evidence/routing_all_paths_review_2026-12-13.json) ·
+[Linux review](evidence/routing_all_paths_review_2026-12-13.json) ·
 [Earlier Windows and Linux controls](commute_final_walk.md#windows-verification)
 
 ## Why the missing journeys mattered
@@ -66,9 +66,49 @@ order of paths before conversion changed none of the 585 legs, 195 options
 or 180 decisions. [Offline tests](../tests/test_routing_all_paths_adapter.py)
 repeat that reversal without Java.
 
-## Windows check
+## Windows verification
 
-Run this one experiment in Anaconda Prompt after pulling the branch.
+**Windows and Linux selected the same 60 express and 54 local journeys.**
+The [original Windows report](evidence/routing_all_paths_windows_2026-12-13.json)
+passed at `a6cc90b` with exit code 0, no warnings and no problems. All
+three destinations used the combined timetable alone. Both runs recorded
+unchanged protected inputs and successful cleanup.
+
+The [Windows review](evidence/routing_all_paths_windows_checkpoint_2026-12-13.json)
+verified all 73 execution files against the tested commit, checked three
+input fingerprints and reproduced 15 derived fields in each report. An
+independent calculation matched all 195 candidates and 114 selections
+against the earlier single-service controls on each platform. Reversing
+the Windows path lists in an offline replay preserved every option, leg
+and decision.
+
+The [platform comparison](evidence/routing_all_paths_platform_comparison_2026-12-13.json)
+records 195 bus distance differences below `1.75e-10` metres and 16
+differences in runtime or execution metadata. Every native chain,
+geometry, walking time, wait and arrival matched exactly. All 330 focused
+tests and the full suite of 4,601 tests passed on Linux.
+
+## Next check for transfers
+
+The [earlier transfer experiment](commute_valid_alternatives.md) shows
+why retaining every native path is only part of the solution. Across
+eight synthetic timetables, the original searches returned one path for
+each of 304 reachable starts and none for the other 176. Applying the
+667-second transfer walk and the strict boarding rule gives four feasible
+bus pairs at 216 starts and two at 88 starts. That makes **1,040 feasible
+pairs**, of which 736 were absent from the original search results.
+
+The next experiment should distinguish paths returned by R5 from pairs
+reconstructed from the timetable. Check each pair against service dates
+and physical walking times. Compare the resulting 304 winners and 1,520
+legs with the earlier controls, including the 76 one-minute improvements,
+76 one-second improvements and 152 unchanged journeys. No journey should
+be selected for the 176 unreachable starts.
+
+## Reproducing the Windows check
+
+The Windows review is complete. No repeat run is required. To reproduce
+the experiment, use Anaconda Prompt and pull the branch.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -93,8 +133,6 @@ explorer /select,"%ALLPATHS%"
 Exit code 0 means passed, 1 means failed and 2 means blocked. Keep the
 original JSON and terminal output. A pass should show 3 native queries,
 0 single-service searches, 195 options, 585 legs and 114 selections.
-Compare the new Windows report with Linux before extending the adapter
-to journeys with a transfer.
 
 ## Scope
 

@@ -602,11 +602,12 @@ reproduced the same loss of alternatives. R5 returned both routes for 81
 departure and destination pairs. Python retained only the express. Of
 the omitted local buses, 27 finished sooner, 27 tied and 27 finished later.
 
-The [single-search experiment](docs/commute_all_paths.md) now keeps all
-195 journeys in Python on Linux. Each destination needs one combined
-search. All 114 choices matched the earlier Linux and Windows controls,
-including 27 faster local journeys and 27 ties. A fresh Windows run of
-this experiment is pending. Production routing remains disabled.
+The [single-search experiment](docs/commute_all_paths.md#windows-verification)
+kept all 195 journeys on both Windows and Linux with one transit search
+per destination. Both platforms selected the same 114 journeys and agreed
+on all 66 starts with no available bus. The next check covers [journeys
+with a transfer](docs/commute_all_paths.md#next-check-for-transfers).
+Production routing remains disabled.
 
 ## Sources, attribution and project ownership
 
