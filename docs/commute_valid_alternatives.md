@@ -55,16 +55,20 @@ times, and the private network observations. It ranks every feasible
 pair by arrival, then feeder departure and onward departure. It also
 checks the cases where the worker skipped a search.
 
-| Search policy | Original searches | Private searches | Total transit searches | Faster journeys missed |
-|---|---:|---:|---:|---:|
-| Keep every valid first choice | 8 | 0 | 8 | 152 |
-| Check the timetable first | 8 | 4 | 12 | 0 |
-| Always search twice | 8 | 8 | 16 | 0 |
+Each calendar evaluation performs two R5 transit calls. One captures the
+native observation and the other constructs the original Python table.
+The report's `native_queries_attempted` counts the observation calls.
+
+| Search policy | Original evaluations | Private evaluations | Total evaluations | R5 transit calls | Faster journeys missed |
+|---|---:|---:|---:|---:|---:|
+| Keep every valid first choice | 8 | 0 | 8 | 16 | 152 |
+| Check the timetable first | 8 | 4 | 12 | 24 | 0 |
+| Evaluate both calendars in every case | 8 | 8 | 16 | 32 | 0 |
 
 The selective run matched all 480 departure decisions and all 1,520
-final legs from a separate comparison that searched twice in every
-case. It used four more searches than accepting the first choice and
-25% fewer total transit searches than always retrying. These counts
+final legs from a separate comparison that evaluated both calendars in
+every case. It added four calendar evaluations to accepting the first
+choice and used 25% fewer evaluations than always retrying. These counts
 do not establish a runtime saving.
 
 ## Linux evidence

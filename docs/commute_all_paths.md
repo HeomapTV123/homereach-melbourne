@@ -98,12 +98,13 @@ each of 304 reachable starts and none for the other 176. Applying the
 bus pairs at 216 starts and two at 88 starts. That makes **1,040 feasible
 pairs**, of which 736 were absent from the original search results.
 
-The next experiment should distinguish paths returned by R5 from pairs
-reconstructed from the timetable. Check each pair against service dates
-and physical walking times. Compare the resulting 304 winners and 1,520
-legs with the earlier controls, including the 76 one-minute improvements,
-76 one-second improvements and 152 unchanged journeys. No journey should
-be selected for the 176 unreachable starts.
+The [transfer candidate experiment](commute_transfer_candidates.md) now
+distinguishes paths returned by R5 from pairs reconstructed from the timetable.
+Its first Linux verification matched all 304 winners. The comparison
+checks each pair against its service date and physical walking times.
+It matches the 304 winners and 1,520 selected legs with the earlier
+controls, including 76 one-minute improvements, 76 one-second improvements
+and 152 unchanged journeys. The 176 unreachable starts remain empty.
 
 ## Reproducing the Windows check
 

@@ -605,9 +605,13 @@ the omitted local buses, 27 finished sooner, 27 tied and 27 finished later.
 The [single-search experiment](docs/commute_all_paths.md#windows-verification)
 kept all 195 journeys on both Windows and Linux with one transit search
 per destination. Both platforms selected the same 114 journeys and agreed
-on all 66 starts with no available bus. The next check covers [journeys
-with a transfer](docs/commute_all_paths.md#next-check-for-transfers).
-Production routing remains disabled.
+on all 66 starts with no available bus.
+
+The [transfer candidate experiment](docs/commute_transfer_candidates.md)
+builds all 1,040 feasible two-bus pairs from the active timetables and
+measured walks. Its eight Linux transit searches match all 304 selected
+journeys in the earlier controls, including 152 faster choices. Windows
+verification is pending. Production routing remains disabled.
 
 ## Sources, attribution and project ownership
 
