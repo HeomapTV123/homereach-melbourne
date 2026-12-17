@@ -37,3 +37,4 @@ docs/evidence/routing_all_paths_linux_2026-12-13.json -text
 docs/evidence/routing_all_paths_windows_2026-12-13.json -text whitespace=cr-at-eol
 docs/evidence/routing_transfer_candidates_linux_2026-12-15.json -text
 docs/evidence/routing_transfer_candidates_windows_2026-12-17.json -text whitespace=cr-at-eol
+docs/evidence/routing_transfer_final_walk_linux_2026-12-17.json -text

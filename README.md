@@ -616,6 +616,14 @@ walking path, clock and selection agrees; the only journey differences are
 tiny BUS distance rounding differences. No repeat Windows run is needed.
 Production routing remains disabled.
 
+The next [transfer and final-walk experiment](docs/commute_transfer_final_walk.md)
+adds a second terminal and measures each onward bus's own walk to the
+destination. Six Linux queries retain 780 complete candidates and 456 native
+paths. They select 228 journeys, correctly handle 76 destination ties and
+avoid 76 one-second losses caused by ranking only the bus arrival at its stop.
+All 77 historical execution sources remain unchanged. This new five-stop
+checkpoint still needs Windows verification.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
