@@ -8,73 +8,24 @@ from __future__ import annotations
 
 import copy
 from datetime import datetime, timedelta
-from enum import Enum
-import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import sys
-from types import ModuleType, SimpleNamespace
-import xml.etree.ElementTree as ET
+from types import SimpleNamespace
 
 import pytest
 
 from test_routing_itinerary_projection_adapter import SOURCES as CLOCK_SOURCES
-from test_routing_street_index_correction import Edge, Envelope, Index, VertexStore
+from routing_adapter_test_helpers import Mode, NativeList, NativeMap, grid_network, source_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import routing_transfer_itinerary_adapter as m
 
 
-class NativeList(list):
-    def get(self, index):
-        return self[index]
-
-
-class NativeMap(dict):
-    def entrySet(self):
-        return [SimpleNamespace(getKey=lambda key=key: key, getValue=lambda value=value: value)
-                for key, value in self.items()]
-
-
-class Mode(Enum):
-    WALK = "WALK"
-
-    def __str__(self):
-        return self.name
-
-
 @pytest.fixture
 def network(monkeypatch):
-    root = ET.fromstring(m.street_fixture.street_xml())
-    nodes = root.findall("node")
-    ids = {node.attrib["id"]: i for i, node in enumerate(nodes)}
-    coordinates = [(m.index_base._fixed(node.attrib["lon"]), m.index_base._fixed(node.attrib["lat"]))
-                   for node in nodes]
-    stops = list(m.STOP_COORDINATES.values())
-    layer = SimpleNamespace(vertexStore=VertexStore(coordinates + stops))
-    edges = []
-    for way in root.findall("way"):
-        first, last = (ids[node.attrib["ref"]] for node in way.findall("nd"))
-        edges.extend([Edge(layer, first, last), Edge(layer, last, first)])
-    for stop, coordinate in enumerate(stops, 49):
-        grid = coordinates.index(coordinate)
-        edges.extend([Edge(layer, stop, grid, True), Edge(layer, grid, stop, True)])
-    layer.edgeStore = SimpleNamespace(nEdges=lambda: len(edges), getCursor=lambda i: edges[i])
-    layer.spatialIndex = Index()
-    for i in range(0, 168, 2):
-        first, last = (coordinates[v] for v in (edges[i].first, edges[i].last))
-        layer.spatialIndex.insert(
-            Envelope(first[0], 2 * first[0] - last[0], first[1], 2 * first[1] - last[1]), i)
-    native = SimpleNamespace(stopIdForIndex=NativeList("synthetic.gtfs:" + stop for stop in m.STOP_COORDINATES))
-    native.getCoordinateForStopFixed = lambda i: SimpleNamespace(
-        getX=lambda: layer.vertexStore.coordinates[49 + i][0],
-        getY=lambda: layer.vertexStore.coordinates[49 + i][1])
-    transit = SimpleNamespace(_transit_layer=native, get_street_vertex_for_stop=lambda i: 49 + i)
-    flags = SimpleNamespace(ALLOWS_PEDESTRIAN="walk", LINK="link", LINKABLE="linkable")
-    monkeypatch.setattr(m.index_base, "_runtime_types", lambda: (Index, flags, Envelope))
-    return SimpleNamespace(street_layer=SimpleNamespace(_street_layer=layer), transit_layer=transit)
+    return grid_network(m, monkeypatch)
 
 
 def test_three_stop_index_covers_all_grid_edges_and_restores_only_index(network):
@@ -172,43 +123,10 @@ def runtime(tmp_path, monkeypatch):
         "self.max_time = timedelta(minutes=30)\n        self.max_time_walking = timedelta(minutes=5)"
     ).replace("maxTripDurationMinutes=20, maxRides=1", "maxTripDurationMinutes=30, maxRides=2").replace(
         "maxWalkTime=20, streetTime=20", "maxWalkTime=5, streetTime=30")
-    sources["trip_planner"] += "\n    MAX_ACCESS_TIME = timedelta(hours=1)\n    MAX_EGRESS_TIME = timedelta(hours=1)\n"
-    for name in ("access_paths", "egress_paths", "access_times", "egress_times"):
-        sources["trip_planner"] += (
-            f"\n    @cached_property\n    def _transit_{name}(self):\n"
-            f"        self.transport_network.search_calls.append('{name}')\n"
-            f"        return self.transport_network.{name}\n")
-    package = tmp_path / "r5py"
-    (package / "r5").mkdir(parents=True)
-    root, nested = ModuleType("r5py"), ModuleType("r5py.r5")
-    root.__file__, root.__path__, root.__version__ = str(package / "__init__.py"), [str(package)], "1.1.7"
-    nested.__path__ = [str(package / "r5")]
-    monkeypatch.setitem(sys.modules, root.__name__, root)
-    monkeypatch.setitem(sys.modules, nested.__name__, nested)
-    modules, hashes = {}, {}
-    for name, source in sources.items():
-        relative = f"r5/{name}.py"
-        path = package / relative
-        path.write_text(source, encoding="utf-8", newline="\n")
-        spec = importlib.util.spec_from_file_location(f"r5py.r5.{name}", path)
-        module = importlib.util.module_from_spec(spec)
-        monkeypatch.setitem(sys.modules, module.__name__, module)
-        spec.loader.exec_module(module)
-        modules[name] = module
-        hashes[relative] = hashlib.sha256(source.encode()).hexdigest()
+    stand_in = source_runtime(tmp_path, monkeypatch, sources)
+    root, package, modules, hashes, legs = (
+        stand_in.r5py, stand_in.package, stand_in.modules, stand_in.hashes, stand_in.legs)
     monkeypatch.setattr(m.clock_base, "SOURCE_SHA256", hashes)
-    root.DetailedItineraries = modules["detailed_itineraries"].DetailedItineraries
-    # This stand-in deliberately returns the raw mutable geometry mapping. The
-    # adapter must take its own independent snapshot before routing runs.
-    shapely, geometry = ModuleType("shapely"), ModuleType("shapely.geometry")
-    shapely.__path__, shapely.geometry = [], geometry
-    geometry.mapping = lambda shape: shape.__geo_interface__
-    monkeypatch.setitem(sys.modules, "shapely", shapely)
-    monkeypatch.setitem(sys.modules, "shapely.geometry", geometry)
-    legs = [SimpleNamespace(travel_time=timedelta(seconds=12), distance=distance,
-                            geometry=SimpleNamespace(__geo_interface__={"type": "LineString", "coordinates": coords}))
-            for distance, coords in ((11.1, [[.0061, .018], [.006, .018]]),
-                                     (11.254, [[.03, .018], [.0299, .018]]))]
     network = SimpleNamespace(
         timezone="Australia/Melbourne", search_calls=[],
         transit_layer=SimpleNamespace(_transit_layer=SimpleNamespace(

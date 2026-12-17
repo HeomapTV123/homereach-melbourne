@@ -1,14 +1,13 @@
 """Replay parent input and adapter checks without invoking Java or any real router."""
 from __future__ import annotations
 
-import hashlib
-import importlib
-import json
 from pathlib import Path
-import subprocess
-import sys
 
 import pytest
+
+pytest.register_assert_rewrite("routing_retry_runner_helpers")
+import routing_retry_runner_helpers as helpers
+from routing_retry_runner_helpers import digest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,15 +17,9 @@ CASES = [f"{family}_{kind}" for family in ("mixed", "same_day") for kind in ("re
 RETRIES = ["mixed_recover", "mixed_exhausted", "same_day_recover", "same_day_exhausted"]
 
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-
 @pytest.fixture
 def parent(monkeypatch):
-    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    monkeypatch.setattr(subprocess, "run", lambda *_a, **_kw: pytest.fail("Unexpected subprocess"))
-    return importlib.import_module("run_routing_mixed_feasibility_test")
+    return helpers.load_runner(monkeypatch, ROOT, "run_routing_mixed_feasibility_test")
 
 
 def test_freeze_query_isolation_and_hash_all_five_new_files(parent, monkeypatch, tmp_path):
@@ -37,11 +30,7 @@ def test_freeze_query_isolation_and_hash_all_five_new_files(parent, monkeypatch,
     assert sources.keys() - previous.keys() == {
         WORKER, SELECTOR, "scripts/routing_mixed_feasibility_fixture.py",
         "scripts/run_routing_mixed_feasibility_test.py", "scripts/routing_mixed_feasibility_oracle.py"}
-    for key, expected in sources.items():
-        raw = (ROOT / key).read_bytes().replace(b"\r\n", b"\n")
-        assert digest(raw) == expected
-        (tmp_path / key).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / key).write_bytes(raw.replace(b"\n", b"\r\n"))
+    helpers.copy_sources_with_windows_newlines(ROOT, sources, tmp_path)
     monkeypatch.setattr(parent, "ROOT", tmp_path)
     assert parent._source_hashes() == sources
     (tmp_path / "scripts/_routing_query_isolation_worker.py").write_bytes(b"# changed private retry")
@@ -50,29 +39,13 @@ def test_freeze_query_isolation_and_hash_all_five_new_files(parent, monkeypatch,
 
 
 def child_report(parent, path):
-    """A simulated worker after successful validation, limited to parent-bound evidence."""
-    sources = parent._source_hashes()
-
-    def query(name):
-        return {"id": name, "walking_index": {"source_sha256": sources["scripts/routing_interstop_transfer_adapter.py"]},
-                "boarding_assessment": {"case_id": name, "chronology_source_sha256":
-                                        sources["scripts/routing_interstop_chronology_adapter.py"]}}
-
-    return {
-        "status": "passed", "problems": [], "mixed_feasibility_verified": True,
-        "projections": json.loads((path / parent.fixture.SIDECAR_NAME).read_bytes()),
-        "queries": [query(key) for key in CASES],
-        "retries": [{"id": key, "query": query(key)} for key in RETRIES],
-    }
+    return helpers.bound_child_report(parent, path, CASES, RETRIES,
+                                      "mixed_feasibility_verified")
 
 
 @pytest.fixture
 def evidence(parent, tmp_path):
-    names = parent.fixture.write_fixtures(tmp_path)
-    files = {name: digest((tmp_path / name).read_bytes()) for name in names}
-    files["streets.osm.pbf"] = digest(parent.runner.smoke.STREET_FIXTURE.read_bytes())
-    files["r5-v7.5.1-r5py-all.jar"] = "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
-    return dict(child_report(parent, tmp_path), fixture_sha256=files, execution_source_sha256=parent._source_hashes())
+    return helpers.staged_evidence(parent, tmp_path, parent.fixture.write_fixtures, child_report)
 
 
 def test_original_timetables_supply_all_retries(parent, evidence):
@@ -163,69 +136,23 @@ def test_bind_original_and_retry_observations_to_expected_cases_and_adapters(par
 
 @pytest.mark.parametrize("fault", [None, "blocked", "reserved", "mutated", "incomplete", "child_failure"])
 def test_parent_retains_scope_and_cleans_up(parent, tmp_path, monkeypatch, fault):
-    jar = tmp_path / "engine.jar"
-    jar.write_bytes(b"test-only placeholder")
-    smoke = parent.runner.smoke
-    monkeypatch.setattr(smoke, "ENGINE_BYTES", jar.stat().st_size)
-    monkeypatch.setattr(smoke, "ENGINE_SHA256", digest(jar.read_bytes()))
-    monkeypatch.setattr(parent.runtime, "inspect_runtime", lambda: {"blockers": ["Missing"] if fault == "blocked" else []})
-
-    def execute(path):
-        assert path.parent == tmp_path and path.name.startswith("homereach-mixed-feasibility-")
-        report = child_report(parent, path)
-        if fault == "reserved":
-            report.update(stage="other", production_correction=True, routing_ready=True, case_definitions=[])
-        elif fault == "mutated":
-            (path / "projected-same_day_recover.gtfs.zip").write_bytes(b"changed")
-        elif fault == "incomplete":
-            del report["retries"]
-        elif fault == "child_failure":
-            report.update(status="failed", problems=["Worker exited with code 7."])
-        return report
-
-    monkeypatch.setattr(parent, "run_worker", execute)
+    jar = helpers.simulated_engine(parent, tmp_path, monkeypatch, fault)
+    helpers.install_child_result(
+        parent, tmp_path, monkeypatch, fault, child_report,
+        prefix="homereach-mixed-feasibility-", mutated_feed="projected-same_day_recover.gtfs.zip")
     report = parent.inspect_mixed_feasibility(jar, tmp_path)
-    assert list(tmp_path.iterdir()) == [jar] and jar.read_bytes() == b"test-only placeholder"
-    assert report["temporary_workspace_removed"] and report["temporary_workspace_created"] == (fault != "blocked")
-    assert report["stage"] == "synthetic_mixed_feasibility" and report["synthetic_fixture_only"]
-    assert report["production_correction"] is report["routing_ready"] is False
-    assert report["melbourne_journeys_computed"] == report["real_project_datasets_read"] == 0
-    assert [case["id"] for case in report["case_definitions"]] == CASES
-    assert report["mixed_feasibility_verified"] is (fault is None)
-    assert report["status"] == {None: "passed", "blocked": "blocked"}.get(fault, "failed")
-    assert bool(report["problems"]) is (fault is not None)
-    if fault != "blocked":
-        assert len(report["fixture_sha256"]) == 15 and report["protected_inputs_unchanged"]
+    helpers.assert_parent_lifecycle(
+        report, jar, tmp_path, fault, stage="synthetic_mixed_feasibility", cases=CASES,
+        verified_field="mixed_feasibility_verified", input_count=15)
 
 
 @pytest.mark.parametrize("fault", [None, "invalid", "nonzero", "timeout", "oversize"])
 def test_worker_runs_in_isolation_and_only_accepts_validated_results(parent, tmp_path, monkeypatch, fault):
     raw = {"status": "completed", "retries": [{"id": "mixed_exhausted"}]}
-    seen = []
-
-    def simulate(command, **kwargs):
-        assert command == [sys.executable, "-I", "-B", str(ROOT / WORKER)]
-        assert kwargs["cwd"] == tmp_path and kwargs["timeout"] == 480
-        assert kwargs["env"] == parent.runner.smoke.child_environment(tmp_path) and not kwargs["shell"]
-        if fault == "timeout":
-            raise subprocess.TimeoutExpired(command, 480)
-        with (tmp_path / "worker-result.json").open("xb") as output:
-            if fault == "oversize":
-                output.truncate(16_000_001)
-            else:
-                output.write(json.dumps(raw).encode())
-        return subprocess.CompletedProcess(command, 1 if fault == "nonzero" else 0)
-
-    def validate(report):
-        seen.append(dict(report))
-        return ["Invalid departure choice"] if fault == "invalid" else []
-
-    oracle = importlib.import_module("routing_mixed_feasibility_oracle")
-    monkeypatch.setattr(oracle, "validate_mixed_feasibility", validate)
-    monkeypatch.setattr(subprocess, "run", simulate)
-    result = parent.run_worker(tmp_path)
-    assert result["status"] == ("passed" if fault is None else "failed")
-    assert seen == ([] if fault in ("timeout", "oversize") else [raw])
+    helpers.assert_isolated_worker(
+        parent, ROOT, tmp_path, monkeypatch, fault, worker=WORKER,
+        oracle="routing_mixed_feasibility_oracle", validator="validate_mixed_feasibility",
+        raw=raw, invalid_message="Invalid departure choice")
 
 
 @pytest.mark.parametrize("status,code", [("passed", 0), ("failed", 1), ("blocked", 2)])
@@ -233,12 +160,7 @@ def test_cli_reports_distinct_journey_outcomes(parent, monkeypatch, capsys, stat
     report = {"status": status, "problems": [], "protected_inputs_unchanged": True, "temporary_workspace_removed": True,
               "cases_passed": 6, "retries_checked": 4, "retained_options": 13, "recovered_options": 5,
               "no_feasible_options": 3, "no_native_samples": 1, "final_options": 18, "retries": [{"id": "mixed_recover"}]}
-    monkeypatch.setattr(parent, "inspect_mixed_feasibility", lambda *_: report)
-    args = ["--jar", "engine.jar", "--work-root", "external"]
-    assert parent.main([*args, "--json"]) == code
-    assert json.loads(capsys.readouterr().out) == report
-    assert parent.main(args) == code
-    summary = capsys.readouterr().out.splitlines()
+    summary = helpers.cli_output(parent, monkeypatch, capsys, "inspect_mixed_feasibility", report, code).splitlines()
     for expected in ("Cases passed: 6", "Retries checked: 4", "Retained options: 13", "Recovered options: 5",
                      "No feasible options: 3", "No native samples: 1", "Final options: 18"):
         assert expected in summary
