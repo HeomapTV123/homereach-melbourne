@@ -63,9 +63,10 @@ the successful recheck remain explicit in the review record.
 
 ## Reliability findings on the baseline
 
-The same baseline analysis reports three open reliability issues created on
-12 December. Source inspection does not reproduce functional defects behind
-these warnings. They need semantic triage separately from duplication.
+The baseline analysis reported three open reliability issues created on
+12 December. Source inspection did not reproduce functional defects behind
+these warnings. They required semantic triage separately from duplication;
+the completed review is recorded below.
 
 | Sonar issue | Location | Reason to review as a false positive |
 |---|---|---|
@@ -83,6 +84,29 @@ security hotspots were 100%. The baseline reliability rating was C, required
 A. A passing pytest run establishes the exercised behavior; it does not by
 itself establish a passing SonarCloud gate. The duplication result must be
 measured by a new analysis after publication.
+
+## Completed reliability review
+
+On **17 December 2026**, authenticated review resolved all three listed issues
+as **false positives**. The issue API confirms `RESOLVED` /
+`FALSE-POSITIVE` for each exact key. The reviewed array fields have distinct
+keys and storage; the identity comparison retains references to the original
+schedule dictionaries. No historical execution source was rewritten.
+
+The [analysis of runtime commit `75e7664a`](https://github.com/HeomapTV123/homereach-melbourne/runs/154461092067)
+now passes. Reliability, security and maintainability are A; reviewed security
+hotspots are 100%, and the gate API reports 2.5% new duplicated lines against
+the unchanged 3% limit. Automatic analysis does not supply measured test
+coverage. The [same commit's Actions job](https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50097580424/job/154460243319)
+passed all 4,840 tests in 114.07 seconds.
+
+The [Windows final-walk checkpoint review](evidence/routing_transfer_final_walk_windows_checkpoint_2026-12-17.json)
+preserves the issue keys, resolutions, update times and quality-gate conditions
+for that exact runtime commit. Its 83 execution-source fingerprints match the
+accepted Windows and Linux reports. Issue triage changed no source hashes,
+quality thresholds, rule exclusions or behavioral tests. The earlier baseline
+measurements remain historical observations; subsequent evidence commits are
+checked separately after publication.
 
 ## Sources for the observed gate
 

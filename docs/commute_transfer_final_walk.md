@@ -1,12 +1,17 @@
 # Transfers with different final walking distances
 
+**Linux and Windows now pass all six cases, retaining 780 complete candidate
+journeys and selecting the same 228 destination arrivals.**
+
 This synthetic experiment combines the complete two-bus candidate set with
 two different terminal stops. A bus that reaches its terminal later can still
 reach the passenger's destination earlier after the final walk is included.
 
 [Linux observations](evidence/routing_transfer_final_walk_linux_2026-12-17.json) ·
-[Verification review](evidence/routing_transfer_final_walk_review_2026-12-17.json) ·
-[Previous accepted Windows checkpoint](commute_transfer_candidates.md#windows-verification)
+[Windows observations](evidence/routing_transfer_final_walk_windows_2026-12-17.json) ·
+[Windows checkpoint review](evidence/routing_transfer_final_walk_windows_checkpoint_2026-12-17.json) ·
+[Complete platform comparison](evidence/routing_transfer_final_walk_platform_comparison_2026-12-17.json) ·
+[Original Linux review](evidence/routing_transfer_final_walk_review_2026-12-17.json)
 
 ## The bounded question
 
@@ -119,8 +124,10 @@ clocks and cached endpoint paths before and after routing.
 The regression tests cover strict boarding boundaries, journey and walking
 limits for each terminal, inactive services, missing paths, multiple native
 chains, order independence, input tampering, independent validator faults,
-process failure and temporary-workspace cleanup. The verification review
-records the fresh native run, complete suite and remaining platform check.
+process failure and temporary-workspace cleanup. The original Linux review
+records the fresh native run and complete suite. The separate Windows
+checkpoint review completes the platform comparison and authenticated
+SonarCloud triage; the original prepublication review remains unchanged.
 
 The final Linux command passed in 11.359 seconds. All **176 new focused
 tests** passed, followed by the complete suite: **4,840 passed in 143.84
@@ -137,9 +144,66 @@ both calendars and the entire alignment instead of suppressing the warning.
 
 ## Windows verification
 
-The new five-stop behavior still requires its own Windows checkpoint. The
-previous four-stop Windows checkpoint remains accepted. Use the existing
-routing environment and JAR in Anaconda Prompt; no reinstall is required.
+The complete Windows report supplied on **17 December 2026** passes review
+against the execution sources at commit `75e7664a`. **No repeat Windows run
+or environment reinstall is required.**
+
+The original JSON is preserved byte for byte: **4,973,707 bytes**, including
+167,949 CRLF line endings, with SHA-256
+`2c370c15b10a7e0801b7c1fc478555be545a2288ab93c14e7c4e295e3422a306`.
+All 83 source fingerprints match both the committed sources and the Linux
+report. The two original feeds, two projected feeds and calendar sidecar
+were independently regenerated; their hashes, the verified JAR and the
+street fixture match all seven recorded input fingerprints.
+
+All 13 derived fields were removed before replaying the independent oracle.
+It reproduced the entire parsed Windows report exactly. The parent source
+and input checks also passed after clearing their verification flags. Each
+platform records six passing cases, 360 departure samples, 456 native paths,
+780 candidates, 3,900 legs, 324 additional timetable pairs, 228 selections,
+132 empty decisions, 76 destination ties and 76 one-second improvements over
+ranking by terminal arrival alone.
+
+The complete recursive comparison checks 113,318 leaf pairs. It finds exactly
+**1,576 differences**: 1,560 BUS distance values and 16 runtime or timestamp
+fields. The maximum bus-distance difference is
+`1.1641532182693481e-10` metres, below the existing `1e-6` metre tolerance.
+All 2,340 walking legs, native paths, candidate identities, selected journeys,
+clock values, graph observations, geometries and service-date ledgers agree
+exactly. No other numerical differences are normalized or ignored.
+
+The report records Python 3.12.16, r5py 1.1.7, Java 21.0.10 and a 50.25-second
+run. Linux records 11.359 seconds in a different environment; these timings
+are not a controlled performance comparison. The early runtime inventory is
+a prerequisites snapshot. Its engine-not-started fields precede the later
+engine section and native observations, which record the running JVM.
+
+Only the JSON was supplied for this checkpoint. The review does not assert
+an observed Windows terminal exit code or a clean original Windows checkout.
+The source hashes establish execution-source identity. Workspace removal and
+protected-input preservation are recorded by the parent runner; the review
+does not recreate or directly inspect the removed Windows workspace.
+
+## Quality checks after publication
+
+The [GitHub Actions job for runtime commit `75e7664a`](https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50097580424/job/154460243319)
+passed all **4,840 tests in 114.07 seconds**. After authenticated review of
+the three historical findings, the [SonarCloud check on that same commit](https://github.com/HeomapTV123/homereach-melbourne/runs/154461092067)
+also passes. Reliability, security and maintainability are A; the public gate
+API reports 2.5% new duplicated lines against a 3% limit. The automatic
+analysis does not report measured test coverage.
+
+The [triage record](commute_test_scaffolding.md#completed-reliability-review)
+explains why the findings are false positives. Resolving them changed issue
+statuses only. The 83 runtime sources, quality thresholds and rule settings
+are retained. These observations refer to the runtime commit; the subsequent
+evidence-publication commit receives its own CI and analysis checks.
+
+## Reproducing the Windows check
+
+The following commands are retained for reproducibility. The accepted upload
+already completes this check. Use the existing routing environment and JAR
+in Anaconda Prompt; no reinstall is required.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -174,3 +238,9 @@ general network coverage, frequency-service support or arbitrary transfer
 counts. Real Melbourne datasets are not read and real Melbourne journeys
 are not computed. `routing_ready=false` and `production_correction=false`
 remain in force; PR #5 remains draft and unmerged.
+
+The next bounded question is how a direct bus competes with a complete
+one-transfer journey in the same fictional query. That experiment should
+define a tie policy across different ride counts before implementation and
+check both three-leg and five-leg itineraries. The present checkpoint does
+not yet establish that combined choice.
