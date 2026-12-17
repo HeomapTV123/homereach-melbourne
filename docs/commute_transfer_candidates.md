@@ -1,7 +1,7 @@
 # Checking every feasible two-bus pair
 
-**The Linux experiment retained 1,040 complete journeys and selected the
-same 304 winners as the earlier transfer controls.** The active timetables
+**The Linux and Windows experiments retain 1,040 complete journeys and select
+the same 304 winners as the earlier transfer controls.** The active timetables
 added 736 alternatives beyond the original R5 results. Those alternatives
 improved 152 choices, including 76 one-minute savings and 76 one-second
 savings.
@@ -119,8 +119,54 @@ request alignment. This checkpoint does not suppress the warning.
 
 ## Windows verification
 
-Windows verification is pending. Use the existing routing environment
-and JAR in Anaconda Prompt.
+The full Windows report supplied on **17 December 2026** passes review
+against implementation `dd5b936f76e2681231dcd261fe12851e4fd6736b`.
+**No repeat Windows run or environment reinstall is required.**
+
+[Original Windows JSON](evidence/routing_transfer_candidates_windows_2026-12-17.json) ·
+[Checkpoint review](evidence/routing_transfer_candidates_windows_checkpoint_2026-12-17.json) ·
+[Complete platform comparison](evidence/routing_transfer_candidates_platform_comparison_2026-12-17.json)
+
+The original **6,033,485 bytes**, including **206,280 CRLF line endings**,
+are retained unchanged with SHA-256
+`47291826dde4ea3fa32a6d49944a747e11ceb5c21b1926a730656ee0dc120b70`.
+The JSON does not identify a Git HEAD or attest to a clean checkout, and
+no terminal transcript was supplied in this chat. Its **77 normalized
+execution-source hashes** all match the frozen implementation and Linux
+report. All **19 staged-input hashes** agree. Offline regeneration also
+reproduces the eight original feeds, eight projected feeds and shared
+sidecar, including all eight service-date ledgers.
+
+Clearing and replaying all **16 derived fields** reproduces both reports
+exactly, without changing any raw observation. A separate audit using only
+Python's standard library reconstructs every feasible pair and deterministic
+winner from the recorded schedules, original service dates and measured
+walks. For each platform it checks **480 departure samples, 1,040 complete
+candidates, all 5,200 leg chronologies and geometries, 304 native chains and
+128 service-date instances**. All 304 winners and 176 empty decisions agree.
+The **152 improvements** consist of 76 one-minute savings and 76 one-second
+savings. Ties use the documented boarding-time and trip-ID order; native
+provenance itself has no ranking priority.
+
+The complete comparison records **2,096 parsed differences**. Of these,
+**2,080** are BUS distance fields, with maximum absolute difference
+`1.1641532182693481e-10` metres. The other **16** concern execution times,
+interpreter locations and runtime versions. All other values match exactly,
+including native samples, candidate identities, calendar projections,
+geometries, walking costs, waits, timestamps, winners and before/after input
+observations. Original values and acceptance tolerances are unchanged.
+
+The final engine section records a started JVM and verified classpath. The
+runtime inventory is the earlier prerequisite snapshot. The expected
+service-date warning matches Linux. The recorded Windows and Linux elapsed
+times come from separate environments and do not establish a performance
+comparison. This review replays retained observations; it does not rerun R5
+or recreate the removed Windows workspace.
+
+## Reproducing the Windows check
+
+For an optional reproduction, use the existing routing environment and JAR
+in Anaconda Prompt.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"

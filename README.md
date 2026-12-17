@@ -607,11 +607,14 @@ kept all 195 journeys on both Windows and Linux with one transit search
 per destination. Both platforms selected the same 114 journeys and agreed
 on all 66 starts with no available bus.
 
-The [transfer candidate experiment](docs/commute_transfer_candidates.md)
-builds all 1,040 feasible two-bus pairs from the active timetables and
-measured walks. Its eight Linux transit searches match all 304 selected
-journeys in the earlier controls, including 152 faster choices. Windows
-verification is pending. Production routing remains disabled.
+The [transfer candidate experiment](docs/commute_transfer_candidates.md#windows-verification)
+now passes on Linux and Windows. Both reports retain all 1,040 feasible
+two-bus pairs and select the same 304 journeys, including 152 faster choices.
+The Windows review reproduces all 16 derived fields, verifies 77 source
+fingerprints and matches all 19 staged-input fingerprints. Every timetable,
+walking path, clock and selection agrees; the only journey differences are
+tiny BUS distance rounding differences. No repeat Windows run is needed.
+Production routing remains disabled.
 
 ## Sources, attribution and project ownership
 
