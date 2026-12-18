@@ -6,13 +6,26 @@ at the common worker boundary; no routing implementation is substituted.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from copy import deepcopy
 import hashlib
 import importlib
 import json
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
+
+
+PARENT_REPORT_FIELDS = frozenset({
+    "schema_version", "status", "synthetic_fixture_only", "real_project_datasets_read",
+    "melbourne_journeys_computed", "routing_ready", "temporary_workspace_created",
+    "temporary_workspace_removed", "protected_inputs_unchanged", "problems", "started_at_utc",
+    "stage", "production_correction", "date_service_projection_used", "fixed_fixture_walking_correction",
+    "runtime_inventory", "execution_source_sha256", "fixture_sha256", "elapsed_seconds",
+    "input_fingerprints_verified", "source_fingerprints_verified",
+})
 
 
 def digest(data):
@@ -211,3 +224,145 @@ def cli_output(parent, monkeypatch, capsys, inspector, report, code):
     assert json.loads(capsys.readouterr().out) == report
     assert parent.main(args) == code
     return capsys.readouterr().out
+
+
+def assert_seven_input_hashes(parent, path):
+    """Reconstruct staged bytes, then prove a claimed ledger cannot repin them."""
+    files = parent.fixture.write_fixtures(path)
+    ledgers = parent.fixture.verify_inputs(path)
+    expected = {name: digest((path / name).read_bytes()) for name in files}
+    expected.update({parent.runner.smoke.ENGINE_NAME: parent.runner.smoke.ENGINE_SHA256,
+                     "streets.osm.pbf": parent.runner.smoke.STREET_SHA256})
+    assert len(expected) == 7 and parent._input_hashes(ledgers) == expected
+    ledgers["mixed"]["source_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="ledgers"):
+        parent._input_hashes(ledgers)
+
+
+def assert_recorded_sources(parent, report, *, source_count):
+    """Keep the old inventory, exact additions, input binding and real oracle checks."""
+    previous, current = parent.frozen._source_hashes(), parent._source_hashes()
+    assert len(current) == source_count and previous.items() <= current.items()
+    assert current.keys() - previous.keys() == set(parent.NEW_SOURCES)
+    assert report["execution_source_sha256"] == current
+    assert report["fixture_sha256"] == parent._input_hashes(report["projections"])
+    assert parent._check_parent_bindings(report) == []
+    assert parent.validate_result(report) == []
+
+
+def child_observations(report, verified_field, *, fields=None,
+                       poisoned_counts=("candidate_options", "candidate_legs")):
+    """Copy child observations and poison summaries the real parent must rebuild.
+
+    A stage may supply its existing allowlist; otherwise only parent-owned fields
+    are removed. Scenario-specific corruption remains in the calling test.
+    """
+    names = fields if fields is not None else (name for name in report if name not in PARENT_REPORT_FIELDS)
+    child = {name: deepcopy(report[name]) for name in names if name in report}
+    child.update(status="completed", case_diagnostics=["untrusted"])
+    child[verified_field] = False
+    child.update({name: -999 for name in poisoned_counts})
+    return child
+
+
+def replay_cli_process(parent, report, tmp_path, monkeypatch, capsys, fault, observations, *,
+                       workspace_prefix, changed_feed, verified_field):
+    """Replay real worker validation and cleanup with one isolated fake process."""
+    jar = simulated_engine(parent, tmp_path, monkeypatch, fault)
+    work_root = tmp_path / "independent work"
+    work_root.mkdir()
+    called = []
+
+    def child_process(command, **options):
+        called.append(command)
+        work = options["cwd"]
+        assert command == [sys.executable, "-I", "-B", str(parent.WORKER)]
+        assert work.parent == work_root and work.name.startswith(workspace_prefix)
+        assert options["env"] == parent.runner.smoke.child_environment(work)
+        assert options["stdin"] is subprocess.DEVNULL and options["shell"] is options["check"] is False
+        assert options["timeout"] == 480
+        assert parent.fixture.verify_inputs(work) == report["projections"]
+        assert len(list(work.glob("*.gtfs.zip"))) == 4
+        if fault == "timeout":
+            raise subprocess.TimeoutExpired(command, 480)
+        if fault == "changed-feed":
+            (work / changed_feed).write_bytes(b"changed after loading")
+        with (work / "worker-result.json").open("xb") as output:
+            if fault == "oversize":
+                output.truncate(12_000_001)
+            else:
+                output.write(json.dumps(observations(report, fault), allow_nan=False).encode())
+        return subprocess.CompletedProcess(command, int(fault == "nonzero"))
+
+    monkeypatch.setattr(subprocess, "run", child_process)
+    code = int(fault is not None)
+    assert parent.main(["--jar", str(jar), "--work-root", str(work_root), "--json"]) == code
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == ("failed" if code else "passed")
+    assert result[verified_field] is (not code) and bool(result["problems"]) is bool(code)
+    assert len(called) == 1 and result["temporary_workspace_created"]
+    assert result["temporary_workspace_removed"] and not list(work_root.iterdir())
+    assert jar.read_bytes() == b"test-only placeholder"
+    assert result["routing_ready"] is result["production_correction"] is False
+    if fault in ("reserved", "oversize", "changed-feed"):
+        message = {"reserved": "replace parent metadata", "oversize": "exceeds", "changed-feed": "staged input changed"}[fault]
+        assert any(message in problem for problem in result["problems"])
+    return result, code
+
+
+def assert_worker_restoration(worker, path, monkeypatch, changed_binding, *, error_match, expected_networks):
+    """Exercise the real worker's complete scope stack and binding exit guard."""
+    original, planner_class, request_class = object(), object(), object()
+    owner = SimpleNamespace(serializer=original)
+    active, audits, captured, archives = [], [], [], []
+    report = dict(status="failed", queries=[], networks_attempted=0)
+
+    def scope(name):
+        @contextmanager
+        def guard(*args):
+            active.append(name)
+            audit = dict(restored=False)
+            audits.append(audit)
+            try:
+                yield audit
+            finally:
+                audit["restored"] = True
+                assert active.pop() == name
+        return guard
+
+    def network(streets, timetables, *, allow_errors):
+        assert active == ["legs", "origin", "geometry"]
+        assert streets == path / "streets.osm.pbf" and allow_errors is False
+        archives.extend(timetables)
+        return object()
+
+    engine = SimpleNamespace(r5py=SimpleNamespace(TransportNetwork=network), RegionalTask=request_class)
+
+    def capture(actual_engine, actual_network, case, result, planner, classes, graph):
+        assert actual_engine is engine and planner is planner_class and active[-1] == "index"
+        captured.append(case["id"])
+        if changed_binding:
+            owner.serializer = object()
+
+    monkeypatch.setattr(worker.native, "verify_engine_inputs", lambda *_: None)
+    monkeypatch.setattr(worker.fixture, "verify_inputs", lambda *_: {"declared": "offline inputs"})
+    monkeypatch.setattr(worker.native, "initialize_engine", lambda *_: engine)
+    monkeypatch.setattr(worker.accepted, "_verified_runtime", lambda *_: (
+        planner_class, request_class, {}, {"declared": "serializer hash"}, [(owner, "serializer", original)]))
+    monkeypatch.setattr(worker.base, "verify_transfer_serializer", lambda *_: {"declared": "transfer hash"})
+    monkeypatch.setattr(worker.base, "isolate_cached_legs", scope("legs"))
+    monkeypatch.setattr(worker.base, "correct_street_origins", scope("origin"))
+    monkeypatch.setattr(worker.base, "correct_street_geometries", scope("geometry"))
+    monkeypatch.setattr(worker.scopes, "corrected_index", scope("index"))
+    monkeypatch.setattr(worker, "_capture_passenger", capture)
+    if changed_binding:
+        with pytest.raises(ValueError, match=error_match):
+            worker.execute(path, report)
+        assert report["status"] == "failed"
+    else:
+        worker.execute(path, report)
+        assert report["status"] == "completed"
+    assert captured == [case["id"] for case in worker.fixture.QUERY_CASES]
+    assert report["networks_attempted"] == expected_networks
+    assert archives == [path / source["projected_name"] for source in worker.fixture.SOURCE_FIXTURES]
+    assert not active and all(audit["restored"] for audit in audits)

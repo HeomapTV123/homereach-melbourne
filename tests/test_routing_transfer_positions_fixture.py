@@ -1,19 +1,18 @@
 """Audit complete intermediate-stop schedules around one physical transfer."""
 from __future__ import annotations
 
-import csv
 from datetime import datetime, timedelta
 import hashlib
 import importlib
-from io import StringIO
 from pathlib import Path
-from zipfile import ZipFile
 
 import pytest
 
 
 pytest.register_assert_rewrite("routing_projection_fixture_helpers")
-from routing_projection_fixture_helpers import assert_reproducible_inventory
+from routing_projection_fixture_helpers import (
+    assert_reproducible_inventory, read_fixture_tables, service_seconds,
+)
 
 
 FAMILIES = ("mixed", "same_day")
@@ -58,20 +57,6 @@ def fixture(monkeypatch):
     return importlib.import_module("routing_transfer_positions_fixture")
 
 
-def _seconds(clock):
-    hours, minutes, seconds = map(int, clock.split(":"))
-    return 3600 * hours + 60 * minutes + seconds
-
-
-def _tables(path):
-    with ZipFile(path) as archive:
-        assert tuple(archive.namelist()) == MEMBERS
-        assert all(item.date_time == (2026, 1, 1, 0, 0, 0) and item.compress_type == 0
-                   for item in archive.infolist())
-        raw = {name: archive.read(name) for name in MEMBERS}
-    return raw, {name: list(csv.DictReader(StringIO(content.decode()))) for name, content in raw.items()}
-
-
 def test_six_queries_retain_bounded_two_ride_access_and_egress(fixture):
     assert fixture.ORIGIN == (.0061, .018)
     assert fixture.CASE_IDS == FAMILIES
@@ -92,7 +77,7 @@ def test_archives_retain_every_stop_clock_and_shape_distance(fixture, tmp_path, 
     days = (["20261013"] * 2 if family == "mixed" else ["20261014"] * 2) + ["20261014"]
     for role in ("source", "projected"):
         path = tmp_path / f"transfer-positions-{role}-{family}.gtfs.zip"
-        raw, tables = _tables(path)
+        raw, tables = read_fixture_tables(path, members=MEMBERS)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == ARCHIVE_SHA256[family][role]
         assert ledger[role + "_sha256"] == ARCHIVE_SHA256[family][role]
         assert {name: hashlib.sha256(value).hexdigest() for name, value in raw.items()} == ledger[role + "_table_sha256"]
@@ -130,8 +115,8 @@ def test_archives_retain_every_stop_clock_and_shape_distance(fixture, tmp_path, 
             assert all(row["pickup_type"] == row["drop_off_type"] == "0" and row["timepoint"] == "1" for row in times)
             assert [row["shape_dist_traveled"] for row in times] == list(DISTANCES[index])
             shift = 86400 if role == "projected" or family == "mixed" and index < 2 else 0
-            arrivals = [_seconds(row["arrival_time"]) for row in times]
-            departures = [_seconds(row["departure_time"]) for row in times]
+            arrivals = [service_seconds(row["arrival_time"]) for row in times]
+            departures = [service_seconds(row["departure_time"]) for row in times]
             assert arrivals == [value + shift for value in ARRIVALS[index]]
             assert departures == [value + shift for value in DEPARTURES[index]]
             assert [d - a for a, d in zip(arrivals, departures, strict=True)] == (

@@ -9,6 +9,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from routing_retry_runner_helpers import assert_worker_restoration
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CIVIL = "2026-10-14T01:00:00"
@@ -228,57 +230,5 @@ def test_passenger_failures_retain_request_walk_and_hop_exit_evidence(worker, mo
 
 @pytest.mark.parametrize("changed_binding", [False, True])
 def test_completed_queries_cannot_hide_an_unrestored_runtime_binding(worker, tmp_path, monkeypatch, changed_binding):
-    original, planner_class, request_class = object(), object(), object()
-    owner = SimpleNamespace(serializer=original)
-    active, audits, captured, archives = [], [], [], []
-    report = dict(status="failed", queries=[], networks_attempted=0)
-
-    def scope(name):
-        @contextmanager
-        def guard(*args):
-            active.append(name)
-            audit = dict(restored=False)
-            audits.append(audit)
-            try:
-                yield audit
-            finally:
-                audit["restored"] = True
-                assert active.pop() == name
-        return guard
-
-    def network(streets, timetables, *, allow_errors):
-        assert active == ["legs", "origin", "geometry"]
-        assert streets == tmp_path / "streets.osm.pbf" and allow_errors is False
-        archives.extend(timetables)
-        return object()
-
-    engine = SimpleNamespace(r5py=SimpleNamespace(TransportNetwork=network), RegionalTask=request_class)
-
-    def capture(actual_engine, actual_network, case, result, planner, classes, graph):
-        assert actual_engine is engine and planner is planner_class and active[-1] == "index"
-        captured.append(case["id"])
-        if changed_binding:
-            owner.serializer = object()
-
-    monkeypatch.setattr(worker.native, "verify_engine_inputs", lambda *_: None)
-    monkeypatch.setattr(worker.fixture, "verify_inputs", lambda *_: {"declared": "offline inputs"})
-    monkeypatch.setattr(worker.native, "initialize_engine", lambda *_: engine)
-    monkeypatch.setattr(worker.accepted, "_verified_runtime", lambda *_: (
-        planner_class, request_class, {}, {"declared": "serializer hash"}, [(owner, "serializer", original)]))
-    monkeypatch.setattr(worker.base, "verify_transfer_serializer", lambda *_: {"declared": "transfer hash"})
-    monkeypatch.setattr(worker.base, "isolate_cached_legs", scope("legs"))
-    monkeypatch.setattr(worker.base, "correct_street_origins", scope("origin"))
-    monkeypatch.setattr(worker.base, "correct_street_geometries", scope("geometry"))
-    monkeypatch.setattr(worker.scopes, "corrected_index", scope("index"))
-    monkeypatch.setattr(worker, "_capture_passenger", capture)
-    if changed_binding:
-        with pytest.raises(ValueError, match="binding"):
-            worker.execute(tmp_path, report)
-        assert report["status"] == "failed"
-    else:
-        worker.execute(tmp_path, report)
-        assert report["status"] == "completed"
-    assert captured == [case["id"] for case in worker.fixture.QUERY_CASES]
-    assert report["networks_attempted"] == 2
-    assert archives == [tmp_path / source["projected_name"] for source in worker.fixture.SOURCE_FIXTURES]
-    assert not active and all(audit["restored"] for audit in audits)
+    assert_worker_restoration(worker, tmp_path, monkeypatch, changed_binding,
+        error_match="binding", expected_networks=2)

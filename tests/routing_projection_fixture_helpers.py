@@ -14,6 +14,22 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def service_seconds(clock):
+    """Parse ordinary or extended-hour fixture clocks without importing runtime code."""
+    hours, minutes, seconds = map(int, clock.split(":"))
+    return 3600 * hours + 60 * minutes + seconds
+
+
+def read_fixture_tables(path, *, members):
+    """Check exact ZIP order and stable metadata, then retain raw and parsed tables."""
+    with ZipFile(path) as archive:
+        assert tuple(archive.namelist()) == members
+        assert all(item.date_time == (2026, 1, 1, 0, 0, 0) and item.compress_type == 0
+                   for item in archive.infolist())
+        raw = {name: archive.read(name) for name in members}
+    return raw, {name: _rows(content) for name, content in raw.items()}
+
+
 def assert_projection_archives(fixture, root, key, ledger, tables, previous, *,
                                feed_prefix, source_clocks):
     """Check both ZIPs against the original tables and independently declared clocks."""

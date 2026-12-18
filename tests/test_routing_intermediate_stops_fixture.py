@@ -1,19 +1,18 @@
 """Verify the full five-stop schedules, dwell clocks and original service dates."""
 from __future__ import annotations
 
-import csv
 from datetime import datetime, timedelta
 import hashlib
 import importlib
-from io import StringIO
 from pathlib import Path
-from zipfile import ZipFile
 
 import pytest
 
 
 pytest.register_assert_rewrite("routing_projection_fixture_helpers")
-from routing_projection_fixture_helpers import assert_reproducible_inventory
+from routing_projection_fixture_helpers import (
+    assert_reproducible_inventory, read_fixture_tables, service_seconds,
+)
 
 
 FAMILIES = ("mixed", "same_day")
@@ -48,20 +47,6 @@ def test_six_queries_board_only_at_the_intermediate_stop(fixture):
             fixture.ACCESS_SEARCH_SECONDS, fixture.EGRESS_SEARCH_SECONDS) == (360, 40, 1200, 1, 300, 420)
 
 
-def _seconds(clock):
-    hours, minutes, seconds = map(int, clock.split(":"))
-    return 3600 * hours + 60 * minutes + seconds
-
-
-def _tables(path):
-    with ZipFile(path) as archive:
-        assert tuple(archive.namelist()) == MEMBERS
-        assert all(item.date_time == (2026, 1, 1, 0, 0, 0) and item.compress_type == 0
-                   for item in archive.infolist())
-        raw = {name: archive.read(name) for name in MEMBERS}
-    return raw, {name: list(csv.DictReader(StringIO(content.decode()))) for name, content in raw.items()}
-
-
 @pytest.mark.parametrize("family", FAMILIES)
 def test_archives_retain_full_route_shapes_and_each_stop_dwell(fixture, tmp_path, family):
     fixture.write_fixtures(tmp_path)
@@ -69,7 +54,7 @@ def test_archives_retain_full_route_shapes_and_each_stop_dwell(fixture, tmp_path
     days = ["20261013" if family == "mixed" else "20261014", "20261014"]
     for role in ("source", "projected"):
         path = tmp_path / f"intermediate-stops-{role}-{family}.gtfs.zip"
-        raw, tables = _tables(path)
+        raw, tables = read_fixture_tables(path, members=MEMBERS)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == ledger[role + "_sha256"]
         assert {name: hashlib.sha256(value).hexdigest() for name, value in raw.items()} == ledger[role + "_table_sha256"]
         identifiers = list(TRIPS) if role == "source" else [
@@ -92,8 +77,8 @@ def test_archives_retain_full_route_shapes_and_each_stop_dwell(fixture, tmp_path
             assert [row["stop_sequence"] for row in times] == ["1", "2", "3", "4", "5"]
             assert all(row["pickup_type"] == row["drop_off_type"] == "0" and row["timepoint"] == "1" for row in times)
             shift = 60 * index + (86400 if role == "projected" or family == "mixed" and index == 0 else 0)
-            arrivals = [_seconds(row["arrival_time"]) for row in times]
-            departures = [_seconds(row["departure_time"]) for row in times]
+            arrivals = [service_seconds(row["arrival_time"]) for row in times]
+            departures = [service_seconds(row["departure_time"]) for row in times]
             assert arrivals == [value + shift for value in ARRIVALS]
             assert departures == [value + shift for value in DEPARTURES]
             assert [d - a for a, d in zip(arrivals, departures, strict=True)] == [0, 90, 60, 30, 0]

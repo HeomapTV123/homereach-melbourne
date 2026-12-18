@@ -237,6 +237,21 @@ consistency checks. The full suite passed in 173.93 seconds. Remote CI and
 analysis must be read on the published commit; this prepublication review
 does not assert a future gate result.
 
+### Shared test helpers
+
+The first publication's remote test job also passed all 5,494 tests. Its
+quality analysis reported 3.362132% duplicated lines against the existing
+3% limit. Repeated fixture parsing, worker-lifecycle assertions and parent
+report setup are consolidated in the existing test helper modules. Each
+experiment retains its own timetable, source pins, expected totals and
+failure cases. The quality threshold and analysis scope are unchanged.
+
+This maintenance changes test support only. All 98 execution sources and
+the original native capture remain byte-for-byte unchanged, so the
+verified routing observations retain the same source binding. The
+[test-helper verification record](evidence/routing_transfer_positions_test_helpers_review_2026-12-18.json)
+records assertion-parity review, fresh tests and preserved evidence.
+
 ## Windows verification
 
 Use the existing Anaconda Prompt and routing environment:
