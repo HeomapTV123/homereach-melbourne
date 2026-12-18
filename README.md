@@ -637,16 +637,16 @@ fingerprints match. The complete comparison finds only tiny transfer BUS
 distance rounding differences and recorded runtime metadata differences.
 No repeat Windows run is needed. Production routing remains disabled.
 
-The [intermediate-stop experiment](docs/commute_intermediate_stops.md)
-passes all six cases on Linux. A passenger boards at the second stop of a
-five-stop route and chooses between alighting at an intermediate stop or
-the terminal. The report retains 1,176 complete candidates and 3,528 legs,
-selects 324 journeys, and preserves 36 empty departure samples. It checks
-boarding departures, alighting arrivals, interior dwell, travelled route
-geometry and 108 destination ties with an explicit stop-position rule.
-All 88 earlier execution sources remain unchanged; the new checkpoint binds
-93 sources and seven inputs. Windows verification is the next check for
-this experiment. Production routing remains disabled.
+The [intermediate-stop experiment](docs/commute_intermediate_stops.md#windows-verification)
+passes all six cases on Linux and Windows. Both reports retain the same
+1,176 complete candidates and 3,528 legs, select the same 324 journeys, and
+preserve 36 empty departure samples. They verify intermediate boarding and
+alighting, interior dwell, travelled geometry and 108 destination ties.
+All 93 execution-source and seven input fingerprints match. The complete
+comparison finds only tiny BUS distance rounding differences and recorded
+runtime metadata differences; clocks, geometry and selections agree exactly.
+The Windows checkpoint is accepted and needs no repeat run. Production
+routing remains disabled.
 
 ## Sources, attribution and project ownership
 

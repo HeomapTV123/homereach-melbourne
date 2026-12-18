@@ -1,14 +1,16 @@
 # Boarding and alighting within a bus route
 
-**Linux passes all six cases, retaining 1,176 complete candidates and
-selecting 324 journeys.** Passengers board at an intermediate stop and can
-leave the same bus at either of two later stops. Windows verification is
-pending for this new step. The
-[previous direct-versus-transfer Windows checkpoint](commute_direct_transfer.md#windows-verification)
-is accepted and needs no repeat run.
+**Linux and Windows pass all six cases, retaining the same 1,176 complete
+candidates and selecting the same 324 journeys.** Passengers board at an
+intermediate stop and can leave the same bus at either of two later stops.
+The supplied Windows report has been independently verified; this checkpoint
+is complete and needs no repeat run.
 
 [Linux observations](evidence/routing_intermediate_stops_linux_2026-12-18.json) ·
-[Independent review](evidence/routing_intermediate_stops_review_2026-12-18.json)
+[Windows observations](evidence/routing_intermediate_stops_windows_2026-12-18.json) ·
+[Windows checkpoint review](evidence/routing_intermediate_stops_windows_checkpoint_2026-12-18.json) ·
+[Complete platform comparison](evidence/routing_intermediate_stops_platform_comparison_2026-12-18.json) ·
+[Original Linux review](evidence/routing_intermediate_stops_review_2026-12-18.json)
 
 ## The bounded question
 
@@ -200,11 +202,73 @@ The request alignment and original service calendars are checked. The
 process guard restricts Python file and socket operations; it is not a
 Java/native sandbox.
 
-## New Windows checkpoint
+## Windows verification
 
-Windows verification is pending for this experiment only. Use the existing
-routing environment and verified JAR in Anaconda Prompt; no reinstall or
-repeat of the accepted direct-transfer checkpoint is needed.
+The complete Windows JSON supplied on **18 December 2026** passes against
+runtime commit `5bf15a7a2df22fd2fdbffc93830ae0c1cfa76338`. The original
+upload is preserved byte for byte: **5,392,386 bytes**, including
+**187,497 CRLF line endings**, with SHA-256
+`021160235c8272e7a75004f9f270cb4614ce77d26c9ea86c12966c0924813c75`.
+Strict parsing confirms unique object keys and finite numeric values.
+
+All **93 execution-source fingerprints** match the committed runtime and
+Linux report. All 88 earlier execution sources remain unchanged. Regenerating
+both original feeds, both projected feeds and the projection sidecar, then
+hashing the verified JAR and street input, reproduces all seven input
+fingerprints and the complete service-date ledgers. All 16 original dated
+instances, including four active instances, are checked.
+
+Removing all **17 derived fields** and replaying the independent oracle
+reproduces the entire parsed Windows report exactly. Clearing and replaying
+the two parent fingerprint flags does the same. A separate reconstruction
+from literal timetable clocks checks every candidate, native position and
+selected journey, including all 108 ties and 60 late-trip-only samples.
+
+The complete recursive comparison examines **121,000 scalar leaf pairs**.
+It finds exactly **1,192 differences**: 1,176 projected BUS distance values
+and 16 runtime or timestamp fields. The maximum distance difference is
+`1.1641532182693481e-10` metres, below the existing `1e-6` metre tolerance.
+There are no unexplained differences, structural changes or dictionary-key
+order changes. The two scalar-type differences are Windows conda metadata
+strings where Linux records `null`.
+
+All **2,352 complete WALK legs**, **3,528 geometries and timing triples**,
+**1,176 candidate records**, **360 decisions**, **648 native paths** and
+**18 walking controls** match exactly. The calendars, complete native
+catalogs, cached paths, graph/index lifecycle and walking limits also match.
+Both platforms retain the same closest transfer targets, so no tied-target
+normalization is needed. Every differing value appears in the linked
+comparison; no broad numeric normalization is applied.
+
+Windows records Python 3.12.16, r5py 1.1.7, Java 21.0.10 and **26.672
+seconds**. Linux records 8.838 seconds in a different environment; these
+times are not a controlled performance comparison. The early runtime
+inventory is a prerequisites snapshot taken before the worker starts its
+JVM, which is recorded separately in the engine observations.
+
+Only the JSON was supplied. This review does not assert an observed Windows
+terminal exit code or a clean original Windows checkout. Execution-source
+identity is established by the hashes. Workspace cleanup and unchanged
+protected inputs are recorded by the parent report; this review does not
+directly inspect the removed Windows workspace.
+
+The fresh checkpoint regression check passed **219 focused tests in 12.12
+seconds**. Runtime and test files are unchanged, so the review uses the
+supplied native observations without a redundant native rerun. The
+[GitHub Actions job for runtime commit `5bf15a7`](https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50234069229/job/154930724787)
+passed **5,207 tests in 172.11 seconds**, and its
+[SonarCloud analysis](https://github.com/HeomapTV123/homereach-melbourne/runs/154931170049)
+passes with zero new issues and 2.53% new duplicated lines against the
+existing 3% limit. The evidence-publication commit receives its own checks.
+The original Linux report and prepublication review remain unchanged; this
+Windows review supersedes that earlier pending-Windows state.
+
+## Reproducing the Windows check
+
+These commands are retained for reproducibility. The accepted upload already
+completes this check; **no repeat Windows run or environment reinstall is
+required**. Use the existing routing environment and verified JAR in
+Anaconda Prompt when reproducing it.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
