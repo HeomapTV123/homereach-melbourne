@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "review_id": "transfer_positions_test_helpers_2026-12-18",
+  "status": "local_verification_passed",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "baseline_commit": "f936ba2c0bb7732e74679a699ccd09b9b536deb9",
+  "purpose": "Consolidate repeated fixture parsers and process/restoration test harnesses while preserving every scenario assertion and the entire native execution inventory.",
+  "first_publication": {
+    "commit": "f936ba2c0bb7732e74679a699ccd09b9b536deb9",
+    "ci": {
+      "status": "success",
+      "passed": 5494,
+      "pytest_duration_seconds": 207.06,
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50242045232/job/154956710828"
+    },
+    "quality_analysis": {
+      "status": "ERROR",
+      "new_issues": 0,
+      "new_bugs": 0,
+      "new_lines": 49076,
+      "new_duplicated_lines": 1650,
+      "new_duplicated_lines_density_percent": 3.3621322031135383,
+      "maximum_density_percent": 3,
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/runs/154957445786"
+    }
+  },
+  "changes": {
+    "test_files": [
+      "tests/routing_projection_fixture_helpers.py",
+      "tests/routing_retry_runner_helpers.py",
+      "tests/test_routing_direct_transfer_runner.py",
+      "tests/test_routing_intermediate_stops_fixture.py",
+      "tests/test_routing_intermediate_stops_runner.py",
+      "tests/test_routing_intermediate_stops_worker.py",
+      "tests/test_routing_transfer_positions_fixture.py",
+      "tests/test_routing_transfer_positions_runner.py",
+      "tests/test_routing_transfer_positions_worker.py"
+    ],
+    "test_file_sha256": {
+      "tests/routing_projection_fixture_helpers.py": "aa91f65846933eb170aad6d9391974f730c40ab2101df3ea77439ca2e95c8395",
+      "tests/routing_retry_runner_helpers.py": "23e99641d9e7d062949ebe84a454a4dae6c0e8c5a1393c259f5c89e616049b10",
+      "tests/test_routing_direct_transfer_runner.py": "c16fa1c592eddacf0111d0355c5df0c6dfef82b80819e36ab30697a6946976f4",
+      "tests/test_routing_intermediate_stops_fixture.py": "e0ca6303e2ae1af30cb71eb307074cfd6a242f0bed60d2dafe9bdbbdbac4293e",
+      "tests/test_routing_intermediate_stops_runner.py": "d1160d41a01f217baa587f06ae3252c026c4882a0e54aedec54d5e089dbb9f47",
+      "tests/test_routing_intermediate_stops_worker.py": "6b05fa3bef2fdeec5e1d7b62736d5b45bb1d390fbb061732ac11724a84a29472",
+      "tests/test_routing_transfer_positions_fixture.py": "73b4cd2a8eda0e9e144d47b2a2c63368b157465b38e227e62200872f3d93e535",
+      "tests/test_routing_transfer_positions_runner.py": "2f440e8e5197b9d60255f9aeed9ed34862ffb7b4384e8615c835e03a65fe95f3",
+      "tests/test_routing_transfer_positions_worker.py": "da8faff034e07f5ebfc0f4a93d4f629c25e7aa8dcef27b6ef4c75ff85757bf85"
+    },
+    "runtime_files_changed": 0,
+    "existing_evidence_files_changed": 0,
+    "quality_threshold_changed": false,
+    "analysis_scope_changed": false,
+    "checks_disabled": false,
+    "suppression_added": false
+  },
+  "shared_helpers": {
+    "fixture_parsers": [
+      "service_seconds",
+      "read_fixture_tables"
+    ],
+    "process_and_binding_assertions": [
+      "assert_seven_input_hashes",
+      "assert_recorded_sources",
+      "child_observations",
+      "replay_cli_process",
+      "assert_worker_restoration"
+    ]
+  },
+  "assertion_parity": {
+    "fixture_test_functions": 24,
+    "fixture_test_cases": 85,
+    "runner_worker_ordered_node_ids": 120,
+    "exact_cli_child_payloads": 31,
+    "cli_faults_by_stage": {
+      "direct_transfer": 8,
+      "intermediate_stops": 9,
+      "transfer_positions": 14
+    },
+    "test_names_and_arguments_preserved": true,
+    "parametrized_fault_lists_preserved": true,
+    "literal_per_stage_expected_totals_preserved": true,
+    "position_identity_assertions_preserved": true,
+    "parent_field_and_allowlist_policies_preserved": true,
+    "all_isolation_and_timeout_and_cleanup_checks_preserved": true,
+    "complete_restoration_harnesses_preserved": true,
+    "exact_error_matches_preserved": true,
+    "independent_expected_fixture_data_preserved": true
+  },
+  "verification": {
+    "affected_tests": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_routing_direct_transfer_runner.py",
+        "tests/test_routing_intermediate_stops_runner.py",
+        "tests/test_routing_transfer_positions_runner.py",
+        "tests/test_routing_intermediate_stops_worker.py",
+        "tests/test_routing_transfer_positions_worker.py",
+        "tests/test_routing_intermediate_stops_fixture.py",
+        "tests/test_routing_transfer_positions_fixture.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 18.671,
+      "passed": 205,
+      "pytest_duration_seconds": 18.16,
+      "log_sha256": "4e09de8c191dec9e783c25da5270e41179aa3b38bf3e7004d03659a4516598ac"
+    },
+    "full_suite": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 174.807,
+      "passed": 5494,
+      "pytest_duration_seconds": 172.52,
+      "log_sha256": "f53fc9fabee688aed32920dacec6ebc1e89428e86c88106366fb3852be19631e",
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent_helper_consumers": {
+      "passed": 541,
+      "pytest_duration_seconds": 33.8,
+      "remaining_findings": 0,
+      "note": "Explicit consumer import order emitted four legacy pytest assertion-rewrite warnings; assertions still executed. The fresh full suite completed without warnings."
+    },
+    "git_diff_check_passed": true
+  },
+  "frozen_native_binding": {
+    "execution_sources": 98,
+    "complete_inventory_sha256": "9a4f24f45e80f6de1f35c393ac4f4d6c0f7e08a8e27b111f795a213e9bad23a7",
+    "all_execution_sources_byte_unchanged": true,
+    "native_report_path": "docs/evidence/routing_transfer_positions_linux_2026-12-18.json",
+    "native_report_bytes": 5441239,
+    "native_report_sha256": "28fe6eba404ac898dad5e0ab38f4f845f29a0dba4e2f8aa8b6a47a2b9e29f50a",
+    "all_original_native_report_bytes_unchanged": true,
+    "derived_fields_cleared_and_replayed": 20,
+    "entire_parsed_report_reproduced": true,
+    "parent_input_and_source_binding_rechecked": true,
+    "staged_inputs": 7,
+    "historical_evidence_files_byte_unchanged": 125,
+    "historical_evidence_inventory_sha256": "9ce71704f9f9b3c96063bb362023acdb3c333ee070015042522bfb01a1ff3f79"
+  },
+  "rerun_scope": {
+    "native_execution_rerun": false,
+    "reason": "Only tests and documentation changed. All 98 execution files and seven input fingerprints are identical to the passed native capture; its full replay and bindings pass again.",
+    "new_local_build_required": false,
+    "build_reason": "Routing/runtime sources, project packaging and dependencies are unchanged. The initial local build and remote CI build both passed."
+  },
+  "remaining_checks": {
+    "new_commit_ci_and_quality_gate": "Checked after publication; this prepublication record does not assert their future result.",
+    "windows": "Pending for this new transfer-position experiment. The earlier intermediate-stop Windows checkpoint remains accepted."
+  },
+  "scope": {
+    "synthetic_fixture_only": true,
+    "routing_ready": false,
+    "production_correction": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "pull_request_number": 5,
+    "pull_request_remains_draft": true,
+    "merged": false
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "review_id": "direct_transfer_linux_2026-12-18",
+  "status": "passed_linux_windows_pending",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "baseline_commit": "e97b6b3de014fb7cff9ff0a5a82847aa75b9ec6b",
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "pull_request_number": 5,
+    "pull_request_remains_draft": true,
+    "merged": false
+  },
+  "evidence": {
+    "path": "docs/evidence/routing_direct_transfer_linux_2026-12-18.json",
+    "bytes": 3886222,
+    "sha256": "500193390805dd18fe9bda348f576aa1348ceacd97bb8ca81f9c06255b3aff5b",
+    "retained_verbatim_from_parent_stdout": true
+  },
+  "source_binding": {
+    "historical_execution_sources": 83,
+    "execution_sources": 88,
+    "historical_sources_unchanged": true,
+    "historical_inventory_sha256": "4458dff1f470ba0b5583952c0079f1fa9245ddbbb18dabb10200e4bedb321880",
+    "complete_inventory_sha256": "1566bf983a9fafbab0a95c0921765ba87263e96805eda97a86f6885d1482bb08"
+  },
+  "input_binding": {
+    "staged_inputs": 7,
+    "original_feeds": 2,
+    "projected_feeds": 2,
+    "calendar_sidecars": 1,
+    "all_five_fixture_files_independently_regenerated": true,
+    "engine_and_street_independently_hashed": true,
+    "fingerprints_verified": true,
+    "coverage_max_trip_duration_minutes": 40
+  },
+  "native_run": {
+    "command": "python -B scripts/run_routing_direct_transfer_test.py --jar <verified-r5-jar> --work-root <external-temporary-directory> --json",
+    "exit_code": 0,
+    "elapsed_seconds": 10.022,
+    "networks": 2,
+    "transit_searches": 6,
+    "independent_walking_controls": 30,
+    "scenario_copies": 0,
+    "fallback_searches": 0,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "remaining_direct_transfer_workspaces": [],
+    "warnings": [
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ]
+  },
+  "selection_policy": [
+    "destination_arrival",
+    "ride_count",
+    "boarding_times",
+    "scoped_trip_ids"
+  ],
+  "recomputed_totals": {
+    "native_samples": 360,
+    "native_options": 492,
+    "candidate_options": 654,
+    "candidate_legs": 2742,
+    "added_options": 162,
+    "final_options": 264,
+    "no_path_samples": 96,
+    "direct_options": 264,
+    "transfer_options": 390,
+    "direct_winners": 188,
+    "transfer_winners": 76,
+    "destination_ties": 76,
+    "direct_only_samples": 36,
+    "stop_only_mistakes": 76,
+    "saved_1_second": 76
+  },
+  "independently_reconstructed_queries": [
+    {
+      "id": "mixed_direct_faster",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "direct": 44
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    },
+    {
+      "id": "mixed_tied",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "direct": 44
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    },
+    {
+      "id": "mixed_transfer_faster",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "transfer": 38,
+        "direct": 6
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    },
+    {
+      "id": "same_day_direct_faster",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "direct": 44
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    },
+    {
+      "id": "same_day_tied",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "direct": 44
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    },
+    {
+      "id": "same_day_transfer_faster",
+      "choice_histogram": {
+        "0": 16,
+        "1": 6,
+        "2": 11,
+        "3": 27
+      },
+      "winners": {
+        "transfer": 38,
+        "direct": 6
+      },
+      "native_winners_only": true,
+      "candidate_legs": 457,
+      "candidates": 109,
+      "native_options": 82
+    }
+  ],
+  "replay": {
+    "derived_fields_cleared_and_recomputed": 18,
+    "entire_parsed_report_reproduced": true,
+    "raw_observations_unchanged": true,
+    "parent_input_and_source_flags_cleared_and_replayed_exactly": true
+  },
+  "verification": {
+    "focused_tests": {
+      "adapter_and_worker": 33,
+      "fixture": 29,
+      "oracle": 66,
+      "runner": 20,
+      "total": 148,
+      "all_passed": true,
+      "duration_seconds": 7.84
+    },
+    "full_suite": {
+      "command": "python -B -m pytest -o addopts='' -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 4988,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 147.15,
+      "log_sha256": "b83dc8844ff145259f9f4d6bea2df9cbef09f791780a2fadc0b1220dbb4230fc"
+    },
+    "build_and_dependency_checks": {
+      "compileall": {
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wheel-build": {
+        "exit_code": 0,
+        "log_sha256": "d622702b877d7e0927191999ab8afe229bebd14dc52fae860ed230a0d06c3909"
+      },
+      "wheel-install": {
+        "exit_code": 0,
+        "log_sha256": "92fdfe58f5f4cb4207679c8961151a2ad48aa12e87bfc010298dee40c52ab866"
+      },
+      "pip-check": {
+        "exit_code": 0,
+        "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      },
+      "wheel": {
+        "filename": "homereach_melbourne-0.1.0-py3-none-any.whl",
+        "sha256": "c38bcced25937c36c895a8a8f76fdc1006ee602cc65592c2f6f2788f90f7dec3",
+        "bytes": 121505
+      }
+    }
+  },
+  "independent_review": {
+    "all_three_or_five_native_states_per_path_checked": true,
+    "all_three_or_five_serialized_legs_per_candidate_checked": true,
+    "cumulative_row_offsets_checked": true,
+    "service_date_instances_checked": 32,
+    "full_graph_and_index_lifecycle_checked": true,
+    "actual_native_and_planner_walking_limits_before_after_checked": true,
+    "multiple_native_path_provenance_checked": true,
+    "native_and_timetable_order_independence_checked": true,
+    "source_and_input_corruption_rejected": true,
+    "projected_bus_distance_tolerance_metres": 1e-06,
+    "winning_options_all_native_in_this_fixture": true,
+    "root_recomputed_candidates_clocks_and_winners": true,
+    "remaining_material_findings": 0
+  },
+  "native_transfer_pruning": {
+    "street_graph_unchanged": true,
+    "nearest_targets_per_pattern_independently_derived": true,
+    "native_corridor_pattern_binding_checked": true,
+    "native_transfer_distance_limit_metres": 1000,
+    "adjacent_distance_millimetres": 666799,
+    "equal_distance_D_target_alternatives": [
+      "INTERSTOP_B_OUT",
+      "INTERSTOP_C"
+    ],
+    "exactly_one_tied_target_required": true,
+    "observed_linux_D_target": "INTERSTOP_C",
+    "all_before_after_transfers_equal": true,
+    "primary_sources": [
+      "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransferFinder.java",
+      "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransitLayer.java"
+    ]
+  },
+  "development_regressions": {
+    "inherited_previous_timetable_transfer_list_replaced_by_independent_pattern_rule": true,
+    "failed_walking_control_now_counted_as_attempted_with_regression_test": true,
+    "native_catalog_corridor_grouping_fault_demonstrated_and_rejected": true,
+    "canonical_native_run_fresh_after_all_runtime_fixes": true
+  },
+  "remaining_checks": {
+    "windows": {
+      "status": "not_run_for_this_new_direct_transfer_experiment",
+      "previous_transfer_final_walk_windows_checkpoint_remains_accepted": true
+    },
+    "publication": {
+      "baseline_analyzed_commit": "e97b6b3de014fb7cff9ff0a5a82847aa75b9ec6b",
+      "baseline_sonarcloud_gate": "OK",
+      "baseline_new_duplicated_lines_density_percent": 2.5186812137417336,
+      "baseline_new_bugs": 0,
+      "new_commit_ci_and_analysis": "Checked after publication; this prepublication review does not assert their result."
+    }
+  },
+  "limits": [
+    "Exactly five fictional stops, two scheduled feeders, one direct bus, one onward bus and at most one walking transfer.",
+    "Fixed non-DST service-date axis and six passenger queries.",
+    "All selected winners are already among captured native paths in this fixture; extra pairs establish enumeration, not a faster native best arrival.",
+    "The process guard constrains Python file/socket access and is not a Java/native sandbox.",
+    "No real Melbourne commute or production routing readiness claim."
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "checkpoint": "routing_mixed_feasibility_windows",
+  "review_date": "2026-12-12",
+  "review_timezone": "Asia/Saigon",
+  "review_status": "passed",
+  "status": "passed",
+  "implementation_commit": "347cf04f437a7ba229ee4e2575398af57095ad95",
+  "branch": "feat/commute-location-review",
+  "evidence_level": "supplied_terminal_and_complete_raw_JSON_with_frozen_validator_replay",
+  "supplied_terminal": {
+    "git_pull_from": "f4396c8bde91a40d0c332063a9959f3dfc836268",
+    "git_pull_to": "347cf04f437a7ba229ee4e2575398af57095ad95",
+    "git_pull_result": "Fast-forward",
+    "git_status_short_branch": null,
+    "exit_code": 0,
+    "script": "scripts/run_routing_mixed_feasibility_test.py",
+    "reported_output_filename": "routing-mixed-feasibility-25822-19536.json",
+    "summary": {
+      "status": "passed",
+      "cases_passed": 6,
+      "retries_checked": 4,
+      "retained_options": 184,
+      "recovered_options": 22,
+      "no_native_samples": 132,
+      "final_options": 206,
+      "projection_input_fingerprints_verified": true,
+      "adapter_source_fingerprints_verified": true,
+      "protected_inputs_unchanged": true,
+      "temporary_workspace_removed": true,
+      "routing_ready": false,
+      "production_correction": false,
+      "problems": [],
+      "no_feasible_options": 22,
+      "ignored_retry_options": 54,
+      "mixed_feasibility_verified": true
+    }
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_mixed_feasibility_windows_2026-12-12.json",
+    "bytes": 6648442,
+    "sha256": "86fec4c84c7e3231dd69216162be93e78659eb343c843e60f5e0b185142ea06a",
+    "lf_bytes": 219972,
+    "crlf_line_endings": 219972,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T13:46:31.800608+00:00",
+    "elapsed_seconds": 16.062
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "linux_report": {
+    "path": "docs/evidence/routing_mixed_feasibility_linux_2026-12-12.json",
+    "bytes": 6429132,
+    "sha256": "6471a35b6ea8ca420ebf60b814f5ee1e7c48385a20376607221e915deae5cda5",
+    "lf_bytes": 219972,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T11:22:38.882551+00:00",
+    "elapsed_seconds": 14.546
+  },
+  "linux_implementation_review": "docs/evidence/routing_mixed_feasibility_review_2026-12-12.json",
+  "platform_comparison": "docs/evidence/routing_mixed_feasibility_platform_comparison_2026-12-12.json",
+  "platform_comparison_sha256": "2909e7f398f432833be30cf25732214f6b3ac12ecced5310efadea1798a00aa4",
+  "platform_comparison_counts": {
+    "total_parsed_differences": 1554,
+    "bus_distance_fields": 1540,
+    "bus_distance_fields_by_array": {
+      "rows": 608,
+      "corrected_rows": 520,
+      "final_rows": 412
+    },
+    "runtime_or_execution_metadata_fields": 14,
+    "unclassified_differences": 0
+  },
+  "case_diagnostics": [
+    {
+      "id": "mixed_recover",
+      "status": "passed",
+      "retried": true,
+      "retained_options": 27,
+      "recovered_options": 11,
+      "no_feasible_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "ignored_retry_options": 27
+    },
+    {
+      "id": "mixed_exhausted",
+      "status": "passed",
+      "retried": true,
+      "retained_options": 27,
+      "recovered_options": 0,
+      "no_feasible_options": 11,
+      "no_native_samples": 22,
+      "final_options": 27,
+      "ignored_retry_options": 0
+    },
+    {
+      "id": "mixed_valid",
+      "status": "passed",
+      "retried": false,
+      "retained_options": 38,
+      "recovered_options": 0,
+      "no_feasible_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "ignored_retry_options": 0
+    },
+    {
+      "id": "same_day_recover",
+      "status": "passed",
+      "retried": true,
+      "retained_options": 27,
+      "recovered_options": 11,
+      "no_feasible_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "ignored_retry_options": 27
+    },
+    {
+      "id": "same_day_exhausted",
+      "status": "passed",
+      "retried": true,
+      "retained_options": 27,
+      "recovered_options": 0,
+      "no_feasible_options": 11,
+      "no_native_samples": 22,
+      "final_options": 27,
+      "ignored_retry_options": 0
+    },
+    {
+      "id": "same_day_valid",
+      "status": "passed",
+      "retried": false,
+      "retained_options": 38,
+      "recovered_options": 0,
+      "no_feasible_options": 0,
+      "no_native_samples": 22,
+      "final_options": 38,
+      "ignored_retry_options": 0
+    }
+  ],
+  "warnings": [
+    "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+    "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+  ],
+  "warnings_match_linux": true,
+  "replay": {
+    "reports_replayed": 2,
+    "matching_derived_fields": [
+      "mixed_feasibility_verified",
+      "case_diagnostics",
+      "cases_passed",
+      "retries_checked",
+      "retained_options",
+      "recovered_options",
+      "no_feasible_options",
+      "no_native_samples",
+      "final_options",
+      "ignored_retry_options",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "strict_parsed_report_matches": true,
+    "execution_files_verified_against_commit": 57,
+    "staged_inputs_rebuilt_and_matched": 15,
+    "projection_ledgers_rebuilt_and_matched": 6,
+    "global_native_samples": 600,
+    "native_paths": 304,
+    "final_legs": 1030
+  },
+  "independent_observation_review": {
+    "status": "passed",
+    "sha256": "86fec4c84c7e3231dd69216162be93e78659eb343c843e60f5e0b185142ea06a",
+    "method": "Independent standard-library enumeration of all feeder and onward pairs by departure, using the original active services and both walk durations. Checked complete native paths, private exclusions, physical feasibility and all merged legs.",
+    "cases": 6,
+    "private_retries": 4,
+    "departure_cohorts_per_case": {
+      "early_feeder": 27,
+      "late_feeder": 11,
+      "missed_both": 22
+    },
+    "original": {
+      "samples": 360,
+      "native_paths": 228,
+      "no_path_samples": 132,
+      "accepted": 184,
+      "refused": 44
+    },
+    "private": {
+      "samples": 240,
+      "native_paths": 76,
+      "no_path_samples": 164,
+      "accepted": 76,
+      "refused": 0,
+      "discarded_for_valid_original": 54,
+      "valid_original_preserved_despite_empty_retry": 54
+    },
+    "final": {
+      "retained": 184,
+      "recovered": 22,
+      "no_native_path": 132,
+      "no_feasible_connection": 22,
+      "options": 206,
+      "legs": 1030,
+      "exact_original_options_preserved": 184,
+      "exact_private_options_used": 22,
+      "elapsed_seconds_range": [
+        1479,
+        1696
+      ],
+      "maximum_accounting_error_seconds": 0,
+      "recovery_delay_seconds": 60,
+      "physical_gap_seconds_counts": {
+        "61": 130,
+        "120": 22,
+        "62": 54
+      }
+    },
+    "scope": "Checks recorded schedules, observable outcomes and reported isolation flags. Only the live worker observed Java references."
+  },
+  "focused_linux_regression": {
+    "combined_passed": 434,
+    "experiment_passed": 282,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "production_correction": false,
+  "routing_ready": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "evidence_limits": [
+    "The terminal did not include working-tree status. All execution fingerprints match the published commit.",
+    "Only the live worker observed JVM references. The offline audit checks the recorded outcomes.",
+    "These are sequential four-stop synthetic queries. Real journeys and city-scale performance remain unverified."
+  ]
+}

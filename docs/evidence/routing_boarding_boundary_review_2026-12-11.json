@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "stage": "synthetic_boarding_boundary_linux_review",
+  "review_date": "2026-12-11",
+  "parent_commit": "b0b1e980e01d0fd8b4dc72b78fb853190415d3cc",
+  "status": "passed",
+  "windows_checkpoint": "pending",
+  "production_correction": false,
+  "routing_ready": false,
+  "scope": "Six fixed fictional two-ride timetables on one street graph. No real datasets or journeys.",
+  "report": {
+    "path": "docs/evidence/routing_boarding_boundary_linux_2026-12-11.json",
+    "bytes": 3004903,
+    "sha256": "c483047d830b1bde6862fe03dda032e76a9f23802a53e0b9bf689fbe9d2384e7",
+    "line_endings": "LF",
+    "lines": 96487,
+    "exit_code": 0,
+    "started_at_utc": "2026-12-11T14:49:14.410501+00:00",
+    "elapsed_seconds": 14.265,
+    "warnings_match_previous_linux_chronology": true,
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ]
+  },
+  "offline_replay": {
+    "method": "Discard derived fields, restore completed status and rerun both validators without a JVM. Compare the entire parsed report with strict JSON types.",
+    "matching_derived_fields": [
+      "case_diagnostics",
+      "cases_passed",
+      "native_cases_passed",
+      "physical_cases_passed",
+      "native_samples",
+      "native_paths",
+      "options_checked",
+      "accepted_options",
+      "rejected_options",
+      "no_native_path_cases",
+      "boarding_boundary_verified",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "complete_replay_matches": true,
+    "duplicate_json_keys": 0,
+    "unchanged_files_in_src_app_scripts_tests": 151,
+    "unchanged_previous_evidence_files": 63,
+    "previous_source_pins_matching_parent_and_previous_linux_report": 39,
+    "previous_source_inventory_sha256": "0845e825f040750ca82c46552eca85d3584d959edf9945ab9d162862e997622c",
+    "execution_source_files_rehashed": 44,
+    "new_sources_sha256": {
+      "scripts/routing_boarding_boundary_fixture.py": "934edc8b269c4172bf0409ad9fa61bc8dfe9bd7ca33e55be8f2150fc4c922db1",
+      "scripts/routing_boarding_boundary_native.py": "a5878f5bde02970ebaf5a347fbb635f072bc34420af1a0f889ca0455b227b93d",
+      "scripts/routing_boarding_boundary_oracle.py": "d5d4f5a617fde0c4b970ac29d567c42599c1bf6fa2fc9b03007b379bb04134cd",
+      "scripts/_routing_boarding_boundary_worker.py": "7aef36339b85c07d5e31fef9caa0f32fae5481c2893062b794e64cd1cdab2074",
+      "scripts/run_routing_boarding_boundary_test.py": "4020f6edcb6b920044eddadb24b048ae3a4dba60b92667241d93d99c4181254c"
+    },
+    "input_fingerprints_reproduced": 15,
+    "regenerated_archives": 12,
+    "regenerated_sidecar": "boarding-boundary-projections.json",
+    "independent_archive_check": "Rebuilt six source and six projected archives separately using literal GTFS records and deterministic ZIP metadata. Compared all 12 archive and 96 table fingerprints against the retained ledgers.",
+    "regenerated_ledgers_match": true,
+    "rehash_jar_and_street_fixture_match": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "independent_observation_review": {
+    "status": "passed",
+    "method": "Independent standard-library replay of raw observations. No project module, stored diagnostics, JVM or engine execution was used.",
+    "scope": "Path counts describe this Linux run. The validator derives feasibility per sample. The fixed street graph and transfer distances are checked separately.",
+    "totals": {
+      "native_samples": 360,
+      "native_paths": 152,
+      "native_samples_without_path": 208,
+      "raw_options": 152,
+      "rejected_options": 76,
+      "accepted_options": 76,
+      "walking_controls": 24,
+      "raw_rows": 760,
+      "corrected_rows": 380,
+      "raw_walk_legs": 456,
+      "corrected_walk_legs": 228,
+      "raw_schedule_bindings": 304,
+      "corrected_schedule_bindings": 152,
+      "changed_serialized_fields": 228,
+      "changed_internal_arrivals": 76
+    },
+    "counts_by_case": [
+      {
+        "case_id": "mixed_gap_59",
+        "outcome": "no_native_path",
+        "first_bus_service_date": "2026-10-13",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:06",
+        "second_bus_arrival": "2026-10-14T01:27:06",
+        "connection_seconds": 726,
+        "native_gap_seconds": 60,
+        "physical_gap_seconds": 59,
+        "physical_slack_above_sixty": false,
+        "raw_displayed_gap_seconds": null,
+        "corrected_displayed_gap_seconds": null,
+        "first_bus_wait_range_seconds": null,
+        "raw_wait_range_seconds": null,
+        "corrected_wait_range_seconds": null,
+        "elapsed_range_seconds": null,
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_samples_without_path": 60,
+        "raw_options": 0,
+        "rejected_options": 0,
+        "accepted_options": 0,
+        "walking_controls": 4,
+        "raw_rows": 0,
+        "corrected_rows": 0,
+        "raw_walk_legs": 0,
+        "corrected_walk_legs": 0,
+        "raw_schedule_bindings": 0,
+        "corrected_schedule_bindings": 0,
+        "changed_serialized_fields": 0,
+        "changed_internal_arrivals": 0
+      },
+      {
+        "case_id": "mixed_gap_60",
+        "outcome": "rejected",
+        "first_bus_service_date": "2026-10-13",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:07",
+        "second_bus_arrival": "2026-10-14T01:27:07",
+        "connection_seconds": 727,
+        "native_gap_seconds": 61,
+        "physical_gap_seconds": 60,
+        "physical_slack_above_sixty": false,
+        "raw_displayed_gap_seconds": [
+          0,
+          0
+        ],
+        "corrected_displayed_gap_seconds": null,
+        "first_bus_wait_range_seconds": [
+          67,
+          284
+        ],
+        "raw_wait_range_seconds": [
+          187,
+          404
+        ],
+        "corrected_wait_range_seconds": null,
+        "elapsed_range_seconds": [
+          1478,
+          1695
+        ],
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_samples_without_path": 22,
+        "raw_options": 38,
+        "rejected_options": 38,
+        "accepted_options": 0,
+        "walking_controls": 4,
+        "raw_rows": 190,
+        "corrected_rows": 0,
+        "raw_walk_legs": 114,
+        "corrected_walk_legs": 0,
+        "raw_schedule_bindings": 76,
+        "corrected_schedule_bindings": 0,
+        "changed_serialized_fields": 0,
+        "changed_internal_arrivals": 0
+      },
+      {
+        "case_id": "mixed_gap_61",
+        "outcome": "accepted",
+        "first_bus_service_date": "2026-10-13",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:08",
+        "second_bus_arrival": "2026-10-14T01:27:08",
+        "connection_seconds": 728,
+        "native_gap_seconds": 62,
+        "physical_gap_seconds": 61,
+        "physical_slack_above_sixty": true,
+        "raw_displayed_gap_seconds": [
+          1,
+          1
+        ],
+        "corrected_displayed_gap_seconds": [
+          61,
+          61
+        ],
+        "first_bus_wait_range_seconds": [
+          67,
+          284
+        ],
+        "raw_wait_range_seconds": [
+          188,
+          405
+        ],
+        "corrected_wait_range_seconds": [
+          128,
+          345
+        ],
+        "elapsed_range_seconds": [
+          1479,
+          1696
+        ],
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_samples_without_path": 22,
+        "raw_options": 38,
+        "rejected_options": 0,
+        "accepted_options": 38,
+        "walking_controls": 4,
+        "raw_rows": 190,
+        "corrected_rows": 190,
+        "raw_walk_legs": 114,
+        "corrected_walk_legs": 114,
+        "raw_schedule_bindings": 76,
+        "corrected_schedule_bindings": 76,
+        "changed_serialized_fields": 114,
+        "changed_internal_arrivals": 38
+      },
+      {
+        "case_id": "same_day_gap_59",
+        "outcome": "no_native_path",
+        "first_bus_service_date": "2026-10-14",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:06",
+        "second_bus_arrival": "2026-10-14T01:27:06",
+        "connection_seconds": 726,
+        "native_gap_seconds": 60,
+        "physical_gap_seconds": 59,
+        "physical_slack_above_sixty": false,
+        "raw_displayed_gap_seconds": null,
+        "corrected_displayed_gap_seconds": null,
+        "first_bus_wait_range_seconds": null,
+        "raw_wait_range_seconds": null,
+        "corrected_wait_range_seconds": null,
+        "elapsed_range_seconds": null,
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_samples_without_path": 60,
+        "raw_options": 0,
+        "rejected_options": 0,
+        "accepted_options": 0,
+        "walking_controls": 4,
+        "raw_rows": 0,
+        "corrected_rows": 0,
+        "raw_walk_legs": 0,
+        "corrected_walk_legs": 0,
+        "raw_schedule_bindings": 0,
+        "corrected_schedule_bindings": 0,
+        "changed_serialized_fields": 0,
+        "changed_internal_arrivals": 0
+      },
+      {
+        "case_id": "same_day_gap_60",
+        "outcome": "rejected",
+        "first_bus_service_date": "2026-10-14",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:07",
+        "second_bus_arrival": "2026-10-14T01:27:07",
+        "connection_seconds": 727,
+        "native_gap_seconds": 61,
+        "physical_gap_seconds": 60,
+        "physical_slack_above_sixty": false,
+        "raw_displayed_gap_seconds": [
+          0,
+          0
+        ],
+        "corrected_displayed_gap_seconds": null,
+        "first_bus_wait_range_seconds": [
+          67,
+          284
+        ],
+        "raw_wait_range_seconds": [
+          187,
+          404
+        ],
+        "corrected_wait_range_seconds": null,
+        "elapsed_range_seconds": [
+          1478,
+          1695
+        ],
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_samples_without_path": 22,
+        "raw_options": 38,
+        "rejected_options": 38,
+        "accepted_options": 0,
+        "walking_controls": 4,
+        "raw_rows": 190,
+        "corrected_rows": 0,
+        "raw_walk_legs": 114,
+        "corrected_walk_legs": 0,
+        "raw_schedule_bindings": 76,
+        "corrected_schedule_bindings": 0,
+        "changed_serialized_fields": 0,
+        "changed_internal_arrivals": 0
+      },
+      {
+        "case_id": "same_day_gap_61",
+        "outcome": "accepted",
+        "first_bus_service_date": "2026-10-14",
+        "second_bus_service_date": "2026-10-14",
+        "second_bus_departure": "2026-10-14T01:22:08",
+        "second_bus_arrival": "2026-10-14T01:27:08",
+        "connection_seconds": 728,
+        "native_gap_seconds": 62,
+        "physical_gap_seconds": 61,
+        "physical_slack_above_sixty": true,
+        "raw_displayed_gap_seconds": [
+          1,
+          1
+        ],
+        "corrected_displayed_gap_seconds": [
+          61,
+          61
+        ],
+        "first_bus_wait_range_seconds": [
+          67,
+          284
+        ],
+        "raw_wait_range_seconds": [
+          188,
+          405
+        ],
+        "corrected_wait_range_seconds": [
+          128,
+          345
+        ],
+        "elapsed_range_seconds": [
+          1479,
+          1696
+        ],
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_samples_without_path": 22,
+        "raw_options": 38,
+        "rejected_options": 0,
+        "accepted_options": 38,
+        "walking_controls": 4,
+        "raw_rows": 190,
+        "corrected_rows": 190,
+        "raw_walk_legs": 114,
+        "corrected_walk_legs": 114,
+        "raw_schedule_bindings": 76,
+        "corrected_schedule_bindings": 76,
+        "changed_serialized_fields": 114,
+        "changed_internal_arrivals": 38
+      }
+    ],
+    "checks": {
+      "exact_control_and_leg_paths": true,
+      "walk_distances_checked_against_independent_spherical_lengths": true,
+      "all_native_chain_fields_recalculated": true,
+      "all_active_schedules_match_both_catalog_snapshots": true,
+      "all_service_bindings_inferred_by_unique_schedule_match": true,
+      "raw_departures_match_native_feasible_multisets": true,
+      "raw_and_corrected_object_attributes_checked": true,
+      "rejected_records_complete_no_partial_output": true,
+      "changes_limited_to_transfer_departure_wait_arrival_and_next_bus_wait": true,
+      "accepted_duration_accounts_balanced": true
+    },
+    "first_and_second_bus_identity_counts": {
+      "raw": {
+        "2026-10-13/INTERSTOP_AB": 76,
+        "2026-10-14/INTERSTOP_BC": 152,
+        "2026-10-14/INTERSTOP_AB": 76
+      },
+      "accepted": {
+        "2026-10-13/INTERSTOP_AB": 38,
+        "2026-10-14/INTERSTOP_BC": 76,
+        "2026-10-14/INTERSTOP_AB": 38
+      }
+    },
+    "observed_transfer": {
+      "native_millimetres": 666799,
+      "native_seconds": 666,
+      "physical_metres": 667.059,
+      "physical_seconds": 667,
+      "physical_arrival": "2026-10-14T01:21:07",
+      "raw_displayed_arrival": "2026-10-14T01:22:07"
+    },
+    "duration_checks": {
+      "access_and_egress_seconds_each": 12,
+      "walking_seconds": 691,
+      "travel_seconds": 1291,
+      "egress_pad_seconds": 60,
+      "adjacent_wait_minus_gap_order": [
+        "first_bus",
+        "transfer_walk",
+        "second_bus",
+        "final_walk"
+      ],
+      "raw_wait_minus_gap_seconds": [
+        0,
+        -1,
+        61,
+        -60
+      ],
+      "raw_travel_plus_wait_plus_pad_minus_elapsed_seconds": 60,
+      "corrected_wait_minus_gap_seconds": [
+        0,
+        0,
+        0,
+        -60
+      ],
+      "corrected_travel_plus_wait_plus_pad_minus_elapsed_seconds": 0,
+      "accepted_elapsed_change_seconds": 0
+    }
+  },
+  "local_regression": {
+    "tests": 3359,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "pytest_summary": "3359 passed in 59.61s",
+    "boarding_tests": 439,
+    "by_module": {
+      "tests.test_routing_boarding_boundary_fixture": 52,
+      "tests.test_routing_boarding_boundary_native": 91,
+      "tests.test_routing_boarding_boundary_oracle": 169,
+      "tests.test_routing_boarding_boundary_test": 73,
+      "tests.test_routing_boarding_boundary_worker": 54
+    },
+    "prior_tests": 2920,
+    "compiled_python_sources": 98,
+    "interpreter_path_check": "Two CLI display tests failed when the interpreter path included a parent directory component. Repeating the environment file and full suite with the absolute environment path passed without changing source or tests.",
+    "pip_check_ci": "passed",
+    "pip_check_routing": "passed",
+    "native_runtime_required_for_pytest": false
+  },
+  "problems": []
+}

@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewed_at_utc": "2026-12-08T14:05:02.919353+00:00",
+  "review_type": "fresh_native_execution_independent_replay_input_regeneration_and_baseline_comparison",
+  "source_base_commit": "61926b7cbf5ebfe8004ce147fb255b58e8e9e09f",
+  "candidate": {
+    "path": "docs/evidence/routing_python_transfer_itinerary_linux_2026-12-08.json",
+    "bytes": 704377,
+    "sha256": "519c7d7895828d295e7b6c02d2e3b441326410446f88954eee3779e16e5ad930",
+    "started_at_utc": "2026-12-08T13:58:17.468057+00:00",
+    "native_elapsed_seconds": 17.584,
+    "cases_passed": 8,
+    "positive_cases_passed": 2,
+    "negative_cases_passed": 6,
+    "serialized_itineraries": 76,
+    "serialized_legs": 304,
+    "leg_counts": {
+      "WALK": 152,
+      "BUS": 152
+    },
+    "walking_control_queries": 32,
+    "inferred_original_identity_bindings": 152,
+    "duration_accounts": 76,
+    "clock_alignment_audits": 8,
+    "execution_source_hashes": 30,
+    "staged_input_hashes": 19,
+    "cases": [
+      {
+        "id": "mixed_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "same_day_transfer",
+        "status": "passed",
+        "options_checked": 38,
+        "bus_legs_checked": 76
+      },
+      {
+        "id": "mixed_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "status": "passed",
+        "options_checked": 0,
+        "bus_legs_checked": 0
+      }
+    ]
+  },
+  "validation": {
+    "worker_status_for_replay": "completed",
+    "derived_fields_removed_before_replay": [
+      "case_diagnostics",
+      "cases_passed",
+      "positive_cases_passed",
+      "negative_cases_passed"
+    ],
+    "oracle_problems": [],
+    "staged_binding_problems": [],
+    "adapter_source_binding_problems": [],
+    "derived_diagnostics_match_retained": {
+      "case_diagnostics": true,
+      "cases_passed": true,
+      "positive_cases_passed": true,
+      "negative_cases_passed": true
+    },
+    "raw_observations_unchanged_by_replay": true,
+    "execution_source_matches": {
+      "scripts/routing_diagnostic_runner.py": true,
+      "scripts/run_routing_service_day_test.py": true,
+      "scripts/_routing_service_day_worker.py": true,
+      "scripts/routing_service_day_fixture.py": true,
+      "scripts/run_routing_smoke_test.py": true,
+      "scripts/_routing_smoke_worker.py": true,
+      "scripts/routing_smoke_fixture.py": true,
+      "scripts/routing_walk_geometry.py": true,
+      "scripts/routing_leg_isolation.py": true,
+      "scripts/routing_street_index_correction.py": true,
+      "scripts/routing_street_origin_correction.py": true,
+      "scripts/routing_street_geometry_correction.py": true,
+      "scripts/routing_native/HomeReachStreetOrigins.java": true,
+      "scripts/check_routing_runtime.py": true,
+      "scripts/_routing_service_day_anchor_worker.py": true,
+      "scripts/routing_service_day_anchor.py": true,
+      "scripts/routing_native_transit_worker.py": true,
+      "scripts/routing_service_day_transfer.py": true,
+      "scripts/routing_service_day_projection.py": true,
+      "scripts/routing_service_day_projection_oracle.py": true,
+      "scripts/routing_itinerary_projection_adapter.py": true,
+      "scripts/routing_itinerary_projection_oracle.py": true,
+      "scripts/_routing_itinerary_projection_worker.py": true,
+      "scripts/run_routing_itinerary_projection_test.py": true,
+      "tests/fixtures/routing_smoke/streets.osm": true,
+      "scripts/routing_transfer_itinerary_fixture.py": true,
+      "scripts/routing_transfer_itinerary_adapter.py": true,
+      "scripts/routing_transfer_itinerary_oracle.py": true,
+      "scripts/_routing_transfer_itinerary_worker.py": true,
+      "scripts/run_routing_transfer_itinerary_test.py": true
+    },
+    "regenerated_input_matches": {
+      "source-mixed_day_transfer.gtfs.zip": true,
+      "projected-mixed_day_transfer.gtfs.zip": true,
+      "source-same_day_transfer.gtfs.zip": true,
+      "projected-same_day_transfer.gtfs.zip": true,
+      "source-mixed_remove_first.gtfs.zip": true,
+      "projected-mixed_remove_first.gtfs.zip": true,
+      "source-mixed_remove_second.gtfs.zip": true,
+      "projected-mixed_remove_second.gtfs.zip": true,
+      "source-mixed_impossible_connection.gtfs.zip": true,
+      "projected-mixed_impossible_connection.gtfs.zip": true,
+      "source-same_day_remove_first.gtfs.zip": true,
+      "projected-same_day_remove_first.gtfs.zip": true,
+      "source-same_day_remove_second.gtfs.zip": true,
+      "projected-same_day_remove_second.gtfs.zip": true,
+      "source-same_day_impossible_connection.gtfs.zip": true,
+      "projected-same_day_impossible_connection.gtfs.zip": true,
+      "transfer-itinerary-projections.json": true
+    },
+    "jar_and_street_input_matches": {
+      "r5-v7.5.1-r5py-all.jar": true,
+      "streets.osm.pbf": true
+    },
+    "review_temporary_directory_removed": true,
+    "reported_protected_inputs_unchanged": true,
+    "reported_native_workspace_removed": true,
+    "raw_bytes_preserved_in_repository": true
+  },
+  "walking_contract": {
+    "physical_transfer_model": "same_stop_B_zero_distance",
+    "transfer_walk_seconds": 0,
+    "transfer_wait_seconds": 300,
+    "native_transfer_inventory": "naturally_empty_and_unchanged",
+    "actual_endpoint_search_bound_seconds": 300,
+    "original_endpoint_class_bound_seconds": 3600,
+    "unbounded_comparison_executed": false,
+    "endpoint_boundary_basis": "pinned_source_and_independent_street_XML",
+    "native_endpoint_costs_per_case": {
+      "mixed_day_transfer": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "same_day_transfer": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "mixed_remove_first": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "mixed_remove_second": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "mixed_impossible_connection": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "same_day_remove_first": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "same_day_remove_second": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      },
+      "same_day_impossible_connection": {
+        "access": [
+          {
+            "mode": "WALK",
+            "stop_index": 0,
+            "stop_id": "TRANSFER_A",
+            "seconds": 12
+          }
+        ],
+        "egress": [
+          {
+            "mode": "WALK",
+            "stop_index": 2,
+            "stop_id": "TRANSFER_C",
+            "seconds": 12
+          }
+        ]
+      }
+    },
+    "point_control_example": [
+      {
+        "id": "direct",
+        "origin": [
+          0.0061,
+          0.018
+        ],
+        "destination": [
+          0.0299,
+          0.018
+        ],
+        "travel_time_seconds": 2645.0,
+        "distance_m": 2644.836
+      },
+      {
+        "id": "access",
+        "origin": [
+          0.0061,
+          0.018
+        ],
+        "destination": [
+          0.006,
+          0.018
+        ],
+        "travel_time_seconds": 11.0,
+        "distance_m": 11.23
+      },
+      {
+        "id": "transfer_stop",
+        "origin": [
+          0.0179,
+          0.018
+        ],
+        "destination": [
+          0.0181,
+          0.018
+        ],
+        "travel_time_seconds": 22.0,
+        "distance_m": 22.352
+      },
+      {
+        "id": "egress",
+        "origin": [
+          0.03,
+          0.018
+        ],
+        "destination": [
+          0.0299,
+          0.018
+        ],
+        "travel_time_seconds": 11.0,
+        "distance_m": 11.384
+      }
+    ],
+    "point_controls_are_distinct_from_cached_endpoint_paths": true,
+    "serialized_endpoint_paths_exactly_match_cached_paths": true,
+    "independent_XML_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+    "nonzero_station_or_platform_transfer_validated": false
+  },
+  "preserved_two_stop_checkpoint": {
+    "reference_path": "docs/evidence/routing_python_itinerary_projection_linux_2026-11-29.json",
+    "reference_sha256": "9b7652f8aed98cbe51c879954c261857a3451313fec95a0c80db2e9124655c32",
+    "execution_source_matches": {
+      "scripts/routing_diagnostic_runner.py": true,
+      "scripts/run_routing_service_day_test.py": true,
+      "scripts/_routing_service_day_worker.py": true,
+      "scripts/routing_service_day_fixture.py": true,
+      "scripts/run_routing_smoke_test.py": true,
+      "scripts/_routing_smoke_worker.py": true,
+      "scripts/routing_smoke_fixture.py": true,
+      "scripts/routing_walk_geometry.py": true,
+      "scripts/routing_leg_isolation.py": true,
+      "scripts/routing_street_index_correction.py": true,
+      "scripts/routing_street_origin_correction.py": true,
+      "scripts/routing_street_geometry_correction.py": true,
+      "scripts/routing_native/HomeReachStreetOrigins.java": true,
+      "scripts/check_routing_runtime.py": true,
+      "scripts/_routing_service_day_anchor_worker.py": true,
+      "scripts/routing_service_day_anchor.py": true,
+      "scripts/routing_native_transit_worker.py": true,
+      "scripts/routing_service_day_transfer.py": true,
+      "scripts/routing_service_day_projection.py": true,
+      "scripts/routing_service_day_projection_oracle.py": true,
+      "scripts/routing_itinerary_projection_adapter.py": true,
+      "scripts/routing_itinerary_projection_oracle.py": true,
+      "scripts/_routing_itinerary_projection_worker.py": true,
+      "scripts/run_routing_itinerary_projection_test.py": true
+    },
+    "fresh_regression": {
+      "date": "2026-12-08",
+      "raw_report_retained_in_repository": false,
+      "raw_bytes": 1928543,
+      "raw_sha256": "dcb70d08f594edd8eb4b16e175f18b03689c1a3ab674283be3ff12ad0b5bd9ba",
+      "status": "passed",
+      "cases_passed": 12,
+      "serialized_itineraries": 326,
+      "native_elapsed_seconds": 11.461,
+      "different_top_level_fields": [
+        "elapsed_seconds",
+        "runtime_inventory",
+        "started_at_utc"
+      ],
+      "raw_queries_equal": true,
+      "source_fingerprints_equal": true,
+      "staged_input_fingerprints_equal": true,
+      "all_other_top_level_fields_equal": true
+    }
+  },
+  "preserved_twenty_case_native_checkpoint": {
+    "reference_path": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+    "reference_sha256": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448",
+    "execution_source_matches": {
+      "scripts/routing_diagnostic_runner.py": true,
+      "scripts/routing_native_validation.py": true,
+      "scripts/routing_native_transit_worker.py": true,
+      "scripts/run_routing_service_day_transfer_test.py": true,
+      "scripts/_routing_service_day_transfer_worker.py": true,
+      "scripts/routing_service_day_transfer.py": true,
+      "scripts/_routing_service_day_anchor_worker.py": true,
+      "scripts/routing_service_day_anchor.py": true,
+      "scripts/routing_service_day_fixture.py": true,
+      "scripts/_routing_service_day_worker.py": true,
+      "scripts/run_routing_smoke_test.py": true,
+      "scripts/_routing_smoke_worker.py": true,
+      "scripts/routing_smoke_fixture.py": true,
+      "scripts/routing_walk_geometry.py": true,
+      "scripts/routing_leg_isolation.py": true,
+      "scripts/routing_street_index_correction.py": true,
+      "scripts/routing_street_origin_correction.py": true,
+      "scripts/routing_street_geometry_correction.py": true,
+      "scripts/routing_native/HomeReachStreetOrigins.java": true,
+      "scripts/check_routing_runtime.py": true,
+      "scripts/run_routing_service_day_projection_test.py": true,
+      "scripts/_routing_service_day_projection_worker.py": true,
+      "scripts/routing_service_day_projection.py": true,
+      "scripts/routing_service_day_projection_oracle.py": true
+    },
+    "native_checkpoint_rerun": false
+  },
+  "tests": {
+    "command": "python -B -m pytest",
+    "passed": 2259,
+    "elapsed_seconds": 61.45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_test_counts": {
+      "test_routing_transfer_itinerary_adapter": 42,
+      "test_routing_transfer_itinerary_oracle": 135,
+      "test_routing_transfer_itinerary_test": 136
+    },
+    "new_test_sha256": {
+      "tests/test_routing_transfer_itinerary_adapter.py": "6a58cbcbd63a6d269d693f84b220cbb50dfd41dc608182aecdadea7fd34c3838",
+      "tests/test_routing_transfer_itinerary_oracle.py": "0810e813a1a4ebef2ebdcc25c343a3573664993fc3e906d69e571c6b786deec2",
+      "tests/test_routing_transfer_itinerary_test.py": "5df9cdf568b932359e6ad9c91ee3ea69352cb7c208830c6fd7713dbe84f791c1"
+    },
+    "base_test_count": 1946,
+    "declared_unit_observations_are_not_native_execution_evidence": true,
+    "project_wheel_installed_in_isolated_CI_environment": true,
+    "log_sha256": "2e2afb443d889db4a8d93a3cf044d94ab3750f4657c1ca6bf12980f6ede89a43",
+    "test_count_is_not_a_coverage_measurement": true
+  },
+  "recovery_provenance": {
+    "unpublished_preparation_lost_after_workspace_reset": true,
+    "four_execution_modules_match_recorded_prior_Git_blobs": {
+      "scripts/routing_transfer_itinerary_fixture.py": true,
+      "scripts/run_routing_transfer_itinerary_test.py": true,
+      "scripts/_routing_transfer_itinerary_worker.py": true,
+      "scripts/routing_transfer_itinerary_adapter.py": true
+    },
+    "oracle_and_tests_reconstructed_and_freshly_validated": true,
+    "missing_prior_native_report_reused_or_reconstructed": false,
+    "retained_native_report_is_a_fresh_December_8_execution": true
+  },
+  "warnings": [
+    "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+    "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+  ],
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "windows_three_stop_checkpoint": "pending",
+    "PR_5_intended_state": "draft_and_unmerged"
+  },
+  "limitations": [
+    "Only the exact fixed fictional inputs, dates, source-time bounds and query settings are accepted.",
+    "B is the same physical stop for both buses; the street probe is not a station or platform transfer.",
+    "Original BUS trip/service-date identity is inferred from a unique independently validated schedule match.",
+    "The 60-second egress pad remains explicit in duration accounting.",
+    "General DST, overlapping recurring instances, midnight-spanning windows and arbitrary feeds remain unvalidated.",
+    "Input invariance and native workspace cleanup fields retain the original execution observations; replay does not recreate the removed workspace."
+  ]
+}

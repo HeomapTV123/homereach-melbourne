@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "review_kind": "offline_full_report_evidence_audit",
+  "audit_date": "2026-11-29",
+  "audit_status": "passed",
+  "audited_source_baseline": "c1df9468b772d6170d1198631b743efb3a475128",
+  "windows_terminal_associated_commit": "c1df9468b772d6170d1198631b743efb3a475128",
+  "windows_report_embeds_git_commit": false,
+  "commit_association_limit": "The supplied terminal HEAD associates the Windows run with c1df946. All 24 normalized execution-source hashes independently match that commit; the report does not embed a Git commit or attest to an otherwise clean working tree.",
+  "reports": {
+    "windows": {
+      "path": "docs/evidence/routing_service_instance_projection_windows_2026-11-29.json",
+      "bytes": 1110162,
+      "sha256": "8368e756c09d965e51fa0646742d220c5bdc45db4b5f78058218bb2491292323",
+      "crlf_count": 37587,
+      "lf_count": 37587,
+      "bare_lf_count": 0,
+      "utf8_bom": false,
+      "sha256_after_crlf_to_lf": "1bcf6bde34e5e10dff74c72c2567fd1ce947fba3753fc238dd13e1d26a5ffb7c",
+      "uploaded_filename": "routing-projection-22767-19470.json"
+    },
+    "linux": {
+      "path": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+      "bytes": 1072503,
+      "sha256": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448",
+      "crlf_count": 0,
+      "lf_count": 37587,
+      "bare_lf_count": 37587,
+      "utf8_bom": false,
+      "sha256_after_crlf_to_lf": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448"
+    }
+  },
+  "validator_replay": {
+    "method": "Unchanged c1df946 validator modules, verified against their Git blobs. Deep copies restore final status passed to worker status completed and remove all four derived diagnostic fields before independent recomputation. Original report bytes remain unchanged.",
+    "windows": {
+      "parent": {
+        "problems": [],
+        "derived_status": "passed",
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 20,
+        "transfer_cases_passed": 8,
+        "service_day_cases_passed": 12
+      },
+      "oracle": {
+        "problems": [],
+        "derived_status": "passed",
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 20,
+        "transfer_cases_passed": 8,
+        "service_day_cases_passed": 12
+      },
+      "native_runtime_problems": [],
+      "staged_projection_binding_problems": []
+    },
+    "linux": {
+      "parent": {
+        "problems": [],
+        "derived_status": "passed",
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 20,
+        "transfer_cases_passed": 8,
+        "service_day_cases_passed": 12
+      },
+      "oracle": {
+        "problems": [],
+        "derived_status": "passed",
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 20,
+        "transfer_cases_passed": 8,
+        "service_day_cases_passed": 12
+      },
+      "native_runtime_problems": [],
+      "staged_projection_binding_problems": []
+    }
+  },
+  "native_evidence": {
+    "all_cases_strictly_equal": true,
+    "all_case_definitions_strictly_equal": true,
+    "all_case_diagnostics_strictly_equal": true,
+    "canonical_encoding": "UTF-8 JSON; sorted keys; separators comma/colon; ensure_ascii=false; allow_nan=false",
+    "canonical_cases_sha256": "f56bd6a30f18dc40b59736ea24ab35703b3cc14d4fa5bdd7eaf372f94be2cac9",
+    "cases": 20,
+    "samples": 1200,
+    "paths": 402,
+    "states": 1282,
+    "case_details": [
+      {
+        "id": "mixed_day_transfer",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "mixed_day_transfer",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 152,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "66f11a47714a7f8a47c0ceb10f4d76ac4e2c3f5e5f206b2df903ac3916bc8cdd",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "same_day_transfer",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "same_day_transfer",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 152,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "374fbeff8a812dd68e016ad6e8ce708b7f212162a367bf33bddfd3d21c0689f3",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "mixed_remove_first",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "mixed_remove_first",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "0e3b661adf5f19088c2e834fa2e128d36fdcce648c6baffd352494d2d837f216",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "mixed_remove_second",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "mixed_remove_second",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "ec340d718486067a939bfcb7d3359fc0604d8b381ef77f238e39222e39a380bb",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "mixed_impossible_connection",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "3ac6efe08b53f3b4e226b8f68d305391fa9d0ba8bd6342ec208f5ebda15f8b97",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "same_day_remove_first",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "same_day_remove_first",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "12bc00a891950a2c18f4abf53f15032de563b9dab4d46f78947e1764cecb914a",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "same_day_remove_second",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "same_day_remove_second",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "f700ad44d48e95e3cb07ea8da47fba66d8e0576379622f6cbfd817c621ede0a2",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "family": "transfer",
+        "status": "passed",
+        "projection_key": "same_day_impossible_connection",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "1a3d29d48d7004770f9b714762af30f6039f811e6b6a44d325bd3b09ec449fa4",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "daytime_control",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "e13218972cefc4769fd140b051d3518ce8dff8fc92f611b3f708e579d2194932",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "next_date_daytime_control",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "e726428c1c55f9003df84b9a95b8b38ba046e07227f92d9fd154f1054f8000b6",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "daytime_calendar_addition",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "b2ace8392bb7a992a4565a6bb1129189ae17499f1bd65ffb92fab811d1727838",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "daytime_calendar_removal",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "ee278722af930ed08d62b0dc6348e4ccb69e6ae2f170fc229e3398158f0c2a09",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "midnight_crossing",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 60,
+        "native_states": 180,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "7a9bb9953da9962ed639007b1de4dacdcd0e3a50c1b269869ffdbe264716253b",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "previous_service_24h",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "6ef536c6c5f1db4369ddcc03e3d36abc8ceca4b5548a299eaad310b2135ae8af",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "previous_service_25h",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "d976b71f98a81c426183175e8c8bbe14330bd8f8a5c671869b727fd1eb18d974",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "previous_service_32h",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "cdb49ab74aca0a0e1e5ccc56e9e243cdd3cf7774833b124bd46c20624d4f7476",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "calendar_addition",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 114,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "fdf2070a4b2a9533d7aa67d024d17c77f9328833d9183d4e4ecb01a176b0de5d",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "calendar_removal",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "2cfe894dae742363aab5527eede8e7ba7d6067ad13478cc4b339a07720c7f9df",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "same_date_must_not_wrap",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "55126f0ea0dd7c723a72cefc9071190915e78765898fc9fe3348254180d0c372",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      },
+      {
+        "id": "inactive_date",
+        "family": "service_day",
+        "status": "passed",
+        "projection_key": "service_day",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "bd2f9f58305c657929246194d2fe9d834101f0eb9912fd82ddfb6e0fefd6b408",
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "transfer_model_applied": true,
+        "transfer_model_restored": true
+      }
+    ]
+  },
+  "projection_evidence": {
+    "all_nine_projection_audits_strictly_equal": true,
+    "canonical_projections_sha256": "690693e123573b940123e60d20ff73c8d023394bf3d33cabcc6b0dda0bb70d5f",
+    "projection_keys": [
+      "mixed_day_transfer",
+      "mixed_impossible_connection",
+      "mixed_remove_first",
+      "mixed_remove_second",
+      "same_day_impossible_connection",
+      "same_day_remove_first",
+      "same_day_remove_second",
+      "same_day_transfer",
+      "service_day"
+    ],
+    "includes_original_service_dates_calendars_exclusions_and_timetable_mapping": true,
+    "sidecar_reconstructed_from_report_matches_staged_hash": true,
+    "sidecar_sha256": "fa4f8ff4d751bcc30fb157b71f9a7d28d29efdb2e4d6ce52c1e4e951c5f9754f"
+  },
+  "provenance": {
+    "execution_source_count": 24,
+    "execution_hash_normalization": "CRLF to LF only",
+    "all_execution_hashes_equal_between_reports": true,
+    "both_execution_inventories_match_frozen_git_blobs": true,
+    "staged_input_count": 21,
+    "all_staged_input_hashes_equal": true,
+    "source_projected_and_sidecar_inputs_regenerated_offline": 19,
+    "all_19_regenerated_input_hashes_match_both_reports": true,
+    "regeneration_workspace_removed": true,
+    "engine_sha256_matches_reviewed_pin": true,
+    "street_sha256_matches_reviewed_pin_and_local_bytes": true,
+    "request_planner_source_hashes_equal_and_pinned": true,
+    "native_engine_rerun_for_this_review": false
+  },
+  "runtime_and_execution_metadata": {
+    "identical_top_level_fields": [
+      "case_definitions",
+      "case_diagnostics",
+      "cases",
+      "cases_passed",
+      "date_service_projection_used",
+      "execution_source_sha256",
+      "fixed_artificial_access_egress_costs",
+      "fixed_fixture_walking_correction",
+      "fixture_sha256",
+      "interstop_transfer_model",
+      "melbourne_journeys_computed",
+      "native_state_diagnostic_only",
+      "native_transit_router_modified",
+      "networks_attempted",
+      "physical_walking_validated",
+      "problems",
+      "production_correction",
+      "projection_input_fingerprints_verified",
+      "projections",
+      "protected_inputs_unchanged",
+      "queries_attempted",
+      "real_project_datasets_read",
+      "request_source_sha256",
+      "routing_ready",
+      "schema_version",
+      "service_day_cases_passed",
+      "stage",
+      "status",
+      "synthetic_fixture_only",
+      "temporary_workspace_created",
+      "temporary_workspace_removed",
+      "transfer_cases_passed",
+      "transit_itinerary_serialization_used",
+      "transit_only_model",
+      "walking_queries_attempted",
+      "warnings"
+    ],
+    "parsed_leaf_differences": 14,
+    "differences_confined_to": [
+      "started_at_utc",
+      "elapsed_seconds",
+      "runtime_inventory",
+      "engine.java_version"
+    ],
+    "differences": [
+      {
+        "path": "$.elapsed_seconds",
+        "windows": 15.328,
+        "linux": 14.717
+      },
+      {
+        "path": "$.engine.java_version",
+        "windows": "21.0.10",
+        "linux": "21.0.13.1"
+      },
+      {
+        "path": "$.runtime_inventory.java.executable",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing\\Library\\bin\\java.exe",
+        "linux": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java"
+      },
+      {
+        "path": "$.runtime_inventory.java.version_output",
+        "windows": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Zulu21.48+17-CA (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Zulu21.48+17-CA (build 21.0.10+7-LTS, mixed mode, sharing)",
+        "linux": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)"
+      },
+      {
+        "path": "$.runtime_inventory.next_check_command",
+        "windows": "conda run --no-capture-output --prefix D:\\homereach-conda\\envs\\homereach-routing python scripts/check_routing_runtime.py",
+        "linux": "conda run --no-capture-output -n homereach-routing python scripts/check_routing_runtime.py"
+      },
+      {
+        "path": "$.runtime_inventory.packages.numpy.version",
+        "windows": "2.3.5",
+        "linux": "2.5.4"
+      },
+      {
+        "path": "$.runtime_inventory.packages.pandas.version",
+        "windows": "3.0.3",
+        "linux": "3.1.1"
+      },
+      {
+        "path": "$.runtime_inventory.python.conda_environment",
+        "windows": "homereach-routing",
+        "linux": null
+      },
+      {
+        "path": "$.runtime_inventory.python.conda_prefix",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+        "linux": null
+      },
+      {
+        "path": "$.runtime_inventory.python.executable",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+        "linux": "/workspace/scratch/a83c039c1663/homereach-routing-native-nov29/bin/python"
+      },
+      {
+        "path": "$.runtime_inventory.python.platform",
+        "windows": "Windows-11-10.0.26300-SP0",
+        "linux": "Linux-6.18.57-x86_64-with-glibc2.41"
+      },
+      {
+        "path": "$.runtime_inventory.python.prefix",
+        "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+        "linux": "/workspace/scratch/a83c039c1663/homereach-routing-native-nov29"
+      },
+      {
+        "path": "$.runtime_inventory.python.version",
+        "windows": "3.12.16",
+        "linux": "3.12.14"
+      },
+      {
+        "path": "$.started_at_utc",
+        "windows": "2026-11-29T10:54:41.032235+00:00",
+        "linux": "2026-11-29T09:26:30.638706+00:00"
+      }
+    ]
+  },
+  "reported_preservation": {
+    "windows": {
+      "projection_input_fingerprints_verified": true,
+      "protected_inputs_unchanged": true,
+      "temporary_workspace_created": true,
+      "temporary_workspace_removed": true
+    },
+    "linux": {
+      "projection_input_fingerprints_verified": true,
+      "protected_inputs_unchanged": true,
+      "temporary_workspace_created": true,
+      "temporary_workspace_removed": true
+    }
+  },
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "date_service_projection_used": true,
+    "fixed_artificial_access_egress_costs": true,
+    "interstop_transfer_model": "scoped_empty_street_transfers",
+    "physical_walking_validated": false,
+    "transit_itinerary_serialization_used": false,
+    "native_transit_router_modified": false
+  },
+  "limitations": [
+    "This review replays retained observations; it does not recreate the removed Windows workspace or independently observe that host.",
+    "Matching sampled paths do not establish exhaustive departure coverage or distinct real-world routes.",
+    "The original uncorrected transfer and Python-serialized service-day compatibility baselines remain failed.",
+    "Artificial endpoint costs and same-stop transfers do not validate physical walking or real station access.",
+    "Normal Python itinerary dates/waits, overlapping recurring instances, broader query/date ranges and DST remain separate acceptance work."
+  ],
+  "next_step": "Create a separate bounded Python itinerary integration check for the existing twelve-case, two-stop service-day fixture. Align the Python timestamp base and native projected anchor; retain the original civil query and verify dates, identity, leg chronology, waits and the existing independently checked walking geometry/durations. Preserve the twenty-case native checkpoint and frozen two-stop walking guards. Three-stop transfer walking, broader date/DST handling and production routing remain separate acceptance work."
+}
