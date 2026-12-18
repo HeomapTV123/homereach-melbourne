@@ -648,6 +648,18 @@ runtime metadata differences; clocks, geometry and selections agree exactly.
 The Windows checkpoint is accepted and needs no repeat run. Production
 routing remains disabled.
 
+The [intermediate-position transfer experiment](docs/commute_transfer_positions.md)
+passes all six Linux cases. Both buses retain complete four-stop patterns;
+the passenger boards each at position 1, walks between the two buses, and
+can leave the onward bus at either D or C. The report contains 780 complete
+candidates and 3,900 legs, selects 228 journeys, and preserves 132 empty
+samples. It checks the late feeder's 61-second physical boarding margin,
+all complete native hops, both rides' positions, and the separate 666-second
+native versus 667-second physical transfer clocks. All 98 execution sources
+and seven inputs are bound to the capture; the preceding 93 sources and 123
+evidence files are unchanged. Windows verification is the next checkpoint.
+Production routing remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
