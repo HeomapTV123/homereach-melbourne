@@ -627,6 +627,16 @@ run is needed. The three reviewed historical SonarCloud findings are now
 resolved as false positives, and the gate passes on runtime commit `75e7664a`.
 Production routing remains disabled.
 
+The [direct-versus-transfer experiment](docs/commute_direct_transfer.md)
+passes all six cases on Linux. It compares three-leg direct journeys and
+five-leg transfer journeys in one query, retains 654 complete candidates,
+and selects 264 journeys. Equal destination arrivals prefer fewer rides;
+76 ties choose the direct bus. Another 36 samples retain a direct bus after
+the feeder can no longer be boarded. All 83 historical execution sources
+remain unchanged. Windows verification of this new experiment is pending;
+the previous Windows checkpoint remains accepted. Production routing
+remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
