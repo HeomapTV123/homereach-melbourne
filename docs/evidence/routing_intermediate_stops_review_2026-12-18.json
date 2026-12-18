@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "review_id": "intermediate_stops_linux_2026-12-18",
+  "status": "passed_linux_windows_pending",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "baseline_commit": "e50407198efadcb4c2daabb21716b6171aeaf548",
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "pull_request_number": 5,
+    "pull_request_remains_draft": true,
+    "merged": false
+  },
+  "evidence": {
+    "path": "docs/evidence/routing_intermediate_stops_linux_2026-12-18.json",
+    "bytes": 5204830,
+    "sha256": "928e5701137cd4ed7a9594d82a97619abf713bd4bca5d0aabbc1e86998efe767",
+    "retained_verbatim_from_parent_stdout": true,
+    "unique_object_keys_and_finite_values_verified": true
+  },
+  "source_binding": {
+    "historical_execution_sources": 88,
+    "execution_sources": 93,
+    "historical_sources_unchanged": true,
+    "historical_inventory_sha256": "1566bf983a9fafbab0a95c0921765ba87263e96805eda97a86f6885d1482bb08",
+    "complete_inventory_sha256": "08ecfb876be027349a16e5338a7059b5d30ccf1dafd017a59f926afadda34871",
+    "historical_evidence_files_unchanged": 118
+  },
+  "input_binding": {
+    "staged_inputs": 7,
+    "original_feeds": 2,
+    "projected_feeds": 2,
+    "calendar_sidecars": 1,
+    "all_five_fixture_files_independently_regenerated": true,
+    "engine_and_street_independently_hashed": true,
+    "fingerprints_verified": true,
+    "complete_csv_members_reviewed_independently": true,
+    "original_service_date_instances": 16,
+    "active_service_date_instances": 4,
+    "coverage_max_trip_duration_minutes": 40
+  },
+  "native_run": {
+    "command": "python -B scripts/run_routing_intermediate_stops_test.py --jar <verified-r5-jar> --work-root <external-temporary-directory> --json",
+    "exit_code": 0,
+    "elapsed_seconds": 8.838,
+    "networks": 2,
+    "transit_searches": 6,
+    "independent_walking_controls": 18,
+    "scenario_copies": 0,
+    "fallback_searches": 0,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "remaining_intermediate_stop_workspaces": [],
+    "warnings": [
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ]
+  },
+  "selection_policy": [
+    "destination_arrival",
+    "ride_count",
+    "boarding_times",
+    "scoped_trip_ids",
+    "board_stop_positions",
+    "alight_stop_positions"
+  ],
+  "recomputed_totals": {
+    "native_samples": 360,
+    "native_options": 648,
+    "candidate_options": 1176,
+    "candidate_legs": 3528,
+    "added_options": 528,
+    "final_options": 324,
+    "no_path_samples": 36,
+    "intermediate_boardings": 324,
+    "intermediate_alightings": 216,
+    "terminal_alightings": 108,
+    "destination_ties": 108,
+    "later_trip_only_samples": 60,
+    "stop_only_mistakes": 108,
+    "saved_1_second": 108
+  },
+  "independently_reconstructed_queries": [
+    {
+      "id": "mixed_d_faster",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_D": 54
+      },
+      "ties": 0,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    },
+    {
+      "id": "mixed_tied",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_D": 54
+      },
+      "ties": 54,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    },
+    {
+      "id": "mixed_c_faster",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_C": 54
+      },
+      "ties": 0,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    },
+    {
+      "id": "same_day_d_faster",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_D": 54
+      },
+      "ties": 0,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    },
+    {
+      "id": "same_day_tied",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_D": 54
+      },
+      "ties": 54,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    },
+    {
+      "id": "same_day_c_faster",
+      "choice_histogram": {
+        "4": 44,
+        "2": 10,
+        "0": 6
+      },
+      "winners": {
+        "INTERSTOP_C": 54
+      },
+      "ties": 0,
+      "later_only": 10,
+      "candidates": 196,
+      "legs": 588,
+      "native_winners_only": true
+    }
+  ],
+  "replay": {
+    "derived_fields_cleared_and_recomputed": 17,
+    "entire_parsed_report_reproduced": true,
+    "raw_observations_unchanged": true,
+    "parent_input_and_source_flags_cleared_and_replayed_exactly": true
+  },
+  "verification": {
+    "focused_tests": {
+      "adapter": 42,
+      "fixture": 35,
+      "oracle": 92,
+      "runner": 25,
+      "worker": 25,
+      "total": 219,
+      "all_passed": true
+    },
+    "full_suite": {
+      "command": "python -B -m pytest -o addopts='' -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 5207,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 147.92,
+      "log_sha256": "8f47ae7359e683b44172a3fcc3f2c326411b1858c6dd8df3262c0839aa6a7635"
+    },
+    "build_and_dependency_checks": {
+      "compileall": {
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wheel-build": {
+        "exit_code": 0,
+        "log_sha256": "9cb9cd823c05af18aab9fdd3c4f4cce49d5ff23e8e318ca681eeee60d34af4e6"
+      },
+      "wheel-install": {
+        "exit_code": 0,
+        "log_sha256": "5ad56403ccfe50489a3a48e83c8dcd1e64ba918e76da6032e843f9a4c5b54396"
+      },
+      "pip-check": {
+        "exit_code": 0,
+        "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      },
+      "wheel": {
+        "filename": "homereach_melbourne-0.1.0-py3-none-any.whl",
+        "sha256": "57b03c6aca2c5e4cbb8c9eafe259690ef6df434d43e30b02d8c8d42e51c266a1",
+        "bytes": 121708
+      }
+    }
+  },
+  "independent_review": {
+    "all_three_native_states_per_path_checked": true,
+    "all_three_serialized_legs_per_candidate_checked": true,
+    "complete_candidate_row_spans_checked": true,
+    "global_indices_distinct_from_pattern_positions_checked": true,
+    "boarded_departure_and_alighted_arrival_checked": true,
+    "board_and_interior_and_post_alight_dwell_checked": true,
+    "untravelled_geometry_prefix_and_suffix_excluded": true,
+    "position_aware_geometry_cache_checked": true,
+    "full_graph_and_index_lifecycle_checked": true,
+    "actual_native_and_planner_walking_limits_before_after_checked": true,
+    "multiple_native_path_provenance_checked": true,
+    "native_and_timetable_order_independence_checked": true,
+    "source_and_input_corruption_rejected": true,
+    "projected_bus_distance_tolerance_metres": 1e-06,
+    "winning_options_all_native_in_this_fixture": true,
+    "root_recomputed_candidates_clocks_and_winners": true,
+    "remaining_material_findings": 0
+  },
+  "native_transfer_pruning": {
+    "street_graph_unchanged": true,
+    "one_full_five_stop_pattern": true,
+    "nearest_targets_per_pattern_independently_derived": true,
+    "native_transfer_distance_limit_metres": 1000,
+    "adjacent_distance_millimetres": 666799,
+    "allowed_global_target_indices": {
+      "0": [
+        1
+      ],
+      "1": [
+        0,
+        2
+      ],
+      "2": [
+        1,
+        4
+      ],
+      "3": [
+        4
+      ],
+      "4": [
+        2,
+        3
+      ]
+    },
+    "exactly_one_target_per_origin": true,
+    "complete_permitted_tie_combinations": 8,
+    "observed_linux_global_targets": {
+      "0": 1,
+      "1": 2,
+      "2": 4,
+      "3": 4,
+      "4": 3
+    },
+    "all_before_after_transfers_equal": true,
+    "primary_sources": [
+      "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransferFinder.java",
+      "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransitLayer.java"
+    ]
+  },
+  "native_accounting": {
+    "routers_created": 30,
+    "origins_initialized": 30,
+    "states_registered": 36,
+    "reverse_states_rebuilt": 12,
+    "geometry_segments": 36,
+    "snapshotted_legs": 3528,
+    "derived_from_three_walk_controls_and_two_endpoint_searches_per_query": true
+  },
+  "development_regressions": {
+    "frozen_one_ride_identity_rejects_distinct_same_trip_alights_demonstrated": true,
+    "new_identity_includes_both_pattern_positions": true,
+    "boarding_at_exact_access_plus_sixty_seconds_rejected": true,
+    "serialization_corruption_cannot_change_position_choice": true,
+    "wrong_origin_or_ride_limit_rejected_before_clock_mutation": true,
+    "failed_walking_controls_counted_before_attempt": true,
+    "unrestored_runtime_binding_rejected": true,
+    "canonical_native_run_fresh_after_all_runtime_fixes": true,
+    "initial_unpinned_diagnostic_not_published_as_accepted_evidence": true
+  },
+  "remaining_checks": {
+    "windows": {
+      "status": "not_run_for_this_new_intermediate_stops_experiment",
+      "previous_direct_transfer_windows_checkpoint_remains_accepted": true
+    },
+    "publication": {
+      "baseline_analyzed_commit": "e50407198efadcb4c2daabb21716b6171aeaf548",
+      "baseline_sonarcloud_gate": "OK",
+      "baseline_new_duplicated_lines_density_percent": 2.459670979076825,
+      "baseline_new_issues": 0,
+      "new_commit_ci_and_analysis": "Checked after publication; this prepublication review does not assert their result."
+    }
+  },
+  "limits": [
+    "Exactly five fictional stops, one scheduled route pattern, two dated trips and at most one ride.",
+    "Only B_IN is accessible; D and C are the two reachable alighting stops in this fixture.",
+    "Fixed non-DST service-date axis and six passenger queries.",
+    "All selected winners already occur among captured native paths; extra candidates establish complete enumeration rather than improving the best native arrival.",
+    "The process guard constrains Python file/socket access and is not a Java/native sandbox.",
+    "No real Melbourne commute or production routing readiness claim."
+  ]
+}
