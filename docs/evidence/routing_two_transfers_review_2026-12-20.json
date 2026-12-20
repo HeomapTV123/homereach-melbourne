@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "checkpoint": "bounded_three_rides_two_physical_transfers",
+  "review_date": "2026-12-20",
+  "verdict": "Linux implementation verified; Windows native checkpoint pending",
+  "baseline_commit": "f098718671b60d776dbbb20a63ebefbd1fad4073",
+  "scope": {
+    "synthetic_only": true,
+    "physical_stops": 6,
+    "scheduled_patterns": 3,
+    "maximum_trips_per_role": 1,
+    "passenger_rides": 3,
+    "physical_walking_transfers": 2,
+    "source_variants": 10,
+    "passenger_queries": 12,
+    "departure_samples_per_query": 60,
+    "query_window_seconds": 360,
+    "max_journey_seconds": 3600,
+    "max_walking_seconds": 1800,
+    "access_search_seconds": 300,
+    "egress_search_seconds": 420,
+    "maximum_rides_control": 2,
+    "original_street_pbf_unchanged": true,
+    "original_engine_unchanged": true,
+    "transit_algorithm_changed": false,
+    "generated_transfer_tables_changed": false,
+    "fixed_utc_offset_seconds": 39600,
+    "dst_transition_tested": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "permission_scope": "All complete source stop actions explicitly scheduled; other actions fail closed.",
+    "unsupported": [
+      "arbitrary ride counts",
+      "general transfer networks",
+      "frequency or conditional service",
+      "general loop routing",
+      "DST transitions",
+      "production Melbourne routing"
+    ]
+  },
+  "changed_runtime_files": [
+    "scripts/_routing_two_transfers_worker.py",
+    "scripts/routing_two_transfers_adapter.py",
+    "scripts/routing_two_transfers_fixture.py",
+    "scripts/routing_two_transfers_oracle.py",
+    "scripts/routing_two_transfers_scopes.py",
+    "scripts/run_routing_two_transfers_test.py"
+  ],
+  "new_test_files": [
+    "tests/test_routing_two_transfers.py",
+    "tests/test_routing_two_transfers_fixture.py",
+    "tests/test_routing_two_transfers_oracle.py",
+    "tests/test_routing_two_transfers_runner.py",
+    "tests/test_routing_two_transfers_scopes.py",
+    "tests/test_routing_two_transfers_worker.py"
+  ],
+  "native_capture": {
+    "repository_path": "docs/evidence/routing_two_transfers_linux_2026-12-20.json",
+    "bytes": 2445934,
+    "sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+    "process": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-routing/bin/python",
+        "-B",
+        "/workspace/scratch/332aeafe9da6/homereach-melbourne/scripts/run_routing_two_transfers_test.py",
+        "--jar",
+        "/workspace/scratch/332aeafe9da6/r5-engine/r5-v7.5.1-r5py-all.jar",
+        "--work-root",
+        "/workspace/scratch/332aeafe9da6/two-transfers-verification",
+        "--json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 20.09516580199852,
+      "output_file": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json",
+      "output_bytes": 2445934,
+      "output_sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+      "stderr_bytes": 0,
+      "source_count": 114,
+      "sources_unchanged": true,
+      "report_sources_match": true,
+      "report_summary": {
+        "status": "passed",
+        "problems": [],
+        "error": null,
+        "two_transfers_verified": true,
+        "cases_passed": 12,
+        "native_samples": 720,
+        "native_options": 228,
+        "native_states": 1596,
+        "rejected_native_options": 152,
+        "candidate_options": 76,
+        "candidate_legs": 532,
+        "final_options": 76,
+        "temporary_workspace_removed": true,
+        "protected_inputs_unchanged": true,
+        "elapsed_seconds": 19.828
+      }
+    },
+    "scope_restoration_verified": true
+  },
+  "observed_totals": {
+    "native_samples": 720,
+    "native_options": 228,
+    "native_states": 1596,
+    "rejected_native_options": 152,
+    "candidate_options": 76,
+    "candidate_legs": 532,
+    "added_options": 0,
+    "final_options": 76,
+    "no_path_samples": 644,
+    "selected_timetable_options": 0,
+    "cases_passed": 12,
+    "two_transfers_verified": true,
+    "native_physical_transfers_respected": false
+  },
+  "case_diagnostics": [
+    {
+      "id": "mixed_valid",
+      "family": "mixed",
+      "variant": "valid",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 0,
+      "candidate_options": 38,
+      "candidate_legs": 266,
+      "added_options": 0,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_first_boundary",
+      "family": "mixed",
+      "variant": "first_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_second_boundary",
+      "family": "mixed",
+      "variant": "second_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_remove_middle",
+      "family": "mixed",
+      "variant": "remove_middle",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_remove_last",
+      "family": "mixed",
+      "variant": "remove_last",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_valid",
+      "family": "same_day",
+      "variant": "valid",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 0,
+      "candidate_options": 38,
+      "candidate_legs": 266,
+      "added_options": 0,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_first_boundary",
+      "family": "same_day",
+      "variant": "first_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_second_boundary",
+      "family": "same_day",
+      "variant": "second_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_remove_middle",
+      "family": "same_day",
+      "variant": "remove_middle",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_remove_last",
+      "family": "same_day",
+      "variant": "remove_last",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_two_rides",
+      "family": "mixed",
+      "variant": "two_rides",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_two_rides",
+      "family": "same_day",
+      "variant": "two_rides",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    }
+  ],
+  "physical_chronology": {
+    "cached_access_seconds": 12,
+    "cached_egress_seconds": 12,
+    "measured_transfer_seconds": [
+      667,
+      667
+    ],
+    "native_transfer_distance_mm": [
+      666799,
+      666799
+    ],
+    "native_transfer_seconds": [
+      666,
+      666
+    ],
+    "total_passenger_walk_seconds": 1358,
+    "valid_boarding_margins_seconds": [
+      61,
+      61
+    ],
+    "final_allowance_seconds": 60,
+    "selected_destination_arrival": "2026-10-14T01:45:28",
+    "selected_first_departure": "2026-10-14T01:00:04",
+    "selected_last_departure": "2026-10-14T01:03:41",
+    "selected_duration_range_seconds": [
+      2507,
+      2724
+    ],
+    "margin_rule": "Each departure is strictly greater than its own physical ready time plus 60 seconds.",
+    "rejection_details": "Raw seven-state native paths retained with an indexed physical-transfer margin finding."
+  },
+  "input_review": {
+    "status": "passed",
+    "independent_repository_imports": false,
+    "comparisons": 12051,
+    "archives": 20,
+    "csv_members": 164,
+    "csv_rows": 568,
+    "dated_instances": 120,
+    "calendar_decisions": 120,
+    "active_trips": 26,
+    "pins": {
+      "source_zip_sha256": {
+        "mixed_valid": "0eac8aa5051875cbca7988986a7ee0c9683a3fb6ed65b5aaa46beef13b4dfacc",
+        "mixed_first_boundary": "28422165f724c9187a8327421089cdba5a2e1c65626d9233e8d3f40d041ccc84",
+        "mixed_second_boundary": "73c6b9fd348c9f922d132c02475eb34d5da3c0778481e555437dff1984c1d0c4",
+        "mixed_remove_middle": "700fd4a82ade457cc304735e68713d5d97d5b74faa9b68caedf0c574790f3d77",
+        "mixed_remove_last": "0c1b49fec310b8ccf0599d96ee382f31690a3e54f0de1f4abd2b52818b0f7694",
+        "same_day_valid": "998f586c8641a6dbd2dd3271cb4bbc0837aa1f6834203742a3a4e549ef3e7b39",
+        "same_day_first_boundary": "cde8ec12fac0beec7c1f436db2429f2091aab3971a5234e50156d4f094400e94",
+        "same_day_second_boundary": "a871000945034041c196919989c0433cad4ecad5bcf107da486da64394a33cc5",
+        "same_day_remove_middle": "975640d9fbf7c6465a250886e323d9ed4118b454537239d6160da2772cac5daa",
+        "same_day_remove_last": "5a4713f6e70f167f81de0361fb8d590aadaa52877ce8ff64f09cbc3d7c6825a5"
+      },
+      "projected_zip_sha256": {
+        "mixed_valid": "598d730bb7c50916640f3f827400a7582fb246cd86a01bf355b63307cee8861d",
+        "mixed_first_boundary": "2f3eba1c25504d44e4d744bb674bbfcd4a5b3ff04e9045ec0b04935bd8469a7e",
+        "mixed_second_boundary": "75fdfec68b74df9264d67c08f3f37307cd1f6a1c25fc7e8d9a3dc702a34a7fb2",
+        "mixed_remove_middle": "72278676fc618b628d90e0f7b5a3ac6c22fbfac106ad55e4660a8846b9d72026",
+        "mixed_remove_last": "952c70974d79c3c18e652dca510cc4e80e64859be729ebaef2381bc89ef7f485",
+        "same_day_valid": "83aa760ddac2c873a23718c60e76a95b84adc5c693006a6122e6e3b33ab8ed77",
+        "same_day_first_boundary": "9051903fe2d19b06629061cb6ff85e43e4eb52925c82d2f4f0654b4ef8744682",
+        "same_day_second_boundary": "ff883a6fc1222ebe14ea1496bc79439741dcd930c4f80d0832b1bbffe4e176b4",
+        "same_day_remove_middle": "f8a4587c936824292f233816dc49ab0cf7b2145a8fd866b4e678400caccc0c18",
+        "same_day_remove_last": "b5044eea2efd85438ba1ae7eed0ae977e222ced204fceef13696a3bfdee69bfd"
+      },
+      "ledger_sha256": {
+        "mixed_valid": "801d2e5ffbf55235d71d147d76af07a2f4d4dd7dfac63c3af00ebb6329e6c808",
+        "mixed_first_boundary": "a4d54afa14cdc96daf0829c45d4f2116fbc448d1489d2709730fb6e3b7c978a1",
+        "mixed_second_boundary": "65f8079c532342a95b79027d7b843dd7f65589c87671bd49273b1c632fcb2aaa",
+        "mixed_remove_middle": "dcf895d684c0c6e633cfb24482559ddba3e3db446d95ff728ef47d9b2917c5cf",
+        "mixed_remove_last": "d5d3caa6f8fe7fc133196033a5f67786378dc0d3f1b170f0229617c3cc0fafde",
+        "same_day_valid": "1e17fd621a101a45c7312fc1325b9160024570ce90d4255a33c920911c16887b",
+        "same_day_first_boundary": "e21b6e83b588d74398b17de3ac22c683ca81076b2f34f52fe3de0730847b0fd6",
+        "same_day_second_boundary": "d144689bad78a1e4954440ef8b01f2c0932e8efd470c0f68b47d582a0c5b1749",
+        "same_day_remove_middle": "f0558d7b301e96271a905757a717ed8c6b4f0dcd7123b6b3a4e38633d231d534",
+        "same_day_remove_last": "58a8737eece6f5e0f717e49e0e41d0b9c216eac0211bcdd7feb983320e8aa927"
+      },
+      "sidecar_sha256": "3e03d23a0441473bcca56d6572bdb4ebade079ecc32beecc03deb0cd1ebff013"
+    }
+  },
+  "independent_raw_review": {
+    "status": "passed",
+    "source_report": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json",
+    "report_sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+    "repository_imports": false,
+    "strict_comparisons": 63225,
+    "query_count": 12,
+    "source_count": 114,
+    "input_count": 23,
+    "native_samples": 720,
+    "native_options": 228,
+    "native_states": 1596,
+    "rejected_native_options": 152,
+    "candidate_options": 76,
+    "candidate_legs": 532,
+    "final_options": 76,
+    "no_path_samples": 644
+  },
+  "derived_replay": {
+    "status": "passed",
+    "report_path": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json",
+    "report_bytes": 2445934,
+    "report_sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+    "derived_fields": [
+      "native_samples",
+      "native_options",
+      "native_states",
+      "rejected_native_options",
+      "candidate_options",
+      "candidate_legs",
+      "added_options",
+      "final_options",
+      "no_path_samples",
+      "selected_timetable_options",
+      "two_transfers_verified",
+      "native_physical_transfers_respected",
+      "cases_passed",
+      "case_diagnostics"
+    ],
+    "derived_field_count": 14,
+    "parent_binding_flags_reset": 2,
+    "full_report_strict_comparisons": 69523,
+    "raw_queries_unchanged": true,
+    "problems": []
+  },
+  "native_source_review": {
+    "sources": [
+      {
+        "file": "McRaptorSuboptimalPathProfileRouter.java",
+        "url": "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/profile/McRaptorSuboptimalPathProfileRouter.java",
+        "bytes": 39375,
+        "sha256": "64fa793acc42902132f0218d5653e4a544d0d80950364435e7c02447323041dc"
+      },
+      {
+        "file": "TransferFinder.java",
+        "url": "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransferFinder.java",
+        "bytes": 16342,
+        "sha256": "2d8602aca5664626cf9b00897b383133f8441e897f4e52721e246351a4ec006d"
+      }
+    ],
+    "findings": [
+      "R5 native loop enforces the request maxRides cap and strict departure > state.time + BOARD_SLACK with BOARD_SLACK=60.",
+      "Native doTransfers truncates distance_mm/(walk_speed*1000) to integer seconds;666799mm at1m/s gives666s.",
+      "TransferFinder retains closest targets on existing trip patterns. A stop whose only receiving role has been removed does not retain that target edge.",
+      "Independent physical path queries retain667s transfers for both distinct directed pairs, regardless of timetable cancellation."
+    ]
+  },
+  "search_accounting": {
+    "native_transit_searches": 12,
+    "walking_searches_per_query": 9,
+    "walking_searches": 108,
+    "walking_origins_initialized": 108,
+    "walking_states_registered": 108,
+    "walking_segments_constructed": 108,
+    "reverse_split_states_rebuilt": 24,
+    "passenger_legs_snapshotted": 532,
+    "fallback_queries": 0,
+    "scenario_copies": 0
+  },
+  "verification": {
+    "full_suite": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "returncode": 0,
+      "wall_seconds": 360.4237119729987,
+      "log_path": "/workspace/scratch/332aeafe9da6/two-transfers-verification/full-suite.log",
+      "log_bytes": 19510,
+      "log_sha256": "947b7e625549992b38dd4ebde0ffc0e2d3069e467032850c1a7a16a6da72f769",
+      "evidence_override": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json",
+      "passed": 7219,
+      "failed": 0,
+      "skipped": 0,
+      "pytest_seconds": 358.11,
+      "accepted_predecessor_tests": 6575,
+      "added_tests": 644
+    },
+    "compilation": {
+      "status": "passed",
+      "files_compiled": 168,
+      "bytecode_written": false,
+      "source_roots": [
+        "src",
+        "app",
+        "scripts"
+      ]
+    },
+    "build": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "build",
+        "--wheel",
+        "--no-isolation",
+        "--outdir",
+        "/workspace/scratch/332aeafe9da6/two-transfers-verification/wheel"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "returncode": 0,
+      "wall_seconds": 0.7018299210030818,
+      "log_path": "/workspace/scratch/332aeafe9da6/two-transfers-verification/build.log",
+      "log_bytes": 6848,
+      "log_sha256": "66b124e9f799be4fb3f63808e26390337e45c96836fbe3107923a418fb3b47af",
+      "evidence_override": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json"
+    },
+    "local_wheel_install": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--force-reinstall",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "/workspace/scratch/332aeafe9da6/two-transfers-verification/wheel/requirements.txt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.5841928449990519,
+      "wheel_name": "homereach_melbourne-0.1.0-py3-none-any.whl",
+      "wheel_bytes": 122962,
+      "wheel_sha256": "0b4a05c75b9a22a90fda5c4879bf1fa95e4307753648ed086a5fa08af8c5c090",
+      "wheel_unchanged": true,
+      "log_bytes": 524,
+      "log_sha256": "3328bb691fc20437883dedeba7479366b9cdced6a9b60a49167b89e14687e9b0"
+    },
+    "ci_environment_dependency_check": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "returncode": 0,
+      "wall_seconds": 0.30340652399900137,
+      "log_path": "/workspace/scratch/332aeafe9da6/two-transfers-verification/pip-check.log",
+      "log_bytes": 30,
+      "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "evidence_override": "/workspace/scratch/332aeafe9da6/two-transfers-verification/canonical-native.json"
+    },
+    "routing_environment_dependency_check": {
+      "command": [
+        "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "--python",
+        "/workspace/scratch/332aeafe9da6/homereach-routing/bin/python",
+        "check"
+      ],
+      "returncode": 0,
+      "log_bytes": 30,
+      "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "output": "No broken requirements found.\n",
+      "target_environment_modified": false
+    },
+    "routing_pip_note": "The routing environment has no standalone pip module; the installed CI pip checks that interpreter through --python without modifying it.",
+    "whitespace": {
+      "status": "passed",
+      "new_text_files_checked": 13,
+      "problems": []
+    }
+  },
+  "preservation": {
+    "baseline_tracked_files": 558,
+    "byte_identical_existing_files": 555,
+    "changed_existing_files": {
+      ".gitattributes": {
+        "before": "6a42eceb4089fe0de876d867b2b0acd1e2efeb4c7a94bd0d1f9fc5ddb8616bcf",
+        "after": "a41027912e79d26b8a281c8403f4feee767d9874cb3f2f338e701303f99e5d16"
+      },
+      "README.md": {
+        "before": "5897a526d8429e53f0e675144a4406c4623ef4db1adb6c92ffd31531a01eaa32",
+        "after": "00859c11567cb32f6d2d73d9f4df51d42bca754844b80058d641d844d70c26d2"
+      },
+      "docs/commute_loop_visits.md": {
+        "before": "053565b5f16847d12783c465de93771a4c5988345ad263ce5b66482111695161",
+        "after": "77272921074edff93efcfcb0e9e93325ad2908ddfcf1f0c21041caa7d0a74e10"
+      }
+    },
+    "preserved_runtime_sources": 108,
+    "preserved_historical_evidence_files": 139,
+    "preserved_files_under_tests": 122,
+    "source_bindings_after_verification_match": true,
+    "dependency_and_ci_configuration_changed": false,
+    "baseline_inventory": {
+      "file": "baseline_inventory.json",
+      "bytes": 67560,
+      "sha256": "23eace7caae51b897c66d7e12645e955066d755f11ba97038d5a976bd6a209d0"
+    }
+  },
+  "development_findings": [
+    {
+      "issue": "Cancelled receiving roles remove their generated native transfer target.",
+      "reproduction": {
+        "file": "initial-adapter-native-replay.json",
+        "bytes": 1465,
+        "sha256": "66f68a0b784f44f174b7872b7552ba14c039008472eb31842549a6ec6a797051"
+      },
+      "resolution": "An absent native edge is permitted only when its receiving scheduled role is absent; physical paths remain mandatory and no duration is fabricated.",
+      "evidence": {
+        "file": "adapter-native-replay.json",
+        "bytes": 5010,
+        "sha256": "d6f82bce9713ecdb15b6a34ff7260c02a3d17f2991be77657cf0c35617480472"
+      }
+    },
+    {
+      "issue": "Inherited restoration checks accepted changed positive walking-search counters.",
+      "reproduction": {
+        "file": "oracle_counter_gap.json",
+        "bytes": 1212,
+        "sha256": "b4f6a8a568946f651cba29678055842f32738e49cf55344415b58fd7ded20795"
+      },
+      "resolution": "Exact source-derived counters added with five regression cases; canonical native capture repeated with final oracle fingerprints.",
+      "evidence": {
+        "file": "oracle_counter_fix.json",
+        "bytes": 555,
+        "sha256": "bbcab81d2b7f1c074df1562ea63c12e448dea46c7057a20d77cdbb8ae8ead0bc"
+      }
+    },
+    {
+      "issue": "First full regression invocation was interrupted to add the counter regression.",
+      "classification": "Coordinator interruption, not a failed product test; not used as pass evidence.",
+      "evidence": {
+        "file": "full-suite-before-counter-check-interrupted.json",
+        "bytes": 541,
+        "sha256": "167b7f0c9032394df0e0d344ae799ad4b5b2f878c7271df324c325b45a77a8d7"
+      }
+    }
+  ],
+  "evidence_records": [
+    {
+      "file": "contract.md",
+      "bytes": 6724,
+      "sha256": "d0aeec5412d25c6bbc49f19bc96b032c2613413932f34cfd912d909cd59c16d9"
+    },
+    {
+      "file": "audit_fixture.py",
+      "bytes": 12967,
+      "sha256": "15ab24394cde40249751f1cee87cb199a6da074cb7b56fe95b5dccbc54cb8c6d"
+    },
+    {
+      "file": "audit_routing.py",
+      "bytes": 14715,
+      "sha256": "11c4935acc2a68d7f9bed76ef86dcf46cf44ed3c2b4f98b81150a64dbfd46d01"
+    },
+    {
+      "file": "replay_final.py",
+      "bytes": 2229,
+      "sha256": "78613f79df111eb1793d7539d5dbc63013c4da0c720f4d8cd816f79b51db2e94"
+    },
+    {
+      "file": "fixture-audit.json",
+      "bytes": 3345,
+      "sha256": "c87bd6f8112881c45d023c406906bb7ae0b711ced971ce6a6ed67e1ff6e0200f"
+    },
+    {
+      "file": "independent-routing-audit.json",
+      "bytes": 552,
+      "sha256": "43302c9ee69d1ce6b03b31ba686129e80d4ed7ea6533349ddf73a455fae8861a"
+    },
+    {
+      "file": "oracle-replay-audit.json",
+      "bytes": 783,
+      "sha256": "b8dd4626131dd21ee5d5bd17457c1967bff6456775254a4fa9271e44ad63be47"
+    },
+    {
+      "file": "canonical-native-execution.json",
+      "bytes": 1220,
+      "sha256": "40e9a8283dce85e097c71a49504597a9e2727cdad7ebd924337c9a89a884b210"
+    },
+    {
+      "file": "full-suite.log",
+      "bytes": 19510,
+      "sha256": "947b7e625549992b38dd4ebde0ffc0e2d3069e467032850c1a7a16a6da72f769"
+    },
+    {
+      "file": "build.log",
+      "bytes": 6848,
+      "sha256": "66b124e9f799be4fb3f63808e26390337e45c96836fbe3107923a418fb3b47af"
+    },
+    {
+      "file": "wheel-install.log",
+      "bytes": 524,
+      "sha256": "3328bb691fc20437883dedeba7479366b9cdced6a9b60a49167b89e14687e9b0"
+    },
+    {
+      "file": "pip-check.log",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "file": "routing-pip-check-via-ci.log",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "file": "scope-worker-review.json",
+      "bytes": 1329,
+      "sha256": "95ef371f6ab36d7ca825d072f2a007127dc041868871dbee67eb4514ecea4e75"
+    }
+  ],
+  "publication": {
+    "proposed_repository": "HeomapTV123/homereach-melbourne",
+    "branch": "feat/commute-location-review",
+    "pull_request": 5,
+    "draft": true,
+    "merge_authorized": false,
+    "remote_baseline": {
+      "repository": "HeomapTV123/homereach-melbourne",
+      "pull_request": 5,
+      "head": "f098718671b60d776dbbb20a63ebefbd1fad4073",
+      "branch": "feat/commute-location-review",
+      "base": "9428e6f650ce590cd535fc39de825aba3d71cdbd",
+      "draft": true,
+      "merged": false,
+      "state": "open",
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/pull/5"
+    },
+    "new_commit_ci": "Pending publication; the local suite is not a claim about an uncreated remote commit.",
+    "new_commit_sonar": "Pending publication.",
+    "windows_native_acceptance": "Pending original Windows report review."
+  }
+}

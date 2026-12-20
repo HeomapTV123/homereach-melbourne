@@ -323,3 +323,9 @@ The Python file/socket guard is not a Java/native sandbox. No real Melbourne
 data or commute was used. The accepted Linux and Windows captures complete
 this bounded checkpoint. Select the next routing gap under a separate scope
 and acceptance contract before broadening production routing.
+
+The separate [three-ride, two-transfer experiment](commute_two_transfers.md)
+now passes its twelve bounded cases on Linux. It adds a sixth physical stop,
+two independently measured transfers, cancelled-service controls and an explicit
+two-ride-cap control while preserving this completed loop checkpoint. Its
+Windows verification remains pending.
