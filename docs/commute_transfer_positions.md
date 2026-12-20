@@ -348,12 +348,15 @@ checks recorded above.
 
 ## Next checkpoint
 
-The next bounded checkpoint checks [GTFS pickup and drop-off
-permissions](commute_stop_permissions.md) on the same complete patterns and
-physical walking transfer. Its Linux capture retains forbidden native paths
-as evidence while the Python guard filters ineligible choices. Windows
-verification for that new checkpoint is pending. The completed
-intermediate-position checkpoint requires no repeat run.
+The subsequent [GTFS pickup and drop-off permission
+checkpoint](commute_stop_permissions.md#windows-verification) is now accepted
+on Linux and Windows, with all sixteen cases passing on both platforms. It
+uses the same complete patterns and physical walking transfer. Both captures
+retain 760 forbidden native paths as evidence while the Python guard filters
+1,300 ineligible choices and selects 304 permitted journeys. The guard passes
+with `stop_permissions_verified=true`; the native limitation remains explicit
+as `native_stop_permissions_respected=false`. Both completed checkpoints
+require no repeat run. Further routing scope remains separate.
 
 ## Limits
 

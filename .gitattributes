@@ -46,3 +46,4 @@ docs/evidence/routing_intermediate_stops_windows_2026-12-18.json -text whitespac
 docs/evidence/routing_transfer_positions_linux_2026-12-18.json -text
 docs/evidence/routing_transfer_positions_windows_2026-12-20.json -text whitespace=cr-at-eol
 docs/evidence/routing_stop_permissions_linux_2026-12-20.json -text
+docs/evidence/routing_stop_permissions_windows_2026-12-20.json -text whitespace=cr-at-eol

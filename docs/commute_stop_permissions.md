@@ -2,21 +2,22 @@
 
 ## Result and purpose
 
-The bounded Python eligibility experiment passes all **16 cases on Linux**.
-It preserves **1,216 raw native paths**, identifies **760 paths with forbidden
-boarding or alighting actions**, and excludes **1,300 ineligible timetable
-alternatives before materialization**. The remaining **780 complete candidates**
+The bounded Python eligibility experiment passes all **16 cases on Linux and
+Windows**. Each capture preserves **1,216 raw native paths**, identifies
+**760 paths with forbidden boarding or alighting actions**, and excludes
+**1,300 ineligible timetable alternatives before materialization**. The remaining **780 complete candidates**
 contain **3,900 legs**, with **304 selected journeys** and **656 explicit empty
 departure decisions**.
 
-The capture reports both findings explicitly:
+Both captures report these findings explicitly:
 
 - `stop_permissions_verified=true`: the Python guard, its complete permitted
   candidate inventory and its exclusions pass the independent validator.
 - `native_stop_permissions_respected=false`: the pinned native search returned
   paths that violate the declared pickup/drop-off rules.
 
-The new Windows checkpoint is pending. The accepted
+The Windows checkpoint was accepted on **20 December 2026** and needs no repeat
+run. The accepted
 [intermediate-position transfer checkpoint](commute_transfer_positions.md#windows-verification)
 remains complete. PR #5 stays draft and unmerged, with `routing_ready=false`
 and `production_correction=false`.
@@ -24,7 +25,10 @@ and `production_correction=false`.
 Evidence:
 
 - [Original Linux parent stdout](evidence/routing_stop_permissions_linux_2026-12-20.json).
-- [Independent review and verification record](evidence/routing_stop_permissions_review_2026-12-20.json).
+- [Linux implementation review and verification record](evidence/routing_stop_permissions_review_2026-12-20.json).
+- [Original Windows parent stdout](evidence/routing_stop_permissions_windows_2026-12-20.json).
+- [Complete platform comparison](evidence/routing_stop_permissions_platform_comparison_2026-12-20.json).
+- [Windows checkpoint review](evidence/routing_stop_permissions_windows_checkpoint_2026-12-20.json).
 
 ## Why this checkpoint is needed
 
@@ -49,8 +53,8 @@ retains pickup/drop-off arrays at every complete pattern position. Its
 maps the scheduled and prohibited actions to `SCHEDULED` and `NONE`.
 Source inspection of
 [`McRaptorSuboptimalPathProfileRouter`](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/profile/McRaptorSuboptimalPathProfileRouter.java)
-found no pickup/drop-off check in this pinned search path. The fresh native
-capture confirms the consequence in these fixtures. The experiment leaves
+found no pickup/drop-off check in this pinned search path. Both native
+captures confirm the consequence in these fixtures. The experiment leaves
 that native implementation unchanged and retains the invalid observations.
 
 ## Fixed journey and cases
@@ -159,6 +163,8 @@ and **10,638,629 bytes**. It was captured after the five new execution files
 were finalized. Its worker used r5py 1.1.7, R5 `v7.5.1-r5py`, Java 21 and a
 maximum 1 GiB heap, with one Python routing job.
 
+Both accepted platform captures have the following totals:
+
 | Observation | Total |
 |---|---:|
 | Fresh native networks / transit searches | 16 / 16 |
@@ -181,9 +187,12 @@ they do not improve the best permitted native arrival here. The 656 empty
 decisions include 352 departures already outside the usable timetable and
 304 departures eliminated by permissions.
 
-The capture binds **103 execution sources** and **35 staged inputs**: 32 GTFS
-archives, the sidecar, streets and the reviewed JAR. All **98 prior runtime
-sources** and **129 prior evidence files** remain unchanged. The sidecar
+The Linux implementation capture binds **103 execution sources** and **35 staged inputs**:
+32 GTFS archives, the sidecar, streets and the reviewed JAR. That implementation
+stage preserved all **98 preceding runtime sources** and **129 preceding
+evidence files**. These are the historical Linux-stage preservation counts.
+The later Windows review freezes the full 103-source implementation and 131
+existing evidence files, as recorded below. The sidecar
 retains 192 original dated trip instances, 48 active instances and 128
 calendar decisions. Independent archive review checked all 256 CSV members
 and 1,088 rows before accepting the new literal pins.
@@ -196,11 +205,12 @@ raw clocks, omitted findings, orphaned rows, source/input changes, process
 failure, timeouts, oversized output and restoration of runtime bindings.
 The linked review records exact commands, test counts, build checks and logs.
 
-The locked local suite passes **6,039 tests**, including **545 new focused
-tests**, with no failures or skips. Package build/install, dependency
-consistency and Python compilation pass. These test counts are not a coverage
-measurement. Published-commit CI and SonarCloud results are checked separately
-after publication.
+The Linux implementation-stage locked local suite passed **6,039 tests**,
+including **545 new focused tests**, with no failures or skips. Package
+build/install, dependency consistency and Python compilation also passed at
+that stage. These test counts are not a coverage measurement. The linked Linux
+review records those historical checks; the separate Windows validation is
+recorded below.
 
 The temporary workspace was removed and protected inputs remained unchanged.
 No fallback transit search, scenario copy or separate control network was used.
@@ -209,9 +219,58 @@ the validator retains it and checks the rebased clocks and active services.
 
 ## Windows verification
 
-Run this **new checkpoint** in the existing Anaconda Prompt after pulling the
-published branch. It uses the already established routing environment, local
-JAR and external temporary directory:
+**Accepted on 20 December 2026. No repeat Windows run is required.** The
+[original supplied report](evidence/routing_stop_permissions_windows_2026-12-20.json)
+is preserved verbatim: **10,996,928 bytes**, **358,631 CRLF pairs**, no BOM or
+bare LF, with SHA256
+`beaed39f0e0a7aaf70b68e826e4b5e883d88f58a4372168cd7cecbc10ea0913f`.
+
+Both reports passed strict parsing, which rejects duplicate keys, non-finite
+values and unpaired Unicode surrogates. Clearing all **18 derived fields** and
+replaying the frozen oracle reconstructed the complete parsed Windows report
+exactly, including types.
+All 16 cases passed, with the same guard and native compatibility flags
+as Linux. The existing **164 oracle tests passed in 36.88 seconds**, freshly
+run against the uploaded Windows file, with no failures or skips.
+
+The [complete comparison](evidence/routing_stop_permissions_platform_comparison_2026-12-20.json)
+visited **299,444 JSON value-node pairs** and found **1,576 differences**:
+
+| Difference domain | Count | Assessment |
+|---|---:|---|
+| Serialized BUS `distance_m` | 1,560 | Maximum absolute difference `1.1641532182693481e-10` metres, below the existing `1e-6` metre tolerance |
+| Runtime and execution metadata | 16 | Recorded platform, version, path, timing and compiled-helper metadata differences |
+
+Every other compared value agrees exactly. This includes all 1,216 native
+paths and their 6,080 states, full permission vectors before and after routing,
+all 760 native findings, 1,300 exclusions, candidate identities, leg clocks,
+geometry coordinates, walking observations, 960 decisions and every derived
+diagnostic. All 780 candidates use permitted boarding and alighting actions;
+all 304 selected journeys bind to permitted recorded native chains.
+
+All **103 execution-source fingerprints** match the reviewed implementation
+at `c3d29bd4caf3fd7025e71383aab00ae3c39b7c73`, and all **35 staged-input
+fingerprints** match Linux. The complete projection ledgers agree, including
+192 original dated instances, 48 active instances and 128 calendar decisions.
+This Windows documentation/evidence update preserves all **103 runtime
+sources**, **every existing test** and **131 prior evidence files**. The
+[checkpoint review](evidence/routing_stop_permissions_windows_checkpoint_2026-12-20.json)
+records the verification scope and commands.
+
+The user supplied the JSON without an original Windows terminal, exit-code
+or checkout transcript. The review therefore makes no claim about the original
+shell exit code or the cleanliness of that Windows checkout. Cleanup,
+protected-input preservation and runtime restoration are recorded report
+observations checked for consistency.
+PR #5 remains draft and unmerged; `routing_ready=false` and
+`production_correction=false`.
+
+### Reproduction
+
+The following commands are retained for a deliberate future reproduction;
+the accepted checkpoint needs no repeat run or environment reinstall. They
+use the established Anaconda Prompt, routing environment, local JAR and
+external temporary directory:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -231,12 +290,12 @@ echo %STOP_PERMISSIONS%
 explorer /select,"%STOP_PERMISSIONS%"
 ```
 
-Retain the original JSON and terminal output. The comparison baseline has
-exit code `0`, `status="passed"`, `stop_permissions_verified=true`,
+Retain the original JSON and terminal output from any new run. A successful
+new run should report exit code `0`, `status="passed"`, `stop_permissions_verified=true`,
 `native_stop_permissions_respected=false`, and `cases_passed=16`. The false
-native flag records the measured upstream limitation. Windows acceptance
-requires a complete raw comparison and source/input verification; the expected
-summary values alone are insufficient.
+native flag records the measured upstream limitation. The supplied original
+has already passed the complete raw comparison and source/input verification
+described above; summary values alone do not establish acceptance.
 
 For an equivalent Linux run:
 
@@ -257,5 +316,6 @@ general production itinerary engine remain outside this checkpoint.
 
 The Python file/socket guard is not a Java/native sandbox. No real Melbourne
 dataset or commute was used, and this result does not enable production
-routing. The immediate next step is the new Windows capture and its full
-comparison with the retained Linux evidence.
+routing. The accepted Linux and Windows captures complete this bounded
+checkpoint. Further routing capabilities require a separate scope and
+acceptance contract.

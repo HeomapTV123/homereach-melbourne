@@ -666,17 +666,23 @@ The Windows checkpoint is accepted and needs no repeat run. Production
 routing remains disabled.
 
 The [GTFS stop-permission experiment](docs/commute_stop_permissions.md) passes
-all sixteen bounded Python eligibility cases on Linux. The capture retains
-1,216 native paths, including 760 with forbidden boarding or alighting
+all sixteen bounded Python eligibility cases on Linux and Windows. Each capture
+retains 1,216 native paths, including 760 with forbidden boarding or alighting
 actions. The Python guard excludes 1,300 ineligible timetable choices and
 materializes 780 permitted candidates with 3,900 legs, selecting 304 journeys
 and preserving 656 explicit empty decisions. It permits passengers to ride
 through restricted stops and checks each rule at the actual boarding or
-alighting position. The measured native compatibility flag remains
-`native_stop_permissions_respected=false`. Windows verification for this new
-checkpoint is pending. All 98 previous runtime sources and 129 previous
-evidence files remain unchanged; the new capture binds 103 execution sources
-and 35 inputs. PR #5 remains draft and unmerged. Production routing remains
+alighting position. The guard passes with `stop_permissions_verified=true`;
+the measured native compatibility flag remains
+`native_stop_permissions_respected=false`.
+The [accepted Windows review](docs/commute_stop_permissions.md#windows-verification)
+rebuilds all 18 derived fields and compares all 299,444 JSON value-node pairs.
+The only differences are 1,560 negligible BUS distances and 16 execution
+metadata fields; native paths, permissions, exclusions, clocks, geometry and
+selections agree exactly. All 103 execution-source and 35 input fingerprints
+match. This Windows documentation/evidence update preserves all 103 runtime
+sources, every existing test and all 131 prior evidence files. No repeat run
+is needed. PR #5 remains draft and unmerged, and production routing remains
 disabled.
 
 ## Sources, attribution and project ownership
