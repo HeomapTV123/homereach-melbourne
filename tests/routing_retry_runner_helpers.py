@@ -266,7 +266,7 @@ def child_observations(report, verified_field, *, fields=None,
 
 
 def replay_cli_process(parent, report, tmp_path, monkeypatch, capsys, fault, observations, *,
-                       workspace_prefix, changed_feed, verified_field):
+                       workspace_prefix, changed_feed, verified_field, archive_count=4):
     """Replay real worker validation and cleanup with one isolated fake process."""
     jar = simulated_engine(parent, tmp_path, monkeypatch, fault)
     work_root = tmp_path / "independent work"
@@ -282,7 +282,7 @@ def replay_cli_process(parent, report, tmp_path, monkeypatch, capsys, fault, obs
         assert options["stdin"] is subprocess.DEVNULL and options["shell"] is options["check"] is False
         assert options["timeout"] == 480
         assert parent.fixture.verify_inputs(work) == report["projections"]
-        assert len(list(work.glob("*.gtfs.zip"))) == 4
+        assert len(list(work.glob("*.gtfs.zip"))) == archive_count
         if fault == "timeout":
             raise subprocess.TimeoutExpired(command, 480)
         if fault == "changed-feed":

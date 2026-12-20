@@ -346,6 +346,15 @@ include `status="passed"`, `transfer_positions_verified=true`,
 already passed the source, input, replay and complete platform comparison
 checks recorded above.
 
+## Next checkpoint
+
+The next bounded checkpoint checks [GTFS pickup and drop-off
+permissions](commute_stop_permissions.md) on the same complete patterns and
+physical walking transfer. Its Linux capture retains forbidden native paths
+as evidence while the Python guard filters ineligible choices. Windows
+verification for that new checkpoint is pending. The completed
+intermediate-position checkpoint requires no repeat run.
+
 ## Limits
 
 This is a fixed synthetic five-stop experiment with two complete patterns,

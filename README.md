@@ -665,6 +665,20 @@ differ. All 98 runtime sources and 126 prior evidence files are preserved.
 The Windows checkpoint is accepted and needs no repeat run. Production
 routing remains disabled.
 
+The [GTFS stop-permission experiment](docs/commute_stop_permissions.md) passes
+all sixteen bounded Python eligibility cases on Linux. The capture retains
+1,216 native paths, including 760 with forbidden boarding or alighting
+actions. The Python guard excludes 1,300 ineligible timetable choices and
+materializes 780 permitted candidates with 3,900 legs, selecting 304 journeys
+and preserving 656 explicit empty decisions. It permits passengers to ride
+through restricted stops and checks each rule at the actual boarding or
+alighting position. The measured native compatibility flag remains
+`native_stop_permissions_respected=false`. Windows verification for this new
+checkpoint is pending. All 98 previous runtime sources and 129 previous
+evidence files remain unchanged; the new capture binds 103 execution sources
+and 35 inputs. PR #5 remains draft and unmerged. Production routing remains
+disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
