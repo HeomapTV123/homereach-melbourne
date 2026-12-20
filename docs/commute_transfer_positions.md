@@ -1,15 +1,18 @@
 # Intermediate boarding and alighting with a walking transfer
 
-**All six Linux cases pass: 780 complete candidate journeys, 3,900 legs,
-228 selected journeys and 132 explicit empty samples.** Each passenger
+**All six cases pass on Linux and Windows: 780 complete candidate journeys,
+3,900 legs, 228 selected journeys and 132 explicit empty samples.** Each passenger
 boards both buses after their first stop, leaves the feeder before its last
 stop, and chooses between an intermediate or terminal onward alight.
-Windows verification is the next checkpoint. The accepted
+The Windows checkpoint is accepted and needs no repeat run. The accepted
 [intermediate-stop Windows checkpoint](commute_intermediate_stops.md#windows-verification)
 remains complete and needs no repeat run.
 
 [Original Linux observations](evidence/routing_transfer_positions_linux_2026-12-18.json) ·
-[Independent review](evidence/routing_transfer_positions_review_2026-12-18.json)
+[Independent Linux review](evidence/routing_transfer_positions_review_2026-12-18.json) ·
+[Original Windows observations](evidence/routing_transfer_positions_windows_2026-12-20.json) ·
+[Windows checkpoint review](evidence/routing_transfer_positions_windows_checkpoint_2026-12-20.json) ·
+[Complete platform comparison](evidence/routing_transfer_positions_platform_comparison_2026-12-20.json)
 
 ## The bounded question
 
@@ -152,7 +155,8 @@ There are exactly four permitted complete inventories. At B_OUT both
 patterns encounter the same two equal-distance neighbours, so their tie
 choices are correlated. Retaining both B_IN and D there would be invalid.
 The intended B_IN → B_OUT link is present in every permissible inventory.
-Linux retained B_OUT → D and D → C; every before/after inventory agrees.
+Linux and Windows retained B_OUT → D and D → C; every before/after inventory
+agrees.
 
 ## Destination selection and complete alternatives
 
@@ -254,7 +258,65 @@ records assertion-parity review, fresh tests and preserved evidence.
 
 ## Windows verification
 
-Use the existing Anaconda Prompt and routing environment:
+**Accepted on 20 December 2026. No repeat Windows run is required.** The
+supplied `routing-transfer-positions-31251-31704.json` is retained verbatim:
+5,632,411 bytes, 191,503 CRLF sequences, SHA-256
+`b17d7a841beaa0abdf1f9829cb9d017dbbd6284cc75f66181333ff8e11262dae`.
+Strict parsing found no duplicate object keys or nonfinite numbers.
+
+All 98 recorded execution-source fingerprints match the published runtime
+at `5c895716fb0aadc84047449e01c82955f4a5aff9`, using the existing CRLF-to-LF
+source-hashing convention. All seven input fingerprints match the Linux
+capture and frozen pins. The four GTFS archives and sidecar were regenerated
+and their raw-byte hashes checked against the recorded fingerprints; the local street
+fixture was also rehashed. The engine JAR is absent from this review
+workspace, so its recorded digest was checked against the frozen pin and
+report bindings without claiming a new hash of its actual bytes.
+
+Removing all 20 derived fields and replaying the oracle reconstructs the
+entire parsed Windows report exactly. Clearing and replaying both parent
+binding flags also reproduces the report. A separate literal timetable
+audit, importing no project fixture, adapter or oracle, checks all 456
+five-state native paths, 780 candidate records, 3,900 legs and 360 decisions.
+It reconstructs all 228 selected journeys and 132 empty decisions, including
+the late feeder's 61-second wait after the physical transfer and every dated
+trip instance.
+All 228 selected trip-and-position identities occur in the raw native paths.
+
+The complete comparison traverses **160,052 JSON value-node pairs**,
+including 127,806 scalar pairs, without masking or normalizing report data.
+Every individual difference is retained with its exact path and values:
+
+| Difference class | Count | Result |
+|---|---:|---|
+| BUS distance measurements | 1,560 | Largest absolute difference `1.1641532182693481e-10` m, below the existing `1e-6` m tolerance |
+| Runtime, date and elapsed metadata | 16 | Paths, Conda fields, Java/package versions, timestamps and elapsed time |
+| Unclassified or structural differences | 0 | All keys and array lengths agree; key and array order are preserved |
+
+All native states, full hops, candidate identities, decision records, clocks,
+calendars, graphs, transfer inventories and leg geometries agree exactly.
+All 2,340 WALK rows match exactly. The two scalar type differences are
+Linux null Conda fields versus Windows strings. The comparison also checks
+numeric literal spelling and finds no further differences hidden by binary
+float parsing. Windows records Python 3.12.16, Java 21.0.10, r5py 1.1.7 and
+31.828 seconds elapsed; the elapsed times are not a controlled benchmark.
+
+Fresh local verification passes **287 focused tests in 17.00 seconds**.
+The publication preserves all 98 runtime sources, every existing test and
+all 126 prior evidence files. Its CI and quality-analysis checks are read
+on the resulting published commit; the checkpoint review distinguishes
+those checks from the previously successful runtime commit.
+
+Only the JSON was supplied. This review does not assert an independently
+observed Windows shell exit code or a clean Windows checkout. Cleanup,
+restoration and protected-input flags are checked report observations.
+The initial runtime inventory describes prerequisites before worker imports
+and JVM startup; the later engine and routing observations record execution.
+
+### Reproduction commands
+
+The original command sequence is retained for reproducibility. Use the
+existing Anaconda Prompt and routing environment for a deliberate new run:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -277,12 +339,12 @@ echo %TRANSFER_POSITIONS%
 explorer /select,"%TRANSFER_POSITIONS%"
 ```
 
-Retain the original JSON and terminal output. Expected successful fields
+Retain the original JSON and terminal output from any new run. Successful fields
 include `status="passed"`, `transfer_positions_verified=true`,
 `cases_passed=6`, `candidate_options=780`, `candidate_legs=3900`,
-`final_options=228` and `no_path_samples=132`. Windows results remain
-unclaimed until the supplied original is verified against these source
-and input fingerprints and compared with the Linux observations.
+`final_options=228` and `no_path_samples=132`. The supplied original has
+already passed the source, input, replay and complete platform comparison
+checks recorded above.
 
 ## Limits
 

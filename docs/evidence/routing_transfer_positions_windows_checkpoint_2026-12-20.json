@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "review_id": "transfer_positions_windows_checkpoint_2026-12-20",
+  "status": "passed_windows_linux",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "verified_runtime_commit": "5c895716fb0aadc84047449e01c82955f4a5aff9",
+  "verified_runtime_tree": "39f4cf290f857323f5dc5c9a3bb3d40d40d76bed",
+  "historical_linux_review": "docs/evidence/routing_transfer_positions_review_2026-12-18.json",
+  "historical_test_helper_review": "docs/evidence/routing_transfer_positions_test_helpers_review_2026-12-18.json",
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "pull_request_number": 5,
+    "pull_request_remains_draft": true,
+    "merged": false
+  },
+  "evidence": {
+    "windows": {
+      "path": "docs/evidence/routing_transfer_positions_windows_2026-12-20.json",
+      "bytes": 5632411,
+      "sha256": "b17d7a841beaa0abdf1f9829cb9d017dbbd6284cc75f66181333ff8e11262dae",
+      "uploaded_filename": "routing-transfer-positions-31251-31704.json",
+      "retained_verbatim": true,
+      "crlf_count": 191503,
+      "bare_lf_count": 0,
+      "strict_json_unique_keys_and_finite_numbers": true,
+      "git_blob_sha1": "c8faffc87968bae1e934c02190dc4fb3e86fec37",
+      "terminal_transcript_supplied": false,
+      "observed_windows_process_exit_code": null
+    },
+    "linux": {
+      "path": "docs/evidence/routing_transfer_positions_linux_2026-12-18.json",
+      "bytes": 5441239,
+      "sha256": "28fe6eba404ac898dad5e0ab38f4f845f29a0dba4e2f8aa8b6a47a2b9e29f50a"
+    },
+    "platform_comparison": {
+      "path": "docs/evidence/routing_transfer_positions_platform_comparison_2026-12-20.json",
+      "bytes": 1107639,
+      "sha256": "184b3384f9d9358a5e71dc5d482776f8d445f2d6edb51bfcf74bb2bcc0ef9a2d"
+    }
+  },
+  "source_binding": {
+    "count": 98,
+    "source_hash_convention": "CRLF to LF only, matching the frozen execution_source_hashes contract.",
+    "committed_lf_normalized_files_match": true,
+    "local_files_equal_committed_git_blob_bytes": true,
+    "working_tree_files_match": true,
+    "complete_inventory_sha256": "9a4f24f45e80f6de1f35c393ac4f4d6c0f7e08a8e27b111f795a213e9bad23a7",
+    "historical_sources_count": 93,
+    "historical_inventory_sha256": "08ecfb876be027349a16e5338a7059b5d30ccf1dafd017a59f926afadda34871",
+    "entire_original_windows_checkout_verified": false,
+    "original_windows_git_head_observed": false,
+    "all_98_runtime_sources_unchanged_in_checkpoint_publication": true,
+    "all_existing_tests_unchanged": true,
+    "historical_evidence_files_unchanged": 126,
+    "historical_evidence_inventory_sha256": "467fa505d7232ae737b2ff5d332dced112888d6d511e1e26432b0e0fd5c44179",
+    "historical_evidence_inventory_encoding": "Sorted compact JSON mapping repository-relative paths to raw-byte SHA-256 digests."
+  },
+  "input_binding": {
+    "count": 7,
+    "reconstructed_five_fixture_hashes_match": true,
+    "local_street_bytes_rehashed_and_match": true,
+    "engine_jar_declared_frozen_pin_matches": true,
+    "actual_engine_jar_bytes_rehashed_during_review": false,
+    "jar_review_limit": "The native JAR is absent from this restarted review workspace. Its recorded digest, input fingerprint and helper original-JAR binding match the frozen pin; no new actual-JAR hash is claimed.",
+    "complete_original_service_date_ledgers_match": true,
+    "all_archive_table_fingerprints_verified": true,
+    "original_service_date_instances": 24,
+    "active_instances": 6,
+    "inactive_instances": 18,
+    "fingerprints": {
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "streets.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "transfer-positions-source-mixed.gtfs.zip": "39e4163c4528130e01a4a06728e40eea9bb52a293b7a17a3818672bfca65d6a8",
+      "transfer-positions-projected-mixed.gtfs.zip": "e6f3971d2b0e4ce8926f00e2b8290fb40caead82685c2a7c200e963d6592f7a7",
+      "transfer-positions-source-same_day.gtfs.zip": "538cda61b5d80323eee36c2bb9be5efbe789d88ec67f10a6390c2039397cc40c",
+      "transfer-positions-projected-same_day.gtfs.zip": "96314b9e15838d94ddeb8f23f01e7e2a01a4831445246e4b99861a2cc88b4b62",
+      "transfer-positions-projections.json": "acfc7c352edc3fe19c67c382d1872716332fecfcf53a7f9224ac1d8030bb364e"
+    }
+  },
+  "replay": {
+    "cleared_derived_field_count": 20,
+    "cleared_derived_fields": [
+      "native_samples",
+      "native_options",
+      "candidate_options",
+      "candidate_legs",
+      "added_options",
+      "final_options",
+      "no_path_samples",
+      "first_intermediate_boardings",
+      "first_intermediate_alightings",
+      "onward_intermediate_boardings",
+      "onward_intermediate_alightings",
+      "terminal_alightings",
+      "destination_ties",
+      "feeder_tie_samples",
+      "later_feeder_only_samples",
+      "stop_only_mistakes",
+      "saved_1_second",
+      "transfer_positions_verified",
+      "cases_passed",
+      "case_diagnostics"
+    ],
+    "oracle_problems": [],
+    "exact_complete_report_restored": true,
+    "parent_binding_flags_cleared": true,
+    "parent_binding_problems": [],
+    "complete_report_equal_after_binding_replay": true,
+    "canonical_parsed_report_sha256": "0a09598a3fd5794752693499c670ea13c9cf11596c6cc8a12432f26904bc5842"
+  },
+  "selection_policy": [
+    "destination_arrival",
+    "ride_count",
+    "boarding_times",
+    "scoped_trip_ids",
+    "board_stop_positions",
+    "alight_stop_positions"
+  ],
+  "recomputed_totals": {
+    "native_samples": 360,
+    "native_options": 456,
+    "candidate_options": 780,
+    "candidate_legs": 3900,
+    "added_options": 324,
+    "final_options": 228,
+    "no_path_samples": 132,
+    "first_intermediate_boardings": 228,
+    "first_intermediate_alightings": 228,
+    "onward_intermediate_boardings": 228,
+    "onward_intermediate_alightings": 152,
+    "terminal_alightings": 76,
+    "destination_ties": 76,
+    "feeder_tie_samples": 162,
+    "later_feeder_only_samples": 66,
+    "stop_only_mistakes": 76,
+    "saved_1_second": 76
+  },
+  "case_diagnostics": [
+    {
+      "id": "mixed_d_faster",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 38,
+      "terminal_alightings": 0,
+      "destination_ties": 0,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 0,
+      "saved_1_second": 0,
+      "d_walk_seconds": 363,
+      "c_walk_seconds": 304,
+      "d_arrival_with_pad": 92051,
+      "c_arrival_with_pad": 92052
+    },
+    {
+      "id": "mixed_tied",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 38,
+      "terminal_alightings": 0,
+      "destination_ties": 38,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 0,
+      "saved_1_second": 0,
+      "d_walk_seconds": 364,
+      "c_walk_seconds": 304,
+      "d_arrival_with_pad": 92052,
+      "c_arrival_with_pad": 92052
+    },
+    {
+      "id": "mixed_c_faster",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 0,
+      "terminal_alightings": 38,
+      "destination_ties": 0,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 38,
+      "saved_1_second": 38,
+      "d_walk_seconds": 364,
+      "c_walk_seconds": 303,
+      "d_arrival_with_pad": 92052,
+      "c_arrival_with_pad": 92051
+    },
+    {
+      "id": "same_day_d_faster",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 38,
+      "terminal_alightings": 0,
+      "destination_ties": 0,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 0,
+      "saved_1_second": 0,
+      "d_walk_seconds": 363,
+      "c_walk_seconds": 304,
+      "d_arrival_with_pad": 92051,
+      "c_arrival_with_pad": 92052
+    },
+    {
+      "id": "same_day_tied",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 38,
+      "terminal_alightings": 0,
+      "destination_ties": 38,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 0,
+      "saved_1_second": 0,
+      "d_walk_seconds": 364,
+      "c_walk_seconds": 304,
+      "d_arrival_with_pad": 92052,
+      "c_arrival_with_pad": 92052
+    },
+    {
+      "id": "same_day_c_faster",
+      "native_samples": 60,
+      "native_options": 76,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 54,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "first_intermediate_boardings": 38,
+      "first_intermediate_alightings": 38,
+      "onward_intermediate_boardings": 38,
+      "onward_intermediate_alightings": 0,
+      "terminal_alightings": 38,
+      "destination_ties": 0,
+      "feeder_tie_samples": 27,
+      "later_feeder_only_samples": 11,
+      "stop_only_mistakes": 38,
+      "saved_1_second": 38,
+      "d_walk_seconds": 364,
+      "c_walk_seconds": 303,
+      "d_arrival_with_pad": 92052,
+      "c_arrival_with_pad": 92051
+    }
+  ],
+  "platform_agreement": {
+    "total_nodes_compared": 160052,
+    "object_pairs_compared": 12412,
+    "array_pairs_compared": 19834,
+    "scalar_leaf_pairs_compared": 127806,
+    "exactly_equal_scalar_pairs": 126230,
+    "total_leaf_differences": 1576,
+    "bus_distance_measurements": 1560,
+    "runtime_metadata_fields": 16,
+    "metadata_scalar_type_differences": 2,
+    "max_bus_distance_absolute_difference_metres": 1.1641532182693481e-10,
+    "bus_distance_tolerance_metres": 1e-06,
+    "unexpected_differences": 0,
+    "structural_differences": 0,
+    "dictionary_key_order_differences": 0,
+    "numeric_token_differences_hidden_by_float_equality": 0,
+    "root_and_independent_complete_difference_maps_match": true,
+    "exact_observation_totals": {
+      "walking_legs_exactly_equal": 2340,
+      "all_leg_geometries_exactly_equal": 3900,
+      "all_leg_clocks_exactly_equal": 3900,
+      "candidate_objects_exactly_equal": 780,
+      "decision_records_exactly_equal": 360,
+      "selected_journeys_exactly_equal": 228,
+      "empty_decisions_exactly_equal": 132,
+      "native_samples_exactly_equal": 360,
+      "native_paths_exactly_equal": 456,
+      "native_states_exactly_equal": 2280,
+      "walking_controls_exactly_equal": 30
+    },
+    "bus_distance_groups": [
+      {
+        "route_id": "INTERSTOP_ROUTE_POSITION_FEEDER",
+        "start_stop_id": "INTERSTOP_A",
+        "end_stop_id": "INTERSTOP_B_IN",
+        "linux_number_token": "668.5666471481375",
+        "windows_number_token": "668.5666471481957",
+        "exact_decimal_delta_windows_minus_linux": "5.82E-11",
+        "count": 780
+      },
+      {
+        "route_id": "INTERSTOP_ROUTE_POSITION_ONWARD",
+        "start_stop_id": "INTERSTOP_B_OUT",
+        "end_stop_id": "INTERSTOP_C",
+        "linux_number_token": "1337.1149281634666",
+        "windows_number_token": "1337.114928163583",
+        "exact_decimal_delta_windows_minus_linux": "1.164E-10",
+        "count": 390
+      },
+      {
+        "route_id": "INTERSTOP_ROUTE_POSITION_ONWARD",
+        "start_stop_id": "INTERSTOP_B_OUT",
+        "end_stop_id": "INTERSTOP_D",
+        "linux_number_token": "668.5592962420229",
+        "windows_number_token": "668.5592962419647",
+        "exact_decimal_delta_windows_minus_linux": "-5.82E-11",
+        "count": 390
+      }
+    ],
+    "observed_runtime_metadata_difference_paths": [
+      "/elapsed_seconds",
+      "/engine/java_version",
+      "/runtime_inventory/java/executable",
+      "/runtime_inventory/java/version_output",
+      "/runtime_inventory/next_check_command",
+      "/runtime_inventory/packages/geopandas/version",
+      "/runtime_inventory/packages/jpype1/version",
+      "/runtime_inventory/packages/numpy/version",
+      "/runtime_inventory/packages/pandas/version",
+      "/runtime_inventory/python/conda_environment",
+      "/runtime_inventory/python/conda_prefix",
+      "/runtime_inventory/python/executable",
+      "/runtime_inventory/python/platform",
+      "/runtime_inventory/python/prefix",
+      "/started_at_utc",
+      "/walking_correction/origin/helper/compiler_java_version"
+    ],
+    "all_native_paths_and_controls_exact": true,
+    "all_candidate_catalogs_and_decisions_exact": true,
+    "all_clocks_calendars_graphs_and_geometry_exact": true,
+    "all_native_full_hops_before_and_after_exact": true,
+    "native_transfer_tie_variation_observed": false,
+    "both_platforms_retain_same_allowed_closest_targets": true,
+    "no_report_numeric_or_path_normalization": true,
+    "every_difference_retained_with_exact_path_and_values": true
+  },
+  "independent_literal_review": {
+    "method": "Standalone literal timetable, positions, schedules, projection dates, native five-state paths, geometry and six-key selection; no project-module imports.",
+    "comparisons": 190923,
+    "error_count": 0,
+    "project_modules_imported": false,
+    "all_20_derived_fields_independently_reconstructed": true,
+    "all_456_five_state_native_paths_reconstructed": true,
+    "all_780_complete_candidate_objects_reconstructed": true,
+    "all_3900_serialized_leg_objects_checked": true,
+    "all_360_decision_objects_reconstructed": true,
+    "selected_native_trip_and_position_identity_matches": 228,
+    "full_patterns_schedules_hops_and_calendars_checked": true,
+    "native_transfer_seconds": 666,
+    "physical_transfer_seconds": 667,
+    "early_and_late_onward_wait_seconds": [
+      121,
+      61
+    ],
+    "single_final_egress_pad_seconds": 60,
+    "standalone_direct_walk_distance_tolerance_metres": 0.01,
+    "other_literal_distance_tolerance_metres": 1e-06,
+    "standalone_direct_walk_limit": "The literal street-sum check allows 0.01m for split quantisation. All direct-control clocks, geometry and metadata are checked, and the complete platform comparison establishes exact Windows/Linux row equality.",
+    "literal_result_sha256": "afceba54cf65490d58181a92f2f915ce0979ec599233ab4a07cb3f2a46df54e5"
+  },
+  "calendar": {
+    "original_instances": 24,
+    "active_instances": 6,
+    "inactive_instances": 18,
+    "families": {
+      "mixed": {
+        "original_instances": 12,
+        "active_instances": 3,
+        "inactive_instances": 9,
+        "active_original_trips": [
+          {
+            "trip": "INTERSTOP_POSITION_FEEDER_EARLY",
+            "service_date": "2026-10-13"
+          },
+          {
+            "trip": "INTERSTOP_POSITION_FEEDER_LATE",
+            "service_date": "2026-10-13"
+          },
+          {
+            "trip": "INTERSTOP_POSITION_ONWARD",
+            "service_date": "2026-10-14"
+          }
+        ],
+        "max_source_seconds": 93060,
+        "original_dates": [
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15"
+        ],
+        "required_dates": [
+          "2026-10-13",
+          "2026-10-14"
+        ],
+        "latest_query_arrival": "2026-10-14T01:46:00",
+        "archive_table_rows": {
+          "source": {
+            "agency.txt": 1,
+            "stops.txt": 5,
+            "routes.txt": 2,
+            "trips.txt": 3,
+            "stop_times.txt": 12,
+            "calendar.txt": 2,
+            "shapes.txt": 8,
+            "feed_info.txt": 1
+          },
+          "projected": {
+            "agency.txt": 1,
+            "stops.txt": 5,
+            "routes.txt": 2,
+            "trips.txt": 3,
+            "stop_times.txt": 12,
+            "calendar.txt": 2,
+            "shapes.txt": 8,
+            "feed_info.txt": 1
+          }
+        }
+      },
+      "same_day": {
+        "original_instances": 12,
+        "active_instances": 3,
+        "inactive_instances": 9,
+        "active_original_trips": [
+          {
+            "trip": "INTERSTOP_POSITION_FEEDER_EARLY",
+            "service_date": "2026-10-14"
+          },
+          {
+            "trip": "INTERSTOP_POSITION_FEEDER_LATE",
+            "service_date": "2026-10-14"
+          },
+          {
+            "trip": "INTERSTOP_POSITION_ONWARD",
+            "service_date": "2026-10-14"
+          }
+        ],
+        "max_source_seconds": 6660,
+        "original_dates": [
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15"
+        ],
+        "required_dates": [
+          "2026-10-13",
+          "2026-10-14"
+        ],
+        "latest_query_arrival": "2026-10-14T01:46:00",
+        "archive_table_rows": {
+          "source": {
+            "agency.txt": 1,
+            "stops.txt": 5,
+            "routes.txt": 2,
+            "trips.txt": 3,
+            "stop_times.txt": 12,
+            "calendar.txt": 2,
+            "shapes.txt": 8,
+            "feed_info.txt": 1
+          },
+          "projected": {
+            "agency.txt": 1,
+            "stops.txt": 5,
+            "routes.txt": 2,
+            "trips.txt": 3,
+            "stop_times.txt": 12,
+            "calendar.txt": 2,
+            "shapes.txt": 8,
+            "feed_info.txt": 1
+          }
+        }
+      }
+    }
+  },
+  "recorded_native_and_scope_counts": {
+    "native_queries_attempted": 6,
+    "networks_attempted": 2,
+    "walking_queries_attempted": 30,
+    "scenario_copies_attempted": 0,
+    "controls_read": 0,
+    "fallback_queries_attempted": 0,
+    "native_transit_router_modified": false,
+    "fixed_artificial_access_egress_costs": false,
+    "routing_ready": false,
+    "production_correction": false,
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_created": true,
+    "temporary_workspace_removed": true
+  },
+  "recorded_correction_counts": {
+    "routers_created": 48,
+    "origins_initialized": 48,
+    "states_registered": 54,
+    "reverse_states_rebuilt": 12,
+    "walking_geometry_segments": 54,
+    "snapshotted_legs": 3900,
+    "all_reported_adapter_and_correction_restoration_flags_verified": true
+  },
+  "reported_windows_runtime": {
+    "python": {
+      "executable": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+      "version": "3.12.16",
+      "bits": 64,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "prefix": "D:\\homereach-conda\\envs\\homereach-routing",
+      "conda_prefix": "D:\\homereach-conda\\envs\\homereach-routing",
+      "conda_environment": "homereach-routing"
+    },
+    "packages": {
+      "r5py": {
+        "version": "1.1.7",
+        "status": "installed"
+      },
+      "jpype1": {
+        "version": "1.7.1",
+        "status": "installed"
+      },
+      "geopandas": {
+        "version": "1.2.0",
+        "status": "installed"
+      },
+      "pandas": {
+        "version": "3.0.3",
+        "status": "installed"
+      },
+      "numpy": {
+        "version": "2.3.5",
+        "status": "installed"
+      },
+      "shapely": {
+        "version": "2.2.0",
+        "status": "installed"
+      },
+      "pyproj": {
+        "version": "3.8.0",
+        "status": "installed"
+      },
+      "rasterio": {
+        "version": "1.5.2",
+        "status": "installed"
+      }
+    },
+    "engine": {
+      "r5py": "1.1.7",
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "jvm_started": true,
+      "java_version": "21.0.10",
+      "max_heap_bytes": 1073741824,
+      "classpath_verified": true,
+      "temporary_directory_verified": true,
+      "python_routing_jobs": 1,
+      "rasterio_imported": "1.5.2",
+      "default_configuration_files": [],
+      "python_guard_scope": "Python file mutations and socket operations; not a Java/native sandbox"
+    },
+    "elapsed_seconds": 31.828
+  },
+  "fresh_focused_verification": {
+    "command": [
+      "/workspace/scratch/332aeafe9da6/homereach-ci-env/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-o",
+      "addopts=",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_routing_transfer_positions.py",
+      "tests/test_routing_transfer_positions_fixture.py",
+      "tests/test_routing_transfer_positions_oracle.py",
+      "tests/test_routing_transfer_positions_runner.py",
+      "tests/test_routing_transfer_positions_worker.py"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 17.482,
+    "log_sha256": "b356a2133c026593276b2d8f9735d592d0aba7197b9b1f7ecb007a69c348205c",
+    "environment": {
+      "python": "3.12.16",
+      "packages": {
+        "pytest": "9.2.0",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "geopandas": "1.2.0",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0"
+      }
+    },
+    "dependency_lock_sha256": "edd57f4ca8b2281e98a4de43cb89f4518a547a0cc477674aa9e2c2ffd6ee259a",
+    "passed": 287,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_duration_seconds": 17.0,
+    "runtime_and_test_files_changed": false
+  },
+  "ci_on_verified_runtime_commit": {
+    "commit": "5c895716fb0aadc84047449e01c82955f4a5aff9",
+    "github_actions_status": "success",
+    "passed": 5494,
+    "duration_seconds": 119.34,
+    "job_url": "https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50243868505/job/154962667757",
+    "build_install_dependency_and_compile_checks": "passed",
+    "checkpoint_validation_scope": "Review and replay the uploaded report, regenerate five deterministic inputs, independently reconstruct raw observations, compare every JSON value and rerun 287 focused tests. Runtime, tests and dependency lock are unchanged.",
+    "new_local_native_execution": false,
+    "new_local_full_suite": false
+  },
+  "sonarcloud_on_verified_runtime_commit": {
+    "analyzed_commit": "5c895716fb0aadc84047449e01c82955f4a5aff9",
+    "quality_gate": "OK",
+    "github_check_conclusion": "success",
+    "check_url": "https://github.com/HeomapTV123/homereach-melbourne/runs/154963132894",
+    "new_issues": 0,
+    "new_bugs": 0,
+    "new_lines": 48948,
+    "new_duplicated_lines": 1401,
+    "new_duplicated_lines_density_percent": 2.862221132630547,
+    "new_duplicated_lines_limit_percent": 3,
+    "rules_or_thresholds_changed": false,
+    "measured_test_coverage_claimed": false
+  },
+  "publication_checks": "The evidence-publication commit receives its own CI and quality-analysis checks after publication. This review records the verified runtime commit and completed local checkpoint checks, without asserting future check outcomes.",
+  "verification_traceability": [
+    {
+      "requirement": "Preserve original Windows evidence",
+      "evidence": "Verbatim copy, strict JSON parse, byte count, SHA-256, CRLF count and raw Git blob binding.",
+      "result": "pass"
+    },
+    {
+      "requirement": "Bind observations to accepted sources and inputs",
+      "evidence": "98 source hashes against filesystem and committed blobs; five regenerated fixture fingerprints, actual street hash, frozen JAR pin and complete service-date ledgers.",
+      "result": "pass"
+    },
+    {
+      "requirement": "Reconstruct the complete candidate and selection contract",
+      "evidence": "20-field oracle replay, parent binding replay and standalone literal timetable/geometry reconstruction.",
+      "result": "pass"
+    },
+    {
+      "requirement": "Explain every Windows/Linux difference",
+      "evidence": "160,052 raw node pairs and exact numeric literals, with all 1,576 differences preserved and classified; independent complete difference maps agree.",
+      "result": "pass"
+    },
+    {
+      "requirement": "Preserve prior evidence and bounded synthetic scope",
+      "evidence": "126 historical files and all runtime/test files unchanged; zero reported real-data reads or Melbourne journeys; readiness flags false and PR draft.",
+      "result": "pass"
+    }
+  ],
+  "limits": [
+    "Only JSON was supplied; no observed Windows terminal exit code or original checkout status is asserted.",
+    "Workspace cleanup, input preservation and restoration are recorded parent/worker observations checked for consistency; this review does not inspect the removed Windows workspace.",
+    "The engine JAR is not present in this review workspace; only its frozen declared digest and report bindings are verified locally.",
+    "No new native/JVM run was performed. Fresh pytest results are separate from the retained native Linux and uploaded Windows executions.",
+    "Different platform execution times are not a controlled performance comparison.",
+    "The initial runtime inventory is a prerequisites snapshot before worker imports and JVM startup.",
+    "The Python file/socket guard is not a Java/native sandbox.",
+    "The result is restricted to five fictional stops, two complete patterns, three scheduled trips per family, two rides, one physical transfer and fixed non-DST dates.",
+    "All selected winners already occur in the raw native paths; added candidates establish completeness without improving the native best arrival in this fixture.",
+    "No arbitrary multi-transfer, frequency-service, DST or real Melbourne routing readiness claim."
+  ]
+}
