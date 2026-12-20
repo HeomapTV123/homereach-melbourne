@@ -309,7 +309,7 @@ python -B scripts/run_routing_stop_permissions_test.py \
 
 This experiment covers two scheduled service-date families, five fictional
 stops, two complete patterns, three active trips per case, at most two rides
-and one physical transfer on the fixed non-DST date axis. It supports explicit
+and one physical transfer on the fixed date axis without a DST transition. It supports explicit
 scheduled/prohibited stop actions only. Conditional pickup/drop-off service,
 frequency service, repeated-stop loops, multiple physical transfers and a
 general production itinerary engine remain outside this checkpoint.
@@ -319,3 +319,8 @@ dataset or commute was used, and this result does not enable production
 routing. The accepted Linux and Windows captures complete this bounded
 checkpoint. Further routing capabilities require a separate scope and
 acceptance contract.
+
+The subsequent [repeated-stop loop experiment](commute_loop_visits.md) now
+checks visit-specific permissions and ordered loop geometry under a separate
+ten-case contract. Its Linux result is complete; its Windows checkpoint is
+pending. The accepted evidence above remains unchanged.

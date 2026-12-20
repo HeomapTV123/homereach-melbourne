@@ -685,6 +685,20 @@ sources, every existing test and all 131 prior evidence files. No repeat run
 is needed. PR #5 remains draft and unmerged, and production routing remains
 disabled.
 
+The [repeated-stop loop experiment](docs/commute_loop_visits.md) checks ten
+synthetic cases on Linux. It keeps each visit's position, clock and passenger
+rules distinct, preserves the full travelled loop geometry, and retains all
+1,900 raw native paths, including 760 duplicate raw paths. The bounded Python
+adapter materializes 1,560 permitted candidates with 7,800 legs, selects 304
+journeys and preserves 296 empty decisions. Of the selections, 152 use legal
+timetable choices absent from the native output. The report records
+`loop_visits_verified=true`, `native_duplicate_paths_observed=true`, and
+`native_stop_permissions_respected=false`; the latter two describe measured
+native limitations. All 108 execution sources and 23 inputs are bound to the
+capture. The [new Windows verification](docs/commute_loop_visits.md#windows-verification)
+is pending. Earlier Windows checkpoints remain accepted. PR #5 stays draft
+and unmerged, and production routing remains disabled.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department
