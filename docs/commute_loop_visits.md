@@ -7,7 +7,7 @@ stop by their positions in the complete trip. It checks visit-specific
 boarding and alighting rules, recovers legal timetable choices omitted by
 the pinned native search, and preserves every travelled segment of a loop.
 
-The Linux capture covers **ten cases**, with **1,560 permitted candidates**,
+The Linux and Windows captures each cover **ten cases**, with **1,560 permitted candidates**,
 **7,800 serialized legs**, **304 selected journeys** and **296 explicit empty
 departure decisions**. Of the selected journeys, **152 use timetable choices
 absent from the raw native paths**. These are synthetic results on the fixed
@@ -16,9 +16,13 @@ five-stop graph; they do not enable production routing.
 Evidence:
 
 - [Original Linux parent stdout](evidence/routing_loop_visits_linux_2026-12-20.json).
-- [Implementation review and verification record](evidence/routing_loop_visits_review_2026-12-20.json).
+- [Linux implementation review and verification record](evidence/routing_loop_visits_review_2026-12-20.json).
+- [Original Windows parent stdout](evidence/routing_loop_visits_windows_2026-12-20.json).
+- [Complete platform comparison](evidence/routing_loop_visits_platform_comparison_2026-12-20.json).
+- [Windows checkpoint review](evidence/routing_loop_visits_windows_checkpoint_2026-12-20.json).
 
-Windows verification is the next checkpoint. The accepted
+The Windows capture is accepted after independent replay and complete
+platform comparison. No repeat run is needed. The accepted
 [stop-permission Windows checkpoint](commute_stop_permissions.md#windows-verification)
 remains complete and needs no repeat run. PR #5 stays draft and unmerged,
 with `routing_ready=false` and `production_correction=false`.
@@ -157,7 +161,7 @@ retain the full null-decision schema and an empty provenance list.
 
 ## Acceptance and verification
 
-The original parent stdout is retained verbatim: **16,769,859 bytes**, SHA256
+The original Linux parent stdout is retained verbatim: **16,769,859 bytes**, SHA256
 `c99ef475f8c7f064cda3a1ae990105cf8c6433b06b057f3cf805df9988b3009d`.
 The final run exited successfully after all five runtime sources were fixed.
 It used r5py 1.1.7, the pinned R5 `v7.5.1-r5py` JAR, Java 21, a maximum
@@ -210,8 +214,67 @@ decision. Compilation, wheel build/install and dependency checks pass.
 
 ## Windows verification
 
-Run this new experiment once in the established **Anaconda Prompt**. The
-existing routing environment and pinned local JAR are sufficient:
+**Accepted on 20 December 2026. No repeat Windows run is required.** The
+[original supplied report](evidence/routing_loop_visits_windows_2026-12-20.json)
+is preserved verbatim: **17,345,003 bytes**, **575,476 CRLF pairs**, no BOM or
+bare LF, with SHA256
+`c161dda65011a39c4919200043762bdb245b3e2a92d7754dd36d7faa724560dc`.
+
+Both reports passed strict parsing, rejecting duplicate keys, non-finite
+numbers and unpaired Unicode surrogates. Clearing all **22 derived fields**
+and both parent binding flags, then replaying the frozen validators,
+reconstructed each complete parsed report exactly, with scalar types,
+float values and array order preserved. All ten cases passed. The existing
+**158 oracle mutation tests passed in 61.53 seconds**, freshly run against
+the uploaded Windows report, with no failures or skips.
+
+The [complete comparison](evidence/routing_loop_visits_platform_comparison_2026-12-20.json)
+visited **478,141 JSON value-node pairs** and found **2,876 differences**:
+
+| Difference domain | Count | Assessment |
+|---|---:|---|
+| Serialized BUS `distance_m` | 2,860 | Maximum absolute difference `1.7462298274040222e-10` metres, below the existing `1e-6` metre tolerance |
+| Runtime and execution metadata | 16 | Recorded platform, version, path, timing and compiled-helper metadata differences |
+
+Every other compared value agrees exactly. This includes all **1,900 native
+paths and 9,500 states**, 1,140 identity groups, 912 forbidden native-path
+findings, 1,690 exclusions, 1,560 candidates, 7,800 leg clocks and geometry
+coordinate sequences, and all 600 decisions. Both platforms select **304
+journeys** and retain **296 empty decisions**. Of the selections, **152 are
+timetable choices** and **152 travel through the loop**. Candidate identity,
+permission eligibility, provenance and ordering match exactly.
+
+The numeric-token audit checks all 236,402 pairs, including their original
+spellings. It finds no differences hidden by ordinary numeric equality and
+no signed-zero differences. A separate standard-library reconstruction
+performs **487,513 strict value comparisons**. It reproduces every Windows
+BUS distance exactly from previously accepted Windows segment lengths and
+their ordered sums, without rounding or a tolerance in that reconstruction.
+
+All **108 execution-source fingerprints** match the reviewed implementation
+at `51f6459757d0f40253b07fd2a9c7689a89e2bb41`. All **23 input fingerprints**
+match Linux and the actual local reference files. The fresh fixture audit
+checks 20 archives, 160 CSV members and 760 rows, including all 280 source
+and projected stop-time rows. Complete service ledgers agree on 120 dated
+trip instances, 30 active instances and 80 calendar decisions.
+
+This documentation/evidence update preserves all **108 runtime sources**,
+**122 existing test files**, **seven lock/configuration files** and **136
+prior evidence files**. The [checkpoint review](evidence/routing_loop_visits_windows_checkpoint_2026-12-20.json)
+records the commands, bindings, comparisons and acceptance limits.
+
+The user supplied the JSON without an original Windows terminal, exit-code
+or checkout transcript. The review therefore makes no claim about the
+original shell exit code or the cleanliness of that Windows checkout.
+Cleanup, protected-input preservation and runtime restoration are recorded
+report observations checked for consistency. PR #5 remains draft and
+unmerged; `routing_ready=false` and `production_correction=false`.
+
+### Reproduction
+
+The commands below are retained for a deliberate future reproduction. The
+accepted checkpoint needs no repeat run or environment reinstall. They use
+the established **Anaconda Prompt**, routing environment and pinned JAR:
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -231,7 +294,7 @@ echo %LOOP_VISITS%
 explorer /select,"%LOOP_VISITS%"
 ```
 
-Keep the original JSON and terminal output. A successful run should have
+For a new reproduction, keep the original JSON and terminal output. It should have
 exit code `0`, `status="passed"`, `cases_passed=10`,
 `loop_visits_verified=true`, `native_duplicate_paths_observed=true`, and
 `native_stop_permissions_respected=false`. The last two values describe
@@ -257,6 +320,6 @@ general loop routing, frequency-service support, conditional service,
 three-ride journeys or multiple physical transfers.
 
 The Python file/socket guard is not a Java/native sandbox. No real Melbourne
-data or commute was used. Windows validation is still pending for this new
-experiment. After that checkpoint, select the next bounded routing gap from
-the remaining contract before broadening the production scope.
+data or commute was used. The accepted Linux and Windows captures complete
+this bounded checkpoint. Select the next routing gap under a separate scope
+and acceptance contract before broadening production routing.

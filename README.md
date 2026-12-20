@@ -686,7 +686,7 @@ is needed. PR #5 remains draft and unmerged, and production routing remains
 disabled.
 
 The [repeated-stop loop experiment](docs/commute_loop_visits.md) checks ten
-synthetic cases on Linux. It keeps each visit's position, clock and passenger
+synthetic cases on Linux and Windows. It keeps each visit's position, clock and passenger
 rules distinct, preserves the full travelled loop geometry, and retains all
 1,900 raw native paths, including 760 duplicate raw paths. The bounded Python
 adapter materializes 1,560 permitted candidates with 7,800 legs, selects 304
@@ -695,9 +695,15 @@ timetable choices absent from the native output. The report records
 `loop_visits_verified=true`, `native_duplicate_paths_observed=true`, and
 `native_stop_permissions_respected=false`; the latter two describe measured
 native limitations. All 108 execution sources and 23 inputs are bound to the
-capture. The [new Windows verification](docs/commute_loop_visits.md#windows-verification)
-is pending. Earlier Windows checkpoints remain accepted. PR #5 stays draft
-and unmerged, and production routing remains disabled.
+capture. The [accepted Windows verification](docs/commute_loop_visits.md#windows-verification)
+replays all 22 derived fields and both parent binding flags, with 158 fresh
+oracle tests passing. The full comparison checks 478,141 value-node pairs;
+only 2,860 negligible BUS lengths and 16 execution metadata fields differ.
+Native paths, visit permissions, geometry coordinates, clocks, candidates
+and decisions agree exactly. All 108 runtime sources, 122 existing test
+files, seven lock/configuration files and 136 prior evidence files remain
+unchanged. No repeat run is needed. Earlier Windows checkpoints remain
+accepted. PR #5 stays draft and unmerged; production routing remains disabled.
 
 ## Sources, attribution and project ownership
 

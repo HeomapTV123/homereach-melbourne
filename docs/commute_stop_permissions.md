@@ -322,5 +322,6 @@ acceptance contract.
 
 The subsequent [repeated-stop loop experiment](commute_loop_visits.md) now
 checks visit-specific permissions and ordered loop geometry under a separate
-ten-case contract. Its Linux result is complete; its Windows checkpoint is
-pending. The accepted evidence above remains unchanged.
+ten-case contract. Its Linux and Windows captures are now accepted after
+independent replay and complete platform comparison. The accepted evidence
+above remains unchanged.
