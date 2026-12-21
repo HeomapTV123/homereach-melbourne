@@ -720,16 +720,28 @@ decisions, clocks and geometry. The only platform differences are 228 BUS
 distance rounding values and 16 runtime metadata fields. No repeat Windows
 run is needed. PR #5 remains draft and production routing remains disabled.
 
-The next integration step is [development input preparation](docs/commute_development_inputs.md)
+The [development input preparation](docs/commute_development_inputs.md) is now verified
 for the provisional Footscray-to-Flinders pair. Its new command binds the existing
 location manifest to the pinned full Victoria PBF, the complete metropolitan-train
 source feed and exact station/platform records. It preserves inactive trips,
 replacement services and optional features, stages complete source bytes in an
 external temporary directory, and checks preservation and cleanup before a pass.
-The implementation is verified with fictional inputs; the original Melbourne
-datasets are absent from the implementation workspace, and a Windows source run
-is still required. Input preparation computes no journey and does not enable
-native or production routing. PR #5 remains draft and unmerged.
+The Windows source run passed in 15.313 seconds, with all twelve execution-source
+fingerprints matching the published implementation. Its complete source and
+active-service inventory reconciles with the accepted timetable audit, and
+preservation and temporary cleanup passed. The original uploaded report remains
+byte-for-byte intact. Input preparation computes no journey and does not enable
+production routing.
+
+The next step is a bounded [native network and link inspection](docs/commute_development_network.md).
+It uses the complete verified inputs, a fresh isolated native worker, and exact
+source identities for stations, boarding locations and other station nodes.
+It records existing street connectors and nondestructive approach lookups,
+including unlinked locations and absent candidates. The pinned loader uses
+`OSM_ONLY` transfers and does not interpret source station pathways/levels;
+these limits remain explicit. Actual Melbourne loading still requires the
+Windows run. No journey or general network correction is enabled. PR #5 remains
+draft and unmerged.
 
 ## Sources, attribution and project ownership
 

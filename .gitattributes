@@ -51,3 +51,6 @@ docs/evidence/routing_loop_visits_linux_2026-12-20.json -text
 docs/evidence/routing_loop_visits_windows_2026-12-20.json -text whitespace=cr-at-eol
 docs/evidence/routing_two_transfers_linux_2026-12-20.json -text
 docs/evidence/routing_two_transfers_windows_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_inputs_windows_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_network_fixture_linux_2026-12-21.json -text
+docs/evidence/routing_development_network_probe_source_2026-12-21.py.txt -text

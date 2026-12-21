@@ -1,0 +1,806 @@
+{
+  "schema_version": 1,
+  "stage": "windows_development_input_review",
+  "status": "passed_for_input_preparation",
+  "reviewed_runtime_commit": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+  "original_report": {
+    "path": "docs/evidence/routing_development_inputs_windows_2026-12-21.json",
+    "uploaded_filename": "routing-development-inputs-11185-32248.json",
+    "bytes": 92953,
+    "sha256": "c94eb90c9ac7a4dad9f19c58868c9c39c399f5fac41208ac53b9a11159333ab1",
+    "crlf_lines": 2561,
+    "preserved_byte_for_byte": true
+  },
+  "observed_terminal_exit_code": null,
+  "report_status": "passed",
+  "elapsed_seconds_reported": 15.313,
+  "execution_source_bindings": {
+    "src/homereach/__init__.py": {
+      "reported": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+      "committed": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59"
+    },
+    "src/homereach/routing/__init__.py": {
+      "reported": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+      "committed": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b"
+    },
+    "src/homereach/routing/development_inputs.py": {
+      "reported": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+      "committed": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e"
+    },
+    "src/homereach/routing/development_gtfs.py": {
+      "reported": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395",
+      "committed": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395"
+    },
+    "src/homereach/routing/preflight.py": {
+      "reported": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+      "committed": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048"
+    },
+    "src/homereach/routing/timetable_audit.py": {
+      "reported": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+      "committed": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d"
+    },
+    "src/homereach/routing/stop_times_audit.py": {
+      "reported": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+      "committed": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d"
+    },
+    "src/homereach/transport/__init__.py": {
+      "reported": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+      "committed": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb"
+    },
+    "src/homereach/transport/gtfs.py": {
+      "reported": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+      "committed": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d"
+    },
+    "src/homereach/transport/snapshot.py": {
+      "reported": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+      "committed": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de"
+    },
+    "src/homereach/transport/service.py": {
+      "reported": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+      "committed": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d"
+    },
+    "scripts/check_routing_development_inputs.py": {
+      "reported": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee",
+      "committed": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee"
+    }
+  },
+  "source_and_staged_identities": {
+    "originals": {
+      "osm": {
+        "path": "data/raw/routing/victoria-261001.osm.pbf",
+        "size_bytes": 241895835,
+        "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0"
+      },
+      "gtfs": {
+        "path": "data/raw/transport/gtfs.zip",
+        "size_bytes": 229799804,
+        "sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814"
+      }
+    },
+    "staged": {
+      "osm": {
+        "filename": "victoria-261001.osm.pbf",
+        "size_bytes": 241895835,
+        "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+        "source": "data/raw/routing/victoria-261001.osm.pbf",
+        "complete_source_copy": true
+      },
+      "gtfs": {
+        "filename": "train.gtfs.zip",
+        "size_bytes": 25521728,
+        "sha256": "2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea",
+        "source_member": "2/google_transit.zip",
+        "complete_source_copy": true
+      }
+    }
+  },
+  "preservation_flags": {
+    "protected_inputs_unchanged": true,
+    "staged_inputs_unchanged": true,
+    "source_files_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "inventory": {
+    "stops": {
+      "location_records": 2859,
+      "boarding_platform_records": 775,
+      "location_type_counts": {
+        "": 775,
+        "1": 226,
+        "2": 746,
+        "3": 1112
+      }
+    },
+    "service": {
+      "source_trip_records": 40556,
+      "active_trip_records": 2828,
+      "source_route_records": 36,
+      "active_route_records": 19,
+      "source_route_types": {
+        "400": 36
+      },
+      "active_route_types": {
+        "400": 19
+      },
+      "source_trip_route_types": {
+        "400": 40556
+      },
+      "active_trip_route_types": {
+        "400": 2828
+      },
+      "source_labelled_replacement_trip_records": 2397,
+      "active_labelled_replacement_trip_records": 52,
+      "active_service_ids": [
+        "T5+WD07",
+        "T5+dN",
+        "T5_1"
+      ],
+      "replacement_definition": "route_short_name casefold equals 'replacement bus'; not a route-mode classification"
+    },
+    "historical_reconciliation": {
+      "matched": true,
+      "compared_values": {
+        "source_rows": 688380,
+        "active_rows": 49389,
+        "defined_trips": 40556,
+        "minimum_time_seconds": 10920,
+        "maximum_time_seconds": 100140
+      },
+      "ordered_chronology_revalidated": false
+    },
+    "station_summaries": [
+      {
+        "station_id": "vic:rail:FSY",
+        "boarding_location_records": 8,
+        "other_descendant_records": 30,
+        "other_descendant_types": {
+          "3": 15,
+          "2": 15
+        },
+        "source_stop_time_rows": 8659,
+        "active_stop_time_rows": 665,
+        "boarding_locations_with_source_rows": 5,
+        "boarding_locations_with_active_rows": 4,
+        "zero_active_platform_codes": [
+          "3",
+          "4",
+          "",
+          "Replacement bus"
+        ]
+      },
+      {
+        "station_id": "vic:rail:FSS",
+        "boarding_location_records": 14,
+        "other_descendant_records": 44,
+        "other_descendant_types": {
+          "3": 33,
+          "2": 11
+        },
+        "source_stop_time_rows": 24668,
+        "active_stop_time_rows": 2026,
+        "boarding_locations_with_source_rows": 13,
+        "boarding_locations_with_active_rows": 12,
+        "zero_active_platform_codes": [
+          "12",
+          ""
+        ]
+      }
+    ],
+    "optional_tables": {
+      "shapes.txt": 1294973,
+      "transfers.txt": 15397,
+      "pathways.txt": 3832,
+      "levels.txt": 7
+    }
+  },
+  "independent_reviews": {
+    "inventory-independent-review.json": {
+      "review_scope": "Independent uploaded report internal consistency and comparison to accepted original chronology evidence; original source archives not present here, so no source inventory rerun or native routing.",
+      "upload": {
+        "bytes": 92953,
+        "sha256": "c94eb90c9ac7a4dad9f19c58868c9c39c399f5fac41208ac53b9a11159333ab1"
+      },
+      "checks": [
+        {
+          "check": "bounded stage",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "all preservation and cleanup flags",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "whole source and incomplete semantics acknowledged",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "stop type totals",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "trip and route total consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "source mode histogram consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "source replacement label subset",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "active mode histogram consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "active replacement label subset",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "pickup_type counts",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "drop_off_type counts",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "active_pickup_type counts",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "active_drop_off_type counts",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "time bounds",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "extended rows subsets",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count agency.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count routes.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count trips.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count calendar.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count calendar_dates.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count stops.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count shapes.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count transfers.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count pathways.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count levels.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table schema/count stop_times.txt",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "historical train rows_scanned",
+          "passed": true,
+          "details": {
+            "current": 688380,
+            "historical": 688380
+          }
+        },
+        {
+          "check": "historical train active_rows_scanned",
+          "passed": true,
+          "details": {
+            "current": 49389,
+            "historical": 49389
+          }
+        },
+        {
+          "check": "historical train known_trips_with_rows",
+          "passed": true,
+          "details": {
+            "current": 40556,
+            "historical": 40556
+          }
+        },
+        {
+          "check": "historical train active_trips_with_rows",
+          "passed": true,
+          "details": {
+            "current": 2828,
+            "historical": 2828
+          }
+        },
+        {
+          "check": "historical train minimum_time_seconds",
+          "passed": true,
+          "details": {
+            "current": 10920,
+            "historical": 10920
+          }
+        },
+        {
+          "check": "historical train maximum_time_seconds",
+          "passed": true,
+          "details": {
+            "current": 100140,
+            "historical": 100140
+          }
+        },
+        {
+          "check": "historical train rows_with_extended_times",
+          "passed": true,
+          "details": {
+            "current": 30652,
+            "historical": 30652
+          }
+        },
+        {
+          "check": "historical train active_rows_with_extended_times",
+          "passed": true,
+          "details": {
+            "current": 1064,
+            "historical": 1064
+          }
+        },
+        {
+          "check": "historical train rows_with_unresolved_times",
+          "passed": true,
+          "details": {
+            "current": 0,
+            "historical": 0
+          }
+        },
+        {
+          "check": "historical active replacement trips",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "historical inventory matched actual comparison",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "unique local station points vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "coords preserve source vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "station parent type vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "boarding child types vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "other descendant type/parent vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "platform event/trip subset counts vic:rail:FSY",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "unique local station points vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "coords preserve source vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "station parent type vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "boarding child types vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "other descendant type/parent vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "platform event/trip subset counts vic:rail:FSS",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "exact selected boarding IDs",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "member list unique",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "table/member exact correspondence",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "optional tables declared",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "unresolved feature claims remain false",
+          "passed": true,
+          "details": null
+        }
+      ],
+      "checks_total": 54,
+      "checks_passed": 54,
+      "station_summaries": [
+        {
+          "station_id": "vic:rail:FSY",
+          "boarding_location_records": 8,
+          "other_descendant_records": 30,
+          "other_descendant_types": {
+            "3": 15,
+            "2": 15
+          },
+          "source_stop_time_rows": 8659,
+          "active_stop_time_rows": 665,
+          "boarding_locations_with_source_rows": 5,
+          "boarding_locations_with_active_rows": 4,
+          "zero_active_platform_codes": [
+            "3",
+            "4",
+            "",
+            "Replacement bus"
+          ]
+        },
+        {
+          "station_id": "vic:rail:FSS",
+          "boarding_location_records": 14,
+          "other_descendant_records": 44,
+          "other_descendant_types": {
+            "3": 33,
+            "2": 11
+          },
+          "source_stop_time_rows": 24668,
+          "active_stop_time_rows": 2026,
+          "boarding_locations_with_source_rows": 13,
+          "boarding_locations_with_active_rows": 12,
+          "zero_active_platform_codes": [
+            "12",
+            ""
+          ]
+        }
+      ],
+      "source_time_range": [
+        "03:02:00",
+        "27:49:00"
+      ],
+      "active_time_range": [
+        "03:52:00",
+        "25:54:00"
+      ],
+      "optional_table_rows": {
+        "shapes.txt": 1294973,
+        "transfers.txt": 15397,
+        "pathways.txt": 3832,
+        "levels.txt": 7
+      },
+      "archive_inventory": {
+        "member_count": 11,
+        "uncompressed_member_bytes": 150289136,
+        "compressed_member_bytes": 25520616,
+        "nested_archive_bytes": 25521728
+      },
+      "material_findings": [],
+      "observations": [
+        "All 36 declared routes and all 40556 trips retain source route_type 400, including labelled replacement services; 52 active replacement-labelled trips cannot be equated to a different source mode.",
+        "Footscray has 8 boarding-location records; Flinders has 14. These counts include generic and replacement-bus locations, and are not counts of physical rail platforms.",
+        "Flinders replacement location 26170 has 86 source stop-time visits from 43 distinct trips; 44 active visits from 22 distinct trips. This is consistent with duplicate visits per trip rather than duplicate stop-time identity.",
+        "Optional transfers, pathways, levels and shapes exist and their rows were inventoried, not semantically validated."
+      ],
+      "limits": [
+        "Original OSM and GTFS archives are absent from this workspace; fresh archive member content and source inventory cannot be independently reproduced here.",
+        "No native network or platform linkage, entrance public access, accessibility, or journey verification is established.",
+        "The original execution terminal exit code was not included with this attachment. Report status is passed but this review cannot separately attest to terminal status."
+      ]
+    },
+    "provenance-review.json": {
+      "scope": "Read-only uploaded-report provenance and committed source consistency; no rerun on original Windows archives",
+      "verdict": "pass for report provenance and internal evidence consistency; original-source execution remains reported evidence",
+      "upload": {
+        "path": "/workspace/scratch/332aeafe9da6/upload/routing-development-inputs-11185-32248.json",
+        "bytes": 92953,
+        "sha256": "c94eb90c9ac7a4dad9f19c58868c9c39c399f5fac41208ac53b9a11159333ab1",
+        "CRLF_count": 2561,
+        "bare_LF_count": 0,
+        "bare_CR_count": 0
+      },
+      "commit": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+      "checks": {
+        "exact_expected_commit": true,
+        "clean_checkout_before": true,
+        "exact_12_source_inventory": true,
+        "all_execution_sources_match_commit": true,
+        "config_and_evidence_byte_forms_match": true,
+        "exact_reference_points": true,
+        "exact_access_boundaries": true,
+        "snapshot_identity": true,
+        "train_only_scope": true,
+        "osm_reported_identity_matches_pin": true,
+        "gtfs_reported_identity_matches_pin": true,
+        "outer_members_match_exact_pinned_inventory": true,
+        "staged_osm_identity_equals_original": true,
+        "staged_gtfs_declared_complete_member": true,
+        "no_reported_transformations": true,
+        "historical_raw_bytes_match_exact_pin": true,
+        "historical_report_bound_to_same_archive_date": true,
+        "fresh_inventory_reconciles_with_accepted_historical": true,
+        "historical_chronology_not_claimed_repeated": true,
+        "success_flags_consistent": true,
+        "native_and_production_boundaries_preserved": true,
+        "original_upload_preserved": true,
+        "clean_checkout_after": true
+      },
+      "all_checks_passed": true,
+      "details": {
+        "execution_sources": [
+          {
+            "path": "src/homereach/__init__.py",
+            "sha256": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/__init__.py",
+            "sha256": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/development_inputs.py",
+            "sha256": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/development_gtfs.py",
+            "sha256": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/preflight.py",
+            "sha256": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/timetable_audit.py",
+            "sha256": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/routing/stop_times_audit.py",
+            "sha256": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/transport/__init__.py",
+            "sha256": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/transport/gtfs.py",
+            "sha256": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/transport/snapshot.py",
+            "sha256": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "src/homereach/transport/service.py",
+            "sha256": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          },
+          {
+            "path": "scripts/check_routing_development_inputs.py",
+            "sha256": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee",
+            "reported_matches": true,
+            "checkout_equals_commit": true
+          }
+        ],
+        "configurations_and_evidence": [
+          {
+            "label": "pilot",
+            "path": "config/routing_pilot.json",
+            "reported_raw_sha256": "e6b23abed998e1fd17dcf8505056f07f4bdf17a13ad2ec5945592800ad051595",
+            "matching_checkout_forms": [
+              "CRLF"
+            ],
+            "reported_canonical_matches": true
+          },
+          {
+            "label": "snapshot",
+            "path": "config/gtfs_snapshot.json",
+            "reported_raw_sha256": "9ceb130bad17ba8b8d1fbbcfdf0b38701907e1e4f5b89563153e290486313907",
+            "matching_checkout_forms": [
+              "raw",
+              "LF"
+            ],
+            "reported_canonical_matches": true
+          },
+          {
+            "label": "reference_binding",
+            "path": "config/routing_development_references.json",
+            "reported_raw_sha256": "0d35bc82c708c58ab2296fb6fdb9f5b3024c30a4721aab0de4b66faa8bafcf66",
+            "matching_checkout_forms": [
+              "CRLF"
+            ],
+            "reported_canonical_matches": true
+          },
+          {
+            "label": "osm_evidence",
+            "path": "docs/evidence/footscray_flinders_access_2026-11-18.opl.txt",
+            "reported_raw_sha256": "6e25581346fbe5ef42d14cb7c798c131538db59e6d443499c92eb1c6d41be942",
+            "matching_checkout_forms": [
+              "CRLF"
+            ],
+            "reported_canonical_matches": true
+          },
+          {
+            "label": "historical_timetable_audit",
+            "path": "docs/evidence/routing_timetable_windows_2026-11-22.json",
+            "reported_raw_sha256": "eea15e02ba4b255939a4be7c20954323d43436e629bd53218a4f60bf13a2ab49",
+            "matching_checkout_forms": [
+              "raw",
+              "CRLF"
+            ],
+            "reported_canonical_matches": true
+          }
+        ],
+        "original_dataset_availability": {
+          "osm": false,
+          "gtfs": false
+        },
+        "reported_inputs": {
+          "osm": {
+            "path": "data/raw/routing/victoria-261001.osm.pbf",
+            "size_bytes": 241895835,
+            "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0"
+          },
+          "gtfs": {
+            "path": "data/raw/transport/gtfs.zip",
+            "size_bytes": 229799804,
+            "sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814"
+          }
+        },
+        "reported_staged_inputs": {
+          "osm": {
+            "filename": "victoria-261001.osm.pbf",
+            "size_bytes": 241895835,
+            "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+            "source": "data/raw/routing/victoria-261001.osm.pbf",
+            "complete_source_copy": true
+          },
+          "gtfs": {
+            "filename": "train.gtfs.zip",
+            "size_bytes": 25521728,
+            "sha256": "2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea",
+            "source_member": "2/google_transit.zip",
+            "complete_source_copy": true
+          }
+        },
+        "historical_reconciliation": {
+          "source_rows": 688380,
+          "active_rows": 49389,
+          "defined_trips": 40556,
+          "minimum_time_seconds": 10920,
+          "maximum_time_seconds": 100140
+        }
+      },
+      "lifecycle_review": {
+        "temporary_root_must_exist_outside_data_and_code_checkout": true,
+        "unique_owned_subdirectory_created_with_TemporaryDirectory": true,
+        "all_original_PBF_and_whole_train_member_copied": true,
+        "nested_GTFS_stream_digest_compared_to_complete_staged_file": true,
+        "staged_bytes_rehashed_before_cleanup": true,
+        "protected_and_source_bytes_rehashed_after_cleanup": true,
+        "success_only_finalized_after_normal_context_exit_checks_and_cleanup": true,
+        "redirected_JSON_is_outside_owned_subdirectory_and_retained_by_this_command": true
+      },
+      "limits": [
+        "Original PBF and GTFS archives are absent here; their current Windows bytes cannot be independently rehashed.",
+        "Nested train ZIP SHA256 and 25,521,728-byte size are observations from this run, not an independent historical pin.",
+        "Cleanup and preservation booleans report the Windows run; an uploaded JSON cannot show the present filesystem after the fact.",
+        "No terminal exit code was included with this attachment; the source maps status passed to exit 0 but that is not a separately observed process exit.",
+        "No native engine, street graph, current access, platform linkage, journey, or optional-feature semantics are verified by this input-preparation report."
+      ]
+    }
+  },
+  "routing_ready": false,
+  "production_correction": false,
+  "native_engine_started": false,
+  "journeys_computed": 0,
+  "review_limits": [
+    "Original OSM and GTFS archives are absent from this review workspace. Windows-run byte preservation and cleanup were not independently observed on that computer.",
+    "The uploaded report does not include a separately observed terminal exit code.",
+    "This review does not repeat the complete ordered chronology audit, native network loading or any journey."
+  ],
+  "next_gate": "Bounded native network loading and stop-link observations, retaining the full original sources and unvalidated station-access semantics."
+}

@@ -7,10 +7,14 @@ review to the original Melbourne datasets. It verifies the actual source bytes,
 resolves the exact GTFS station and platform identities, and prepares complete
 temporary inputs for a later native network inspection.
 
-**The implementation is verified with fictional source archives. The original
-Melbourne OSM and GTFS files are absent from the implementation workspace, so
-the real-data command correctly reports `blocked`. A Windows source run is
-still required. No real network or journey has been computed.**
+**The Windows source preparation is accepted.** The original uploaded
+[Windows report](evidence/routing_development_inputs_windows_2026-12-21.json)
+records a pass in 15.313 seconds; the
+[independent review](evidence/routing_development_inputs_windows_review_2026-12-21.json)
+confirms its source bindings and inventory consistency. The original Melbourne
+OSM and GTFS archives remain absent from the implementation workspace, so the
+local real-input command still correctly reports `blocked`. No real Melbourne
+network or journey has been computed.
 
 This follows the accepted [three-ride checkpoint](commute_two_transfers.md).
 Its purpose is now real-input integration. It does not extend any fixture-only
@@ -207,9 +211,37 @@ preservation, missing/changed originals, ambiguous members, CRC failures,
 station hierarchy, Windows text canonicalization, malformed CSV, alternate
 snapshot paths, consumer failures, final mutations and cleanup failures.
 
-After the Windows input report is reviewed, the next gate is a bounded native
-network-loading and stop-link inspection for these verified sources. That gate
+The next gate is a bounded [native network-loading and stop-link inspection](commute_development_network.md)
+for these verified sources. That gate
 must assess the real street graph and coordinate/platform links before the
 first interpreted development journey. The current synthetic index correction
 remains restricted to its fictional graph, and public access, paid barriers,
 vertical movement, walking geometry and real journey timing remain unverified.
+
+## Accepted Windows input report
+
+The original JSON is preserved as 92,953 bytes with 2,561 CRLF line endings and
+SHA-256 `c94eb90c9ac7a4dad9f19c58868c9c39c399f5fac41208ac53b9a11159333ab1`.
+All twelve canonical execution-source fingerprints match implementation commit
+`5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4`. Windows raw configuration/reference
+hashes reconcile with the recorded newline forms; the original historical
+timetable report retains its exact raw-byte pin.
+
+The fresh Windows inventory contains 40,556 source trips and 688,380 stop-time
+rows, with 2,828 active trips and 49,389 active rows for 13 October 2026. The
+complete train ZIP is 25,521,728 bytes, with observed SHA-256
+`2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea`.
+That inner-ZIP digest is a new observed identity; it is not a separate prior pin.
+
+The selected Footscray inventory has eight boarding-location records and thirty
+other descendants; Flinders has fourteen boarding-location records and
+forty-four other descendants. These include generic/replacement locations and
+are not counts of physical rail platforms. The source also contains 1,294,973
+shape rows, 15,397 transfers, 3,832 pathways and seven levels. Their presence
+remains separate from native support or physical station access.
+
+The report records all preservation and cleanup flags as true, no source
+transformations, no native engine and no journeys. A terminal exit code was not
+included with the attachment; the review does not invent a separately observed
+process status. The original large datasets were not available for a local
+reproduction of this Windows run. No repeat input-only run is required.

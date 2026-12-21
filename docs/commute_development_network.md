@@ -1,0 +1,157 @@
+# Native network and link inspection for the development pair
+
+## Purpose and status
+
+This checkpoint follows the accepted [Windows input preparation](commute_development_inputs.md#accepted-windows-input-report).
+It adds one bounded command that constructs the pinned native network from the
+complete original Victoria PBF and entire metropolitan-train source feed, then
+observes location identities and existing street links for the provisional
+Footscray and Flinders references.
+
+**The original Melbourne archives are absent from the implementation workspace.
+Actual Melbourne network loading and linkage observations require the Windows
+command below. No Melbourne journey is computed or claimed.** Implementation
+and fictional native verification evidence are recorded in the
+[checkpoint review](evidence/routing_development_network_review_2026-12-21.json).
+PR #5 remains draft and unmerged; production routing remains disabled.
+
+## What the command observes
+
+The parent command is
+[`check_routing_development_network.py`](../scripts/check_routing_development_network.py).
+It reuses `prepare_development_inputs` and loads the full temporary PBF plus the
+unchanged `2/google_transit.zip` bytes staged as `train.gtfs.zip`. It does not
+filter trips, stops, source tables, service dates or replacement labels.
+
+The native worker records:
+
+- The actual embedded Java version, reviewed JAR/class origin, pinned r5py
+  loader/configuration source fingerprints, heap and temporary/cache settings.
+- Complete source/native location counts, namespaces, ID-set fingerprints and
+  missing/extra/duplicate identities, plus differences in native Stop fields.
+- Each selected station record, boarding location and other descendant,
+  retaining complete original fields, source ID, native scoped ID and index.
+- The existing `streetVertexForStop` value, including `-1`, and raw linked
+  vertex coordinates, incident-edge counts and LINK-edge records.
+- Nondestructive `findSplit` observations for both exact approach coordinates,
+  using WALK and the pinned 1,600-metre maximum radius. Absent candidates remain
+  null. Returned native split/edge data are preserved without correction.
+- Street vertex/directed-edge counts before and after observation. This is a
+  count comparison, not a whole-graph content fingerprint or proof of access.
+
+The observer independently rereads the complete staged `stops.txt`. The parent
+validator binds its member digest to preparation evidence and independently
+checks every selected row. The parent does not pretend that an ID-set digest
+alone reconstructs all source rows. Every declared selected record is retained,
+including unserved and replacement-bus boarding locations.
+
+### Exact identities matter
+
+The pinned loader creates native Stop records for **all 2,859 source locations**,
+not only the 775 boarding-location subset. The current selected inventories
+contain two stations, 22 boarding locations and 74 other descendants: 98 source
+records in total. These are location records, not physical platform counts.
+
+The staged source has no `feed_info.txt` override. Its native namespace derives
+from the ZIP filename: `train.gtfs`. For example, source station `vic:rail:FSY`
+becomes `train.gtfs:vic:rail:FSY`, while the project's logical source-feed ID
+remains `2`. No last-colon split, nearest-station substitution or ID rewriting
+is used. Native fixed coordinates use Java's truncation of `degrees * 10^7`;
+the report compares those coordinates with the independently read CSV values.
+
+## Loader limitations remain part of the result
+
+The exact [r5py 1.1.7 constructor](https://github.com/r5py/r5py/blob/v1.1.7/src/r5py/r5/transport_network.py)
+uses `allow_errors=False` and requests `GtfsTransferLoader` with `OSM_ONLY`.
+The pinned [transfer loader](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/GtfsTransferLoader.java)
+therefore leaves its source GTFS transfer map empty. The command verifies that
+empty-map observation; it does not silently change modes or remove source rules.
+
+| Source feature | This pinned loading path |
+| --- | --- |
+| Full source location records | Loaded and compared with the complete source catalog |
+| Shapes | Requested by the native constructor; shape semantics are not certified |
+| Source transfer rules | Retained in the ZIP but not applied under `OSM_ONLY` |
+| Pathways and levels | Retained in the ZIP; not interpreted as station-routing semantics |
+| Platform codes | Retained in the source inventory; not loaded into native Stop semantics |
+| Replacement labels | Preserved separately from original route types; no mode inferred from the label |
+
+All 36 source routes currently have route type `400`. The pinned
+[TransitLayer](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransitLayer.java)
+maps this type to `RAIL`, including routes labelled as replacement buses. This
+inspection does not establish correct journey mode selection for those services.
+The [GTFS feed reader](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/gtfs/GTFSFeed.java)
+and [Stop reader](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/gtfs/model/Stop.java)
+define the supported location fields and omitted station features.
+
+A native LINK is a geometric engine connector. It does not establish a legal
+public entrance, paid-barrier crossing, stair/lift connection or usable platform
+walk. The existing native spatial index is observed as-is. Its known limitation
+means a candidate is not certified globally nearest, and no candidate is not
+proof that no physical street exists. The previous fictional index correction
+is not imported or applied by this new path.
+
+Network construction itself computes native street transfers and distance
+tables. The observation pass performs no additional street routing or transit
+journey search. No native-time correction or itinerary adapter is installed.
+
+## Process, preservation and result meanings
+
+One fresh `-I -B` Python worker uses the reviewed local R5 JAR, Python 3.12,
+r5py 1.1.7 and Java 21. Its JVM heap is fixed at **4 GiB**, with a **900-second**
+worker timeout and **16 MiB** JSON size limit. Heap size is not a cap on total
+process memory. Config, cache and temporary directories are unique to the run;
+a cached network is not reused. Seven relevant r5py source files are pinned,
+and their bytes match the official PyPI wheel and conda-forge package.
+
+Python writes and socket calls are constrained by the worker guard. That guard
+is not a Java/native filesystem or network sandbox. All source, configuration,
+original/staged input and execution-source preservation checks are explicit.
+The parent keeps child observations nested so they cannot replace its scope,
+provenance or cleanup results. Only context exit, cleanup and final byte checks
+can finalize successful inspection. A readable result survives timeout/nonzero
+exit for diagnosis, while the overall command still fails.
+
+| Result | Meaning |
+| --- | --- |
+| Exit `0`, `status=passed`, `network_inspection_complete=true` | The bounded native inspection completed and its observations passed structural/source-binding checks. Unlinked locations and null approach candidates can still be present. |
+| Exit `2`, `status=blocked` | A required original input, local JAR, runtime or dependency is absent. |
+| Exit `1`, `status=failed` | Loading, observation, process execution, source binding, preservation or cleanup failed. |
+
+`routing_ready=false`, `production_correction=false` and `journeys_computed=0`
+remain fixed. `native_engine_started` and `native_network_loaded` are reported
+as unknown (`null`) if a failed/killed worker supplies no readable state. A
+successful diagnostic does not imply a successful access route or journey.
+
+## Windows run after publication
+
+Use the existing Anaconda Prompt / CMD routing environment and original files.
+The command needs the same reviewed local JAR as the accepted synthetic runs.
+It prepares and cleans its own temporary inputs; the redirected JSON remains
+available for upload. The first real network build may take several minutes.
+
+```bat
+cd /d "D:\My project\homereach_melbourne"
+git switch feat/commute-location-review
+git pull --ff-only origin feat/commute-location-review
+git log -1 --oneline
+git status --short --branch
+set "HOMEREACH_ROUTING_ROOT=D:\homereach-conda"
+set "HOMEREACH_DEVELOPMENT_NETWORK_REPORT=%TEMP%\routing-development-network-%RANDOM%-%RANDOM%.json"
+conda run --no-capture-output --prefix "%HOMEREACH_ROUTING_ROOT%\envs\homereach-routing" python -B scripts\check_routing_development_network.py --jar "%HOMEREACH_ROUTING_ROOT%\r5-engine\r5-v7.5.1-r5py-all.jar" --work-root "%TEMP%" --json > "%HOMEREACH_DEVELOPMENT_NETWORK_REPORT%"
+set "HOMEREACH_DEVELOPMENT_NETWORK_EXIT=%ERRORLEVEL%"
+echo Exit code: %HOMEREACH_DEVELOPMENT_NETWORK_EXIT%
+echo Report: %HOMEREACH_DEVELOPMENT_NETWORK_REPORT%
+if exist "%HOMEREACH_DEVELOPMENT_NETWORK_REPORT%" explorer /select,"%HOMEREACH_DEVELOPMENT_NETWORK_REPORT%"
+```
+
+Retain the complete JSON and immediate exit code, including a failed or blocked
+result. The command does not retry with permissive loading or substitute data.
+
+## Remaining gate
+
+The next decision depends on the actual Windows observations: native loading,
+complete source identities, existing links and candidate lookups. Public access,
+paid barriers, vertical movement, source-feature support, spatial-index
+completeness, native timetable compatibility and real journey times still need
+their own evidence before an interpreted development journey or production use.
