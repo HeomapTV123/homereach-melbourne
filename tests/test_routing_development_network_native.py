@@ -132,7 +132,7 @@ def case(tmp_path, *, feed_id=None):
                 findSplit=find_split)
     transit = Box(stopIdForIndex=NativeList(namespace + ":" + row["stop_id"] for row in rows),
                   stopForIndex=stops, streetVertexForStop=TroveList([0, 1, -1, 2]),
-                  feedChecksums=NativeMap({namespace: 456}), routes=NativeList([Box(route_type=400)]),
+                  feedChecksums=NativeMap({namespace: 456}), routes=NativeList([Box(route_id="rail:01", route_type=400)]),
                   tripPatterns=NativeList([Box(tripSchedules=NativeList([Box()]))]), services=NativeList([Box()]),
                   gtfsTransfers=NativeMap())
     network = Box(street_layer=Box(_street_layer=layer), transit_layer=Box(_transit_layer=transit), timezone="Australia/Melbourne")
@@ -171,6 +171,18 @@ def test_complete_catalog_and_embedded_colons_are_preserved(observer, tmp_path):
     assert f.calls == [(-37.8, 144.9, 1600.0, "native-walk")]
     assert result["graph_counts_before"] == result["graph_counts_after"] == {"vertices": 3, "directed_edges": 4}
     assert result["routing_ready"] is False and result["journeys_computed"] == 0
+
+
+def test_native_route_inventory_retains_raw_ids_duplicates_and_types(observer, tmp_path):
+    f = case(tmp_path)
+    f.transit.routes.extend([Box(route_id="bus:01", route_type=3), Box(route_id="rail:01", route_type=400)])
+    catalog = inspect(observer, f)["catalog"]
+    assert catalog["route_inventory"] == [
+        {"route_id": "rail:01", "route_type": "400"},
+        {"route_id": "bus:01", "route_type": "3"},
+        {"route_id": "rail:01", "route_type": "400"},
+    ]
+    assert catalog["route_type_counts"] == {"3": 1, "400": 2}
 
 
 def test_unlinked_and_no_approach_candidate_remain_observations(observer, tmp_path):

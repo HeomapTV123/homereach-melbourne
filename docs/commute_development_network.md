@@ -8,12 +8,54 @@ complete original Victoria PBF and entire metropolitan-train source feed, then
 observes location identities and existing street links for the provisional
 Footscray and Flinders references.
 
-**The original Melbourne archives are absent from the implementation workspace.
-Actual Melbourne network loading and linkage observations require the Windows
-command below. No Melbourne journey is computed or claimed.** Implementation
-and fictional native verification evidence are recorded in the
-[checkpoint review](evidence/routing_development_network_review_2026-12-21.json).
-PR #5 remains draft and unmerged; production routing remains disabled.
+**Windows loaded the Melbourne network. The first inspection failed during
+route validation.** The [original implementation review](evidence/routing_development_network_review_2026-12-21.json)
+predates this run. The [Windows report](evidence/routing_development_network_windows_failed_2026-12-21.json)
+and the [route comparison review](evidence/routing_development_network_route_review_2026-12-21.json)
+preserve the failed result. A new Windows inspection is needed to compare
+individual route IDs. Production routing remains disabled and PR #5 stays in draft.
+
+## First Melbourne network build
+
+The run on `026221d` took 164.734 seconds. The native worker completed and
+reported 1,719,205 street vertices and 4,765,016 directed edges. All 2,859
+source location identities matched. The early route error stopped the parent
+validator before its selected-location and approach checks. Replaying those
+checks separately on the original observations produced the following results.
+
+| Station | Selected records with links | Boarding records with links | Boarding records with trips on 13 October | Approach distance to matched edge |
+| --- | ---: | ---: | ---: | ---: |
+| Footscray | 39 of 39 | 8 of 8 | 4 of 8 | 0 mm |
+| Flinders Street | 59 of 59 | 14 of 14 | 12 of 14 | 0 mm |
+
+The zero distances describe each approach point's position on its matched
+street edge. Walking to a platform may still involve a substantial distance,
+gates or stairs. No journey was requested or computed.
+
+## Why the route comparison changed
+
+The original validator compared 36 definitions in `routes.txt` with 26 native
+routes. Only 19 source routes had active trips on the selected date. R5
+[creates a route entry when processing a new trip pattern](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransitLayer.java#L254-L320).
+A route with no trips cannot create an entry. A route with trips only on
+another date still belongs in the comparison. The first report contained
+40,556 native schedules and 40,556 source trips. Those equal totals cannot
+identify which routes were retained or prove that every trip matched.
+
+The revised parent records each declared ID, type and trip counts across the
+whole feed and on the selected date in `input_preparation.train_feed.service.route_inventory`.
+The worker records each [unscoped native route ID and type](https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/RouteInfo.java#L18-L30)
+in `worker.observation.catalog.route_inventory`. The parent requires an exact
+ID and type match for all routes with at least one source trip on any date.
+Missing, extra, duplicated or mistyped entries fail even if totals agree.
+The complete source ZIP is passed to R5 unchanged. The original report lacks
+these inventories, so the ten-route difference remains unexplained for Melbourne
+until the repeat run.
+
+A fictional regression feed has four declarations, three routes with trips,
+and two routes active on the selected date. The pinned engine loaded three
+routes. The original comparison failed and the revised comparison passed on
+the same input bytes.
 
 ## What the command observes
 
@@ -123,12 +165,13 @@ remain fixed. `native_engine_started` and `native_network_loaded` are reported
 as unknown (`null`) if a failed/killed worker supplies no readable state. A
 successful diagnostic does not imply a successful access route or journey.
 
-## Windows run after publication
+## Repeat Windows inspection after publication
 
 Use the existing Anaconda Prompt / CMD routing environment and original files.
 The command needs the same reviewed local JAR as the accepted synthetic runs.
 It prepares and cleans its own temporary inputs; the redirected JSON remains
-available for upload. The first real network build may take several minutes.
+available for upload. Allow several minutes for a fresh build. There is no
+need to repeat the separate input-only command.
 
 ```bat
 cd /d "D:\My project\homereach_melbourne"
@@ -150,8 +193,8 @@ result. The command does not retry with permissive loading or substitute data.
 
 ## Remaining gate
 
-The next decision depends on the actual Windows observations: native loading,
-complete source identities, existing links and candidate lookups. Public access,
+The next decision depends on the revised Windows route comparison and a
+completed inspection with preservation and cleanup checks. Public access,
 paid barriers, vertical movement, source-feature support, spatial-index
 completeness, native timetable compatibility and real journey times still need
 their own evidence before an interpreted development journey or production use.

@@ -78,6 +78,26 @@ def test_full_feed_inventory_keeps_inactive_extended_outside_and_original_member
     assert {"transfers.txt", "pathways.txt", "shapes.txt"} <= set(result["review_required"]["present_tables"])
 
 
+def test_routes_distinguish_unreferenced_and_inactive_only_trips(tmp_path):
+    def transform(tables):
+        tables["routes.txt"] += (b"other:day,train,Wednesday,Off date,2,1\n"
+                                 b"unused,train,Unused,No trips,400,1\n")
+        tables["trips.txt"] = tables["trips.txt"].replace(
+            b"rail,off,rail_inactive_late", b"other:day,off,rail_inactive_late")
+
+    path = tmp_path / "train.zip"
+    service = inspect(path, write_train_feed(path, transform))["service"]
+    assert service["source_route_records"] == 4
+    assert service["active_route_records"] == 2
+    assert service["source_route_types"] == {"2": 2, "3": 1, "400": 1}
+    assert service["route_inventory"] == [
+        dict(route_id="bus", route_type="3", source_trip_records=1, active_trip_records=1),
+        dict(route_id="other:day", route_type="2", source_trip_records=1, active_trip_records=0),
+        dict(route_id="rail", route_type="2", source_trip_records=3, active_trip_records=2),
+        dict(route_id="unused", route_type="400", source_trip_records=0, active_trip_records=0),
+    ]
+
+
 def test_exact_station_binding_keeps_children_and_optional_coordinate_descendants(tmp_path):
     path = tmp_path / "train.zip"
     snapshot = write_train_feed(path)

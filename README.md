@@ -733,15 +733,15 @@ preservation and temporary cleanup passed. The original uploaded report remains
 byte-for-byte intact. Input preparation computes no journey and does not enable
 production routing.
 
-The next step is a bounded [native network and link inspection](docs/commute_development_network.md).
-It uses the complete verified inputs, a fresh isolated native worker, and exact
-source identities for stations, boarding locations and other station nodes.
-It records existing street connectors and nondestructive approach lookups,
-including unlinked locations and absent candidates. The pinned loader uses
-`OSM_ONLY` transfers and does not interpret source station pathways/levels;
-these limits remain explicit. Actual Melbourne loading still requires the
-Windows run. No journey or general network correction is enabled. PR #5 remains
-draft and unmerged.
+The first Windows [native network inspection](docs/commute_development_network.md)
+loaded the Melbourne network and reported links for all 98 selected station
+records. Validation failed when it compared 26 native routes with all 36
+route definitions. The revised check compares IDs and types for routes used by
+trips across the whole feed, including service on other dates. A new Windows
+run is needed to establish the exact route identities. The engine uses
+`OSM_ONLY` transfers and does not interpret station pathways or levels.
+No journey was computed. Production routing remains disabled and PR #5 stays
+in draft.
 
 ## Sources, attribution and project ownership
 

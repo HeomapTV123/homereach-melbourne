@@ -54,3 +54,6 @@ docs/evidence/routing_two_transfers_windows_2026-12-21.json -text whitespace=cr-
 docs/evidence/routing_development_inputs_windows_2026-12-21.json -text whitespace=cr-at-eol
 docs/evidence/routing_development_network_fixture_linux_2026-12-21.json -text
 docs/evidence/routing_development_network_probe_source_2026-12-21.py.txt -text
+docs/evidence/routing_development_network_windows_failed_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_network_route_fixture_linux_2026-12-21.json -text
+docs/evidence/routing_development_network_route_probe_2026-12-21.py.txt -text

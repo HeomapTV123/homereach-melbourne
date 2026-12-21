@@ -154,6 +154,10 @@ def _catalog(transit, sources, feed_id, source_hash, native_ids, native_records)
         if fields:
             mismatches.append(dict(stop_index=index, scoped_stop_id=scoped, source_stop_id=source_id, fields=fields))
     frequencies = Counter(native_ids)
+    # RouteInfo retains unscoped GTFS IDs. Keep list order and duplicates so
+    # the parent can reject collisions, including IDs with embedded colons.
+    routes = [dict(route_id=_text(route.route_id), route_type=str(int(route.route_type)))
+              for route in transit.routes]
     return dict(source_feed_id=feed_id, native_feed_ids=sorted(str(key) for key in transit.feedChecksums.keySet()),
                 source_stop_count=len(sources), native_stop_count=len(native_ids),
                 native_stop_record_count=len(native_records), native_street_link_count=int(transit.streetVertexForStop.size()),
@@ -162,10 +166,10 @@ def _catalog(transit, sources, feed_id, source_hash, native_ids, native_records)
                 native_duplicate_stop_ids=sorted(key for key, count in frequencies.items() if count > 1),
                 missing_native_stop_ids=sorted(set(expected) - set(native_ids)),
                 extra_native_stop_ids=sorted(set(native_ids) - set(expected)), native_stop_field_mismatches=mismatches,
-                route_count=len(transit.routes), trip_pattern_count=len(transit.tripPatterns),
+                route_count=len(routes), route_inventory=routes, trip_pattern_count=len(transit.tripPatterns),
                 trip_schedule_count=sum(len(pattern.tripSchedules) for pattern in transit.tripPatterns),
                 service_count=len(transit.services),
-                route_type_counts=dict(sorted(Counter(str(int(route.route_type)) for route in transit.routes).items())),
+                route_type_counts=dict(sorted(Counter(route["route_type"] for route in routes).items())),
                 gtfs_transfer_source_count=int(transit.gtfsTransfers.size()))
 
 

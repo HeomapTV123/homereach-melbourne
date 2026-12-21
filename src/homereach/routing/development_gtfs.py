@@ -196,11 +196,19 @@ def _service(tables: dict, snapshot: dict) -> tuple[dict, dict, set[str]]:
         return sum(routes[item["route_id"]]["route_short_name"].casefold() == "replacement bus" for item in values)
 
     chosen = [item for key, item in trips.items() if key in active_ids]
-    active_route_ids = {item["route_id"] for item in chosen}
+    all_counts = Counter(item["route_id"] for item in trips.values())
+    active_counts = Counter(item["route_id"] for item in chosen)
+    # Preserve unused declarations separately from routes used only on other dates.
+    route_inventory = [
+        dict(route_id=key, route_type=routes[key]["route_type"],
+             source_trip_records=all_counts[key], active_trip_records=active_counts[key])
+        for key in sorted(routes)
+    ]
     result = dict(source_trip_records=len(trips), active_trip_records=len(chosen),
-                  source_route_records=len(routes), active_route_records=len(active_route_ids),
+                  source_route_records=len(routes), active_route_records=len(active_counts),
+                  route_inventory=route_inventory,
                   source_route_types=dict(sorted(Counter(item["route_type"] for item in routes.values()).items())),
-                  active_route_types=dict(sorted(Counter(routes[key]["route_type"] for key in active_route_ids).items())),
+                  active_route_types=dict(sorted(Counter(routes[key]["route_type"] for key in active_counts).items())),
                   source_trip_route_types=by_type(trips.values()), active_trip_route_types=by_type(chosen),
                   source_labelled_replacement_trip_records=replacements(trips.values()),
                   active_labelled_replacement_trip_records=replacements(chosen),

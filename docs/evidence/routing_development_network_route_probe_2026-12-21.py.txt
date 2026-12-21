@@ -1,0 +1,207 @@
+"""Explicit private integration probe; no Melbourne input substitution."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import time
+import traceback
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2] / "homereach-network-review"
+PRIVATE = Path(__file__).resolve().parent
+RUNTIME = PRIVATE.parent / "runtime"
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src"), str(ROOT / "tests")]
+import check_routing_development_network as parent
+import check_routing_runtime as runtime
+import development_network_fixture as fixture
+import routing_development_network_runtime as support
+
+
+
+original_tables = fixture.fixture_tables
+def route_inventory_fixture():
+    tables = original_tables()
+    tables["routes.txt"] += (b"test:route:inactive,test:agency,Other day,Inactive on Tuesday,400\n"
+                             b"test:route:unused,test:agency,No service,Unused definition,400\n")
+    tables["trips.txt"] = tables["trips.txt"].replace(
+        b"test:route:rail,test:service:wednesday", b"test:route:inactive,test:service:wednesday")
+    return tables
+fixture.fixture_tables = route_inventory_fixture
+
+def _digest(values):
+    data = json.dumps(sorted(values), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def independent_checks(child, prepared, expected):
+    """Compare native observations with fixed CSV-specification expectations."""
+    observation = child["observation"]
+    catalog = observation["catalog"]
+    selected = observation["selected_locations"]
+    rows = {row["stop_id"]: row for row in expected["source_rows"]}
+    checks = {}
+    checks["source_stop_count"] = catalog["source_stop_count"] == expected["source_stops"]
+    checks["native_stop_count"] = catalog["native_stop_count"] == expected["source_stops"]
+    checks["native_stop_record_count"] = catalog["native_stop_record_count"] == expected["source_stops"]
+    checks["native_link_slot_count"] = catalog["native_street_link_count"] == expected["source_stops"]
+    checks["native_namespace"] = catalog["source_feed_id"] == "train.gtfs" and catalog["native_feed_ids"] == ["train.gtfs"]
+    checks["source_stop_ids"] = catalog["source_stop_ids_sha256"] == _digest(expected["source_stop_ids"])
+    checks["native_stop_ids"] = catalog["native_stop_ids_sha256"] == _digest(expected["native_stop_ids"])
+    checks["native_identity_accounting"] = not any(catalog[name] for name in (
+        "native_duplicate_stop_ids", "missing_native_stop_ids", "extra_native_stop_ids", "native_stop_field_mismatches"))
+    checks["source_route_codes_preserved"] = catalog["route_count"] == 3 and catalog["route_type_counts"] == {"400": 3}
+    checks["all_source_trips_retained"] = catalog["trip_schedule_count"] == expected["source_trips"]
+    checks["source_transfer_table_not_interpreted"] = catalog["gtfs_transfer_source_count"] == 0 and prepared["train_feed"]["tables"]["transfers.txt"]["rows"] == 1
+    checks["selected_location_count"] = len(selected) == expected["source_stops"]
+    checks["selected_source_identity_set"] = {item["source_stop_id"] for item in selected} == set(rows)
+    linked, unlinked = [], []
+    for item in selected:
+        identifier = item["source_stop_id"]
+        wanted = rows[identifier]
+        matches = item["native_matches"]
+        checks[identifier + ":source_fields"] = item["source_fields"] == wanted and item["input_report_fields_match"] is True
+        checks[identifier + ":unique_native_match"] = len(matches) == 1
+        if len(matches) != 1:
+            continue
+        match = matches[0]
+        native = match["native_source_record"]
+        checks[identifier + ":native_id"] = match["scoped_stop_id"] == "train.gtfs:" + identifier and native["stop_id"] == identifier
+        checks[identifier + ":native_coordinates"] = native["latitude"] == float(wanted["stop_lat"]) and native["longitude"] == float(wanted["stop_lon"])
+        checks[identifier + ":native_location_type"] = native["location_type"] == int(wanted["location_type"] or 0)
+        if match["link_status"] == "linked":
+            linked.append(identifier)
+            vertex = match["linked_vertex"]
+            checks[identifier + ":fixed_coordinates"] = [vertex["fixed_longitude"], vertex["fixed_latitude"]] == expected["native_fixed_coordinates"][identifier]
+            checks[identifier + ":source_quantization"] = match["linked_vertex_matches_source_coordinates"] is True
+            checks[identifier + ":connector_evidence"] = len(match["link_edges"]) > 0
+        elif match["link_status"] == "unlinked":
+            unlinked.append(identifier)
+            checks[identifier + ":unlinked_retained"] = match["street_vertex_index"] == -1 and match["linked_vertex"] is None and match["link_edges"] == []
+        else:
+            checks[identifier + ":valid_link_status"] = False
+    checks["off_grid_unlinked_location_retained"] = sorted(unlinked) == sorted(expected["expected_unlinked_stop_ids"])
+    approaches = {item["reference_id"]: item for item in observation["approach_points"]}
+    checks["approach_identity_set"] = set(approaches) == set(expected["approach_split_found"])
+    for identifier, found in expected["approach_split_found"].items():
+        checks[identifier + ":split_presence"] = (approaches[identifier]["split"] is not None) == found
+    checks["graph_counts_preserved"] = observation["graph_counts_before"] == observation["graph_counts_after"] and observation["graph_counts_unchanged"] is True
+    checks["unmodified_observation_scope"] = child["corrections_applied"] == [] and observation["spatial_index_correction_applied"] is False
+    checks["no_journey_claim"] = child["journeys_computed"] == observation["journeys_computed"] == 0 and child["routing_ready"] is observation["routing_ready"] is False
+    service = prepared["train_feed"]["service"]
+    checks["four_declared_routes"] = service["source_route_records"] == 4
+    checks["two_active_routes"] = service["active_route_records"] == 2
+    checks["three_referenced_native_routes"] = catalog["route_count"] == 3
+    if "route_inventory" in catalog:
+        checks["native_route_identities"] = sorted(catalog["route_inventory"],key=lambda x:x["route_id"]) == [
+            {"route_id": "test:route:" + key, "route_type": "400"} for key in ("inactive", "rail", "replacement")]
+        checks["source_route_identities"] = service["route_inventory"] == [
+            {"route_id": "test:route:" + key, "route_type": "400", "source_trip_records": total, "active_trip_records": active}
+            for key, total, active in [("inactive",1,0),("rail",1,1),("replacement",1,1),("unused",0,0)]]
+    return checks, {"linked_source_stop_ids": linked, "unlinked_source_stop_ids": unlinked}
+
+
+def run(output):
+    output = Path(output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists() or output.with_suffix(".log").exists():
+        raise FileExistsError("Use a new output filename; prior probe evidence is retained.")
+    started = time.monotonic()
+    report = {"schema_version": 1, "stage": "synthetic_native_network_integration_probe", "status": "failed",
+              "synthetic_fixture_only": True, "real_project_datasets_read": 0,
+              "started_at_utc": datetime.now(timezone.utc).isoformat(), "problems": [],
+              "worker": {}, "input_preparation": {}, "independent_checks": {},
+              "native_engine_started": False, "journeys_computed": 0, "routing_ready": False}
+    jar = RUNTIME / support.ENGINE_NAME
+    support.check_engine(jar)
+    source_raw, source_canonical = support.capture_sources()
+    original_inputs = {jar: support.sha256(jar), fixture.STREET_SOURCE: support.sha256(fixture.STREET_SOURCE),
+                       Path(fixture.__file__): support.sha256(Path(fixture.__file__)),
+                       Path(__file__): support.sha256(Path(__file__))}
+    report["runtime_inventory"] = runtime.inspect_runtime()
+    report["execution_source_sha256"] = source_canonical
+    report["probe_source_sha256"] = {str(path): digest for path, digest in original_inputs.items()}
+    report["expected_facts"] = dict(fixture.expected_facts(), routes=4, route_type_counts={"400": 4}, trip_referenced_routes=3, active_routes=2)
+    work = None
+    try:
+        with tempfile.TemporaryDirectory(prefix=support.WORKSPACE_PREFIX, dir=PRIVATE) as directory:
+            work = Path(directory)
+            prepared = fixture.build_fixture(work)
+            report["input_preparation"] = prepared
+            for folder in ("config", "cache", "tmp"):
+                (work / folder).mkdir()
+            shutil.copyfile(jar, work / support.ENGINE_NAME)
+            manifest = dict(schema_version=1, stage="development_network_inspection",
+                            input_preparation=prepared, execution_source_sha256=source_canonical)
+            with (work / support.MANIFEST_NAME).open("x", encoding="utf-8", newline="\n") as stream:
+                json.dump(manifest, stream, indent=2, ensure_ascii=False, allow_nan=False)
+                stream.write("\n")
+            staged = {work / name: support.sha256(work / name) for name in (
+                "victoria-261001.osm.pbf", "train.gtfs.zip", support.ENGINE_NAME, support.MANIFEST_NAME)}
+            expected_inputs = {path.name: digest for path, digest in staged.items()}
+            report["staged_input_sha256"] = expected_inputs
+            try:
+                original_run = parent.subprocess.run
+                def record_process(*args, **kwargs):
+                    completed = original_run(*args, **kwargs)
+                    report["worker_process"] = {"arguments": completed.args, "returncode": completed.returncode}
+                    return completed
+                parent.subprocess.run = record_process
+                try:
+                    child, problems = parent._execute_worker(work, prepared, source_canonical, expected_inputs)
+                finally:
+                    parent.subprocess.run = original_run
+                report["worker"] = child
+                report["problems"].extend(problems)
+                report["native_engine_started"] = child.get("engine", {}).get("jvm_started") is True
+                if "observation" in child:
+                    checks, summary = independent_checks(child, prepared, report["expected_facts"])
+                    report["independent_checks"] = checks
+                    report["link_summary"] = summary
+                    report["problems"].extend("Independent fixture check failed: " + key for key, passed in checks.items() if not passed)
+                else:
+                    report["problems"].append("Worker returned no native observation.")
+            finally:
+                report["staged_inputs_unchanged"], problems = support.check_preservation(staged)
+                report["problems"].extend(problems)
+                if (work / "worker.log").exists():
+                    shutil.copyfile(work / "worker.log", output.with_suffix(".log"))
+                if (work / support.RESULT_NAME).exists():
+                    raw_worker = (work / support.RESULT_NAME).read_bytes()
+                    with output.with_name(output.stem + "-worker.json").open("xb") as stream:
+                        stream.write(raw_worker)
+                    report["raw_worker_result"] = {"bytes": len(raw_worker), "sha256": hashlib.sha256(raw_worker).hexdigest()}
+    except Exception as error:
+        report["problems"].append(type(error).__name__ + ": " + str(error))
+        report["exception_traceback"] = traceback.format_exc()
+    finally:
+        report["original_inputs_unchanged"], problems = support.check_preservation(original_inputs)
+        report["problems"].extend(problems)
+        report["execution_sources_unchanged"], problems = support.check_preservation(source_raw)
+        report["problems"].extend(problems)
+        report["temporary_workspace_removed"] = work is None or not work.exists()
+        if not report["temporary_workspace_removed"]:
+            report["problems"].append("Temporary workspace remains.")
+        report["elapsed_seconds"] = round(time.monotonic() - started, 3)
+        if not report["problems"] and report["independent_checks"]:
+            report["status"] = "passed"
+        with output.open("x", encoding="utf-8", newline="\n") as stream:
+            json.dump(report, stream, indent=2, ensure_ascii=False, allow_nan=False)
+            stream.write("\n")
+    print(json.dumps({"status": report["status"], "problems": report["problems"],
+                      "elapsed_seconds": report["elapsed_seconds"],
+                      "independent_checks": len(report["independent_checks"]),
+                      "cleanup": report["temporary_workspace_removed"], "report": str(output)}, indent=2))
+    return 0 if report["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    raise SystemExit(run(args.output))

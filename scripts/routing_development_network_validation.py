@@ -8,6 +8,7 @@ coordinate candidates are valid observations, not verified journey access.
 """
 from __future__ import annotations
 
+from collections import Counter
 import math
 import re
 
@@ -105,6 +106,71 @@ def _edge(value, counts):
     return value
 
 
+def _route_types(rows, label):
+    types = {}
+    for row in _array(rows, label + " route inventory"):
+        _object(row, label + " route")
+        key, code = row["route_id"], row["route_type"]
+        _require(type(key) is str and bool(key.strip()) and key not in types,
+                 label + " route ID is blank or duplicated.")
+        _require(type(code) is str and re.fullmatch(r"[0-9]+", code),
+                 label + " route type must be a source code.")
+        types[key] = code
+    return types
+
+
+def _route_summary(types, count, histogram, label):
+    _require(len(types) == _integer(count, label + " route count"),
+             label + " route count disagrees with its inventory.")
+    histogram = _object(histogram, label + " route types")
+    for amount in histogram.values():
+        _integer(amount, label + " route-type count", 1)
+    _require(histogram == dict(Counter(types.values())),
+             label + " route-type counts disagree with the individual routes.")
+
+
+def _referenced_routes(train):
+    service = train["service"]
+    rows = service["route_inventory"]
+    declared = _route_types(rows, "Source")
+    _route_summary(declared, service["source_route_records"], service["source_route_types"], "Source")
+    _require(len(declared) == _integer(train["tables"]["routes.txt"]["rows"], "Source routes.txt rows", 1),
+             "Declared routes differ from routes.txt.")
+    referenced, active = {}, {}
+    total = on_date = 0
+    for row in rows:
+        key = row["route_id"]
+        trips = _integer(row["source_trip_records"], "All-date trips on route")
+        chosen = _integer(row["active_trip_records"], "Active trips on route", 0, trips)
+        total += trips
+        on_date += chosen
+        if trips:
+            referenced[key] = declared[key]
+        if chosen:
+            active[key] = declared[key]
+    _require(total == _integer(service["source_trip_records"], "Source trips", 1)
+             == _integer(train["tables"]["trips.txt"]["rows"], "Source trips.txt rows", 1),
+             "Route trip counts disagree with trips.txt.")
+    _require(on_date == _integer(service["active_trip_records"], "Active trips", 0, total),
+             "Route trip counts disagree with active service.")
+    _route_summary(active, service["active_route_records"], service["active_route_types"], "Active")
+    return referenced
+
+
+def _routes(value, train):
+    # TransitLayer adds RouteInfo while constructing patterns from the full
+    # trip table. A declared route without trips never reaches this step.
+    expected = _referenced_routes(train)
+    actual = _route_types(value["route_inventory"], "Native")
+    _route_summary(actual, value["route_count"], value["route_type_counts"], "Native")
+    if expected != actual:
+        missing = sorted(expected.keys() - actual.keys())
+        extra = sorted(actual.keys() - expected.keys())
+        changed = sorted(key for key in expected.keys() & actual.keys() if expected[key] != actual[key])
+        raise ValueError(f"Native routes differ from routes referenced by trips across all dates. "
+                         f"Missing IDs {missing!r}, extra IDs {extra!r}, type changes {changed!r}.")
+
+
 def _catalog(value, inputs):
     value = _object(value, "Native catalog")
     train = inputs["train_feed"]
@@ -132,12 +198,7 @@ def _catalog(value, inputs):
     for field in ("native_duplicate_stop_ids", "missing_native_stop_ids", "extra_native_stop_ids", "native_stop_field_mismatches"):
         _require(type(value[field]) is list and value[field] == [], "Native catalog discrepancy: " + field)
     service = train["service"]
-    routes = _integer(value["route_count"], "Native route count", 1)
-    _require(routes == service["source_route_records"], "Native route count differs from the full source.")
-    histogram = _object(value["route_type_counts"], "Native route types")
-    _require(all(re.fullmatch(r"[0-9]+", key) for key in histogram), "Malformed native route-type key.")
-    _require(sum(_integer(count, "Route-type count", 1) for count in histogram.values()) == routes
-             and histogram == service["source_route_types"], "Native route-type inventory differs from the source.")
+    _routes(value, train)
     patterns = _integer(value["trip_pattern_count"], "Native trip-pattern count", 1)
     schedules = _integer(value["trip_schedule_count"], "Native trip-schedule count", 1)
     _require(patterns <= schedules <= service["source_trip_records"], "Native pattern/schedule counts are inconsistent.")

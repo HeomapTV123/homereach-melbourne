@@ -13,8 +13,9 @@ records a pass in 15.313 seconds; the
 [independent review](evidence/routing_development_inputs_windows_review_2026-12-21.json)
 confirms its source bindings and inventory consistency. The original Melbourne
 OSM and GTFS archives remain absent from the implementation workspace, so the
-local real-input command still correctly reports `blocked`. No real Melbourne
-network or journey has been computed.
+local real-input command still correctly reports `blocked`. The subsequent
+[Windows network inspection](commute_development_network.md) built the
+Melbourne network and failed its route comparison. No journey was computed.
 
 This follows the accepted [three-ride checkpoint](commute_two_transfers.md).
 Its purpose is now real-input integration. It does not extend any fixture-only
@@ -90,6 +91,10 @@ The new reader inventories:
   source strings and feed-scoped IDs.
 - All source and active trip/route counts and route-type distributions,
   calendar-selected service IDs, and separate replacement-label counts.
+- The revised `train_feed.service.route_inventory` preserves every declared
+  route ID and type, including declarations with zero trips. Each row counts
+  trips across all dates and separately for the selected date. This field
+  was added after the accepted input-only report.
 - Every train stop-time row, including inactive and extended-time rows. The
   report records all/active clock bounds, passenger-code distributions, and
   selected-platform event/trip membership counts.

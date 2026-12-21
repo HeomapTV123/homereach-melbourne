@@ -1,0 +1,2447 @@
+{
+  "schema_version": 1,
+  "stage": "synthetic_native_network_integration_probe",
+  "status": "passed",
+  "synthetic_fixture_only": true,
+  "real_project_datasets_read": 0,
+  "started_at_utc": "2026-12-21T12:40:07.802689+00:00",
+  "problems": [],
+  "worker": {
+    "schema_version": 1,
+    "stage": "development_network_inspection",
+    "status": "completed",
+    "native_engine_started": true,
+    "network_load_started": true,
+    "network_loaded": true,
+    "journeys_computed": 0,
+    "routing_ready": false,
+    "corrections_applied": [],
+    "execution_source_sha256": {
+      "scripts/check_routing_development_network.py": "0e1af80d232b6cc39db80d6b9f343f68ea205144e94d01dc45ca6a4c4d414943",
+      "scripts/_routing_development_network_worker.py": "7901a07761ffe4342a2db91441395e2a96a39cd5f7eca2cc30522640b68097b0",
+      "scripts/routing_development_network_runtime.py": "74c1a8db25144de5427a6224eb029dfb8291c0b95f1a1a3525721bb8bb5b8c53",
+      "scripts/routing_development_network_native.py": "2ee648d3be4522851a4dd937dcadd8b75698a18d56fb3308ad04d7fb3bcb2031",
+      "scripts/routing_development_network_validation.py": "b1089717093ebb126248bec102213cf097dbd2b2d37c83f25bbee7305e6f3cb3",
+      "scripts/check_routing_runtime.py": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+      "src/homereach/__init__.py": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+      "src/homereach/routing/__init__.py": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+      "src/homereach/routing/development_inputs.py": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+      "src/homereach/routing/development_gtfs.py": "ae69dba862740bcbcd6c8555e29c17b3b9906d03a8afbf8346cc195ee952dff9",
+      "src/homereach/routing/preflight.py": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+      "src/homereach/routing/timetable_audit.py": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+      "src/homereach/routing/stop_times_audit.py": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+      "src/homereach/transport/__init__.py": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+      "src/homereach/transport/gtfs.py": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+      "src/homereach/transport/snapshot.py": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+      "src/homereach/transport/service.py": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+      "scripts/check_routing_development_inputs.py": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee"
+    },
+    "input_sha256": {
+      "victoria-261001.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "train.gtfs.zip": "00f83b23af950d1525f722598046a907cc7e8bf8b438433a29f98ccd383793f0",
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "worker-input.json": "3a56688fd37f26190f09d190a63ec1f0524a6156c37fb5e057adc09a84444038"
+    },
+    "r5py_source_sha256": {
+      "__init__.py": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+      "r5/transport_network.py": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+      "r5/transit_layer.py": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+      "r5/street_layer.py": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+      "util/working_copy.py": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+      "util/config.py": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+      "util/jvm.py": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022"
+    },
+    "engine": {
+      "r5py": "1.1.7",
+      "jar_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "jvm_started": true,
+      "java_version": "21.0.13.1",
+      "max_heap_bytes": 4294967296,
+      "classpath_verified": true,
+      "r5_class_source_verified": true,
+      "temporary_directory_verified": true,
+      "cache_directory_verified": true,
+      "default_configuration_files": [],
+      "allow_errors": false,
+      "transfer_configuration": "OSM_ONLY",
+      "python_guard_scope": "Python writes and socket calls; Java/native IO is not sandboxed"
+    },
+    "loader_behavior": {
+      "allow_errors": false,
+      "transfer_configuration": "OSM_ONLY",
+      "source_transfer_rules_applied": false,
+      "source_pathways_interpreted": false,
+      "source_levels_interpreted": false,
+      "source_platform_codes_interpreted": false,
+      "shape_loading_requested": true,
+      "shape_semantics_verified": false,
+      "constructor_precomputes_street_transfers_and_distance_tables": true,
+      "source_tables_removed_or_rewritten": false
+    },
+    "observation": {
+      "schema_version": 1,
+      "network_timezone": "Australia/Melbourne",
+      "catalog": {
+        "source_feed_id": "train.gtfs",
+        "native_feed_ids": [
+          "train.gtfs"
+        ],
+        "source_stop_count": 10,
+        "native_stop_count": 10,
+        "native_stop_record_count": 10,
+        "native_street_link_count": 10,
+        "source_stops_sha256": "fcdeccc0b0518499fef16550616effd4f92f4b3193cfdeaa2b8867e40d4f7d07",
+        "source_stop_ids_sha256": "9830b65b0e62ab45d9512b300dd128e8c5377b9d485b496eca70b83f9aeb4486",
+        "expected_native_stop_ids_sha256": "ed66dcb52cafe3fb87f5e9fa636584153086d13aef2e4f8959e95572a5a55bed",
+        "native_stop_ids_sha256": "ed66dcb52cafe3fb87f5e9fa636584153086d13aef2e4f8959e95572a5a55bed",
+        "native_duplicate_stop_ids": [],
+        "missing_native_stop_ids": [],
+        "extra_native_stop_ids": [],
+        "native_stop_field_mismatches": [],
+        "route_count": 3,
+        "route_inventory": [
+          {
+            "route_id": "test:route:inactive",
+            "route_type": "400"
+          },
+          {
+            "route_id": "test:route:rail",
+            "route_type": "400"
+          },
+          {
+            "route_id": "test:route:replacement",
+            "route_type": "400"
+          }
+        ],
+        "trip_pattern_count": 3,
+        "trip_schedule_count": 3,
+        "service_count": 2,
+        "route_type_counts": {
+          "400": 3
+        },
+        "gtfs_transfer_source_count": 0
+      },
+      "selected_locations": [
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "station",
+          "source_stop_id": "test:station:west",
+          "source_stop_key": "2:test:station:west",
+          "source_fields": {
+            "stop_id": "test:station:west",
+            "stop_name": "Fictional West station",
+            "stop_lat": "0.01800000",
+            "stop_lon": "0.00600000",
+            "location_type": "1",
+            "parent_station": "",
+            "wheelchair_boarding": "",
+            "level_id": "",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 4,
+              "scoped_stop_id": "train.gtfs:test:station:west",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:station:west",
+                "stop_name": "Fictional West station",
+                "location_type": 1,
+                "parent_station": null,
+                "latitude": 0.018,
+                "longitude": 0.006
+              },
+              "street_vertex_index": 53,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 53,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 60000,
+                "latitude": 0.018,
+                "longitude": 0.006
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 176,
+                  "from_vertex_index": 53,
+                  "to_vertex_index": 22,
+                  "from_vertex": {
+                    "vertex_index": 53,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "to_vertex": {
+                    "vertex_index": 22,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -5,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.006,
+                      0.018
+                    ],
+                    [
+                      0.006,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 177,
+                  "from_vertex_index": 22,
+                  "to_vertex_index": 53,
+                  "from_vertex": {
+                    "vertex_index": 22,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "to_vertex": {
+                    "vertex_index": 53,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -5,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.006,
+                      0.018
+                    ],
+                    [
+                      0.006,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "boarding_platforms",
+          "source_stop_id": "test:west:platform:1",
+          "source_stop_key": "2:test:west:platform:1",
+          "source_fields": {
+            "stop_id": "test:west:platform:1",
+            "stop_name": "West boarding 1",
+            "stop_lat": "0.01800009",
+            "stop_lon": "0.00600009",
+            "location_type": "0",
+            "parent_station": "test:station:west",
+            "wheelchair_boarding": "1",
+            "level_id": "test:level:1",
+            "platform_code": "1"
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 7,
+              "scoped_stop_id": "train.gtfs:test:west:platform:1",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:west:platform:1",
+                "stop_name": "West boarding 1",
+                "location_type": 0,
+                "parent_station": "test:station:west",
+                "latitude": 0.01800009,
+                "longitude": 0.00600009
+              },
+              "street_vertex_index": 58,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 58,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 60000,
+                "latitude": 0.018,
+                "longitude": 0.006
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 186,
+                  "from_vertex_index": 58,
+                  "to_vertex_index": 22,
+                  "from_vertex": {
+                    "vertex_index": 58,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "to_vertex": {
+                    "vertex_index": 22,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -8,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.006,
+                      0.018
+                    ],
+                    [
+                      0.006,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 187,
+                  "from_vertex_index": 22,
+                  "to_vertex_index": 58,
+                  "from_vertex": {
+                    "vertex_index": 22,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "to_vertex": {
+                    "vertex_index": 58,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 60000,
+                    "latitude": 0.018,
+                    "longitude": 0.006
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -8,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.006,
+                      0.018
+                    ],
+                    [
+                      0.006,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "boarding_platforms",
+          "source_stop_id": "test:west:platform:unused",
+          "source_stop_key": "2:test:west:platform:unused",
+          "source_fields": {
+            "stop_id": "test:west:platform:unused",
+            "stop_name": "West unserved boarding",
+            "stop_lat": "0.01800009",
+            "stop_lon": "0.01200009",
+            "location_type": "",
+            "parent_station": "test:station:west",
+            "wheelchair_boarding": "1",
+            "level_id": "test:level:1",
+            "platform_code": "2"
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 9,
+              "scoped_stop_id": "train.gtfs:test:west:platform:unused",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:west:platform:unused",
+                "stop_name": "West unserved boarding",
+                "location_type": 0,
+                "parent_station": "test:station:west",
+                "latitude": 0.01800009,
+                "longitude": 0.01200009
+              },
+              "street_vertex_index": 60,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 60,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 120000,
+                "latitude": 0.018,
+                "longitude": 0.012
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 188,
+                  "from_vertex_index": 60,
+                  "to_vertex_index": 23,
+                  "from_vertex": {
+                    "vertex_index": 60,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 120000,
+                    "latitude": 0.018,
+                    "longitude": 0.012
+                  },
+                  "to_vertex": {
+                    "vertex_index": 23,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 120000,
+                    "latitude": 0.018,
+                    "longitude": 0.012
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -9,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.012,
+                      0.018
+                    ],
+                    [
+                      0.012,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 189,
+                  "from_vertex_index": 23,
+                  "to_vertex_index": 60,
+                  "from_vertex": {
+                    "vertex_index": 23,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 120000,
+                    "latitude": 0.018,
+                    "longitude": 0.012
+                  },
+                  "to_vertex": {
+                    "vertex_index": 60,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 120000,
+                    "latitude": 0.018,
+                    "longitude": 0.012
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -9,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.012,
+                      0.018
+                    ],
+                    [
+                      0.012,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "boarding_platforms",
+          "source_stop_id": "test:west:platform:far",
+          "source_stop_key": "2:test:west:platform:far",
+          "source_fields": {
+            "stop_id": "test:west:platform:far",
+            "stop_name": "West unlinked boarding",
+            "stop_lat": "1.25000009",
+            "stop_lon": "-1.25000009",
+            "location_type": "0",
+            "parent_station": "test:station:west",
+            "wheelchair_boarding": "",
+            "level_id": "test:level:1",
+            "platform_code": "far"
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 8,
+              "scoped_stop_id": "train.gtfs:test:west:platform:far",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:west:platform:far",
+                "stop_name": "West unlinked boarding",
+                "location_type": 0,
+                "parent_station": "test:station:west",
+                "latitude": 1.25000009,
+                "longitude": -1.25000009
+              },
+              "street_vertex_index": -1,
+              "link_status": "unlinked",
+              "linked_vertex": null,
+              "linked_vertex_matches_source_coordinates": null,
+              "incident_edge_count": 0,
+              "link_edges": []
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "other_descendants",
+          "source_stop_id": "test:west:entry",
+          "source_stop_key": "2:test:west:entry",
+          "source_fields": {
+            "stop_id": "test:west:entry",
+            "stop_name": "West entrance",
+            "stop_lat": "0.01800000",
+            "stop_lon": "0.00610000",
+            "location_type": "2",
+            "parent_station": "test:station:west",
+            "wheelchair_boarding": "2",
+            "level_id": "test:level:0",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 5,
+              "scoped_stop_id": "train.gtfs:test:west:entry",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:west:entry",
+                "stop_name": "West entrance",
+                "location_type": 2,
+                "parent_station": "test:station:west",
+                "latitude": 0.018,
+                "longitude": 0.0061
+              },
+              "street_vertex_index": 54,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 54,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 61000,
+                "latitude": 0.018,
+                "longitude": 0.0061
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 180,
+                  "from_vertex_index": 54,
+                  "to_vertex_index": 55,
+                  "from_vertex": {
+                    "vertex_index": 54,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 61000,
+                    "latitude": 0.018,
+                    "longitude": 0.0061
+                  },
+                  "to_vertex": {
+                    "vertex_index": 55,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 61000,
+                    "latitude": 0.018,
+                    "longitude": 0.0061
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -6,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0061,
+                      0.018
+                    ],
+                    [
+                      0.0061,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 181,
+                  "from_vertex_index": 55,
+                  "to_vertex_index": 54,
+                  "from_vertex": {
+                    "vertex_index": 55,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 61000,
+                    "latitude": 0.018,
+                    "longitude": 0.0061
+                  },
+                  "to_vertex": {
+                    "vertex_index": 54,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 61000,
+                    "latitude": 0.018,
+                    "longitude": 0.0061
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -6,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0061,
+                      0.018
+                    ],
+                    [
+                      0.0061,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "inventory_group": "other_descendants",
+          "source_stop_id": "test:west:hall",
+          "source_stop_key": "2:test:west:hall",
+          "source_fields": {
+            "stop_id": "test:west:hall",
+            "stop_name": "West hall",
+            "stop_lat": "0.01800009",
+            "stop_lon": "0.00620000",
+            "location_type": "3",
+            "parent_station": "test:station:west",
+            "wheelchair_boarding": "",
+            "level_id": "test:level:0",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 6,
+              "scoped_stop_id": "train.gtfs:test:west:hall",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:west:hall",
+                "stop_name": "West hall",
+                "location_type": 3,
+                "parent_station": "test:station:west",
+                "latitude": 0.01800009,
+                "longitude": 0.0062
+              },
+              "street_vertex_index": 56,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 56,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 62000,
+                "latitude": 0.018,
+                "longitude": 0.0062
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 184,
+                  "from_vertex_index": 56,
+                  "to_vertex_index": 57,
+                  "from_vertex": {
+                    "vertex_index": 56,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 62000,
+                    "latitude": 0.018,
+                    "longitude": 0.0062
+                  },
+                  "to_vertex": {
+                    "vertex_index": 57,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 62000,
+                    "latitude": 0.018,
+                    "longitude": 0.0062
+                  },
+                  "length_mm": 10,
+                  "osm_way_id": -7,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0062,
+                      0.018
+                    ],
+                    [
+                      0.0062,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 185,
+                  "from_vertex_index": 57,
+                  "to_vertex_index": 56,
+                  "from_vertex": {
+                    "vertex_index": 57,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 62000,
+                    "latitude": 0.018,
+                    "longitude": 0.0062
+                  },
+                  "to_vertex": {
+                    "vertex_index": 56,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 62000,
+                    "latitude": 0.018,
+                    "longitude": 0.0062
+                  },
+                  "length_mm": 10,
+                  "osm_way_id": -7,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0062,
+                      0.018
+                    ],
+                    [
+                      0.0062,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "inventory_group": "station",
+          "source_stop_id": "test:station:east",
+          "source_stop_key": "2:test:station:east",
+          "source_fields": {
+            "stop_id": "test:station:east",
+            "stop_name": "Fictional East station",
+            "stop_lat": "0.01800000",
+            "stop_lon": "0.03000000",
+            "location_type": "1",
+            "parent_station": "",
+            "wheelchair_boarding": "",
+            "level_id": "",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 3,
+              "scoped_stop_id": "train.gtfs:test:station:east",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:station:east",
+                "stop_name": "Fictional East station",
+                "location_type": 1,
+                "parent_station": null,
+                "latitude": 0.018,
+                "longitude": 0.03
+              },
+              "street_vertex_index": 52,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 52,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 300000,
+                "latitude": 0.018,
+                "longitude": 0.03
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 174,
+                  "from_vertex_index": 52,
+                  "to_vertex_index": 26,
+                  "from_vertex": {
+                    "vertex_index": 52,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -4,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 175,
+                  "from_vertex_index": 26,
+                  "to_vertex_index": 52,
+                  "from_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 52,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 0,
+                  "osm_way_id": -4,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "inventory_group": "boarding_platforms",
+          "source_stop_id": "test:east:platform:1",
+          "source_stop_key": "2:test:east:platform:1",
+          "source_fields": {
+            "stop_id": "test:east:platform:1",
+            "stop_name": "East boarding 1",
+            "stop_lat": "0.01800009",
+            "stop_lon": "0.03000009",
+            "location_type": "0",
+            "parent_station": "test:station:east",
+            "wheelchair_boarding": "1",
+            "level_id": "test:level:1",
+            "platform_code": "1"
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 2,
+              "scoped_stop_id": "train.gtfs:test:east:platform:1",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:east:platform:1",
+                "stop_name": "East boarding 1",
+                "location_type": 0,
+                "parent_station": "test:station:east",
+                "latitude": 0.01800009,
+                "longitude": 0.03000009
+              },
+              "street_vertex_index": 51,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 51,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 300000,
+                "latitude": 0.018,
+                "longitude": 0.03
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 172,
+                  "from_vertex_index": 51,
+                  "to_vertex_index": 26,
+                  "from_vertex": {
+                    "vertex_index": 51,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -3,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 173,
+                  "from_vertex_index": 26,
+                  "to_vertex_index": 51,
+                  "from_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 51,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 14,
+                  "osm_way_id": -3,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "inventory_group": "other_descendants",
+          "source_stop_id": "test:east:entry",
+          "source_stop_key": "2:test:east:entry",
+          "source_fields": {
+            "stop_id": "test:east:entry",
+            "stop_name": "East entrance",
+            "stop_lat": "0.01800000",
+            "stop_lon": "0.02990000",
+            "location_type": "2",
+            "parent_station": "test:station:east",
+            "wheelchair_boarding": "1",
+            "level_id": "test:level:0",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 0,
+              "scoped_stop_id": "train.gtfs:test:east:entry",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:east:entry",
+                "stop_name": "East entrance",
+                "location_type": 2,
+                "parent_station": "test:station:east",
+                "latitude": 0.018,
+                "longitude": 0.0299
+              },
+              "street_vertex_index": 49,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 49,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 299000,
+                "latitude": 0.018,
+                "longitude": 0.0299
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 168,
+                  "from_vertex_index": 49,
+                  "to_vertex_index": 26,
+                  "from_vertex": {
+                    "vertex_index": 49,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 299000,
+                    "latitude": 0.018,
+                    "longitude": 0.0299
+                  },
+                  "to_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 11113,
+                  "osm_way_id": -1,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0299,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 169,
+                  "from_vertex_index": 26,
+                  "to_vertex_index": 49,
+                  "from_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 49,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 299000,
+                    "latitude": 0.018,
+                    "longitude": 0.0299
+                  },
+                  "length_mm": 11113,
+                  "osm_way_id": -1,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.0299,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "inventory_group": "other_descendants",
+          "source_stop_id": "test:east:hall",
+          "source_stop_key": "2:test:east:hall",
+          "source_fields": {
+            "stop_id": "test:east:hall",
+            "stop_name": "East hall",
+            "stop_lat": "0.01800009",
+            "stop_lon": "0.02980000",
+            "location_type": "3",
+            "parent_station": "test:station:east",
+            "wheelchair_boarding": "",
+            "level_id": "test:level:0",
+            "platform_code": ""
+          },
+          "input_report_fields_match": true,
+          "native_matches": [
+            {
+              "stop_index": 1,
+              "scoped_stop_id": "train.gtfs:test:east:hall",
+              "native_source_record": {
+                "feed_id": "train.gtfs",
+                "stop_id": "test:east:hall",
+                "stop_name": "East hall",
+                "location_type": 3,
+                "parent_station": "test:station:east",
+                "latitude": 0.01800009,
+                "longitude": 0.0298
+              },
+              "street_vertex_index": 50,
+              "link_status": "linked",
+              "linked_vertex": {
+                "vertex_index": 50,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 298000,
+                "latitude": 0.018,
+                "longitude": 0.0298
+              },
+              "linked_vertex_matches_source_coordinates": true,
+              "incident_edge_count": 2,
+              "link_edges": [
+                {
+                  "edge_index": 170,
+                  "from_vertex_index": 50,
+                  "to_vertex_index": 26,
+                  "from_vertex": {
+                    "vertex_index": 50,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 298000,
+                    "latitude": 0.018,
+                    "longitude": 0.0298
+                  },
+                  "to_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "length_mm": 22226,
+                  "osm_way_id": -2,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.0298,
+                      0.018
+                    ],
+                    [
+                      0.03,
+                      0.018
+                    ]
+                  ]
+                },
+                {
+                  "edge_index": 171,
+                  "from_vertex_index": 26,
+                  "to_vertex_index": 50,
+                  "from_vertex": {
+                    "vertex_index": 26,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 300000,
+                    "latitude": 0.018,
+                    "longitude": 0.03
+                  },
+                  "to_vertex": {
+                    "vertex_index": 50,
+                    "fixed_latitude": 180000,
+                    "fixed_longitude": 298000,
+                    "latitude": 0.018,
+                    "longitude": 0.0298
+                  },
+                  "length_mm": 22226,
+                  "osm_way_id": -2,
+                  "is_link": true,
+                  "allows_pedestrian": true,
+                  "linkable": false,
+                  "geometry": [
+                    [
+                      0.03,
+                      0.018
+                    ],
+                    [
+                      0.0298,
+                      0.018
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "approach_points": [
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "latitude": 0.01800009,
+          "longitude": 0.00610009,
+          "radius_meters": 1600.0,
+          "street_mode": "WALK",
+          "split": {
+            "edge_index": 82,
+            "segment_index": 0,
+            "fraction": 1.0,
+            "fixed_longitude": 61000,
+            "fixed_latitude": 180000,
+            "distance_to_edge_squared_fixed_degrees": 0,
+            "distance_to_edge_mm": 0,
+            "distance0_mm": 11099,
+            "distance1_mm": 0,
+            "vertex0": 22,
+            "vertex1": 55,
+            "edge": {
+              "edge_index": 82,
+              "from_vertex_index": 22,
+              "to_vertex_index": 55,
+              "from_vertex": {
+                "vertex_index": 22,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 60000,
+                "latitude": 0.018,
+                "longitude": 0.006
+              },
+              "to_vertex": {
+                "vertex_index": 55,
+                "fixed_latitude": 180000,
+                "fixed_longitude": 61000,
+                "latitude": 0.018,
+                "longitude": 0.0061
+              },
+              "length_mm": 11099,
+              "osm_way_id": 1042,
+              "is_link": false,
+              "allows_pedestrian": true,
+              "linkable": true,
+              "geometry": [
+                [
+                  0.006,
+                  0.018
+                ],
+                [
+                  0.0061,
+                  0.018
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "latitude": 1.25000009,
+          "longitude": -1.25000009,
+          "radius_meters": 1600.0,
+          "street_mode": "WALK",
+          "split": null
+        }
+      ],
+      "graph_counts_before": {
+        "vertices": 61,
+        "directed_edges": 190
+      },
+      "spatial_index_correction_applied": false,
+      "journeys_computed": 0,
+      "routing_ready": false,
+      "identity_hash_encoding": "SHA256 of compact UTF-8 JSON sorted ID array; ensure_ascii=false; duplicates retained",
+      "observation_limits": [
+        "Existing native spatial index is observed without repair; nearest or complete candidate coverage is unverified.",
+        "Native LINK edges are geometric engine connectors, not validated station access paths.",
+        "Before/after graph counts do not prove that every stored graph value is unchanged.",
+        "This observation pass performs no street routing, transit search, journey, public-access or accessibility verification.",
+        "Full source/native location identity accounting does not revalidate full native timetable semantics."
+      ],
+      "graph_counts_after": {
+        "vertices": 61,
+        "directed_edges": 190
+      },
+      "graph_counts_unchanged": true
+    },
+    "warnings": []
+  },
+  "input_preparation": {
+    "schema_version": 1,
+    "stage": "synthetic_development_network_probe",
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "preparation_complete": true,
+    "development_inputs_verified": false,
+    "routing_ready": false,
+    "journeys_computed": 0,
+    "service_date": "2026-10-13",
+    "timezone": "Australia/Melbourne",
+    "feed_ids": [
+      "2"
+    ],
+    "reference_points": [
+      {
+        "id": "test:approach:west",
+        "role": "origin",
+        "latitude": 0.01800009,
+        "longitude": 0.00610009,
+        "gtfs_station_reference": {
+          "feed_id": "2",
+          "parent_station_id": "test:station:west"
+        }
+      },
+      {
+        "id": "test:approach:east",
+        "role": "destination",
+        "latitude": 1.25000009,
+        "longitude": -1.25000009,
+        "gtfs_station_reference": {
+          "feed_id": "2",
+          "parent_station_id": "test:station:east"
+        },
+        "fixture_reason": "Deliberately off-grid to retain an absent native split; station binding is inventory-only."
+      }
+    ],
+    "train_feed": {
+      "feed_id": "2",
+      "service_date": "2026-10-13",
+      "timezone": "Australia/Melbourne",
+      "complete_timetable_revalidated": false,
+      "source_filtered": false,
+      "members": [
+        {
+          "name": "agency.txt",
+          "bytes": 177,
+          "sha256": "2fc643fb8292e5f5500483c8519d5d5f9332525b3593c800248c6e2e194fa3f6",
+          "crc32": "d17cb693",
+          "compressed_bytes": 177,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "stops.txt",
+          "bytes": 992,
+          "sha256": "fcdeccc0b0518499fef16550616effd4f92f4b3193cfdeaa2b8867e40d4f7d07",
+          "crc32": "63e9c259",
+          "compressed_bytes": 992,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "routes.txt",
+          "bytes": 340,
+          "sha256": "692c7213e37e3ce9e1f55f20baece68fcc776e310a8e1e4ab904328b88180e55",
+          "crc32": "4ece95b1",
+          "compressed_bytes": 340,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "trips.txt",
+          "bytes": 313,
+          "sha256": "97f4046b6f19d270fdf5d224999d7c43391ffae29f52d5d1187a8b86b7ea8396",
+          "crc32": "59d570bc",
+          "compressed_bytes": 313,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "stop_times.txt",
+          "bytes": 488,
+          "sha256": "bba57c543498337b358ef57537e32057450cf1a09ff46a11c9942bbf631645fa",
+          "crc32": "99c75aa8",
+          "compressed_bytes": 488,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "calendar.txt",
+          "bytes": 196,
+          "sha256": "cdc115197a5f4537f3fe02d007e36a22d89f83fd8ae3a1910e5d6848879bdcd3",
+          "crc32": "83710d55",
+          "compressed_bytes": 196,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "calendar_dates.txt",
+          "bytes": 63,
+          "sha256": "f73c59e4240c10595414eefe3af4146df27738283020960931167c93e23a8bc4",
+          "crc32": "6b5e6681",
+          "compressed_bytes": 63,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "shapes.txt",
+          "bytes": 253,
+          "sha256": "a0cb4195b634115b453c54ed67d0f0c035c6ad47f19941a4167fb81de921b438",
+          "crc32": "f342f0cb",
+          "compressed_bytes": 253,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "transfers.txt",
+          "bytes": 109,
+          "sha256": "0707a7a18367d9d93189382cac33715d348831b191b787ad19e64851616ba5de",
+          "crc32": "54cccd82",
+          "compressed_bytes": 109,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "pathways.txt",
+          "bytes": 268,
+          "sha256": "2cbee2d97cdb241914234f2e796eb98ca3d1f7fe8fc513e2065b32a188f61c1f",
+          "crc32": "b9b93fdf",
+          "compressed_bytes": 268,
+          "compression": 0,
+          "directory": false
+        },
+        {
+          "name": "levels.txt",
+          "bytes": 78,
+          "sha256": "869764fb25f6e37a55885e83599072837618be5f42ea9a229a755e3d6e3c1f68",
+          "crc32": "d486a7b4",
+          "compressed_bytes": 78,
+          "compression": 0,
+          "directory": false
+        }
+      ],
+      "tables": {
+        "agency.txt": {
+          "columns": [
+            "agency_id",
+            "agency_name",
+            "agency_url",
+            "agency_timezone",
+            "agency_lang"
+          ],
+          "rows": 1,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "agency_id": 1,
+            "agency_name": 1,
+            "agency_url": 1,
+            "agency_timezone": 1,
+            "agency_lang": 1
+          }
+        },
+        "routes.txt": {
+          "columns": [
+            "route_id",
+            "agency_id",
+            "route_short_name",
+            "route_long_name",
+            "route_type"
+          ],
+          "rows": 4,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "route_id": 4,
+            "agency_id": 4,
+            "route_short_name": 4,
+            "route_long_name": 4,
+            "route_type": 4
+          }
+        },
+        "trips.txt": {
+          "columns": [
+            "route_id",
+            "service_id",
+            "trip_id",
+            "trip_headsign",
+            "direction_id",
+            "shape_id"
+          ],
+          "rows": 3,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "route_id": 3,
+            "service_id": 3,
+            "trip_id": 3,
+            "trip_headsign": 3,
+            "direction_id": 3,
+            "shape_id": 3
+          }
+        },
+        "calendar.txt": {
+          "columns": [
+            "service_id",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+            "start_date",
+            "end_date"
+          ],
+          "rows": 2,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "service_id": 2,
+            "monday": 2,
+            "tuesday": 2,
+            "wednesday": 2,
+            "thursday": 2,
+            "friday": 2,
+            "saturday": 2,
+            "sunday": 2,
+            "start_date": 2,
+            "end_date": 2
+          }
+        },
+        "calendar_dates.txt": {
+          "columns": [
+            "service_id",
+            "date",
+            "exception_type"
+          ],
+          "rows": 1,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "service_id": 1,
+            "date": 1,
+            "exception_type": 1
+          }
+        },
+        "stops.txt": {
+          "columns": [
+            "stop_id",
+            "stop_name",
+            "stop_lat",
+            "stop_lon",
+            "location_type",
+            "parent_station",
+            "wheelchair_boarding",
+            "level_id",
+            "platform_code"
+          ],
+          "rows": 10,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "stop_id": 10,
+            "stop_name": 10,
+            "stop_lat": 10,
+            "stop_lon": 10,
+            "location_type": 9,
+            "parent_station": 8,
+            "wheelchair_boarding": 5,
+            "level_id": 8,
+            "platform_code": 4
+          }
+        },
+        "shapes.txt": {
+          "columns": [
+            "shape_id",
+            "shape_pt_lat",
+            "shape_pt_lon",
+            "shape_pt_sequence"
+          ],
+          "rows": 5,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "shape_id": 5,
+            "shape_pt_lat": 5,
+            "shape_pt_lon": 5,
+            "shape_pt_sequence": 5
+          }
+        },
+        "transfers.txt": {
+          "columns": [
+            "from_stop_id",
+            "to_stop_id",
+            "transfer_type",
+            "min_transfer_time"
+          ],
+          "rows": 1,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "from_stop_id": 1,
+            "to_stop_id": 1,
+            "transfer_type": 1,
+            "min_transfer_time": 1
+          }
+        },
+        "pathways.txt": {
+          "columns": [
+            "pathway_id",
+            "from_stop_id",
+            "to_stop_id",
+            "pathway_mode",
+            "is_bidirectional",
+            "traversal_time"
+          ],
+          "rows": 3,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "pathway_id": 3,
+            "from_stop_id": 3,
+            "to_stop_id": 3,
+            "pathway_mode": 3,
+            "is_bidirectional": 3,
+            "traversal_time": 3
+          }
+        },
+        "levels.txt": {
+          "columns": [
+            "level_id",
+            "level_index",
+            "level_name"
+          ],
+          "rows": 2,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "level_id": 2,
+            "level_index": 2,
+            "level_name": 2
+          }
+        },
+        "stop_times.txt": {
+          "columns": [
+            "trip_id",
+            "arrival_time",
+            "departure_time",
+            "stop_id",
+            "stop_sequence",
+            "pickup_type",
+            "drop_off_type",
+            "timepoint"
+          ],
+          "rows": 6,
+          "blank_records_ignored": 0,
+          "nonempty_fields": {
+            "trip_id": 6,
+            "arrival_time": 6,
+            "departure_time": 6,
+            "stop_id": 6,
+            "stop_sequence": 6,
+            "pickup_type": 6,
+            "drop_off_type": 6,
+            "timepoint": 6
+          }
+        }
+      },
+      "stations": [
+        {
+          "reference_id": "test:approach:west",
+          "role": "origin",
+          "station": {
+            "stop_key": "2:test:station:west",
+            "fields": {
+              "stop_id": "test:station:west",
+              "stop_name": "Fictional West station",
+              "stop_lat": "0.01800000",
+              "stop_lon": "0.00600000",
+              "location_type": "1",
+              "parent_station": "",
+              "wheelchair_boarding": "",
+              "level_id": "",
+              "platform_code": ""
+            },
+            "latitude": 0.018,
+            "longitude": 0.006
+          },
+          "boarding_platforms": [
+            {
+              "stop_key": "2:test:west:platform:1",
+              "fields": {
+                "stop_id": "test:west:platform:1",
+                "stop_name": "West boarding 1",
+                "stop_lat": "0.01800009",
+                "stop_lon": "0.00600009",
+                "location_type": "0",
+                "parent_station": "test:station:west",
+                "wheelchair_boarding": "1",
+                "level_id": "test:level:1",
+                "platform_code": "1"
+              },
+              "latitude": 0.01800009,
+              "longitude": 0.00600009
+            },
+            {
+              "stop_key": "2:test:west:platform:unused",
+              "fields": {
+                "stop_id": "test:west:platform:unused",
+                "stop_name": "West unserved boarding",
+                "stop_lat": "0.01800009",
+                "stop_lon": "0.01200009",
+                "location_type": "",
+                "parent_station": "test:station:west",
+                "wheelchair_boarding": "1",
+                "level_id": "test:level:1",
+                "platform_code": "2"
+              },
+              "latitude": 0.01800009,
+              "longitude": 0.01200009
+            },
+            {
+              "stop_key": "2:test:west:platform:far",
+              "fields": {
+                "stop_id": "test:west:platform:far",
+                "stop_name": "West unlinked boarding",
+                "stop_lat": "1.25000009",
+                "stop_lon": "-1.25000009",
+                "location_type": "0",
+                "parent_station": "test:station:west",
+                "wheelchair_boarding": "",
+                "level_id": "test:level:1",
+                "platform_code": "far"
+              },
+              "latitude": 1.25000009,
+              "longitude": -1.25000009
+            }
+          ],
+          "other_descendants": [
+            {
+              "stop_key": "2:test:west:entry",
+              "fields": {
+                "stop_id": "test:west:entry",
+                "stop_name": "West entrance",
+                "stop_lat": "0.01800000",
+                "stop_lon": "0.00610000",
+                "location_type": "2",
+                "parent_station": "test:station:west",
+                "wheelchair_boarding": "2",
+                "level_id": "test:level:0",
+                "platform_code": ""
+              },
+              "latitude": 0.018,
+              "longitude": 0.0061
+            },
+            {
+              "stop_key": "2:test:west:hall",
+              "fields": {
+                "stop_id": "test:west:hall",
+                "stop_name": "West hall",
+                "stop_lat": "0.01800009",
+                "stop_lon": "0.00620000",
+                "location_type": "3",
+                "parent_station": "test:station:west",
+                "wheelchair_boarding": "",
+                "level_id": "test:level:0",
+                "platform_code": ""
+              },
+              "latitude": 0.01800009,
+              "longitude": 0.0062
+            }
+          ]
+        },
+        {
+          "reference_id": "test:approach:east",
+          "role": "destination",
+          "station": {
+            "stop_key": "2:test:station:east",
+            "fields": {
+              "stop_id": "test:station:east",
+              "stop_name": "Fictional East station",
+              "stop_lat": "0.01800000",
+              "stop_lon": "0.03000000",
+              "location_type": "1",
+              "parent_station": "",
+              "wheelchair_boarding": "",
+              "level_id": "",
+              "platform_code": ""
+            },
+            "latitude": 0.018,
+            "longitude": 0.03
+          },
+          "boarding_platforms": [
+            {
+              "stop_key": "2:test:east:platform:1",
+              "fields": {
+                "stop_id": "test:east:platform:1",
+                "stop_name": "East boarding 1",
+                "stop_lat": "0.01800009",
+                "stop_lon": "0.03000009",
+                "location_type": "0",
+                "parent_station": "test:station:east",
+                "wheelchair_boarding": "1",
+                "level_id": "test:level:1",
+                "platform_code": "1"
+              },
+              "latitude": 0.01800009,
+              "longitude": 0.03000009
+            }
+          ],
+          "other_descendants": [
+            {
+              "stop_key": "2:test:east:entry",
+              "fields": {
+                "stop_id": "test:east:entry",
+                "stop_name": "East entrance",
+                "stop_lat": "0.01800000",
+                "stop_lon": "0.02990000",
+                "location_type": "2",
+                "parent_station": "test:station:east",
+                "wheelchair_boarding": "1",
+                "level_id": "test:level:0",
+                "platform_code": ""
+              },
+              "latitude": 0.018,
+              "longitude": 0.0299
+            },
+            {
+              "stop_key": "2:test:east:hall",
+              "fields": {
+                "stop_id": "test:east:hall",
+                "stop_name": "East hall",
+                "stop_lat": "0.01800009",
+                "stop_lon": "0.02980000",
+                "location_type": "3",
+                "parent_station": "test:station:east",
+                "wheelchair_boarding": "",
+                "level_id": "test:level:0",
+                "platform_code": ""
+              },
+              "latitude": 0.01800009,
+              "longitude": 0.0298
+            }
+          ]
+        }
+      ],
+      "stops": {
+        "location_records": 10,
+        "boarding_platform_records": 4,
+        "location_type_counts": {
+          "": 1,
+          "0": 3,
+          "1": 2,
+          "2": 2,
+          "3": 2
+        }
+      },
+      "service": {
+        "source_trip_records": 3,
+        "active_trip_records": 2,
+        "source_route_records": 4,
+        "active_route_records": 2,
+        "route_inventory": [
+          {
+            "route_id": "test:route:inactive",
+            "route_type": "400",
+            "source_trip_records": 1,
+            "active_trip_records": 0
+          },
+          {
+            "route_id": "test:route:rail",
+            "route_type": "400",
+            "source_trip_records": 1,
+            "active_trip_records": 1
+          },
+          {
+            "route_id": "test:route:replacement",
+            "route_type": "400",
+            "source_trip_records": 1,
+            "active_trip_records": 1
+          },
+          {
+            "route_id": "test:route:unused",
+            "route_type": "400",
+            "source_trip_records": 0,
+            "active_trip_records": 0
+          }
+        ],
+        "source_route_types": {
+          "400": 4
+        },
+        "active_route_types": {
+          "400": 2
+        },
+        "source_trip_route_types": {
+          "400": 3
+        },
+        "active_trip_route_types": {
+          "400": 2
+        },
+        "source_labelled_replacement_trip_records": 1,
+        "active_labelled_replacement_trip_records": 1,
+        "active_service_ids": [
+          "test:service:tuesday"
+        ],
+        "replacement_definition": "route_short_name casefold equals 'replacement bus'; not a route-mode classification"
+      },
+      "stop_times": {
+        "rows_scanned": 6,
+        "active_rows_scanned": 4,
+        "known_trips_with_rows": 3,
+        "active_trips_with_rows": 2,
+        "minimum_time_seconds": 29100,
+        "maximum_time_seconds": 90600,
+        "active_minimum_time_seconds": 29100,
+        "active_maximum_time_seconds": 30000,
+        "rows_with_extended_times": 2,
+        "active_rows_with_extended_times": 0,
+        "rows_with_unresolved_times": 0,
+        "active_rows_with_unresolved_times": 0,
+        "pickup_type_counts": {
+          "0": 6
+        },
+        "drop_off_type_counts": {
+          "0": 6
+        },
+        "active_pickup_type_counts": {
+          "0": 4
+        },
+        "active_drop_off_type_counts": {
+          "0": 4
+        },
+        "passenger_action_columns_present": [
+          "pickup_type",
+          "drop_off_type"
+        ],
+        "selected_platforms": [
+          {
+            "stop_id": "test:west:platform:1",
+            "stop_key": "2:test:west:platform:1",
+            "source_row_records": 3,
+            "active_row_records": 2,
+            "source_trip_records": 3,
+            "active_trip_records": 2,
+            "source_trip_ids_sha256": "eb4b2d694d109772b6283203b5652221b971249fbc1024e5f38862ff9c5231a1",
+            "active_trip_ids_sha256": "1d13ec118e8fdb98fe187ae0160f2eee029156d2d8e786503efe0d1457546757"
+          },
+          {
+            "stop_id": "test:west:platform:unused",
+            "stop_key": "2:test:west:platform:unused",
+            "source_row_records": 0,
+            "active_row_records": 0,
+            "source_trip_records": 0,
+            "active_trip_records": 0,
+            "source_trip_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "active_trip_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          {
+            "stop_id": "test:west:platform:far",
+            "stop_key": "2:test:west:platform:far",
+            "source_row_records": 0,
+            "active_row_records": 0,
+            "source_trip_records": 0,
+            "active_trip_records": 0,
+            "source_trip_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "active_trip_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          {
+            "stop_id": "test:east:platform:1",
+            "stop_key": "2:test:east:platform:1",
+            "source_row_records": 3,
+            "active_row_records": 2,
+            "source_trip_records": 3,
+            "active_trip_records": 2,
+            "source_trip_ids_sha256": "eb4b2d694d109772b6283203b5652221b971249fbc1024e5f38862ff9c5231a1",
+            "active_trip_ids_sha256": "1d13ec118e8fdb98fe187ae0160f2eee029156d2d8e786503efe0d1457546757"
+          }
+        ],
+        "trip_id_set_encoding": "SHA256 of compact UTF-8 JSON array of sorted feed-scoped trip IDs; ensure_ascii=false"
+      },
+      "uninterpreted_members": [],
+      "review_required": {
+        "semantics_validated": false,
+        "present_tables": [
+          "shapes.txt",
+          "transfers.txt",
+          "pathways.txt",
+          "levels.txt"
+        ],
+        "other_present_features": [],
+        "explanation": "Transfer rules, pathways, shapes, frequency/flexible service, passenger rules, mode selection and native network linkage require separate interpretation."
+      }
+    },
+    "staged_inputs": {
+      "osm": {
+        "filename": "victoria-261001.osm.pbf",
+        "size_bytes": 704,
+        "sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+        "source": "tests/fixtures/routing_smoke/streets.osm.pbf",
+        "complete_source_copy": true
+      },
+      "gtfs": {
+        "filename": "train.gtfs.zip",
+        "size_bytes": 4389,
+        "sha256": "00f83b23af950d1525f722598046a907cc7e8bf8b438433a29f98ccd383793f0",
+        "source": "deterministic complete fictional tables",
+        "complete_source_copy": true
+      }
+    },
+    "source_transformations": []
+  },
+  "independent_checks": {
+    "source_stop_count": true,
+    "native_stop_count": true,
+    "native_stop_record_count": true,
+    "native_link_slot_count": true,
+    "native_namespace": true,
+    "source_stop_ids": true,
+    "native_stop_ids": true,
+    "native_identity_accounting": true,
+    "source_route_codes_preserved": true,
+    "all_source_trips_retained": true,
+    "source_transfer_table_not_interpreted": true,
+    "selected_location_count": true,
+    "selected_source_identity_set": true,
+    "test:station:west:source_fields": true,
+    "test:station:west:unique_native_match": true,
+    "test:station:west:native_id": true,
+    "test:station:west:native_coordinates": true,
+    "test:station:west:native_location_type": true,
+    "test:station:west:fixed_coordinates": true,
+    "test:station:west:source_quantization": true,
+    "test:station:west:connector_evidence": true,
+    "test:west:platform:1:source_fields": true,
+    "test:west:platform:1:unique_native_match": true,
+    "test:west:platform:1:native_id": true,
+    "test:west:platform:1:native_coordinates": true,
+    "test:west:platform:1:native_location_type": true,
+    "test:west:platform:1:fixed_coordinates": true,
+    "test:west:platform:1:source_quantization": true,
+    "test:west:platform:1:connector_evidence": true,
+    "test:west:platform:unused:source_fields": true,
+    "test:west:platform:unused:unique_native_match": true,
+    "test:west:platform:unused:native_id": true,
+    "test:west:platform:unused:native_coordinates": true,
+    "test:west:platform:unused:native_location_type": true,
+    "test:west:platform:unused:fixed_coordinates": true,
+    "test:west:platform:unused:source_quantization": true,
+    "test:west:platform:unused:connector_evidence": true,
+    "test:west:platform:far:source_fields": true,
+    "test:west:platform:far:unique_native_match": true,
+    "test:west:platform:far:native_id": true,
+    "test:west:platform:far:native_coordinates": true,
+    "test:west:platform:far:native_location_type": true,
+    "test:west:platform:far:unlinked_retained": true,
+    "test:west:entry:source_fields": true,
+    "test:west:entry:unique_native_match": true,
+    "test:west:entry:native_id": true,
+    "test:west:entry:native_coordinates": true,
+    "test:west:entry:native_location_type": true,
+    "test:west:entry:fixed_coordinates": true,
+    "test:west:entry:source_quantization": true,
+    "test:west:entry:connector_evidence": true,
+    "test:west:hall:source_fields": true,
+    "test:west:hall:unique_native_match": true,
+    "test:west:hall:native_id": true,
+    "test:west:hall:native_coordinates": true,
+    "test:west:hall:native_location_type": true,
+    "test:west:hall:fixed_coordinates": true,
+    "test:west:hall:source_quantization": true,
+    "test:west:hall:connector_evidence": true,
+    "test:station:east:source_fields": true,
+    "test:station:east:unique_native_match": true,
+    "test:station:east:native_id": true,
+    "test:station:east:native_coordinates": true,
+    "test:station:east:native_location_type": true,
+    "test:station:east:fixed_coordinates": true,
+    "test:station:east:source_quantization": true,
+    "test:station:east:connector_evidence": true,
+    "test:east:platform:1:source_fields": true,
+    "test:east:platform:1:unique_native_match": true,
+    "test:east:platform:1:native_id": true,
+    "test:east:platform:1:native_coordinates": true,
+    "test:east:platform:1:native_location_type": true,
+    "test:east:platform:1:fixed_coordinates": true,
+    "test:east:platform:1:source_quantization": true,
+    "test:east:platform:1:connector_evidence": true,
+    "test:east:entry:source_fields": true,
+    "test:east:entry:unique_native_match": true,
+    "test:east:entry:native_id": true,
+    "test:east:entry:native_coordinates": true,
+    "test:east:entry:native_location_type": true,
+    "test:east:entry:fixed_coordinates": true,
+    "test:east:entry:source_quantization": true,
+    "test:east:entry:connector_evidence": true,
+    "test:east:hall:source_fields": true,
+    "test:east:hall:unique_native_match": true,
+    "test:east:hall:native_id": true,
+    "test:east:hall:native_coordinates": true,
+    "test:east:hall:native_location_type": true,
+    "test:east:hall:fixed_coordinates": true,
+    "test:east:hall:source_quantization": true,
+    "test:east:hall:connector_evidence": true,
+    "off_grid_unlinked_location_retained": true,
+    "approach_identity_set": true,
+    "test:approach:west:split_presence": true,
+    "test:approach:east:split_presence": true,
+    "graph_counts_preserved": true,
+    "unmodified_observation_scope": true,
+    "no_journey_claim": true,
+    "four_declared_routes": true,
+    "two_active_routes": true,
+    "three_referenced_native_routes": true,
+    "native_route_identities": true,
+    "source_route_identities": true
+  },
+  "native_engine_started": true,
+  "journeys_computed": 0,
+  "routing_ready": false,
+  "runtime_inventory": {
+    "schema_version": 1,
+    "status": "prerequisites_passed",
+    "python": {
+      "executable": "/workspace/scratch/332aeafe9da6/windows-network-review/runtime/venv/bin/python",
+      "version": "3.12.16",
+      "bits": 64,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "prefix": "/workspace/scratch/332aeafe9da6/windows-network-review/runtime/venv",
+      "conda_prefix": null,
+      "conda_environment": null
+    },
+    "packages": {
+      "r5py": {
+        "version": "1.1.7",
+        "status": "installed"
+      },
+      "jpype1": {
+        "version": "1.8.1",
+        "status": "installed"
+      },
+      "geopandas": {
+        "version": "1.2.1",
+        "status": "installed"
+      },
+      "pandas": {
+        "version": "3.1.2",
+        "status": "installed"
+      },
+      "numpy": {
+        "version": "2.5.5",
+        "status": "installed"
+      },
+      "shapely": {
+        "version": "2.2.0",
+        "status": "installed"
+      },
+      "pyproj": {
+        "version": "3.8.0",
+        "status": "installed"
+      },
+      "rasterio": {
+        "version": "1.5.2",
+        "status": "installed"
+      }
+    },
+    "java": {
+      "executable": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "major_version": 21,
+      "version_output": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "status": "version_detected"
+    },
+    "blockers": [],
+    "next_check_command": "conda run --no-capture-output -n homereach-routing python scripts/check_routing_runtime.py",
+    "not_tested": [
+      "Python package imports and native dependencies",
+      "Embedded JVM and R5 JAR compatibility",
+      "Street/GTFS network loading",
+      "Walking/transit routing and journey timing"
+    ],
+    "routing_engine_imported": false,
+    "embedded_jvm_started": false,
+    "project_datasets_read": 0,
+    "project_files_written": 0,
+    "journeys_computed": 0
+  },
+  "execution_source_sha256": {
+    "scripts/check_routing_development_network.py": "0e1af80d232b6cc39db80d6b9f343f68ea205144e94d01dc45ca6a4c4d414943",
+    "scripts/_routing_development_network_worker.py": "7901a07761ffe4342a2db91441395e2a96a39cd5f7eca2cc30522640b68097b0",
+    "scripts/routing_development_network_runtime.py": "74c1a8db25144de5427a6224eb029dfb8291c0b95f1a1a3525721bb8bb5b8c53",
+    "scripts/routing_development_network_native.py": "2ee648d3be4522851a4dd937dcadd8b75698a18d56fb3308ad04d7fb3bcb2031",
+    "scripts/routing_development_network_validation.py": "b1089717093ebb126248bec102213cf097dbd2b2d37c83f25bbee7305e6f3cb3",
+    "scripts/check_routing_runtime.py": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+    "src/homereach/__init__.py": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+    "src/homereach/routing/__init__.py": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+    "src/homereach/routing/development_inputs.py": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+    "src/homereach/routing/development_gtfs.py": "ae69dba862740bcbcd6c8555e29c17b3b9906d03a8afbf8346cc195ee952dff9",
+    "src/homereach/routing/preflight.py": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+    "src/homereach/routing/timetable_audit.py": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+    "src/homereach/routing/stop_times_audit.py": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+    "src/homereach/transport/__init__.py": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+    "src/homereach/transport/gtfs.py": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+    "src/homereach/transport/snapshot.py": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+    "src/homereach/transport/service.py": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+    "scripts/check_routing_development_inputs.py": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee"
+  },
+  "probe_source_sha256": {
+    "/workspace/scratch/332aeafe9da6/windows-network-review/runtime/r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+    "/workspace/scratch/332aeafe9da6/homereach-network-review/tests/fixtures/routing_smoke/streets.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+    "/workspace/scratch/332aeafe9da6/homereach-network-review/tests/development_network_fixture.py": "86ad05324d12c3731b9bda43fe6ba6ce0c8f2a1ee7aa4d4dccd9b6fbf2d1b3f3",
+    "/workspace/scratch/332aeafe9da6/homereach-network-review/../windows-network-review/probe/probe.py": "89eb9c4c7d21dad49511e9643dbc2b31a3eeb20e1055cf83e5e1101873722d4c"
+  },
+  "expected_facts": {
+    "source_stop_ids": [
+      "test:station:west",
+      "test:west:platform:1",
+      "test:west:platform:unused",
+      "test:west:platform:far",
+      "test:west:entry",
+      "test:west:hall",
+      "test:station:east",
+      "test:east:platform:1",
+      "test:east:entry",
+      "test:east:hall"
+    ],
+    "native_stop_ids": [
+      "train.gtfs:test:station:west",
+      "train.gtfs:test:west:platform:1",
+      "train.gtfs:test:west:platform:unused",
+      "train.gtfs:test:west:platform:far",
+      "train.gtfs:test:west:entry",
+      "train.gtfs:test:west:hall",
+      "train.gtfs:test:station:east",
+      "train.gtfs:test:east:platform:1",
+      "train.gtfs:test:east:entry",
+      "train.gtfs:test:east:hall"
+    ],
+    "source_rows": [
+      {
+        "stop_id": "test:station:west",
+        "stop_name": "Fictional West station",
+        "stop_lat": "0.01800000",
+        "stop_lon": "0.00600000",
+        "location_type": "1",
+        "parent_station": "",
+        "wheelchair_boarding": "",
+        "level_id": "",
+        "platform_code": ""
+      },
+      {
+        "stop_id": "test:west:platform:1",
+        "stop_name": "West boarding 1",
+        "stop_lat": "0.01800009",
+        "stop_lon": "0.00600009",
+        "location_type": "0",
+        "parent_station": "test:station:west",
+        "wheelchair_boarding": "1",
+        "level_id": "test:level:1",
+        "platform_code": "1"
+      },
+      {
+        "stop_id": "test:west:platform:unused",
+        "stop_name": "West unserved boarding",
+        "stop_lat": "0.01800009",
+        "stop_lon": "0.01200009",
+        "location_type": "",
+        "parent_station": "test:station:west",
+        "wheelchair_boarding": "1",
+        "level_id": "test:level:1",
+        "platform_code": "2"
+      },
+      {
+        "stop_id": "test:west:platform:far",
+        "stop_name": "West unlinked boarding",
+        "stop_lat": "1.25000009",
+        "stop_lon": "-1.25000009",
+        "location_type": "0",
+        "parent_station": "test:station:west",
+        "wheelchair_boarding": "",
+        "level_id": "test:level:1",
+        "platform_code": "far"
+      },
+      {
+        "stop_id": "test:west:entry",
+        "stop_name": "West entrance",
+        "stop_lat": "0.01800000",
+        "stop_lon": "0.00610000",
+        "location_type": "2",
+        "parent_station": "test:station:west",
+        "wheelchair_boarding": "2",
+        "level_id": "test:level:0",
+        "platform_code": ""
+      },
+      {
+        "stop_id": "test:west:hall",
+        "stop_name": "West hall",
+        "stop_lat": "0.01800009",
+        "stop_lon": "0.00620000",
+        "location_type": "3",
+        "parent_station": "test:station:west",
+        "wheelchair_boarding": "",
+        "level_id": "test:level:0",
+        "platform_code": ""
+      },
+      {
+        "stop_id": "test:station:east",
+        "stop_name": "Fictional East station",
+        "stop_lat": "0.01800000",
+        "stop_lon": "0.03000000",
+        "location_type": "1",
+        "parent_station": "",
+        "wheelchair_boarding": "",
+        "level_id": "",
+        "platform_code": ""
+      },
+      {
+        "stop_id": "test:east:platform:1",
+        "stop_name": "East boarding 1",
+        "stop_lat": "0.01800009",
+        "stop_lon": "0.03000009",
+        "location_type": "0",
+        "parent_station": "test:station:east",
+        "wheelchair_boarding": "1",
+        "level_id": "test:level:1",
+        "platform_code": "1"
+      },
+      {
+        "stop_id": "test:east:entry",
+        "stop_name": "East entrance",
+        "stop_lat": "0.01800000",
+        "stop_lon": "0.02990000",
+        "location_type": "2",
+        "parent_station": "test:station:east",
+        "wheelchair_boarding": "1",
+        "level_id": "test:level:0",
+        "platform_code": ""
+      },
+      {
+        "stop_id": "test:east:hall",
+        "stop_name": "East hall",
+        "stop_lat": "0.01800009",
+        "stop_lon": "0.02980000",
+        "location_type": "3",
+        "parent_station": "test:station:east",
+        "wheelchair_boarding": "",
+        "level_id": "test:level:0",
+        "platform_code": ""
+      }
+    ],
+    "source_stops": 10,
+    "boarding_locations": 4,
+    "parent_stations": 2,
+    "entrances": 2,
+    "generic_nodes": 2,
+    "routes": 4,
+    "route_type_counts": {
+      "400": 4
+    },
+    "source_trips": 3,
+    "active_trips": 2,
+    "source_stop_time_rows": 6,
+    "active_stop_time_rows": 4,
+    "active_replacement_labelled_trips": 1,
+    "unserved_boarding_stop_ids": [
+      "test:west:platform:unused",
+      "test:west:platform:far"
+    ],
+    "expected_unlinked_stop_ids": [
+      "test:west:platform:far"
+    ],
+    "approach_split_found": {
+      "test:approach:west": true,
+      "test:approach:east": false
+    },
+    "optional_table_rows": {
+      "shapes.txt": 5,
+      "transfers.txt": 1,
+      "pathways.txt": 3,
+      "levels.txt": 2
+    },
+    "native_fixed_coordinates": {
+      "test:station:west": [
+        60000,
+        180000
+      ],
+      "test:west:platform:1": [
+        60000,
+        180000
+      ],
+      "test:west:platform:unused": [
+        120000,
+        180000
+      ],
+      "test:west:platform:far": [
+        -12500000,
+        12500000
+      ],
+      "test:west:entry": [
+        61000,
+        180000
+      ],
+      "test:west:hall": [
+        62000,
+        180000
+      ],
+      "test:station:east": [
+        300000,
+        180000
+      ],
+      "test:east:platform:1": [
+        300000,
+        180000
+      ],
+      "test:east:entry": [
+        299000,
+        180000
+      ],
+      "test:east:hall": [
+        298000,
+        180000
+      ]
+    },
+    "coordinate_order": "longitude, latitude; native fixed units are 1e-7 degrees",
+    "trip_referenced_routes": 3,
+    "active_routes": 2
+  },
+  "staged_input_sha256": {
+    "victoria-261001.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+    "train.gtfs.zip": "00f83b23af950d1525f722598046a907cc7e8bf8b438433a29f98ccd383793f0",
+    "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+    "worker-input.json": "3a56688fd37f26190f09d190a63ec1f0524a6156c37fb5e057adc09a84444038"
+  },
+  "worker_process": {
+    "arguments": [
+      "/workspace/scratch/332aeafe9da6/windows-network-review/runtime/venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/332aeafe9da6/homereach-network-review/scripts/_routing_development_network_worker.py"
+    ],
+    "returncode": 0
+  },
+  "link_summary": {
+    "linked_source_stop_ids": [
+      "test:station:west",
+      "test:west:platform:1",
+      "test:west:platform:unused",
+      "test:west:entry",
+      "test:west:hall",
+      "test:station:east",
+      "test:east:platform:1",
+      "test:east:entry",
+      "test:east:hall"
+    ],
+    "unlinked_source_stop_ids": [
+      "test:west:platform:far"
+    ]
+  },
+  "staged_inputs_unchanged": true,
+  "raw_worker_result": {
+    "bytes": 43729,
+    "sha256": "fe2b843c7c2bd6f2d85e01d1c38c494ff33306f65d84071096e95a35797947ac"
+  },
+  "original_inputs_unchanged": true,
+  "execution_sources_unchanged": true,
+  "temporary_workspace_removed": true,
+  "elapsed_seconds": 6.787
+}

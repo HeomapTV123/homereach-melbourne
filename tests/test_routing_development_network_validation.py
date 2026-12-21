@@ -80,8 +80,12 @@ def evidence():
             members=[dict(name="stops.txt", sha256=stops_digest)],
             stops=dict(location_records=len(ids)),
             tables={"stops.txt": dict(rows=len(ids)), "calendar.txt": dict(rows=2),
-                    "calendar_dates.txt": dict(rows=1), "transfers.txt": dict(rows=3)},
+                    "calendar_dates.txt": dict(rows=1), "transfers.txt": dict(rows=3),
+                    "routes.txt": dict(rows=1), "trips.txt": dict(rows=4)},
             service=dict(source_route_records=1, source_route_types={"400": 1},
+                         active_route_records=1, active_route_types={"400": 1}, active_trip_records=2,
+                         route_inventory=[dict(route_id="rail:01", route_type="400",
+                                               source_trip_records=4, active_trip_records=2)],
                          source_trip_records=4, active_service_ids=["weekday"]),
             stop_times=dict(selected_platforms=[dict(stop_id=first + ":unserved", active_row_records=0)])))
     observation = dict(schema_version=1, network_timezone="Australia/Melbourne",
@@ -94,7 +98,7 @@ def evidence():
             native_duplicate_stop_ids=[], missing_native_stop_ids=[], extra_native_stop_ids=[],
             native_stop_field_mismatches=[], route_count=1, trip_pattern_count=1,
             trip_schedule_count=3, service_count=2, route_type_counts={"400": 1},
-            gtfs_transfer_source_count=0),
+            route_inventory=[dict(route_id="rail:01", route_type="400")], gtfs_transfer_source_count=0),
         selected_locations=[], approach_points=[], graph_counts_before=dict(vertices=6, directed_edges=8),
         graph_counts_after=dict(vertices=6, directed_edges=8), graph_counts_unchanged=True,
         spatial_index_correction_applied=False, journeys_computed=0, routing_ready=False,
@@ -130,6 +134,82 @@ def test_colon_ids_unserved_shared_vertices_unlinked_and_no_split_are_valid(vali
     before = deepcopy(evidence)
     assert validate(observation, inputs) == []
     assert evidence == before
+
+
+@pytest.fixture
+def mixed_routes(evidence):
+    observation, inputs = evidence
+    train = inputs["train_feed"]
+    service = train["service"]
+    train["tables"]["routes.txt"]["rows"] = 3
+    service.update(source_route_records=3, source_route_types={"400": 2, "3": 1})
+    service["route_inventory"][0]["source_trip_records"] = 3
+    service["route_inventory"].extend([
+        dict(route_id="other:01", route_type="3", source_trip_records=1, active_trip_records=0),
+        dict(route_id="unused:01", route_type="400", source_trip_records=0, active_trip_records=0),
+    ])
+    catalog = observation["catalog"]
+    catalog.update(route_count=2, route_type_counts={"400": 1, "3": 1}, trip_pattern_count=2)
+    catalog["route_inventory"].insert(0, dict(route_id="other:01", route_type="3"))
+    return observation, inputs
+
+
+def test_unreferenced_route_can_be_absent_but_other_dates_must_be_kept(validate, mixed_routes):
+    observation, inputs = mixed_routes
+    assert validate(observation, inputs) == []
+    catalog = observation["catalog"]
+    catalog["route_inventory"].pop(0)
+    catalog.update(route_count=1, route_type_counts={"400": 1})
+    assert validate(observation, inputs)
+
+
+def test_equal_counts_and_histograms_cannot_hide_wrong_route_ids_or_types(validate, mixed_routes):
+    observation, inputs = mixed_routes
+    routes = observation["catalog"]["route_inventory"]
+    routes[1]["route_id"] = "unused:01"
+    assert validate(observation, inputs)
+    routes[1]["route_id"] = "rail:01"
+    routes[0]["route_type"], routes[1]["route_type"] = "400", "3"
+    assert validate(observation, inputs)
+
+
+@pytest.mark.parametrize("problem", [
+    "duplicate_native", "duplicate_source", "missing_native_inventory", "missing_source_inventory",
+    "extra_unused", "invalid_active", "bool_count", "wrong_total", "wrong_histogram", "wrong_table_count",
+])
+def test_route_evidence_fails_closed(validate, mixed_routes, problem):
+    observation, inputs = mixed_routes
+    train, native = inputs["train_feed"], observation["catalog"]
+    service = train["service"]
+    source = service["route_inventory"]
+    if problem == "duplicate_native":
+        native["route_inventory"][0]["route_id"] = "rail:01"
+    elif problem == "duplicate_source":
+        source[2]["route_id"] = "rail:01"
+    elif problem == "missing_native_inventory":
+        del native["route_inventory"]
+    elif problem == "missing_source_inventory":
+        del service["route_inventory"]
+    elif problem == "extra_unused":
+        native["route_inventory"].append(dict(route_id="unused:01", route_type="400"))
+        native.update(route_count=3, route_type_counts={"400": 2, "3": 1})
+    elif problem == "invalid_active":
+        source[2]["active_trip_records"] = 1
+    elif problem == "bool_count":
+        source[1]["source_trip_records"] = True
+    elif problem == "wrong_total":
+        source[0]["source_trip_records"] = 4
+    elif problem == "wrong_histogram":
+        service["source_route_types"] = {"400": 3}
+    elif problem == "wrong_table_count":
+        train["tables"]["routes.txt"]["rows"] = 4
+    assert validate(observation, inputs)
+
+
+def test_missing_route_ids_do_not_pass_even_when_counts_match(validate, evidence):
+    observation, inputs = evidence
+    del observation["catalog"]["route_inventory"]
+    assert validate(observation, inputs)
 
 
 def test_native_schedule_retention_is_observed_not_forced_to_equal_source_trips(validate, evidence):
