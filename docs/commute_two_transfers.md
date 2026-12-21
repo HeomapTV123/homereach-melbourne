@@ -2,16 +2,17 @@
 
 ## Result and purpose
 
-The bounded Linux experiment passes all twelve cases. It preserves **720
+The bounded experiment passes all twelve cases on Linux and Windows. It preserves **720
 departure samples, 228 native paths and 1,596 native states**. The passenger
 adapter accepts **76 complete journeys with 532 serialized legs** and records
 **152 native paths rejected at a physical transfer boundary**. It retains an
 explicit empty decision for the remaining 644 sampled departures.
 
 The [complete Linux capture](evidence/routing_two_transfers_linux_2026-12-20.json)
-and [verification review](evidence/routing_two_transfers_review_2026-12-20.json)
+and [Linux implementation review](evidence/routing_two_transfers_review_2026-12-20.json)
 bind these outcomes to the source code, original and projected timetables,
-street fixture and pinned engine. Windows native execution is still pending.
+street fixture and pinned engine. The [Windows verification](#windows-verification)
+accepts the original Windows capture against the same execution sources and inputs.
 
 This extends the accepted [repeated-stop checkpoint](commute_loop_visits.md)
 with a separate three-ride contract. The original implementation and evidence
@@ -140,7 +141,7 @@ The new experiment uses three simple two-stop patterns and sparse source
 sequences 10 and 20. Its native positions are 0 and 1. The earlier loop and
 permission experiments remain separate accepted regression coverage.
 
-## Verification
+## Linux implementation verification
 
 The canonical Linux process exited **0**, reported no problems, and completed
 in **19.828 seconds** (20.095 seconds measured by the parent). The source
@@ -177,11 +178,65 @@ The original Linux report is 2,445,934 bytes with SHA-256:
 f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58
 ```
 
+## Windows verification
+
+**Accepted on 21 December 2026.** The original Windows capture from published
+commit `2a0b574e9415b55ab5ca0a7a6ea8b34520039547` passes all twelve cases. The
+supplied terminal shows that commit, a clean branch up to date with GitHub,
+and immediate process exit **0**. The recorded native execution took **15.61
+seconds**; this is an observation, not a controlled performance comparison.
+
+[Original Windows JSON](evidence/routing_two_transfers_windows_2026-12-21.json)
+· [Complete checkpoint review](evidence/routing_two_transfers_windows_checkpoint_2026-12-21.json)
+· [Every platform difference](evidence/routing_two_transfers_platform_comparison_2026-12-21.json)
+
+The **2,528,103-byte** upload retains all **82,112 CRLF line endings**, with
+SHA-256 `c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528`.
+Its raw bytes and values are preserved. Both platforms retain 720 sampled
+departures, 228 native paths, 1,596 native states, 152 boundary-path rejections,
+76 complete passenger journeys, 532 legs and 644 explicit empty decisions.
+
+The complete comparison enumerates **244 differences**: 228 BUS distance
+values and 16 runtime/execution metadata fields. Each of the three ride roles
+accounts for 76 distance values. The largest absolute difference is
+**1.1641532182693481e-10 metres**, below the unchanged strict **1e-6 metre**
+tolerance. All other query fields agree exactly, including every native path,
+geometry coordinate, WALK distance and duration, timestamp, wait, service
+identity, request limit, cancellation result and rejection finding. The
+generated helper-class fingerprint and complete projection ledgers also agree.
+
+Removing all fourteen derived fields and resetting both parent-verification
+flags reproduces the entire original report on each platform with **69,523
+strict typed comparisons**. Raw observations remain unchanged. A separate
+standard-library reconstruction checks **67,196 assertions/comparisons** across
+all native chains, passenger decisions and seven-leg journeys. Both 667-second
+physical transfers, both strict boarding boundaries and the single final
+60-second allowance pass independently.
+
+All **114 execution-source fingerprints** match the exact published Git blobs
+and Linux. All **23 declared input fingerprints** agree. Offline regeneration
+reproduces twenty GTFS archives and the sidecar; a separate literal audit
+checks all **164 CSV members, 568 rows, 120 dated instances and 120 calendar
+decisions**, with **22,501 strict comparisons**. The 21 regenerated inputs and
+local street PBF were reread. The reported JAR fingerprint matches the accepted
+pin; the JAR binary was unavailable in the refreshed review workspace and was
+not reread or executed during this review.
+
+The review ran offline replay and independent audits without changing runtime
+code, tests or dependencies. The published implementation's
+[GitHub Actions run](https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50634452051/job/156240444300)
+passed **7,219 tests in 417.51 seconds**, and its
+[Sonar quality gate](https://github.com/HeomapTV123/homereach-melbourne/runs/156240829237)
+passed on the same feature head. These are the existing implementation checks;
+the full pytest suite and native engine were not rerun for this capture review.
+All 114 execution sources, 128 prior files under `tests/` and 141 earlier
+evidence files remain unchanged. **No repeat Windows run is needed.**
+
 ## Windows reproduction
 
-After this implementation is published, update the existing checkout. Reuse
-the working `homereach-routing` environment and the same verified engine JAR;
-no environment recreation or dependency installation is required for this step.
+The accepted capture completes this verification step. For a future
+reproduction, update the existing checkout and reuse the working
+`homereach-routing` environment and the same verified engine JAR.
 
 From Windows Command Prompt, with the routing environment active and the
 repository as the current directory:
@@ -226,6 +281,6 @@ transfer networks, conditional or frequency service, general loops, DST
 transitions or production routing on the Melbourne dataset.
 
 The Python file/socket guard is not a Java/native sandbox. The native transit
-algorithm and generated transfer tables are unchanged. Windows verification
-is the next acceptance step for this implementation; broader routing support
-requires its own explicit contract.
+algorithm and generated transfer tables are unchanged. The accepted Linux
+and Windows captures complete this bounded checkpoint. Broader routing support
+requires its own explicit contract; production routing remains disabled.

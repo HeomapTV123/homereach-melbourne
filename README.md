@@ -706,16 +706,19 @@ unchanged. No repeat run is needed. Earlier Windows checkpoints remain
 accepted. PR #5 stays draft and unmerged; production routing remains disabled.
 
 The [three-ride, two-transfer experiment](docs/commute_two_transfers.md) passes
-twelve bounded cases on Linux. It joins three scheduled buses with two distinct
+twelve bounded cases on Linux and Windows. It joins three scheduled buses with two distinct
 physical walking paths, retaining 720 departure samples and 228 native paths.
 The passenger adapter accepts 76 complete journeys with 532 legs and records
 152 native paths rejected because a measured transfer leaves exactly sixty
 seconds to board. Calendar removals and a two-ride request cap produce explicit
 empty results. Both physical transfers, all three waits and one final allowance
 are checked independently. The report binds 114 execution sources and 23 inputs;
-the accepted earlier code and evidence remain unchanged. Windows execution is
-the next verification step. PR #5 remains draft and production routing remains
-disabled.
+the accepted earlier code and evidence remain unchanged. The complete
+[Windows review](docs/commute_two_transfers.md#windows-verification), accepted
+on 21 December 2026, reproduces every derived result and confirms all routing
+decisions, clocks and geometry. The only platform differences are 228 BUS
+distance rounding values and 16 runtime metadata fields. No repeat Windows
+run is needed. PR #5 remains draft and production routing remains disabled.
 
 ## Sources, attribution and project ownership
 

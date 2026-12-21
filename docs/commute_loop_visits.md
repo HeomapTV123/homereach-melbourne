@@ -325,7 +325,7 @@ this bounded checkpoint. Select the next routing gap under a separate scope
 and acceptance contract before broadening production routing.
 
 The separate [three-ride, two-transfer experiment](commute_two_transfers.md)
-now passes its twelve bounded cases on Linux. It adds a sixth physical stop,
+now passes its twelve bounded cases on Linux and Windows. It adds a sixth physical stop,
 two independently measured transfers, cancelled-service controls and an explicit
 two-ride-cap control while preserving this completed loop checkpoint. Its
-Windows verification remains pending.
+Windows checkpoint was independently reviewed and accepted on 21 December 2026.

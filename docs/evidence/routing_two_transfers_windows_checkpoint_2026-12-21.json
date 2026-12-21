@@ -1,0 +1,2339 @@
+{
+  "schema_version": 1,
+  "review_id": "two_transfers_windows_checkpoint_2026-12-21",
+  "status": "passed_windows_linux",
+  "review_date": "2026-12-21",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "verified_runtime_commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+  "verified_runtime_tree": "fc63697a0a205d2cbebf9b3a88c20779a997aa86",
+  "historical_linux_review": "docs/evidence/routing_two_transfers_review_2026-12-20.json",
+  "specification_verdict": "pass",
+  "engineering_quality_verdict": "No new implementation defect observed within the bounded checkpoint; source and tests unchanged.",
+  "scope": {
+    "synthetic_fixture_only": true,
+    "physical_stops": 6,
+    "scheduled_patterns": 3,
+    "passenger_rides": 3,
+    "physical_walking_transfers": 2,
+    "source_variants": 10,
+    "passenger_queries": 12,
+    "departure_samples_per_query": 60,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "dst_transition_tested": false
+  },
+  "terminal_observation": {
+    "supplied_in_chat": true,
+    "observed_commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+    "branch": "feat/commute-location-review",
+    "branch_up_to_date": true,
+    "status_output_clean": true,
+    "immediate_process_exit_code": 0,
+    "report_filename": "routing-two-transfers-28199-20641.json",
+    "entire_windows_checkout_directly_accessed": false,
+    "note": "These facts come from the supplied terminal transcript; the original Windows filesystem was not directly inspected."
+  },
+  "evidence": {
+    "windows": {
+      "path": "docs/evidence/routing_two_transfers_windows_2026-12-21.json",
+      "bytes": 2528103,
+      "sha256": "c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528",
+      "uploaded_filename": "routing-two-transfers-28199-20641.json",
+      "retained_verbatim": true,
+      "crlf_count": 82112,
+      "bare_lf_count": 0,
+      "utf8_bom": false,
+      "git_blob_sha1": "7a08e517d0ee57a477f55e493211a18c8989bd64",
+      "strict_json_unique_keys_finite_numbers_and_valid_unicode": true
+    },
+    "linux": {
+      "path": "docs/evidence/routing_two_transfers_linux_2026-12-20.json",
+      "bytes": 2445934,
+      "sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58"
+    },
+    "platform_comparison": {
+      "path": "docs/evidence/routing_two_transfers_platform_comparison_2026-12-21.json",
+      "bytes": 136691,
+      "sha256": "9c78402ed73b5532259386552ce3256a231ae7208cf61fa4829cbf729304d340"
+    }
+  },
+  "two_transfers_verified": true,
+  "native_physical_transfers_respected": false,
+  "native_physical_transfers_note": "Expected retained native boundary limitation: 152 paths are physically rejected, with both transfer indices checked.",
+  "recomputed_totals": {
+    "native_samples": 720,
+    "native_options": 228,
+    "native_states": 1596,
+    "rejected_native_options": 152,
+    "candidate_options": 76,
+    "candidate_legs": 532,
+    "added_options": 0,
+    "final_options": 76,
+    "no_path_samples": 644,
+    "selected_timetable_options": 0,
+    "cases_passed": 12
+  },
+  "case_diagnostics": [
+    {
+      "id": "mixed_valid",
+      "family": "mixed",
+      "variant": "valid",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 0,
+      "candidate_options": 38,
+      "candidate_legs": 266,
+      "added_options": 0,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_first_boundary",
+      "family": "mixed",
+      "variant": "first_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_second_boundary",
+      "family": "mixed",
+      "variant": "second_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_remove_middle",
+      "family": "mixed",
+      "variant": "remove_middle",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_remove_last",
+      "family": "mixed",
+      "variant": "remove_last",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_valid",
+      "family": "same_day",
+      "variant": "valid",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 0,
+      "candidate_options": 38,
+      "candidate_legs": 266,
+      "added_options": 0,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_first_boundary",
+      "family": "same_day",
+      "variant": "first_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_second_boundary",
+      "family": "same_day",
+      "variant": "second_boundary",
+      "native_samples": 60,
+      "native_options": 38,
+      "native_states": 266,
+      "rejected_native_options": 38,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_remove_middle",
+      "family": "same_day",
+      "variant": "remove_middle",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_remove_last",
+      "family": "same_day",
+      "variant": "remove_last",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "mixed_two_rides",
+      "family": "mixed",
+      "variant": "two_rides",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    },
+    {
+      "id": "same_day_two_rides",
+      "family": "same_day",
+      "variant": "two_rides",
+      "native_samples": 60,
+      "native_options": 0,
+      "native_states": 0,
+      "rejected_native_options": 0,
+      "candidate_options": 0,
+      "candidate_legs": 0,
+      "added_options": 0,
+      "final_options": 0,
+      "no_path_samples": 60,
+      "selected_timetable_options": 0
+    }
+  ],
+  "source_and_input_binding": {
+    "status": "passed",
+    "commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+    "windows_sha256": "c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528",
+    "linux_sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+    "source_files": 114,
+    "previous_source_files": 108,
+    "previous_inventory_sha256": "8cb566d635b3f1a917e47ecc6310274bbe320fb22535bc47f92434104d53a788",
+    "sources_match_committed_blobs": true,
+    "sources_match_linux": true,
+    "input_fingerprints": 23,
+    "regenerated_inputs": 21,
+    "gtfs_archives": 20,
+    "sidecar_bytes": 173290,
+    "sidecar_sha256": "3e03d23a0441473bcca56d6572bdb4ebade079ecc32beecc03deb0cd1ebff013",
+    "csv_members": 164,
+    "csv_rows": 568,
+    "dated_instances": 120,
+    "calendar_decisions": 120,
+    "active_projected_trips": 26,
+    "independent_csv_fields_and_dated_ledgers": true,
+    "comparisons": 22501,
+    "actual_street_binary_sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+    "actual_street_binary_reread": true,
+    "engine": {
+      "declared_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "matches_both_reports_and_reviewed_pin": true,
+      "actual_binary_reread": false,
+      "previous_local_path_exists": false,
+      "reason": "The previously used engine path is unavailable after workspace refresh; no download or native execution performed."
+    },
+    "timezone": {
+      "name": "Australia/Melbourne",
+      "utc_offset_seconds": 39600,
+      "dst_seconds": 3600,
+      "hourly_points_checked": 98,
+      "transition_crossed": false
+    },
+    "regeneration_directory": "/workspace/scratch/332aeafe9da6/windows-two-transfers-verification/inputs-regenerated-d7fzjit_",
+    "regenerated_file_records": [
+      {
+        "name": "two-transfers-source-mixed_valid.gtfs.zip",
+        "bytes": 3282,
+        "sha256": "0eac8aa5051875cbca7988986a7ee0c9683a3fb6ed65b5aaa46beef13b4dfacc"
+      },
+      {
+        "name": "two-transfers-projected-mixed_valid.gtfs.zip",
+        "bytes": 3488,
+        "sha256": "598d730bb7c50916640f3f827400a7582fb246cd86a01bf355b63307cee8861d"
+      },
+      {
+        "name": "two-transfers-source-mixed_first_boundary.gtfs.zip",
+        "bytes": 3291,
+        "sha256": "28422165f724c9187a8327421089cdba5a2e1c65626d9233e8d3f40d041ccc84"
+      },
+      {
+        "name": "two-transfers-projected-mixed_first_boundary.gtfs.zip",
+        "bytes": 3497,
+        "sha256": "2f3eba1c25504d44e4d744bb674bbfcd4a5b3ff04e9045ec0b04935bd8469a7e"
+      },
+      {
+        "name": "two-transfers-source-mixed_second_boundary.gtfs.zip",
+        "bytes": 3292,
+        "sha256": "73c6b9fd348c9f922d132c02475eb34d5da3c0778481e555437dff1984c1d0c4"
+      },
+      {
+        "name": "two-transfers-projected-mixed_second_boundary.gtfs.zip",
+        "bytes": 3498,
+        "sha256": "75fdfec68b74df9264d67c08f3f37307cd1f6a1c25fc7e8d9a3dc702a34a7fb2"
+      },
+      {
+        "name": "two-transfers-source-mixed_remove_middle.gtfs.zip",
+        "bytes": 3471,
+        "sha256": "700fd4a82ade457cc304735e68713d5d97d5b74faa9b68caedf0c574790f3d77"
+      },
+      {
+        "name": "two-transfers-projected-mixed_remove_middle.gtfs.zip",
+        "bytes": 3139,
+        "sha256": "72278676fc618b628d90e0f7b5a3ac6c22fbfac106ad55e4660a8846b9d72026"
+      },
+      {
+        "name": "two-transfers-source-mixed_remove_last.gtfs.zip",
+        "bytes": 3467,
+        "sha256": "0c1b49fec310b8ccf0599d96ee382f31690a3e54f0de1f4abd2b52818b0f7694"
+      },
+      {
+        "name": "two-transfers-projected-mixed_remove_last.gtfs.zip",
+        "bytes": 3155,
+        "sha256": "952c70974d79c3c18e652dca510cc4e80e64859be729ebaef2381bc89ef7f485"
+      },
+      {
+        "name": "two-transfers-source-same_day_valid.gtfs.zip",
+        "bytes": 3285,
+        "sha256": "998f586c8641a6dbd2dd3271cb4bbc0837aa1f6834203742a3a4e549ef3e7b39"
+      },
+      {
+        "name": "two-transfers-projected-same_day_valid.gtfs.zip",
+        "bytes": 3491,
+        "sha256": "83aa760ddac2c873a23718c60e76a95b84adc5c693006a6122e6e3b33ab8ed77"
+      },
+      {
+        "name": "two-transfers-source-same_day_first_boundary.gtfs.zip",
+        "bytes": 3294,
+        "sha256": "cde8ec12fac0beec7c1f436db2429f2091aab3971a5234e50156d4f094400e94"
+      },
+      {
+        "name": "two-transfers-projected-same_day_first_boundary.gtfs.zip",
+        "bytes": 3500,
+        "sha256": "9051903fe2d19b06629061cb6ff85e43e4eb52925c82d2f4f0654b4ef8744682"
+      },
+      {
+        "name": "two-transfers-source-same_day_second_boundary.gtfs.zip",
+        "bytes": 3295,
+        "sha256": "a871000945034041c196919989c0433cad4ecad5bcf107da486da64394a33cc5"
+      },
+      {
+        "name": "two-transfers-projected-same_day_second_boundary.gtfs.zip",
+        "bytes": 3501,
+        "sha256": "ff883a6fc1222ebe14ea1496bc79439741dcd930c4f80d0832b1bbffe4e176b4"
+      },
+      {
+        "name": "two-transfers-source-same_day_remove_middle.gtfs.zip",
+        "bytes": 3474,
+        "sha256": "975640d9fbf7c6465a250886e323d9ed4118b454537239d6160da2772cac5daa"
+      },
+      {
+        "name": "two-transfers-projected-same_day_remove_middle.gtfs.zip",
+        "bytes": 3142,
+        "sha256": "f8a4587c936824292f233816dc49ab0cf7b2145a8fd866b4e678400caccc0c18"
+      },
+      {
+        "name": "two-transfers-source-same_day_remove_last.gtfs.zip",
+        "bytes": 3470,
+        "sha256": "5a4713f6e70f167f81de0361fb8d590aadaa52877ce8ff64f09cbc3d7c6825a5"
+      },
+      {
+        "name": "two-transfers-projected-same_day_remove_last.gtfs.zip",
+        "bytes": 3158,
+        "sha256": "b5044eea2efd85438ba1ae7eed0ae977e222ced204fceef13696a3bfdee69bfd"
+      },
+      {
+        "name": "two-transfers-projections.json",
+        "bytes": 173290,
+        "sha256": "3e03d23a0441473bcca56d6572bdb4ebade079ecc32beecc03deb0cd1ebff013"
+      }
+    ],
+    "archive_records": [
+      {
+        "case": "mixed_valid",
+        "role": "source",
+        "filename": "two-transfers-source-mixed_valid.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "0eac8aa5051875cbca7988986a7ee0c9683a3fb6ed65b5aaa46beef13b4dfacc"
+      },
+      {
+        "case": "mixed_valid",
+        "role": "projected",
+        "filename": "two-transfers-projected-mixed_valid.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "598d730bb7c50916640f3f827400a7582fb246cd86a01bf355b63307cee8861d"
+      },
+      {
+        "case": "mixed_first_boundary",
+        "role": "source",
+        "filename": "two-transfers-source-mixed_first_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "28422165f724c9187a8327421089cdba5a2e1c65626d9233e8d3f40d041ccc84"
+      },
+      {
+        "case": "mixed_first_boundary",
+        "role": "projected",
+        "filename": "two-transfers-projected-mixed_first_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "2f3eba1c25504d44e4d744bb674bbfcd4a5b3ff04e9045ec0b04935bd8469a7e"
+      },
+      {
+        "case": "mixed_second_boundary",
+        "role": "source",
+        "filename": "two-transfers-source-mixed_second_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "73c6b9fd348c9f922d132c02475eb34d5da3c0778481e555437dff1984c1d0c4"
+      },
+      {
+        "case": "mixed_second_boundary",
+        "role": "projected",
+        "filename": "two-transfers-projected-mixed_second_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "75fdfec68b74df9264d67c08f3f37307cd1f6a1c25fc7e8d9a3dc702a34a7fb2"
+      },
+      {
+        "case": "mixed_remove_middle",
+        "role": "source",
+        "filename": "two-transfers-source-mixed_remove_middle.gtfs.zip",
+        "members": 9,
+        "rows": 30,
+        "sha256": "700fd4a82ade457cc304735e68713d5d97d5b74faa9b68caedf0c574790f3d77"
+      },
+      {
+        "case": "mixed_remove_middle",
+        "role": "projected",
+        "filename": "two-transfers-projected-mixed_remove_middle.gtfs.zip",
+        "members": 8,
+        "rows": 25,
+        "sha256": "72278676fc618b628d90e0f7b5a3ac6c22fbfac106ad55e4660a8846b9d72026"
+      },
+      {
+        "case": "mixed_remove_last",
+        "role": "source",
+        "filename": "two-transfers-source-mixed_remove_last.gtfs.zip",
+        "members": 9,
+        "rows": 30,
+        "sha256": "0c1b49fec310b8ccf0599d96ee382f31690a3e54f0de1f4abd2b52818b0f7694"
+      },
+      {
+        "case": "mixed_remove_last",
+        "role": "projected",
+        "filename": "two-transfers-projected-mixed_remove_last.gtfs.zip",
+        "members": 8,
+        "rows": 25,
+        "sha256": "952c70974d79c3c18e652dca510cc4e80e64859be729ebaef2381bc89ef7f485"
+      },
+      {
+        "case": "same_day_valid",
+        "role": "source",
+        "filename": "two-transfers-source-same_day_valid.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "998f586c8641a6dbd2dd3271cb4bbc0837aa1f6834203742a3a4e549ef3e7b39"
+      },
+      {
+        "case": "same_day_valid",
+        "role": "projected",
+        "filename": "two-transfers-projected-same_day_valid.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "83aa760ddac2c873a23718c60e76a95b84adc5c693006a6122e6e3b33ab8ed77"
+      },
+      {
+        "case": "same_day_first_boundary",
+        "role": "source",
+        "filename": "two-transfers-source-same_day_first_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "cde8ec12fac0beec7c1f436db2429f2091aab3971a5234e50156d4f094400e94"
+      },
+      {
+        "case": "same_day_first_boundary",
+        "role": "projected",
+        "filename": "two-transfers-projected-same_day_first_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "9051903fe2d19b06629061cb6ff85e43e4eb52925c82d2f4f0654b4ef8744682"
+      },
+      {
+        "case": "same_day_second_boundary",
+        "role": "source",
+        "filename": "two-transfers-source-same_day_second_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "a871000945034041c196919989c0433cad4ecad5bcf107da486da64394a33cc5"
+      },
+      {
+        "case": "same_day_second_boundary",
+        "role": "projected",
+        "filename": "two-transfers-projected-same_day_second_boundary.gtfs.zip",
+        "members": 8,
+        "rows": 29,
+        "sha256": "ff883a6fc1222ebe14ea1496bc79439741dcd930c4f80d0832b1bbffe4e176b4"
+      },
+      {
+        "case": "same_day_remove_middle",
+        "role": "source",
+        "filename": "two-transfers-source-same_day_remove_middle.gtfs.zip",
+        "members": 9,
+        "rows": 30,
+        "sha256": "975640d9fbf7c6465a250886e323d9ed4118b454537239d6160da2772cac5daa"
+      },
+      {
+        "case": "same_day_remove_middle",
+        "role": "projected",
+        "filename": "two-transfers-projected-same_day_remove_middle.gtfs.zip",
+        "members": 8,
+        "rows": 25,
+        "sha256": "f8a4587c936824292f233816dc49ab0cf7b2145a8fd866b4e678400caccc0c18"
+      },
+      {
+        "case": "same_day_remove_last",
+        "role": "source",
+        "filename": "two-transfers-source-same_day_remove_last.gtfs.zip",
+        "members": 9,
+        "rows": 30,
+        "sha256": "5a4713f6e70f167f81de0361fb8d590aadaa52877ce8ff64f09cbc3d7c6825a5"
+      },
+      {
+        "case": "same_day_remove_last",
+        "role": "projected",
+        "filename": "two-transfers-projected-same_day_remove_last.gtfs.zip",
+        "members": 8,
+        "rows": 25,
+        "sha256": "b5044eea2efd85438ba1ae7eed0ae977e222ced204fceef13696a3bfdee69bfd"
+      }
+    ],
+    "source_records": [
+      {
+        "path": "scripts/routing_diagnostic_runner.py",
+        "normalized_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "git_blob": "d92a3cfdba9765a0281f05a4ff44c61cf14338f3"
+      },
+      {
+        "path": "scripts/run_routing_service_day_test.py",
+        "normalized_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "git_blob": "545e3f4814e427f4a057447baf59db5726396b56"
+      },
+      {
+        "path": "scripts/_routing_service_day_worker.py",
+        "normalized_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "git_blob": "c8eef0da34686b8e991199043fcdffed26b73655"
+      },
+      {
+        "path": "scripts/routing_service_day_fixture.py",
+        "normalized_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "git_blob": "78c4c814b0eb1d05d7a4591ccc6cd91b62daebb5"
+      },
+      {
+        "path": "scripts/run_routing_smoke_test.py",
+        "normalized_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "git_blob": "cd759765394e9fafce9f7cd64e61b6cf9ab1877f"
+      },
+      {
+        "path": "scripts/_routing_smoke_worker.py",
+        "normalized_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "git_blob": "a2880afb577abd9d3e80833c2f2eeee3ee6e8ad9"
+      },
+      {
+        "path": "scripts/routing_smoke_fixture.py",
+        "normalized_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "git_blob": "2051296d1e7cf3103a56d0b19fa4a6ab23ec7818"
+      },
+      {
+        "path": "scripts/routing_walk_geometry.py",
+        "normalized_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "git_blob": "a88c5ee69243bb2a157248b1bb99cd3ca1c8ac9b"
+      },
+      {
+        "path": "scripts/routing_leg_isolation.py",
+        "normalized_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "git_blob": "19e09d6b9a21820b2d655648ebbd613f9a753348"
+      },
+      {
+        "path": "scripts/routing_street_index_correction.py",
+        "normalized_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "git_blob": "1fc10d5fee42236fedcf85d5daab461d643c3097"
+      },
+      {
+        "path": "scripts/routing_street_origin_correction.py",
+        "normalized_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "git_blob": "12c4f88be21c9f524644b0328df6523854bae138"
+      },
+      {
+        "path": "scripts/routing_street_geometry_correction.py",
+        "normalized_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "git_blob": "e9e444845381baa84338820365b42fab35d5be39"
+      },
+      {
+        "path": "scripts/routing_native/HomeReachStreetOrigins.java",
+        "normalized_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "git_blob": "f7905f39994837909ad96eeb69ac72ee30246b60"
+      },
+      {
+        "path": "scripts/check_routing_runtime.py",
+        "normalized_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "git_blob": "bafecea56488f8bd3e412da3417b20818e197197"
+      },
+      {
+        "path": "scripts/_routing_service_day_anchor_worker.py",
+        "normalized_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "git_blob": "9def8974e1fad2de419acfa6ef23f81e0447f5eb"
+      },
+      {
+        "path": "scripts/routing_service_day_anchor.py",
+        "normalized_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "git_blob": "ab7041ada3fb774bbcb4ea34f729a4d0e95f9d3e"
+      },
+      {
+        "path": "scripts/routing_native_transit_worker.py",
+        "normalized_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "git_blob": "7c5acbcb04a947c4d76f65f7cc103848b3cb1021"
+      },
+      {
+        "path": "scripts/routing_service_day_transfer.py",
+        "normalized_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "git_blob": "74eed34fad3557f6f1f52c7b505a66464631367f"
+      },
+      {
+        "path": "scripts/routing_service_day_projection.py",
+        "normalized_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "git_blob": "8a48cbff5807ff8a8591b176ac4d382158506125"
+      },
+      {
+        "path": "scripts/routing_service_day_projection_oracle.py",
+        "normalized_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "git_blob": "aa44aff8e939f6b54c53cf522a4216a884750333"
+      },
+      {
+        "path": "scripts/routing_itinerary_projection_adapter.py",
+        "normalized_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "git_blob": "b91860192f62a13699c511d00d6d1287dc4532eb"
+      },
+      {
+        "path": "scripts/routing_itinerary_projection_oracle.py",
+        "normalized_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "git_blob": "4cc77036232f698504f215d140c858600807514a"
+      },
+      {
+        "path": "scripts/_routing_itinerary_projection_worker.py",
+        "normalized_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "git_blob": "9d8c7005ad20e5e9c4d6424ec1dcc8703572ab4d"
+      },
+      {
+        "path": "scripts/run_routing_itinerary_projection_test.py",
+        "normalized_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "git_blob": "6ebf162efd2c2b8725f37660a779153a41bcdd0d"
+      },
+      {
+        "path": "tests/fixtures/routing_smoke/streets.osm",
+        "normalized_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "git_blob": "9c415ead6a658fa90b2f6dc8545ec3ce11f9532c"
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_fixture.py",
+        "normalized_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "git_blob": "3dd2614f978098a22a3e249b729cfd8aea9028e9"
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_adapter.py",
+        "normalized_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "git_blob": "4cfe191dd1d31e66cded470f2547bbbba61790fc"
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_oracle.py",
+        "normalized_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "git_blob": "ed449c45974606a6191a80d622baa06f63824bf6"
+      },
+      {
+        "path": "scripts/_routing_transfer_itinerary_worker.py",
+        "normalized_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "git_blob": "3f67538d5b7d50d3c5aa1b47cbaa1a0ccb31c08d"
+      },
+      {
+        "path": "scripts/run_routing_transfer_itinerary_test.py",
+        "normalized_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "git_blob": "21a10707f7d321ac8ee5ac3b6333e119e9e24cd2"
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_fixture.py",
+        "normalized_sha256": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+        "git_blob": "9134f6e7430fe4555927c6aa926843316b9390d7"
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_adapter.py",
+        "normalized_sha256": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+        "git_blob": "ed7b4ef3e407e46e3c803887920b0f7ceb60e5f8"
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_oracle.py",
+        "normalized_sha256": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+        "git_blob": "9acac97ad30fdaa83543cbc5a4edf237228a75a4"
+      },
+      {
+        "path": "scripts/_routing_interstop_transfer_worker.py",
+        "normalized_sha256": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+        "git_blob": "6570b434483414d0b7d00a5e1c11ebdc59a08640"
+      },
+      {
+        "path": "scripts/run_routing_interstop_transfer_test.py",
+        "normalized_sha256": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+        "git_blob": "b7db2e35dbf7fd790d7d54726aa4149996028981"
+      },
+      {
+        "path": "scripts/routing_interstop_chronology_adapter.py",
+        "normalized_sha256": "d1a99703133f707fa0f40501389393b17bb01aaabf8c7c6784fb9dbc0c02f3a1",
+        "git_blob": "549253740e45e7ca017bc3cf95a2b90ea899a834"
+      },
+      {
+        "path": "scripts/routing_interstop_chronology_oracle.py",
+        "normalized_sha256": "130f6266f2c23891a1edf666f3f2675d06872092a030e65b4e88b9d9df0aa914",
+        "git_blob": "45a105238f2a970d8894d792eb8a6247b8dbfd9d"
+      },
+      {
+        "path": "scripts/_routing_interstop_chronology_worker.py",
+        "normalized_sha256": "3197fa7394a1cc5bb0992d9d042dcba1a52a0086343d3c0077c797bd79c93a67",
+        "git_blob": "82c0ae062ce1e0821d02172670a414a0dfef2343"
+      },
+      {
+        "path": "scripts/run_routing_interstop_chronology_test.py",
+        "normalized_sha256": "921b9044c192009f50da8b4b8949105e87a0fb8d86462b530c64ba44953adc76",
+        "git_blob": "145e876cfeba98ccfc46cb5d46b6f894b3efae23"
+      },
+      {
+        "path": "scripts/routing_boarding_boundary_fixture.py",
+        "normalized_sha256": "934edc8b269c4172bf0409ad9fa61bc8dfe9bd7ca33e55be8f2150fc4c922db1",
+        "git_blob": "30d5551f50531f5a66bdb3f400167f11300c4627"
+      },
+      {
+        "path": "scripts/routing_boarding_boundary_native.py",
+        "normalized_sha256": "a5878f5bde02970ebaf5a347fbb635f072bc34420af1a0f889ca0455b227b93d",
+        "git_blob": "3a035ac4cf1a775f3006129abda9c404b5287d64"
+      },
+      {
+        "path": "scripts/routing_boarding_boundary_oracle.py",
+        "normalized_sha256": "d5d4f5a617fde0c4b970ac29d567c42599c1bf6fa2fc9b03007b379bb04134cd",
+        "git_blob": "a88da6643863679d647c77f1c81d0fd5a4245e77"
+      },
+      {
+        "path": "scripts/_routing_boarding_boundary_worker.py",
+        "normalized_sha256": "7aef36339b85c07d5e31fef9caa0f32fae5481c2893062b794e64cd1cdab2074",
+        "git_blob": "da31a6f0f0520194866682035ab473ff27a5c0de"
+      },
+      {
+        "path": "scripts/run_routing_boarding_boundary_test.py",
+        "normalized_sha256": "4020f6edcb6b920044eddadb24b048ae3a4dba60b92667241d93d99c4181254c",
+        "git_blob": "8debda96695fbbe25a3152d9ab626df28faaaf93"
+      },
+      {
+        "path": "scripts/routing_alternatives_fixture.py",
+        "normalized_sha256": "ef72a6103b23e4d84dd7312cf60fe9d37b76509d8c47d4c7c03fb307b0e34a2f",
+        "git_blob": "cbc1ff50227e22925553eb8853f370d6d35d9d93"
+      },
+      {
+        "path": "scripts/routing_alternatives_native.py",
+        "normalized_sha256": "ccf36443d5fc180f76a58f40ededc31d0135ba6a01df9976347617199a51a8f0",
+        "git_blob": "833553ee7d3f0807ad11a45e06801213283fd23c"
+      },
+      {
+        "path": "scripts/routing_alternatives_oracle.py",
+        "normalized_sha256": "27fdd3a4619d0102dd77da728b129847bb7284981cb64dc3be172cf983bf5ab7",
+        "git_blob": "340b09cc9891d008b34f705289aaad5838cc0a06"
+      },
+      {
+        "path": "scripts/_routing_alternatives_worker.py",
+        "normalized_sha256": "b3ca69776925f5dafb57cb8ba908d13da2b5a1237ea7c90e74de29c67a6d5104",
+        "git_blob": "8de196aa67d2b1177a3e4f8d45b6841ed17ff44b"
+      },
+      {
+        "path": "scripts/run_routing_alternatives_test.py",
+        "normalized_sha256": "d66cc09acfcc6a75e61587ebc323f25910163943fd640d9047b7365d6e7daeb5",
+        "git_blob": "aeb704b0834abd5abca5fa82f1289f322aa4309d"
+      },
+      {
+        "path": "scripts/routing_query_isolation_oracle.py",
+        "normalized_sha256": "29570225027bef32b81e909d5cbbed8a57cc5cd4cc97c1e1f476aa5369e47a8e",
+        "git_blob": "0853a33d76a295162dca0b6a0704598fd4ead3c6"
+      },
+      {
+        "path": "scripts/_routing_query_isolation_worker.py",
+        "normalized_sha256": "f71e36722c4c0513319ee46b595bedb33d7ab39a30ef3cadde12d441b7690efb",
+        "git_blob": "3eb0d260ca0470791ee0d1e9c11176e230c1b624"
+      },
+      {
+        "path": "scripts/run_routing_query_isolation_test.py",
+        "normalized_sha256": "7efd3f339112c81223ec5009c51fed11819516be686006c79993de373227af7b",
+        "git_blob": "5f69f30db3df29c43c445cb2485df19e334ef051"
+      },
+      {
+        "path": "scripts/routing_mixed_feasibility_fixture.py",
+        "normalized_sha256": "c906ba938407ad5dd1b8e7c4f08011b9c1951b2fe86a83c05bb42b1e625fc918",
+        "git_blob": "c69c5bd1cdc60163a54ea53218d596acab52d198"
+      },
+      {
+        "path": "scripts/routing_mixed_feasibility_selection.py",
+        "normalized_sha256": "585ff182f077c8b45c7f9c11eedcd69af46378c881299c96ef8e92c75558a24d",
+        "git_blob": "d7941e42dcfa4173eb26cb8b0dbfd1f11cc57bb2"
+      },
+      {
+        "path": "scripts/routing_mixed_feasibility_oracle.py",
+        "normalized_sha256": "686422464321d3c94d51bfdf08c44575ea6c9afa397d5fbaedaaa97d2b9328d9",
+        "git_blob": "cb151ec37dc3e4a558212d7beb23d3b001745206"
+      },
+      {
+        "path": "scripts/_routing_mixed_feasibility_worker.py",
+        "normalized_sha256": "666d98a3bd6082a078117c4d3d4e18844a3bf927011ea474915287ce1ec38446",
+        "git_blob": "80a872c1b2183db5e187f9a2c745ba5473dcf2e1"
+      },
+      {
+        "path": "scripts/run_routing_mixed_feasibility_test.py",
+        "normalized_sha256": "ab41da961abee0f08793f334bb4ad341b750987d3789fde9af9cb1848db93a17",
+        "git_blob": "63d12976e42944b8d60f16bff922a7ab1d1261fd"
+      },
+      {
+        "path": "scripts/routing_competing_arrivals_fixture.py",
+        "normalized_sha256": "ae050ade62464134e2456275fc700f3018f674cf9652d10814411003508e2157",
+        "git_blob": "dda253abb5a98a91f92ea0f10c465c6c6ac5958c"
+      },
+      {
+        "path": "scripts/routing_competing_arrivals_oracle.py",
+        "normalized_sha256": "0983f66cb413bfb4afee2c2e912eb19bb0f0252787ea143c53824d77f4884012",
+        "git_blob": "f1260400f19f17b6d6057e1a0ba540b7ca219255"
+      },
+      {
+        "path": "scripts/_routing_competing_arrivals_worker.py",
+        "normalized_sha256": "e42cba695228d723cdc6fa4a9ffc680b842af09a75f3de6ad339715f068d8339",
+        "git_blob": "56752a406aa32dd8f8170d9b6ef25ea150261978"
+      },
+      {
+        "path": "scripts/run_routing_competing_arrivals_test.py",
+        "normalized_sha256": "b524e068a1a5084d3c1fc8ed999a3170e758f1f9e7278f1fef03a50497f0def3",
+        "git_blob": "e319190d350eec7576ff456f23397399caffcc9b"
+      },
+      {
+        "path": "scripts/routing_valid_alternatives_fixture.py",
+        "normalized_sha256": "5181c44ea69c341183e9cbb9dbb8079cecb2f2040a957f01e34fcd9c829a2362",
+        "git_blob": "c025a3f59a87a1f5f72afdb3c9bcfa41326955ec"
+      },
+      {
+        "path": "scripts/routing_valid_alternatives_oracle.py",
+        "normalized_sha256": "6378dc87e6ac4b7fc7626f8c24d80cbf69ec326cc56d7741b44bd2bc9af22939",
+        "git_blob": "23a8cdb6d4f0c7dc224f3dd196df5c26c0e15429"
+      },
+      {
+        "path": "scripts/_routing_valid_alternatives_worker.py",
+        "normalized_sha256": "bdcdb6fe37965039b0f9e2f8a37c72a7f78d8317ea69129e24083f3f6cc300b2",
+        "git_blob": "10dfbe252980060c2c553c60c48336f5ddbd2492"
+      },
+      {
+        "path": "scripts/run_routing_valid_alternatives_test.py",
+        "normalized_sha256": "afd2af988efc577440f36ca3526b68f53b96fb18290b9935065b89a03ebc96fd",
+        "git_blob": "ebd98110c0222327ad5771685d6f4245a7f9076e"
+      },
+      {
+        "path": "scripts/routing_final_walk_fixture.py",
+        "normalized_sha256": "67014f99d36ebfb9d3794365a68aa0eba796f1524abd713fcd1aca3d6a407a7b",
+        "git_blob": "7ee28bd863df44900aba209ff0caa1f3d3fed9f0"
+      },
+      {
+        "path": "scripts/routing_final_walk_oracle.py",
+        "normalized_sha256": "8d606a67e7377412fc599df4276afb4d95ee4033ff55f9d65b620781e9038a6b",
+        "git_blob": "f62073e022d988a77a09aa98227f532b31b40fc2"
+      },
+      {
+        "path": "scripts/_routing_final_walk_worker.py",
+        "normalized_sha256": "018c7ed3ed17c61e0a8d4bdab89a7eb9fc09eb45a686b8d10706bfc7f714e677",
+        "git_blob": "80ad9ceba1597992045798997e981a135067becd"
+      },
+      {
+        "path": "scripts/run_routing_final_walk_test.py",
+        "normalized_sha256": "7513917b5167b08f9f583819352867f70aafbc28568a6f93e97b73957048884b",
+        "git_blob": "72598c8b87e05734fa437a3b3c4b5fec3db023e0"
+      },
+      {
+        "path": "scripts/routing_all_paths_adapter.py",
+        "normalized_sha256": "573eda5d179c00fcebba4026ced3a3f4f0c02d2ff4f24ad1fb7068b4c307d9f8",
+        "git_blob": "bd8a641a4e8c1cce191b16b129d2a810941491d8"
+      },
+      {
+        "path": "scripts/routing_all_paths_oracle.py",
+        "normalized_sha256": "1f74f1fe5672c13c194a1cbe26b8e0152530ae3964973f72678368b29aa5b887",
+        "git_blob": "e215448086bfe58d98a267fd543bb743cd5a2555"
+      },
+      {
+        "path": "scripts/_routing_all_paths_worker.py",
+        "normalized_sha256": "ba969adeacde2484a849b1e05ab57271e4d54970dfa19f2576c25647fbc8467e",
+        "git_blob": "a8f96d22411341607973daa7968e934cc8e50d49"
+      },
+      {
+        "path": "scripts/run_routing_all_paths_test.py",
+        "normalized_sha256": "834e7cd7dc60be39633093095a82fe65a872369dd60a124e5e0d030567ea3d75",
+        "git_blob": "78bc892a82316df7588d71255260d0309a8a074c"
+      },
+      {
+        "path": "scripts/routing_transfer_candidates_adapter.py",
+        "normalized_sha256": "f9690b950661b65d81dcd4164980a518e345d74b06d213498229350b34265538",
+        "git_blob": "a7ab2340ba8df2aaad74871f44c59e401f2059a3"
+      },
+      {
+        "path": "scripts/routing_transfer_candidates_oracle.py",
+        "normalized_sha256": "5b766aac6d97132448cbe0340580d0e438f9589138b8416330d0940a92de88a3",
+        "git_blob": "304e073bc89c20d48181898e03cf205725dbdfd7"
+      },
+      {
+        "path": "scripts/_routing_transfer_candidates_worker.py",
+        "normalized_sha256": "171f84785bdd7dc8db2ffb8b144db10a1c9d7eb9dc71a3a3d189346c07b13c1f",
+        "git_blob": "1bb110798ff5431c1b0be333299edf3982962a47"
+      },
+      {
+        "path": "scripts/run_routing_transfer_candidates_test.py",
+        "normalized_sha256": "b2ce6261b66e8595b22b321db835f3a55510c795db434f0bee6f8338d7ce2296",
+        "git_blob": "1fc5518935fbb922f94b0bd6687222bc33aa9deb"
+      },
+      {
+        "path": "scripts/routing_transfer_final_walk_fixture.py",
+        "normalized_sha256": "8875d2ea220e725831a6b2be581507c8a2854f8d7d55fc4b661f57b2c5d0a7e6",
+        "git_blob": "7974381a7e4917a0b829711326bdf1ebe1998e89"
+      },
+      {
+        "path": "scripts/routing_transfer_final_walk_scopes.py",
+        "normalized_sha256": "9735748afe6e32601d711de7fe12a122641e288f8ebc20266c2a9cd30dd37963",
+        "git_blob": "e23ce661a24febf95a22d51d4acb99e8e04b505a"
+      },
+      {
+        "path": "scripts/routing_transfer_final_walk_adapter.py",
+        "normalized_sha256": "3eaeaf855527f6158407e3abfffa8d58b4b6df9151a7fd6c5c69ecfb70c59560",
+        "git_blob": "49a2cf9329e5a81c90472fab56a9dda272d27e53"
+      },
+      {
+        "path": "scripts/routing_transfer_final_walk_oracle.py",
+        "normalized_sha256": "6b9c635a1a817ce9fef5736a9ac1c029d1eeb32d948967f9e2d2b0474fde7ca5",
+        "git_blob": "2639dee87451bc21aebffc8255ce4e4907a24637"
+      },
+      {
+        "path": "scripts/_routing_transfer_final_walk_worker.py",
+        "normalized_sha256": "d8b4291fe9c9b76ca71dd1c0165dc7bce246cdd086015906ac86f55357530f4f",
+        "git_blob": "6ef284a3fbb132f555f6e06fbee9f599ebba46b5"
+      },
+      {
+        "path": "scripts/run_routing_transfer_final_walk_test.py",
+        "normalized_sha256": "1e5747c1f6168b84bc50d7d4f02976c74c40df264640ebcd8d174596e082f19b",
+        "git_blob": "19871502434e7c27be1dd7b122e0829bf67e2097"
+      },
+      {
+        "path": "scripts/routing_direct_transfer_fixture.py",
+        "normalized_sha256": "3f65b430dd3e307363b0980f4f5bbed4bea2b24eb050ae020fb89b7f7678695b",
+        "git_blob": "d2a00271417fbafcec3e7fa514d35317c84ac948"
+      },
+      {
+        "path": "scripts/routing_direct_transfer_adapter.py",
+        "normalized_sha256": "5989d4b204d642796fb91d85572bb097af9a580ce04560e66a58668e05ee55e8",
+        "git_blob": "51441e36b61880fe915bff4375d1435c23f7109d"
+      },
+      {
+        "path": "scripts/routing_direct_transfer_oracle.py",
+        "normalized_sha256": "f32f44ad00706074ef7c088aca6e10e393745a2cd423b9f8abaaee5ca98f7281",
+        "git_blob": "43e71bf4215a00ed7d8b74e2096d7c50743a4d90"
+      },
+      {
+        "path": "scripts/_routing_direct_transfer_worker.py",
+        "normalized_sha256": "429942c05467e99bed1691725b29cab3987b74f83ad3427d49a1b382714a9826",
+        "git_blob": "f26131f21a849eefa19a9d9a57650e2437f8e277"
+      },
+      {
+        "path": "scripts/run_routing_direct_transfer_test.py",
+        "normalized_sha256": "f0f5789abde8b6fe444dd0349a789f3c0e8d0d9df7cfdfe2b5f8978ea8fdabb7",
+        "git_blob": "dd83b481bb7748a7240afea900decb38e4f26e80"
+      },
+      {
+        "path": "scripts/routing_intermediate_stops_fixture.py",
+        "normalized_sha256": "c1ed7acb32c3adc2cfd79841602e4a95b1b6db9c90e382042e7c6a1a32ebed15",
+        "git_blob": "2a2bd5ceb15f496ceeab3fb757ea51f9d674cbd5"
+      },
+      {
+        "path": "scripts/routing_intermediate_stops_adapter.py",
+        "normalized_sha256": "64b1dd4c3b6e24bf8a6f85eed8c48978f4bf5bf7791fe55fb7537e5d27272ad1",
+        "git_blob": "a815261cb457c98c4ae3486a028c68380d1a32db"
+      },
+      {
+        "path": "scripts/routing_intermediate_stops_oracle.py",
+        "normalized_sha256": "0b9ad8d82af051a8f9ae4d49ecf4e1e23211d442161421fd59b45c824368e30e",
+        "git_blob": "b1ac19f34bd5c1be9e07a94e9354b285408a3bf6"
+      },
+      {
+        "path": "scripts/_routing_intermediate_stops_worker.py",
+        "normalized_sha256": "ebd5fd62d756d7055d621ea92be6f919c34c65c4691f78e9b3d43d46dd7ad0d4",
+        "git_blob": "244e355bcb506fa9e1fddbd41784bc44bbc5d4cf"
+      },
+      {
+        "path": "scripts/run_routing_intermediate_stops_test.py",
+        "normalized_sha256": "ddb594c63c94d8dcd38b569496486238c1c7e142a1be6d9fd0c6fa810d2d9b1c",
+        "git_blob": "aade352c2fe979cfb3907950113ac463b5637ec1"
+      },
+      {
+        "path": "scripts/routing_transfer_positions_fixture.py",
+        "normalized_sha256": "984b35db48cd3b541bd22cea83bea234498d3683b98387781dcd3c031d8f76c8",
+        "git_blob": "d0e8aab28ce7fdb84c015c00b332add63249762e"
+      },
+      {
+        "path": "scripts/routing_transfer_positions_adapter.py",
+        "normalized_sha256": "975a2c032da1e86bc6d5e4fb5d0118ea6435c49fcbce934bbe9d2873e118d0ae",
+        "git_blob": "aa8bdef58304a4146406c2a7acd58de2a13f178a"
+      },
+      {
+        "path": "scripts/routing_transfer_positions_oracle.py",
+        "normalized_sha256": "91154e07fd416b1751235600f28b6360ff9f3a6a5f09abb7b02d88d7db9f9181",
+        "git_blob": "ad954a141ddace20f9ee6dfbf24a85af814e0cd5"
+      },
+      {
+        "path": "scripts/_routing_transfer_positions_worker.py",
+        "normalized_sha256": "285c57a68facb717b66ce72ba550093e49d0cc3bbbcb7f21498e06a0151c060e",
+        "git_blob": "f91e309243cc587da6b2d1fc06befdb69b1c42b6"
+      },
+      {
+        "path": "scripts/run_routing_transfer_positions_test.py",
+        "normalized_sha256": "95f9deb1b6bad84b4e6e274694b341a4dcce8f542fe47f30ee05506f8f95ff58",
+        "git_blob": "c46da0393ac8074c16bb74bacf8f00ce3bb042db"
+      },
+      {
+        "path": "scripts/routing_stop_permissions_fixture.py",
+        "normalized_sha256": "400a9fecbd4470a5ab92a951e2a40c785761d22ae2ba527096aecf9df9ee868d",
+        "git_blob": "ce3b756a606c508fe4595609693058db074c1ab7"
+      },
+      {
+        "path": "scripts/routing_stop_permissions_adapter.py",
+        "normalized_sha256": "277810cad03c15a5d10658037429cf702787a64fbe539205139bc5f5bb1ff3de",
+        "git_blob": "384885196c7c9b74517c01b45b44ceb898064209"
+      },
+      {
+        "path": "scripts/routing_stop_permissions_oracle.py",
+        "normalized_sha256": "dfd898852a252c313b5f71a1caeff2d60fae44f52e4e396f0b1d33f23017703b",
+        "git_blob": "6755da3e2ea6736d2cfcf1cfa4873d17feee3efb"
+      },
+      {
+        "path": "scripts/_routing_stop_permissions_worker.py",
+        "normalized_sha256": "02bcc392dc5efce3be1583858eaea5c23ef68b7fb9f48c930ca2520ffeb6829a",
+        "git_blob": "54796d23affbac132767ffa9f92fb6873b0c79b1"
+      },
+      {
+        "path": "scripts/run_routing_stop_permissions_test.py",
+        "normalized_sha256": "4da16184dd79ea5db80a2799d30d814c64d9457791283b39769476f75eb334c1",
+        "git_blob": "bdd762b08cd2a5e412a736991250644910c1ca37"
+      },
+      {
+        "path": "scripts/routing_loop_visits_fixture.py",
+        "normalized_sha256": "bc21f9c703b0a40151ae9bcc909da1441967c012743afc3842cc93102efbc521",
+        "git_blob": "eedebaad1f157c84e6ec024d8584b7cfa9f3ef46"
+      },
+      {
+        "path": "scripts/routing_loop_visits_adapter.py",
+        "normalized_sha256": "5fbe8ad7971cde697de4edf29ce606f6c97c177abed56cbf84cfe8705e1c2f7a",
+        "git_blob": "a1a7f55f790721b9d24aae68e04f2614b76b03e5"
+      },
+      {
+        "path": "scripts/routing_loop_visits_oracle.py",
+        "normalized_sha256": "09ab7a2cc2cfcb9ac2ed4a92f99a0be1e3e9d1f40d90b750e0e85fd3be975c03",
+        "git_blob": "8fe338c17b42b38044241bc421b435ef746eea1f"
+      },
+      {
+        "path": "scripts/_routing_loop_visits_worker.py",
+        "normalized_sha256": "6fc1f43b9f2162a68db077b7cd1080238f0aa8bb3d5cd2dea3724534ec194d33",
+        "git_blob": "ece2ccccdd162a02b19d6df10e8c7581cf322553"
+      },
+      {
+        "path": "scripts/run_routing_loop_visits_test.py",
+        "normalized_sha256": "ae7beab053274d85b403052933a064cca104af13e8019fdf6345f16bd6bc84ca",
+        "git_blob": "471c253c31607b691974e5b405b72b0896e560bb"
+      },
+      {
+        "path": "scripts/routing_two_transfers_fixture.py",
+        "normalized_sha256": "86f3e294e5a8a0f8ad7f1559b03d25b2a5778492e08f33c6ffec6f88fc13c74c",
+        "git_blob": "21e675b25a9e23f8aa99fa997c9ab2b7e5584884"
+      },
+      {
+        "path": "scripts/routing_two_transfers_scopes.py",
+        "normalized_sha256": "dd4c4a8878e7c421a5e105204935fe7219b27cdad275c394a318aa34528b24d1",
+        "git_blob": "33b665ded0e0c84a6da8a6ba2c37d21fc7663d5e"
+      },
+      {
+        "path": "scripts/routing_two_transfers_adapter.py",
+        "normalized_sha256": "b0e17908b3fa444e18c3c47ddfb46598964b2c4fe97691bfdf8bc3cdbf1461ee",
+        "git_blob": "39893a6160b8c1204b2f7559da633c9bdf96ca1a"
+      },
+      {
+        "path": "scripts/routing_two_transfers_oracle.py",
+        "normalized_sha256": "14ff73194f96e8ffe92251f90413f984f2f1f8fa486bba144d304105af366413",
+        "git_blob": "9f96dd7f4766917b55228d548f4fc89b47069adc"
+      },
+      {
+        "path": "scripts/_routing_two_transfers_worker.py",
+        "normalized_sha256": "a76923c3038d4275ba1f98808cff2167bea959e0f7f91339160453d3e951fdd8",
+        "git_blob": "0dc8913c1cf59e567167154e39571d7bc8418122"
+      },
+      {
+        "path": "scripts/run_routing_two_transfers_test.py",
+        "normalized_sha256": "b5d4e4054dbd88ca7c5caca0e31133bd5dc05fc2513ea0dc1c8538ab7e352e64",
+        "git_blob": "102553881c835c940315db5f04c2443dc81ee4e3"
+      }
+    ],
+    "imported_for_regeneration": [
+      "routing_two_transfers_fixture"
+    ],
+    "transit_engine_imported": false,
+    "repository_or_upload_files_modified": false,
+    "audit_script_sha256": "30e3c7980f684b9295ddfea3f5f2ba1da080bb1b1242348da33578f12a8c0b60"
+  },
+  "replay": {
+    "status": "passed",
+    "verified_runtime_commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+    "review_python": {
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "version": "3.12.16"
+    },
+    "removed_derived_fields": [
+      "native_samples",
+      "native_options",
+      "native_states",
+      "rejected_native_options",
+      "candidate_options",
+      "candidate_legs",
+      "added_options",
+      "final_options",
+      "no_path_samples",
+      "selected_timetable_options",
+      "two_transfers_verified",
+      "native_physical_transfers_respected",
+      "cases_passed",
+      "case_diagnostics"
+    ],
+    "derived_field_count": 14,
+    "parent_flags_cleared_and_reconstructed": [
+      "input_fingerprints_verified",
+      "source_fingerprints_verified"
+    ],
+    "strict_comparison_policy": "Exact scalar types and values, exact float hex including signed zero, ordered arrays, exact object key sets.",
+    "results": {
+      "windows": {
+        "path": "/workspace/scratch/332aeafe9da6/upload/routing-two-transfers-28199-20641.json",
+        "bytes": 2528103,
+        "sha256": "c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528",
+        "crlf_count": 82112,
+        "bare_lf_count": 0,
+        "utf8_bom": false,
+        "strict_json": true,
+        "parsed_type_counts": {
+          "dict": 6328,
+          "int": 24570,
+          "str": 12724,
+          "bool": 1338,
+          "list": 10652,
+          "float": 5349,
+          "NoneType": 8562
+        },
+        "parent_binding_problems": [],
+        "oracle_problems": [],
+        "full_report_type_strict_equal": true,
+        "comparison_counts": {
+          "value_nodes": 69523,
+          "objects": 6328,
+          "scalars": 52543,
+          "arrays": 10652
+        },
+        "raw_observations_before_sha256": "17de19b3d584eb06f1d99039c606b3dc6e04c34f4655d2367320f3f658a0d670",
+        "raw_observations_after_sha256": "17de19b3d584eb06f1d99039c606b3dc6e04c34f4655d2367320f3f658a0d670",
+        "raw_observations_unchanged": true,
+        "derived": {
+          "native_samples": 720,
+          "native_options": 228,
+          "native_states": 1596,
+          "rejected_native_options": 152,
+          "candidate_options": 76,
+          "candidate_legs": 532,
+          "added_options": 0,
+          "final_options": 76,
+          "no_path_samples": 644,
+          "selected_timetable_options": 0,
+          "two_transfers_verified": true,
+          "native_physical_transfers_respected": false,
+          "cases_passed": 12,
+          "case_diagnostics": [
+            {
+              "id": "mixed_valid",
+              "family": "mixed",
+              "variant": "valid",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 0,
+              "candidate_options": 38,
+              "candidate_legs": 266,
+              "added_options": 0,
+              "final_options": 38,
+              "no_path_samples": 22,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_first_boundary",
+              "family": "mixed",
+              "variant": "first_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_second_boundary",
+              "family": "mixed",
+              "variant": "second_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_remove_middle",
+              "family": "mixed",
+              "variant": "remove_middle",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_remove_last",
+              "family": "mixed",
+              "variant": "remove_last",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_valid",
+              "family": "same_day",
+              "variant": "valid",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 0,
+              "candidate_options": 38,
+              "candidate_legs": 266,
+              "added_options": 0,
+              "final_options": 38,
+              "no_path_samples": 22,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_first_boundary",
+              "family": "same_day",
+              "variant": "first_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_second_boundary",
+              "family": "same_day",
+              "variant": "second_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_remove_middle",
+              "family": "same_day",
+              "variant": "remove_middle",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_remove_last",
+              "family": "same_day",
+              "variant": "remove_last",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_two_rides",
+              "family": "mixed",
+              "variant": "two_rides",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_two_rides",
+              "family": "same_day",
+              "variant": "two_rides",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            }
+          ]
+        },
+        "source_fingerprints_verified": true,
+        "input_fingerprints_verified": true
+      },
+      "linux": {
+        "path": "/workspace/scratch/332aeafe9da6/homereach-melbourne/docs/evidence/routing_two_transfers_linux_2026-12-20.json",
+        "bytes": 2445934,
+        "sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+        "crlf_count": 0,
+        "bare_lf_count": 82112,
+        "utf8_bom": false,
+        "strict_json": true,
+        "parsed_type_counts": {
+          "dict": 6328,
+          "int": 24570,
+          "str": 12722,
+          "bool": 1338,
+          "list": 10652,
+          "NoneType": 8564,
+          "float": 5349
+        },
+        "parent_binding_problems": [],
+        "oracle_problems": [],
+        "full_report_type_strict_equal": true,
+        "comparison_counts": {
+          "value_nodes": 69523,
+          "objects": 6328,
+          "scalars": 52543,
+          "arrays": 10652
+        },
+        "raw_observations_before_sha256": "76901b70c7bda3ba17e172f30c94efa456bb8a9862a35c9f6d816f8eb0d7b630",
+        "raw_observations_after_sha256": "76901b70c7bda3ba17e172f30c94efa456bb8a9862a35c9f6d816f8eb0d7b630",
+        "raw_observations_unchanged": true,
+        "derived": {
+          "native_samples": 720,
+          "native_options": 228,
+          "native_states": 1596,
+          "rejected_native_options": 152,
+          "candidate_options": 76,
+          "candidate_legs": 532,
+          "added_options": 0,
+          "final_options": 76,
+          "no_path_samples": 644,
+          "selected_timetable_options": 0,
+          "two_transfers_verified": true,
+          "native_physical_transfers_respected": false,
+          "cases_passed": 12,
+          "case_diagnostics": [
+            {
+              "id": "mixed_valid",
+              "family": "mixed",
+              "variant": "valid",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 0,
+              "candidate_options": 38,
+              "candidate_legs": 266,
+              "added_options": 0,
+              "final_options": 38,
+              "no_path_samples": 22,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_first_boundary",
+              "family": "mixed",
+              "variant": "first_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_second_boundary",
+              "family": "mixed",
+              "variant": "second_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_remove_middle",
+              "family": "mixed",
+              "variant": "remove_middle",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_remove_last",
+              "family": "mixed",
+              "variant": "remove_last",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_valid",
+              "family": "same_day",
+              "variant": "valid",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 0,
+              "candidate_options": 38,
+              "candidate_legs": 266,
+              "added_options": 0,
+              "final_options": 38,
+              "no_path_samples": 22,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_first_boundary",
+              "family": "same_day",
+              "variant": "first_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_second_boundary",
+              "family": "same_day",
+              "variant": "second_boundary",
+              "native_samples": 60,
+              "native_options": 38,
+              "native_states": 266,
+              "rejected_native_options": 38,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_remove_middle",
+              "family": "same_day",
+              "variant": "remove_middle",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_remove_last",
+              "family": "same_day",
+              "variant": "remove_last",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "mixed_two_rides",
+              "family": "mixed",
+              "variant": "two_rides",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            },
+            {
+              "id": "same_day_two_rides",
+              "family": "same_day",
+              "variant": "two_rides",
+              "native_samples": 60,
+              "native_options": 0,
+              "native_states": 0,
+              "rejected_native_options": 0,
+              "candidate_options": 0,
+              "candidate_legs": 0,
+              "added_options": 0,
+              "final_options": 0,
+              "no_path_samples": 60,
+              "selected_timetable_options": 0
+            }
+          ]
+        },
+        "source_fingerprints_verified": true,
+        "input_fingerprints_verified": true
+      }
+    },
+    "wall_seconds": 0.701368244999685,
+    "native_engine_rerun": false,
+    "dependency_installation": false,
+    "source_test_configuration_edits": false
+  },
+  "independent_stdlib_chronology": {
+    "status": "passed",
+    "blockers": [],
+    "source": "/workspace/scratch/332aeafe9da6/upload/routing-two-transfers-28199-20641.json",
+    "source_sha256": "c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528",
+    "source_bytes": 2528103,
+    "original_crlf_count": 82112,
+    "original_preserved": true,
+    "audit_kind": "independent_stdlib_literal_timetable_and_physical_chronology",
+    "repository_modules_imported": false,
+    "native_engines_executed": false,
+    "strict_comparisons": 67196,
+    "reconstructed_counts": {
+      "dated_instances": 120,
+      "calendar_decisions": 120,
+      "physical_controls": 60,
+      "native_samples": 720,
+      "native_paths": 228,
+      "native_states": 1596,
+      "empty_decisions": 644,
+      "accepted_journeys": 76,
+      "serialized_legs": 532,
+      "rejected_native_paths": 152,
+      "queries": 12
+    },
+    "cases": [
+      {
+        "id": "mixed_valid",
+        "native_paths": 38,
+        "accepted_journeys": 38,
+        "rejected_native_paths": 0,
+        "empty_decisions": 22,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "mixed_first_boundary",
+        "native_paths": 38,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 38,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          60,
+          62
+        ],
+        "native_margins_seconds": [
+          61,
+          63
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "mixed_second_boundary",
+        "native_paths": 38,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 38,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          60
+        ],
+        "native_margins_seconds": [
+          62,
+          61
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "mixed_remove_middle",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST"
+        ]
+      },
+      {
+        "id": "mixed_remove_last",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "same_day_valid",
+        "native_paths": 38,
+        "accepted_journeys": 38,
+        "rejected_native_paths": 0,
+        "empty_decisions": 22,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "same_day_first_boundary",
+        "native_paths": 38,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 38,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          60,
+          62
+        ],
+        "native_margins_seconds": [
+          61,
+          63
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "same_day_second_boundary",
+        "native_paths": 38,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 38,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          60
+        ],
+        "native_margins_seconds": [
+          62,
+          61
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "same_day_remove_middle",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "LAST"
+        ]
+      },
+      {
+        "id": "same_day_remove_last",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 3,
+        "active_roles": [
+          "FIRST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "mixed_two_rides",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 2,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      },
+      {
+        "id": "same_day_two_rides",
+        "native_paths": 0,
+        "accepted_journeys": 0,
+        "rejected_native_paths": 0,
+        "empty_decisions": 60,
+        "physical_transfer_seconds": [
+          667,
+          667
+        ],
+        "physical_margins_seconds": [
+          61,
+          61
+        ],
+        "native_margins_seconds": [
+          62,
+          62
+        ],
+        "max_rides": 2,
+        "active_roles": [
+          "FIRST",
+          "LAST",
+          "MIDDLE"
+        ]
+      }
+    ],
+    "sampled_departure_policy": "All 60 observed samples are unique, increasing, inside the declared window and identical across 12 queries; native and passenger feasibility are reconstructed separately for every sample.",
+    "bus_distance_reference_tolerance_m": 1e-06,
+    "bus_distance_note": "Only BUS distance values use the previously reviewed Linux literal reference with a 1e-6 metre tolerance. All clocks, indices, identities, geometry and WALK distances/durations are exact.",
+    "valid_destination_arrival": "2026-10-14T01:45:28",
+    "physical_total_walking_seconds": 1358,
+    "final_allowance_seconds": 60,
+    "both_transfer_boundaries_rejected_at_equality": true,
+    "cancelled_services_and_ride_cap_respected": true,
+    "scope_limits": "This audits the supplied fictional observation; it does not rerun the native engine or establish production routing readiness."
+  },
+  "platform_agreement": {
+    "schema_version": 1,
+    "status": "passed",
+    "review": "Complete typed comparison of original Windows output with the committed Linux capture",
+    "baseline_commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+    "linux": {
+      "file": "docs/evidence/routing_two_transfers_linux_2026-12-20.json",
+      "bytes": 2445934,
+      "sha256": "f41103fcbd683b2105e6219d38cfed6470c7bf4a03e9cb7e77bd645477d19e58",
+      "crlf_count": 0,
+      "newline_count": 82112,
+      "utf8_bom": false
+    },
+    "windows": {
+      "file": "routing-two-transfers-28199-20641.json",
+      "bytes": 2528103,
+      "sha256": "c2079725c5fb5020ef6c33754807d114e5025f433aadff4a38c407db7e4d5528",
+      "crlf_count": 82112,
+      "newline_count": 82112,
+      "utf8_bom": false
+    },
+    "linux_capture_matches_git_blob": true,
+    "linux_capture_matches_committed_review": true,
+    "strict_json_parsing": {
+      "duplicate_keys": 0,
+      "nonfinite_constants": 0
+    },
+    "comparison_counts": {
+      "nodes_compared": 69523,
+      "objects_compared": 6328,
+      "same_type_scalars_compared": 52541,
+      "equal_same_type_scalars": 52299,
+      "arrays_compared": 10652,
+      "value_differences": 242,
+      "type_differences": 2
+    },
+    "difference_count": 244,
+    "bus_distance_difference_count": 228,
+    "runtime_execution_difference_count": 16,
+    "difference_categories": {
+      "BUS_distance_floating_point_rounding": 228,
+      "execution_timing": 2,
+      "java_runtime": 4,
+      "package_version": 4,
+      "python_environment": 5,
+      "runtime_invocation": 1
+    },
+    "bus_difference_counts_by_case": {
+      "mixed_valid": 114,
+      "same_day_valid": 114
+    },
+    "bus_difference_counts_by_ride": {
+      "FIRST": 76,
+      "LAST": 76,
+      "MIDDLE": 76
+    },
+    "bus_distance_groups": [
+      {
+        "ride_role": "FIRST",
+        "linux_value_m": 668.5666471481375,
+        "windows_value_m": 668.5666471481957,
+        "windows_minus_linux_m": 5.820766091346741e-11,
+        "absolute_difference_m": 5.820766091346741e-11,
+        "relative_difference": 8.706336333371562e-14,
+        "occurrences": 76
+      },
+      {
+        "ride_role": "MIDDLE",
+        "linux_value_m": 668.5592962420229,
+        "windows_value_m": 668.5592962419647,
+        "windows_minus_linux_m": -5.820766091346741e-11,
+        "absolute_difference_m": 5.820766091346741e-11,
+        "relative_difference": 8.706432060798964e-14,
+        "occurrences": 76
+      },
+      {
+        "ride_role": "LAST",
+        "linux_value_m": 668.5519750222259,
+        "windows_value_m": 668.5519750221094,
+        "windows_minus_linux_m": -1.1641532182693481e-10,
+        "absolute_difference_m": 1.1641532182693481e-10,
+        "relative_difference": 1.7413054807453768e-13,
+        "occurrences": 76
+      }
+    ],
+    "max_absolute_bus_distance_difference_m": 1.1641532182693481e-10,
+    "max_relative_bus_distance_difference": 1.7413054807453768e-13,
+    "existing_bus_distance_absolute_tolerance_m": 1e-06,
+    "tolerance_rule": "strictly less than 1e-6 metres; unchanged from the committed independent oracle",
+    "tolerance_source": {
+      "path": "scripts/routing_two_transfers_oracle.py",
+      "sha256": "14ff73194f96e8ffe92251f90413f984f2f1f8fa486bba144d304105af366413",
+      "commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547"
+    },
+    "unclassified_differences": [],
+    "report_schema_keys_and_array_lengths_equal": true,
+    "query_comparison": {
+      "only_observed_BUS_distances_substituted_in_memory": true,
+      "comparisons": {
+        "nodes_compared": 64397,
+        "arrays_compared": 9941,
+        "objects_compared": 5996,
+        "same_type_scalars_compared": 48460,
+        "equal_same_type_scalars": 48460
+      },
+      "remaining_differences": [],
+      "raw_files_or_values_rewritten": false
+    },
+    "exact_agreement": {
+      "source_fingerprints": 114,
+      "input_fingerprints": 23,
+      "cases": 12,
+      "native_departure_samples": 720,
+      "native_paths": 228,
+      "native_states": 1596,
+      "rejection_findings": 152,
+      "accepted_passenger_options": 76,
+      "serialized_leg_geometry_and_all_other_fields": 532,
+      "explicit_empty_decisions": 644,
+      "native_catalogs_permissions_and_generated_transfer_inventory": true,
+      "walking_controls_durations_distances_and_geometries": true,
+      "service_dates_projection_ledgers_and_calendar_decisions": true,
+      "boarding_waits_chronology_caps_and_selection": true,
+      "derived_counts_and_case_diagnostics": true,
+      "generated_helper_class_fingerprint": true
+    },
+    "observed_elapsed_seconds": {
+      "linux": 19.828,
+      "windows": 15.61,
+      "controlled_performance_comparison": false
+    },
+    "source_file_unchanged": true,
+    "linux_file_unchanged": true,
+    "repository_code_modified": false,
+    "native_engine_executed": false
+  },
+  "coordinator_integration": {
+    "status": "passed",
+    "flattened_nodes_per_platform": 69523,
+    "complete_difference_pointers_and_values_reproduced": true,
+    "source_git_blobs_rechecked": 114,
+    "regenerated_files_reread": 21,
+    "street_binary_reread": true,
+    "jar_binary_reread": false,
+    "copied_windows_and_comparison_files_byte_identical": true
+  },
+  "recorded_windows_runtime": {
+    "schema_version": 1,
+    "status": "prerequisites_passed",
+    "python": {
+      "executable": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+      "version": "3.12.16",
+      "bits": 64,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "prefix": "D:\\homereach-conda\\envs\\homereach-routing",
+      "conda_prefix": "D:\\homereach-conda\\envs\\homereach-routing",
+      "conda_environment": "homereach-routing"
+    },
+    "packages": {
+      "r5py": {
+        "version": "1.1.7",
+        "status": "installed"
+      },
+      "jpype1": {
+        "version": "1.7.1",
+        "status": "installed"
+      },
+      "geopandas": {
+        "version": "1.2.0",
+        "status": "installed"
+      },
+      "pandas": {
+        "version": "3.0.3",
+        "status": "installed"
+      },
+      "numpy": {
+        "version": "2.3.5",
+        "status": "installed"
+      },
+      "shapely": {
+        "version": "2.2.0",
+        "status": "installed"
+      },
+      "pyproj": {
+        "version": "3.8.0",
+        "status": "installed"
+      },
+      "rasterio": {
+        "version": "1.5.2",
+        "status": "installed"
+      }
+    },
+    "java": {
+      "executable": "D:\\homereach-conda\\envs\\homereach-routing\\Library\\bin\\java.exe",
+      "major_version": 21,
+      "version_output": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Zulu21.48+17-CA (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Zulu21.48+17-CA (build 21.0.10+7-LTS, mixed mode, sharing)",
+      "status": "version_detected"
+    },
+    "blockers": [],
+    "next_check_command": "conda run --no-capture-output --prefix D:\\homereach-conda\\envs\\homereach-routing python scripts/check_routing_runtime.py",
+    "not_tested": [
+      "Python package imports and native dependencies",
+      "Embedded JVM and R5 JAR compatibility",
+      "Street/GTFS network loading",
+      "Walking/transit routing and journey timing"
+    ],
+    "routing_engine_imported": false,
+    "embedded_jvm_started": false,
+    "project_datasets_read": 0,
+    "project_files_written": 0,
+    "journeys_computed": 0
+  },
+  "native_run_observations": {
+    "started_at_utc": "2026-12-21T03:28:26.439532+00:00",
+    "windows_elapsed_seconds": 15.61,
+    "linux_elapsed_seconds": 19.828,
+    "controlled_performance_comparison": false,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "helper_class_sha256": "093ddfa98e0e22484bdc8fdb533e494b22350784b948109b94dde13742811755"
+  },
+  "fresh_verification": {
+    "parent_and_oracle_replay": "passed on both original captures",
+    "independent_platform_comparison": "passed",
+    "independent_chronology_audit": "passed",
+    "source_and_offline_fixture_audit": "passed",
+    "coordinator_integration": "passed",
+    "native_engine_rerun": false,
+    "full_pytest_suite_rerun": false,
+    "dependency_installation": false,
+    "production_source_or_test_edits": false,
+    "rationale": "Review of the supplied native observation with unchanged execution sources; fresh replay and independent audits cover this acceptance decision. The published implementation checks are recorded separately."
+  },
+  "baseline_published_checks": {
+    "verified_runtime_commit": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+    "verification_date": "2026-12-21",
+    "pull_request": {
+      "number": 5,
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/pull/5",
+      "draft": true,
+      "merged": false,
+      "head": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+      "base": "9428e6f650ce590cd535fc39de825aba3d71cdbd"
+    },
+    "github_actions": {
+      "run_id": 50634452051,
+      "job_id": 156240444300,
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50634452051/job/156240444300",
+      "head_sha": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+      "status": "completed",
+      "conclusion": "success",
+      "passed_tests": 7219,
+      "pytest_seconds": 417.51,
+      "checkout_merge_commit": "8e4e3bd7960bab9a01ec38e157385a0442646b75",
+      "checkout_tree": "fc63697a0a205d2cbebf9b3a88c20779a997aa86",
+      "fresh_test_execution_for_this_windows_review": false
+    },
+    "checks": [
+      {
+        "id": 156240829237,
+        "name": "SonarCloud Code Analysis",
+        "head_sha": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/HeomapTV123/homereach-melbourne/runs/156240829237",
+        "title": "Quality Gate passed",
+        "summary": "Issues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed.svg '') [0 New issues](https://sonarcloud.io/project/issues?id=HeomapTV123_homereach-melbourne&pullRequest=5&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted.svg '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=HeomapTV123_homereach-melbourne&pullRequest=5&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed.svg '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=HeomapTV123_homereach-melbourne&pullRequest=5&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed.svg '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=HeomapTV123_homereach-melbourne&pullRequest=5&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed.svg '') [2.5% Duplication on New Code](https://sonarcloud.io/component_measures?id=HeomapTV123_homereach-melbourne&pullRequest=5&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=HeomapTV123_homereach-melbourne&pullRequest=5)\n\n"
+      },
+      {
+        "id": 156240444300,
+        "name": "test",
+        "head_sha": "2a0b574e9415b55ab5ca0a7a6ea8b34520039547",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/HeomapTV123/homereach-melbourne/actions/runs/50634452051/job/156240444300",
+        "title": null,
+        "summary": null
+      }
+    ],
+    "note": "These are successful checks on the unchanged published implementation, not a newly run suite for the pending Windows evidence commit."
+  },
+  "preservation": {
+    "runtime_sources": 114,
+    "earlier_runtime_inventory_sources": 108,
+    "prior_test_files": 128,
+    "historical_evidence_files": 141,
+    "baseline_tracked_files": 573,
+    "all_existing_files_match_baseline_before_documentation_update": true,
+    "dependency_and_ci_configuration_changed": false,
+    "permitted_existing_documentation_updates": [
+      ".gitattributes",
+      "README.md",
+      "docs/commute_two_transfers.md",
+      "docs/commute_loop_visits.md"
+    ]
+  },
+  "review_working_records": [
+    {
+      "path": "verification-contract.md",
+      "bytes": 2551,
+      "sha256": "343abe50c6c2f5caa90237605233186ff8e49aefd66a1122c7dd8a8bf3b4370e"
+    },
+    {
+      "path": "replay_windows.py",
+      "bytes": 5913,
+      "sha256": "6ed06437b538a98816483dd1d23a65b644b7635d771eded88fb32523d4e05367"
+    },
+    {
+      "path": "oracle-parent-replay.json",
+      "bytes": 16216,
+      "sha256": "a55d3b9c72045bc5834cc7a3b25a74a5881b85abfec74f7c572e538b86e651f1"
+    },
+    {
+      "path": "independent_platform_comparison.py",
+      "bytes": 12238,
+      "sha256": "7092cdbfb8a2bdb2185fb5b5f26beb62d0ca1e6ad8d6558dc75bc8a0163e0638"
+    },
+    {
+      "path": "independent-platform-comparison.json",
+      "bytes": 136691,
+      "sha256": "9c78402ed73b5532259386552ce3256a231ae7208cf61fa4829cbf729304d340"
+    },
+    {
+      "path": "independent_chronology_audit.py",
+      "bytes": 23954,
+      "sha256": "bbebe10f2461a577e3f6dafcb726430decef3bebe550d7097c6b84ce57b1eec9"
+    },
+    {
+      "path": "independent-chronology-audit.json",
+      "bytes": 7362,
+      "sha256": "ece64e6e731b5c028e6b7cbcccf99e13a63889f09be2ee4a2bdbe3e1d85eb595"
+    },
+    {
+      "path": "audit_windows_inputs.py",
+      "bytes": 21818,
+      "sha256": "30e3c7980f684b9295ddfea3f5f2ba1da080bb1b1242348da33578f12a8c0b60"
+    },
+    {
+      "path": "windows-input-provenance-audit.json",
+      "bytes": 37429,
+      "sha256": "c5e30c4f22d9803ed1abd90454881851b0316e4ae22577e2791c77df0f84173d"
+    },
+    {
+      "path": "published-baseline-checks.json",
+      "bytes": 3190,
+      "sha256": "41b07e512030196490046647c3df6348125a4d68d9ffc66a1cfcc98a9768912d"
+    }
+  ],
+  "limitations": [
+    "The Windows filesystem and input binaries were not directly accessed; reported source/input bindings are checked against the exact published reference.",
+    "The restored review workspace does not contain the R5 JAR. Its reported digest matches the immutable accepted pin; this review rereads 22 other actual inputs without claiming a new JAR binary check.",
+    "The fixed service-date span is DST-active at UTC+11 without a transition.",
+    "The bounded fixture does not establish arbitrary routes, general transfer networks, arbitrary ride counts, frequency/conditional service, general loops, or production Melbourne routing."
+  ],
+  "material_findings": [],
+  "publication": {
+    "status": "prepared_awaiting_explicit_approval",
+    "public_repository": true,
+    "original_windows_paths_and_runtime_metadata_retained": true,
+    "pull_request": 5,
+    "draft": true,
+    "merge_authorized": false,
+    "prospective_checkpoint_ci": "Pending publication; existing checks belong to the verified runtime commit."
+  }
+}
