@@ -720,6 +720,17 @@ decisions, clocks and geometry. The only platform differences are 228 BUS
 distance rounding values and 16 runtime metadata fields. No repeat Windows
 run is needed. PR #5 remains draft and production routing remains disabled.
 
+The next integration step is [development input preparation](docs/commute_development_inputs.md)
+for the provisional Footscray-to-Flinders pair. Its new command binds the existing
+location manifest to the pinned full Victoria PBF, the complete metropolitan-train
+source feed and exact station/platform records. It preserves inactive trips,
+replacement services and optional features, stages complete source bytes in an
+external temporary directory, and checks preservation and cleanup before a pass.
+The implementation is verified with fictional inputs; the original Melbourne
+datasets are absent from the implementation workspace, and a Windows source run
+is still required. Input preparation computes no journey and does not enable
+native or production routing. PR #5 remains draft and unmerged.
+
 ## Sources, attribution and project ownership
 
 Source publishers are **Homes Victoria / DFFH**, **Transport Victoria / Department

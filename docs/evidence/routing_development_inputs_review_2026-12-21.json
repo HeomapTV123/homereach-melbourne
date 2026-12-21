@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "stage": "development_input_implementation_review",
+  "review_date": "2026-12-21",
+  "baseline_commit": "bfb8dd019386ebe7bd9b32caa04c5f591acbabb1",
+  "implementation_status": "locally_verified",
+  "real_source_run_status": "blocked_missing_original_datasets",
+  "routing_ready": false,
+  "production_correction": false,
+  "melbourne_journeys_computed": 0,
+  "native_engine_executed": false,
+  "publication_state_at_review": "prepared_unpublished",
+  "scope": {
+    "outcome": "Bind, inventory and temporarily stage the complete pinned PBF and full feed-2 nested ZIP for the provisional Footscray-Flinders development pair.",
+    "source_transformations": [],
+    "publications_performed": 0,
+    "pr_number": 5,
+    "pr_required_state": "draft_unmerged",
+    "new_dependency_requirements": [],
+    "prior_fixture_corrections_changed": false
+  },
+  "proposed_files": [
+    "README.md",
+    "docs/commute_development_inputs.md",
+    "docs/evidence/routing_development_inputs_review_2026-12-21.json",
+    "scripts/check_routing_development_inputs.py",
+    "src/homereach/routing/development_inputs.py",
+    "src/homereach/routing/development_gtfs.py",
+    "tests/development_feed_helpers.py",
+    "tests/test_routing_development_inputs.py",
+    "tests/test_routing_development_gtfs.py"
+  ],
+  "implementation_and_test_sha256": {
+    "scripts/check_routing_development_inputs.py": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee",
+    "src/homereach/routing/development_inputs.py": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+    "src/homereach/routing/development_gtfs.py": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395",
+    "tests/development_feed_helpers.py": "3a5ac927f3874ba348802e844916ae91e12a1e0116c07b12c6b45d481d652fdf",
+    "tests/test_routing_development_inputs.py": "ff384ecc8dc3638489b34c17b8ecbbe7a40ada9feecca157c135d855e9585885",
+    "tests/test_routing_development_gtfs.py": "d0f0cb05889d9acc88a8f247a618275cb1f3d86cfeec7fe3bbb2ec45c2513225"
+  },
+  "verification": {
+    "python_version": "3.12.16",
+    "dependency_lock": {
+      "path": "requirements-ci-py312-linux.lock",
+      "sha256": "edd57f4ca8b2281e98a4de43cb89f4518a547a0cc477674aa9e2c2ffd6ee259a",
+      "installed_in_private_environment": true,
+      "require_hashes": true,
+      "wheels_only": true
+    },
+    "versions": {
+      "pytest": "9.2.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "full_suite": {
+      "command": "python -B -m pytest --junitxml=<external-audit>/full-suite.xml",
+      "exit_code": 0,
+      "tests": 7275,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_elapsed_seconds": 455.03,
+      "xml_elapsed_seconds": 454.918,
+      "stdout_sha256": "0f806e401063b6bc2cec8a6db68071caf9019568c96210ad1587214e24b2071a",
+      "junit_sha256": "00364aac2dab382906313eaf12e5f56337becebd12b4ae09b8fe6878fcc715fd",
+      "new_tests": 56,
+      "preexisting_tests": 7219
+    },
+    "initial_environment_failures": {
+      "exit_code": 1,
+      "passed": 7272,
+      "failed": 3,
+      "pytest_seconds": 452.07,
+      "failures": [
+        "uninstalled local package in release subprocess",
+        "noncanonical Python executable path in two existing CLI assertions"
+      ],
+      "source_changes_required": false,
+      "stdout_sha256": "243ea52f3c3b719b5e16bc1981b6976001f3cfeed1c8804751ed5d95ac00a42f",
+      "resolution": "Install the verified local wheel before tests, as CI requires, and invoke the venv interpreter by an absolute path without dot-dot segments.",
+      "focused_recheck_passed": 6,
+      "focused_recheck_seconds": 1.65,
+      "focused_recheck_sha256": "5e0a654b2a8894a51f27007e13b02aac8649f509a7bc09b22bc68325683bf4b2",
+      "full_suite_repeated_in_corrected_environment": true
+    },
+    "focused_scope": [
+      "Full raw PBF and nested ZIP preservation, including inactive/extended/replacement/outside-station input.",
+      "Exact source station/platform identities and parent/coordinate constraints.",
+      "Current date calendars with additions/removals; replacement labels distinct from route modes.",
+      "Original passenger action values and absent/blank distinctions; optional features remain uninterpreted.",
+      "Missing inputs versus invalid present data; duplicate/unsafe members and CRC errors.",
+      "Canonical text pins versus raw before/after integrity; actual referenced snapshot path protection.",
+      "Malformed CSV structured failures; source/staged mutation and final-read failures.",
+      "Consumer failures, cleanup failures and unknown cleanup-probe state cannot report a pass.",
+      "Fresh aggregate reconciliation with exact historical timetable evidence without a new chronology claim."
+    ],
+    "compile": {
+      "command": "python -m compileall -q src app scripts",
+      "exit_code": 0,
+      "python_files": 171,
+      "bytecode_outside_repository": true
+    },
+    "wheel": {
+      "status": "passed",
+      "wheel": "homereach_melbourne-0.1.0-py3-none-any.whl",
+      "size_bytes": 136271,
+      "sha256": "f2f7ba39a8b1de488c1efdeae103c0f74c6865ca14630fd45655119dd563fe02",
+      "new_modules_match_final_source": true,
+      "readme_matches_final_source": true,
+      "build_exit_code": 0,
+      "installed_locally_without_dependency_downloads": true,
+      "installed_wheel_hash_verified": true,
+      "installed_modules_imported": true,
+      "import_check_sha256": "606d994073592b5e6dbd28d50294fa3941817ee99e02dfaa4dfa3227390fe26b"
+    },
+    "dependency_consistency": {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "result": "No broken requirements found."
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "remote_ci_for_this_unpublished_change": "not_run",
+    "native_or_windows_run_for_this_change": "not_run"
+  },
+  "preservation": {
+    "baseline_tracked_entries": 576,
+    "baseline_entries_changed": [
+      "README.md"
+    ],
+    "accepted_execution_sources": 114,
+    "accepted_execution_sources_unchanged": true,
+    "prior_test_fixture_entries": 128,
+    "prior_test_fixture_entries_unchanged": true,
+    "prior_evidence_entries": 144,
+    "prior_evidence_entries_unchanged": true,
+    "unchanged_dependency_and_ci_files": {
+      "requirements.txt": "d4a16f7fc589223402d304d8d12acf98434307a48ef5a3d804a34cefee7d8440",
+      "requirements-ci.in": "939e4bdcce09c97c6504f999f2be02a1d974c89c19a271dafed1847f2f8dc650",
+      "requirements-ci-py312-linux.lock": "edd57f4ca8b2281e98a4de43cb89f4518a547a0cc477674aa9e2c2ffd6ee259a",
+      "environment.yml": "17c8f52c5c80c7a54e2595cc90c5b35f95ee3aaa52c534c91a05936f8a96e089",
+      "environment-routing.yml": "bd538c414f5f416ad6903e2125d69234081099b7b93226eb0555d80eaa3f1c7f",
+      "pyproject.toml": "60581c58ae6419f74417cc6a6cbf9856faa17baad4840ca319d36266f84e98ea",
+      ".github/workflows/ci.yml": "3f6bb85a883ab2d8f920d646c4a77b212088e2bf48a800ea757da00adabedcee"
+    }
+  },
+  "independent_reviews": {
+    "lifecycle_provenance": {
+      "status": "passed_static_review",
+      "unresolved_material_findings": [],
+      "audit_sha256": "9123d8fe166e609f176894c8056ba1e3383697853df879dd8ca811275c643245",
+      "resolved_findings": [
+        {
+          "id": "actual_snapshot_preservation",
+          "problem": "The first implementation protected the conventional snapshot filename while ignoring a different safe gtfs_snapshot_path returned by the accepted pilot loader.",
+          "resolution": "_load_contract now reads the declared pilot and actual referenced snapshot bytes, verifies the loader returns equal parsed contracts and the same resolved snapshot path, records both actual relative paths/raw SHA256 values, and retains their raw fingerprints for final preservation checks.",
+          "code_symbol": "_load_contract",
+          "regression_test": "test_referenced_snapshot_is_protected_even_at_a_different_safe_path"
+        },
+        {
+          "id": "malformed_csv_report_boundary",
+          "problem": "Strict CSV parsing can raise csv.Error, which originally escaped the convenience wrapper and prevented the CLI from serializing a structured failed report.",
+          "resolution": "inspect_development_inputs now includes csv.Error and zlib.error among input/decoding failures, retaining failed status and the context cleanup result.",
+          "code_symbol": "inspect_development_inputs",
+          "regression_test": "test_malformed_csv_has_a_failed_report_and_removes_temporary_copy"
+        },
+        {
+          "id": "cleanup_probe_does_not_skip_preservation",
+          "problem": "An OSError from the final workspace.exists() check could retain the initial removed=True and skip protected/source checks.",
+          "resolution": "The final cleanup-state probe now records None and an error when unreadable, continues original/config/source preservation checks, and prevents a pass.",
+          "code_symbol": "prepare_development_inputs",
+          "regression_test": "test_unreadable_cleanup_probe_does_not_skip_original_rechecks"
+        }
+      ],
+      "fresh_tests_executed_by_this_reviewer": false
+    },
+    "feed_semantics": {
+      "status": "passed",
+      "unresolved_material_findings": [],
+      "audit_sha256": "56aa5d519ac8ded4f2031fc0e764e2208a495b857197c656fd9425de62459ac1",
+      "independent_focused_tests": 54,
+      "independent_focused_seconds": 2.74,
+      "test_scope_note": "The coordinator's final full suite includes two subsequently added lifecycle cases, for 56 new tests total.",
+      "independent_probes": {
+        "status": "passed",
+        "probes": [
+          {
+            "probe": "Replacement labels are independent of route_type",
+            "passed": true,
+            "source_labelled_trips": 4,
+            "active_labelled_trips": 2,
+            "active_trip_modes": {
+              "2": 2,
+              "3": 1
+            }
+          },
+          {
+            "probe": "Source row order does not change parent identity or inventories",
+            "passed": true,
+            "source_rows": 11,
+            "active_rows": 7,
+            "max_source_seconds": 100140
+          },
+          {
+            "probe": "Generic nodes cannot use a platform as their station parent",
+            "passed": true,
+            "error": "Stop 'vic:rail:FSS:node' has an unknown or invalid parent type."
+          }
+        ],
+        "code_sha256": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395"
+      },
+      "probes_sha256": "30b3fe49b8f1d74680824700a54d11e4d833dd73f92c651baf6fa2480ff24f70"
+    }
+  },
+  "local_original_data_probe": {
+    "command": "python -B scripts/check_routing_development_inputs.py --work-root /tmp --json",
+    "exit_code": 2,
+    "report_sha256": "3666854d8841cb6c72e39025213e61d84230e58330242db945a162c81fd3395e",
+    "report": {
+      "schema_version": 1,
+      "stage": "development_input_preparation",
+      "status": "blocked",
+      "development_inputs_verified": false,
+      "preparation_complete": false,
+      "routing_ready": false,
+      "production_correction": false,
+      "journeys_computed": 0,
+      "native_engine_started": false,
+      "project_files_written": 0,
+      "temporary_workspace_created": false,
+      "temporary_workspace_removed": true,
+      "protected_inputs_unchanged": true,
+      "staged_inputs_unchanged": null,
+      "source_files_unchanged": null,
+      "missing_inputs": [
+        "data/raw/routing/victoria-261001.osm.pbf",
+        "data/raw/transport/gtfs.zip"
+      ],
+      "errors": [
+        "Missing reviewed originals: data/raw/routing/victoria-261001.osm.pbf, data/raw/transport/gtfs.zip"
+      ],
+      "not_validated": [
+        "The PBF's objects, coverage, street graph or current pedestrian access.",
+        "Native network loading, coordinate/stop linkage and walking paths.",
+        "Public access at the service time, paid barriers, levels and accessibility.",
+        "Transfer, pathway, shape and other inventoried optional-feature semantics.",
+        "Native timetable compatibility, departure sampling, journeys and travel times."
+      ],
+      "started_at_utc": "2026-12-21T05:46:11.635273+00:00",
+      "configurations": {
+        "pilot": {
+          "path": "config/routing_pilot.json",
+          "raw_sha256": "0858fd0a8a36c7fad5f592bf243cc8e160b5c04dbf4df107c33ea8d1f6a4a473"
+        },
+        "snapshot": {
+          "path": "config/gtfs_snapshot.json",
+          "raw_sha256": "9ceb130bad17ba8b8d1fbbcfdf0b38701907e1e4f5b89563153e290486313907"
+        }
+      },
+      "service_date": "2026-10-13",
+      "timezone": "Australia/Melbourne",
+      "departure_times": [
+        "07:00:00",
+        "07:30:00",
+        "08:00:00",
+        "08:30:00"
+      ],
+      "feed_ids": [
+        "2"
+      ],
+      "reference_binding": {
+        "path": "config/routing_development_references.json",
+        "raw_sha256": "ad6a3010f95d2756e6f92c3063a23304a5ba72aad4c68cd15bfa1cd34395a339",
+        "canonical_lf_sha256": "ad6a3010f95d2756e6f92c3063a23304a5ba72aad4c68cd15bfa1cd34395a339"
+      },
+      "reference_points": [
+        {
+          "id": "orig_footscray_approach",
+          "role": "origin",
+          "label": "Footscray - McNab Avenue pedestrian approach",
+          "osm_node_id": 2311217158,
+          "latitude": -37.8019695,
+          "longitude": 144.9018732,
+          "supporting_way_ids": [
+            28615601
+          ],
+          "gtfs_station_reference": {
+            "feed_id": "2",
+            "parent_station_id": "vic:rail:FSY"
+          },
+          "observed_node_tags": {
+            "barrier": "bollard",
+            "bollard": "removable",
+            "foot": "yes",
+            "motor_vehicle": "no",
+            "maxwidth:physical": "1.7"
+          },
+          "selection_reason": "Explicit pedestrian permission at a bollard on named McNab Avenue provides a concrete approach reference near the station.",
+          "identity_limit": "Station-area approach reference, not a certified public station entrance or a residential origin.",
+          "original_candidate_retained": 3953464544
+        },
+        {
+          "id": "dest_flinders_stair_approach",
+          "role": "destination",
+          "label": "Flinders Street - lower endpoint of mapped entrance stairs",
+          "osm_node_id": 591431019,
+          "latitude": -37.8177265,
+          "longitude": 144.9671961,
+          "supporting_way_ids": [
+            46325052
+          ],
+          "gtfs_station_reference": {
+            "feed_id": "2",
+            "parent_station_id": "vic:rail:FSS"
+          },
+          "observed_node_tags": {},
+          "supporting_way_tags": {
+            "highway": "steps",
+            "foot": "yes",
+            "incline": "up",
+            "step_count": "9",
+            "ramp": "no"
+          },
+          "selection_reason": "The first endpoint of the mapped upward stair way gives a candidate lower approach consistent with the operator's description of the Flinders/Swanston corner entrance.",
+          "identity_limit": "Street-facing stair-approach hypothesis; exact public access and a route to transit platforms remain unvalidated.",
+          "upper_stair_node_id": 13293687371
+        }
+      ],
+      "access_validation": {
+        "node_ids_and_coordinates_match_supplied_extract": true,
+        "source_pbf_rechecked_for_this_selection": false,
+        "public_access_at_service_time_verified": false,
+        "engine_linkage_verified": false,
+        "platform_access_path_verified": false,
+        "paid_barrier_handling_verified": false,
+        "journeys_computed": 0,
+        "active_routing_configuration": false
+      },
+      "osm_evidence": {
+        "path": "docs/evidence/footscray_flinders_access_2026-11-18.opl.txt",
+        "raw_sha256": "f12daf766bad7e9d7ced70f2eb02c65f9e7bcaa58f75c782441e428f2a933a87",
+        "canonical_lf_sha256": "f12daf766bad7e9d7ced70f2eb02c65f9e7bcaa58f75c782441e428f2a933a87",
+        "node_count": 22,
+        "way_count": 7,
+        "points": [
+          {
+            "point_id": "orig_footscray_approach",
+            "osm_node_id": 2311217158,
+            "coordinates": [
+              144.9018732,
+              -37.8019695
+            ],
+            "supporting_way_ids": [
+              28615601
+            ]
+          },
+          {
+            "point_id": "dest_flinders_stair_approach",
+            "osm_node_id": 591431019,
+            "coordinates": [
+              144.9671961,
+              -37.8177265
+            ],
+            "supporting_way_ids": [
+              46325052
+            ]
+          }
+        ],
+        "pbf_objects_reextracted": false,
+        "provenance": "Previously supplied OPL object record, bound separately from the full PBF bytes."
+      },
+      "historical_timetable_audit": {
+        "path": "docs/evidence/routing_timetable_windows_2026-11-22.json",
+        "raw_sha256": "eea15e02ba4b255939a4be7c20954323d43436e629bd53218a4f60bf13a2ab49",
+        "execution_repeated": false,
+        "current_archive_matched": false,
+        "train_source_rows": 688380,
+        "train_active_rows": 49389,
+        "train_defined_trips": 40556,
+        "train_minimum_time_seconds": 10920,
+        "train_maximum_time_seconds": 100140,
+        "boundary": "Historical full chronology validation, reusable only for identical original archive bytes."
+      },
+      "inputs": {},
+      "elapsed_seconds": 0.006
+    }
+  },
+  "evidence_limits": [
+    "Original Melbourne GTFS and OSM files are absent locally; actual station/platform contents and Windows execution remain unobserved by this change.",
+    "Synthetic input tests prove this implementation boundary, not a real-data input-preparation pass.",
+    "The historical full timetable report is reused only when original archive bytes and context match; this command does not repeat ordered chronology validation.",
+    "OSM evidence binding is not a new PBF object extraction or a current public-access check.",
+    "Optional GTFS features are inventoried, not semantically certified for a native loader.",
+    "No native network, walking path or real commute was computed. Both production readiness flags remain false."
+  ]
+}
