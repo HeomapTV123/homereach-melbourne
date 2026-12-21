@@ -8,12 +8,63 @@ complete original Victoria PBF and entire metropolitan-train source feed, then
 observes location identities and existing street links for the provisional
 Footscray and Flinders references.
 
-**Windows loaded the Melbourne network. The first inspection failed during
-route validation.** The [original implementation review](evidence/routing_development_network_review_2026-12-21.json)
-predates this run. The [Windows report](evidence/routing_development_network_windows_failed_2026-12-21.json)
-and the [route comparison review](evidence/routing_development_network_route_review_2026-12-21.json)
-preserve the failed result. A new Windows inspection is needed to compare
-individual route IDs. Production routing remains disabled and PR #5 stays in draft.
+**The repeat Windows inspection passed.** The [first Windows report](evidence/routing_development_network_windows_failed_2026-12-21.json)
+retains the failed route comparison. The [implementation review](evidence/routing_development_network_review_2026-12-21.json)
+and [route comparison review](evidence/routing_development_network_route_review_2026-12-21.json)
+document the original check and the fix. Production routing remains disabled
+and PR #5 stays in draft.
+
+## Accepted Windows inspection
+
+The [Windows report](evidence/routing_development_network_windows_2026-12-21.json)
+records a completed inspection in 167.125 seconds with no reported errors or
+worker warnings. The [verification review](evidence/routing_development_network_windows_review_2026-12-21.json)
+matched all 18 execution-source fingerprints to `d3754ec`, reconstructed the
+worker input manifest and replayed the validation on the captured observations.
+The report records successful input, runtime and source preservation checks
+and temporary workspace cleanup. The command maps `passed` to exit code 0.
+The upload did not include a separate terminal exit code.
+
+| Routes in the metropolitan train feed | Declared | Loaded by R5 |
+| --- | ---: | ---: |
+| Trips on 13 October 2026 | 19 | 19 |
+| Trips only on other dates | 7 | 7 |
+| No trips on any date | 10 | 0 |
+| **Total** | **36** | **26** |
+
+All 26 route IDs and types matched exactly. The ten definitions without trips
+fully explain the first count difference. The review lists their full IDs and
+the seven IDs retained for other dates. The 40,556 source trips include 2,828
+active on the selected date. R5 reported 40,556 schedules in 711 trip patterns.
+Individual trip identities and times still need verification.
+
+The two runs used the same reported dataset and engine fingerprints. Removing
+the newly recorded native route inventory leaves identical observation data
+in both reports, including both street graph counts, all selected locations
+and both approach matches. The review workspace lacked the original Melbourne
+archives, so the review used the Windows captures and the accepted input report.
+
+### What the links establish
+
+All 98 selected records had distinct stop vertices. Each had two opposite
+pedestrian LINK edges of equal length. Their street ends occupied 94 distinct
+vertices. Four pairs shared a street-side vertex. The review records the IDs
+so that the walking check can examine possible shortcuts between levels or
+through barriers. The boarding records include Flinders Street stop `26170`,
+whose platform code is `Replacement bus` and which has 22 active trip records.
+Keep that record separate when assessing rail access.
+
+| Approach | Reference OSM way | Matched OSM way | Distance to edge | Reported distance to end along edge |
+| --- | ---: | ---: | ---: | ---: |
+| Footscray, McNab Avenue | 28615601 | 28615601 | 0 mm | 11 mm |
+| Flinders Street, lower stair approach | 46325052 | 46324976 | 0 mm | 5 mm |
+
+Both coordinates coincide with the end of the recorded edge geometry.
+The table preserves the raw distances returned by the engine. At Flinders
+Street, the [mapped stair way](commute_station_access_review.md#flinders-street)
+starts at the reference point. The supplied OPL extract omits the way R5
+matched there. Equal coordinates alone cannot establish a shared traversable
+node or a path through the stairs and Myki gates.
 
 ## First Melbourne network build
 
@@ -49,8 +100,8 @@ in `worker.observation.catalog.route_inventory`. The parent requires an exact
 ID and type match for all routes with at least one source trip on any date.
 Missing, extra, duplicated or mistyped entries fail even if totals agree.
 The complete source ZIP is passed to R5 unchanged. The original report lacks
-these inventories, so the ten-route difference remains unexplained for Melbourne
-until the repeat run.
+these inventories. The [repeat run](#accepted-windows-inspection) supplies
+both and confirms that every route with trips was present.
 
 A fictional regression feed has four declarations, three routes with trips,
 and two routes active on the selected date. The pinned engine loaded three
@@ -193,8 +244,11 @@ result. The command does not retry with permissive loading or substitute data.
 
 ## Remaining gate
 
-The next decision depends on the revised Windows route comparison and a
-completed inspection with preservation and cleanup checks. Public access,
-paid barriers, vertical movement, source-feature support, spatial-index
-completeness, native timetable compatibility and real journey times still need
-their own evidence before an interpreted development journey or production use.
+Check walking in the intended direction at each station. At Footscray, start
+at the McNab Avenue approach and check access to the boarding records. At
+Flinders Street, start at the boarding records and check exit to the lower
+stair approach. Trace the matched way and its junction with the stairs,
+shared street vertices, level changes and paid barriers. Keep unserved and
+replacement records visible so they cannot silently substitute for a rail
+boarding point. Spatial-index completeness, public access, timetable
+compatibility and real journey times still need separate evidence.

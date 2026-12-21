@@ -14,8 +14,9 @@ records a pass in 15.313 seconds; the
 confirms its source bindings and inventory consistency. The original Melbourne
 OSM and GTFS archives remain absent from the implementation workspace, so the
 local real-input command still correctly reports `blocked`. The subsequent
-[Windows network inspection](commute_development_network.md) built the
-Melbourne network and failed its route comparison. No journey was computed.
+[Windows network inspection](commute_development_network.md#accepted-windows-inspection)
+passed on the repeat run. Ten route definitions had no trips, accounting for
+the first run's count difference. No journey was computed.
 
 This follows the accepted [three-ride checkpoint](commute_two_transfers.md).
 Its purpose is now real-input integration. It does not extend any fixture-only
@@ -216,12 +217,11 @@ preservation, missing/changed originals, ambiguous members, CRC failures,
 station hierarchy, Windows text canonicalization, malformed CSV, alternate
 snapshot paths, consumer failures, final mutations and cleanup failures.
 
-The next gate is a bounded [native network-loading and stop-link inspection](commute_development_network.md)
-for these verified sources. That gate
-must assess the real street graph and coordinate/platform links before the
-first interpreted development journey. The current synthetic index correction
-remains restricted to its fictional graph, and public access, paid barriers,
-vertical movement, walking geometry and real journey timing remain unverified.
+The [network and stop-link inspection](commute_development_network.md#accepted-windows-inspection)
+has now checked the real street graph and the selected links. The synthetic
+index correction remains restricted to its fictional graph. Public access,
+paid barriers, vertical movement, walking geometry and real journey timing
+remain unverified.
 
 ## Accepted Windows input report
 

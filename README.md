@@ -733,15 +733,18 @@ preservation and temporary cleanup passed. The original uploaded report remains
 byte-for-byte intact. Input preparation computes no journey and does not enable
 production routing.
 
-The first Windows [native network inspection](docs/commute_development_network.md)
-loaded the Melbourne network and reported links for all 98 selected station
-records. Validation failed when it compared 26 native routes with all 36
-route definitions. The revised check compares IDs and types for routes used by
-trips across the whole feed, including service on other dates. A new Windows
-run is needed to establish the exact route identities. The engine uses
-`OSM_ONLY` transfers and does not interpret station pathways or levels.
-No journey was computed. Production routing remains disabled and PR #5 stays
-in draft.
+The Windows [native network inspection](docs/commute_development_network.md#accepted-windows-inspection)
+passed on the repeat run. R5 retained the exact IDs and types of all 26 routes
+with trips in the feed. Of the 36 definitions, 19 had trips on 13 October 2026,
+seven ran only on other dates and ten had no trips. This explains the first
+run's failed route-count check.
+
+All 2,859 location identities matched. Each of the 98 selected Footscray and
+Flinders Street records had pedestrian links in both directions. The engine
+uses `OSM_ONLY` transfers and does not interpret station pathways or levels.
+The next step is to check the walking paths between the approaches and boarding
+locations, including stairs and paid barriers. No journey was computed.
+Production routing remains disabled and PR #5 stays in draft.
 
 ## Sources, attribution and project ownership
 
