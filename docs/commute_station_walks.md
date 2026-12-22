@@ -7,6 +7,11 @@ direction of travel. One route runs against a mapped escalator and two level
 probes return to the same vertex. Do not use these results as journey times.
 Production routing remains disabled.
 
+The [direction check](commute_station_directions.md) preserves all 22
+original walks. A separate Linux run found both a stairs route and a
+forward escalator route for platform 9. The Windows evidence on this page
+covers the original walks only.
+
 ## Melbourne results
 
 On 22 December 2026 the [original Windows report](evidence/routing_station_walks_windows_2026-12-22.json)
@@ -68,8 +73,9 @@ along footway `1159871374` to the base of escalator `1420649122`. That
 escalator leads in its tagged direction to corridor `1420649123`. The
 station feed also lists separate steps and escalator pathways between
 stop `12204` and `vic:rail:FSS_DP5`. It does not assign a specific OSM way.
-The next check should test this connection and a stairs alternative with
-the original platform 9 stop link. No substitute path was applied here.
+The [follow-up searches](commute_station_directions.md#platform-9) tested
+both connections with the original platform 9 stop link. The baseline
+keeps the original path.
 
 ### Shared level probe
 
@@ -132,7 +138,7 @@ The `--station-walks` flag adds two modules to the inspection workflow.
 Both are included in the 20 execution-source fingerprints. The parent
 and worker still check input bytes, loader settings and graph counts.
 The existing 15-minute worker timeout, 4 GiB heap, 16 MiB worker report
-limit and workspace cleanup apply. Omit the flag for a link-only inspection.
+limit and workspace cleanup apply. Omit both walking flags for a link-only inspection.
 
 1. The [planner](../scripts/routing_station_walks.py) pairs each source stop key with
    its own station and service count. It requires an exact, unique street endpoint

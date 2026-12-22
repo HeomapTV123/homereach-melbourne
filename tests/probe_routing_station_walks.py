@@ -14,9 +14,9 @@ import development_network_fixture as fixture
 import routing_development_network_runtime as support
 
 
-def run(jar, long_walks):
+def run(jar, long_walks, directions=False):
     support.check_engine(jar)
-    originals, sources = support.capture_sources()
+    originals, sources = support.capture_sources(directions=directions)
     refs = fixture.reference_points()
     longitudes = (0.024, 0.006) if long_walks else (0.018, 0.024)
     for point, lon in zip(refs, longitudes, strict=True):
@@ -31,12 +31,28 @@ def run(jar, long_walks):
         shutil.copyfile(jar, work / support.ENGINE_NAME)
         manifest = dict(schema_version=1, stage="development_network_inspection", station_walks=True,
                         input_preparation=prepared, execution_source_sha256=sources)
+        if directions:
+            manifest["station_directions"] = True
         (work / support.MANIFEST_NAME).write_text(json.dumps(manifest, allow_nan=False), encoding="utf-8")
         hashes = {p: support.sha256(p) for p in work.iterdir() if p.is_file()}
         child, errors = parent._execute_worker(work, prepared, sources, {p.name: h for p, h in hashes.items()})
         if errors:
             raise RuntimeError((errors, child.get("error"), child.get("worker_log_tail", "")[-1500:]))
         review = parent._review_station_walks(child, prepared, True)
+        movement = parent._review_station_directions(child, review, directions)
+        if directions:
+            if not child["station_directions"]["ways"] or child["station_directions"]["searches"]:
+                raise ValueError("Expected ordinary streets without any escalator or lift reroutes.")
+            for path, result in zip(review["walks"], movement["walks"], strict=True):
+                if path["stop_key"] != result["stop_key"] or path["status"] != result["baseline_status"]:
+                    raise ValueError("Direction check lost a source stop or changed its original status.")
+                if path["status"] == "path_found":
+                    for policy in ("direction", "unpowered"):
+                        if result[policy] != {"status": "original_clear", "attempts": 0}:
+                            raise ValueError("Unexpected movement restriction on the plain grid.")
+                elif "original" in result:
+                    raise ValueError("A skipped or unreachable stop acquired a path.")
+            review["station_directions"] = movement
         for files in (hashes, originals):
             unchanged, problems = support.check_preservation(files)
             if not unchanged:
@@ -69,5 +85,7 @@ def run(jar, long_walks):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, required=True)
-    jar = parser.parse_args().jar
-    print(json.dumps(dict(synthetic_only=True, nearby=run(jar, False), distant=run(jar, True)), indent=2))
+    parser.add_argument("--station-directions", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(dict(synthetic_only=True, nearby=run(args.jar, False, args.station_directions),
+                          distant=run(args.jar, True, args.station_directions)), indent=2))

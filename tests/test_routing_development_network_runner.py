@@ -95,7 +95,8 @@ def lifecycle(tmp_path, monkeypatch):
     work = tmp_path / (support.WORKSPACE_PREFIX + "test")
     monkeypatch.setattr(subject.runtime, "inspect_runtime", lambda: {"blockers": []})
     monkeypatch.setattr(support, "check_engine", lambda path: None)
-    monkeypatch.setattr(support, "capture_sources", lambda: ({source: support.sha256(source)}, {"source.py": support.sha256(source)}))
+    monkeypatch.setattr(support, "capture_sources", lambda **kwargs: (
+        {source: support.sha256(source)}, {"source.py": support.sha256(source)}))
     @contextmanager
     def prepare(project_root, work_root, *, report, progress):
         assert work_root == tmp_path
@@ -151,6 +152,71 @@ def test_walk_cli_finishes_after_preservation_checks(lifecycle, monkeypatch, cap
     assert report["station_walks_complete"] is (not changed)
     assert report["temporary_workspace_removed"] is True
     assert not report["routing_ready"] and report["journeys_computed"] == 0
+
+
+@pytest.mark.parametrize("requested, returned", [(True, False), (False, True)])
+def test_direction_request_must_match_worker_scope(lifecycle, monkeypatch, requested, returned):
+    import routing_station_walks as walks
+
+    def execute(work, *args):
+        manifest = support.read_json_object(work / support.MANIFEST_NAME)
+        assert manifest["station_walks"] is True and manifest.get("station_directions", False) is requested
+        child = dict(lifecycle.child, observation={}, station_walks_requested=True, station_walks={})
+        if returned:
+            child.update(station_directions_requested=True, station_directions={})
+        return child, []
+
+    monkeypatch.setattr(subject, "_execute_worker", execute)
+    monkeypatch.setattr(walks, "review_walks", lambda *args: {"walks": []})
+    report = subject.inspect_network(lifecycle.jar, lifecycle.root, station_walks=True, station_directions=requested)
+    assert report["status"] == "failed" and "scope" in report["errors"][0]
+    assert not report.get("station_directions_complete") and not report["station_walks_complete"]
+    assert report["temporary_workspace_removed"] is True
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_direction_cli_includes_walks_and_waits_for_rechecks(lifecycle, monkeypatch, capsys, changed):
+    import routing_station_directions as directions
+    import routing_station_walks as walks
+
+    def execute(work, *args):
+        manifest = support.read_json_object(work / support.MANIFEST_NAME)
+        assert manifest["station_walks"] is True and manifest["station_directions"] is True
+        if changed:
+            lifecycle.source.write_bytes(b"changed")
+        return dict(lifecycle.child, observation={}, station_walks_requested=True, station_walks={},
+                    station_directions_requested=True, station_directions={}), []
+
+    monkeypatch.setattr(subject, "_execute_worker", execute)
+    monkeypatch.setattr(walks, "review_walks", lambda *args: {"walks": []})
+    monkeypatch.setattr(directions, "review_directions", lambda *args: {"walks": [], "eligible_for_estimates": False})
+    code = subject.main(["--jar", str(lifecycle.jar), "--work-root", str(lifecycle.root),
+                         "--station-directions", "--json"])
+    report = json.loads(capsys.readouterr().out)
+    assert code == int(changed)
+    assert report["station_walks_complete"] is report["station_directions_complete"] is (not changed)
+    assert report["temporary_workspace_removed"] is True
+    assert not report["routing_ready"] and report["journeys_computed"] == 0
+
+
+@pytest.mark.parametrize("scope", [{"station_directions": True},
+                                   {"station_directions": 1, "station_walks": True},
+                                   {"station_directions": False, "station_walks": True}])
+def test_worker_accepts_directions_only_as_an_explicit_extension(tmp_path, scope):
+    import _routing_development_network_worker as worker
+
+    manifest = dict(schema_version=1, stage="development_network_inspection", **scope)
+    (tmp_path / support.MANIFEST_NAME).write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="explicit station walk"):
+        worker._verify_inputs(tmp_path, {})
+
+
+def test_optional_directions_pin_both_extra_execution_sources():
+    _, normal = support.capture_sources()
+    _, extended = support.capture_sources(directions=True)
+    assert extended.keys() - normal.keys() == {
+        "scripts/routing_station_directions.py", "scripts/routing_station_directions_native.py"}
+    assert normal.items() <= extended.items()
 
 
 def test_success_is_finalized_after_context_cleanup_and_rechecks(lifecycle):

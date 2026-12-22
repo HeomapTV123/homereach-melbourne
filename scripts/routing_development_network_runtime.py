@@ -51,6 +51,10 @@ SOURCE_PATHS = (
     "src/homereach/transport/snapshot.py", "src/homereach/transport/service.py",
     "scripts/check_routing_development_inputs.py",
 )
+DIRECTION_SOURCES = (
+    "scripts/routing_station_directions.py",
+    "scripts/routing_station_directions_native.py",
+)
 # Identical canonical source bytes in the official PyPI 1.1.7 wheel and
 # conda-forge 1.1.7 pyhd8ed1ab_0 package; these govern loading/configuration.
 R5PY_SOURCE_SHA256 = {
@@ -76,9 +80,9 @@ def check_engine(path: Path) -> None:
         raise ValueError("R5 JAR bytes differ from the reviewed release.")
 
 
-def capture_sources() -> tuple[dict[Path, str], dict[str, str]]:
+def capture_sources(*, directions=False) -> tuple[dict[Path, str], dict[str, str]]:
     raw, canonical = {}, {}
-    for name in SOURCE_PATHS:
+    for name in SOURCE_PATHS + (DIRECTION_SOURCES if directions else ()):
         path = ROOT / name
         data = path.read_bytes()
         raw[path] = hashlib.sha256(data).hexdigest()

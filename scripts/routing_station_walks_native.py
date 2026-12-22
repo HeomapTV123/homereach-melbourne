@@ -25,8 +25,34 @@ def trace(state, origin, target, read_edge):
     return reverse[::-1]
 
 
-def observe_walks(network, observation, prepared):
+def search(layer, start, targets, read_edge):
+    """Run one forward distance search on the supplied adjacency view."""
     import jpype
+    from com.conveyal.r5.streets import StreetRouter
+
+    router = StreetRouter(layer)
+    router.streetMode = _runtime_types()[0]
+    router.quantityToMinimize = StreetRouter.State.RoutingVariable.DISTANCE_MILLIMETERS
+    router.distanceLimitMeters = LIMIT_METERS
+    router.timeLimitSeconds = 0
+    router.profileRequest.reverseSearch = False
+    router.setOrigin(jpype.JInt(start))
+    router.route()
+    results = []
+    for finish in targets:
+        state = router.getStateAtVertex(jpype.JInt(finish))
+        results.append(dict(target_vertex=finish, distance_mm=None if state is None else int(state.distance),
+                            edge_indices=[] if state is None else trace(state, start, finish, read_edge)))
+    return results
+
+
+def street_edge(layer, index, flags):
+    edge = _edge(layer, index, flags)
+    edge["stairs"] = bool(layer.edgeStore.getCursor(index).getFlag(flags.STAIRS))
+    return edge
+
+
+def observe_walks(network, observation, prepared):
     from com.conveyal.r5.streets import StreetRouter
 
     layer = network.street_layer._street_layer
@@ -37,25 +63,11 @@ def observe_walks(network, observation, prepared):
 
     def read_edge(index):
         if index not in edges:
-            edge = _edge(layer, index, flags)
-            edge["stairs"] = bool(layer.edgeStore.getCursor(index).getFlag(flags.STAIRS))
-            edges[index] = edge
+            edges[index] = street_edge(layer, index, flags)
         return edges[index]
 
     for start, targets in search_targets(requests).items():
-        router = StreetRouter(layer)
-        router.streetMode = mode
-        router.quantityToMinimize = variable
-        router.distanceLimitMeters = LIMIT_METERS
-        router.timeLimitSeconds = 0
-        router.profileRequest.reverseSearch = False
-        router.setOrigin(jpype.JInt(start))
-        router.route()
-        results = []
-        for finish in targets:
-            state = router.getStateAtVertex(jpype.JInt(finish))
-            results.append(dict(target_vertex=finish, distance_mm=None if state is None else int(state.distance),
-                                edge_indices=[] if state is None else trace(state, start, finish, read_edge)))
+        results = search(layer, start, targets, read_edge)
         searches.append(dict(origin_vertex=start, targets=results))
     return dict(street_mode=str(mode.name()), quantity_to_minimize=str(variable.name()),
                 distance_limit_meters=LIMIT_METERS, reverse_search=False, searches=searches,

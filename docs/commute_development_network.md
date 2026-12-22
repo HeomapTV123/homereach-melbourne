@@ -249,6 +249,7 @@ result. The command does not retry with permissive loading or substitute data.
 The [Melbourne walking results](commute_station_walks.md#melbourne-results)
 reproduced this inspection and added forward street searches. The optional
 `--station-walks` flag checks access at Footscray and exit at Flinders Street
-on the same fresh network. Without it the command ends after the link
-inspection. The recorded escalator and lift issues need attention before
-these distances can support passenger estimates.
+on the same fresh network. `--station-directions` includes those walks and
+[checks escalator movement](commute_station_directions.md) on the original
+paths and any alternatives. Omit both flags for the link inspection alone.
+Access and level changes still require review before passenger estimates.

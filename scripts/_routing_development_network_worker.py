@@ -22,7 +22,13 @@ def _verify_inputs(work: Path, report: dict) -> dict:
         if manifest["station_walks"] is not True:
             raise ValueError("Invalid station walking request.")
         report["station_walks_requested"] = True
-    _, sources = support.capture_sources()
+    if "station_directions" in manifest:
+        if manifest["station_directions"] is not True or not report.get("station_walks_requested"):
+            raise ValueError("Direction checks require an explicit station walk request.")
+        report["station_directions_requested"] = True
+        _, sources = support.capture_sources(directions=True)
+    else:
+        _, sources = support.capture_sources()
     report["execution_source_sha256"] = sources
     if sources != manifest.get("execution_source_sha256"):
         raise ValueError("Execution sources changed before native loading.")
@@ -98,6 +104,10 @@ def execute(work: Path, report: dict) -> None:
     if report.get("station_walks_requested"):
         from routing_station_walks_native import observe_walks
         report["station_walks"] = observe_walks(network, report["observation"], prepared)
+    if report.get("station_directions_requested"):
+        from routing_station_directions_native import observe_directions
+        report["station_directions"] = observe_directions(
+            network, report["observation"], prepared, report["station_walks"], work)
     report["status"] = "completed"
 
 

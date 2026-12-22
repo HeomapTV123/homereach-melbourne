@@ -103,8 +103,17 @@ def _review_station_walks(child, prepared, requested):
         return review_walks(child["observation"], prepared, child["station_walks"])
 
 
+def _review_station_directions(child, walks, requested):
+    if (child.get("station_directions_requested", False) is not requested
+            or ("station_directions" in child) != requested):
+        raise ValueError("Worker station direction scope differs from the request.")
+    if requested:
+        from routing_station_directions import review_directions
+        return review_directions(child["observation"], walks, child["station_walks"], child["station_directions"])
+
+
 def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, progress=None,
-                    station_walks: bool = False) -> dict:
+                    station_walks: bool = False, station_directions: bool = False) -> dict:
     """Finalize observation success only after staging cleanup and byte rechecks."""
     started = time.monotonic()
     progress = progress or (lambda message: None)
@@ -118,6 +127,10 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                   execution_sources_unchanged=None, temporary_workspace_removed=True,
                   loader_behavior=dict(support.LOADER_BEHAVIOR),
                   not_validated=list(NOT_VALIDATED))
+    if station_directions:
+        station_walks = True
+        report.update(station_directions_requested=True, station_directions_complete=False)
+        report["not_validated"].append("Actual escalator operation, lift use and passenger travel times.")
     if station_walks:
         report.update(station_walks_requested=True, station_walks_complete=False)
         report["not_validated"][0] = "Physical station access, paid barriers, level changes or step-free access."
@@ -131,7 +144,7 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
         jar = Path(jar).resolve()
         support.check_engine(jar)
         originals[jar] = support.sha256(jar)
-        sources, canonical = support.capture_sources()
+        sources, canonical = support.capture_sources(directions=True) if station_directions else support.capture_sources()
         report["execution_source_sha256"] = canonical
         report["engine_input"] = dict(filename=jar.name, size_bytes=jar.stat().st_size,
                                        sha256=originals[jar])
@@ -148,6 +161,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                             input_preparation=prepared.report, execution_source_sha256=canonical)
             if station_walks:
                 manifest["station_walks"] = True
+            if station_directions:
+                manifest["station_directions"] = True
             manifest_path = work / support.MANIFEST_NAME
             with manifest_path.open("x", encoding="utf-8", newline="\n") as handle:
                 json.dump(manifest, handle, indent=2, ensure_ascii=False, allow_nan=False)
@@ -160,6 +175,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
             report["worker_input_sha256"] = expected_inputs
             try:
                 action = "inspecting links and directed station walks" if station_walks else "inspecting links"
+                if station_directions:
+                    action = "checking station walks and escalator directions"
                 progress(f"Loading the unmodified native network and {action} (up to 15 minutes).")
                 child, problems = _execute_worker(work, prepared.report, canonical, expected_inputs)
                 report["worker"] = child
@@ -172,6 +189,9 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                     review = _review_station_walks(child, prepared.report, station_walks)
                     if station_walks:
                         report["station_walks"] = review
+                    directions = _review_station_directions(child, review, station_directions)
+                    if station_directions:
+                        report["station_directions"] = directions
             finally:
                 unchanged, errors = support.check_preservation(staged)
                 report["staged_runtime_inputs_unchanged"] = unchanged
@@ -212,6 +232,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
             report["network_inspection_complete"] = False
         if station_walks:
             report["station_walks_complete"] = report["network_inspection_complete"] and "station_walks" in report
+        if station_directions:
+            report["station_directions_complete"] = report["station_walks_complete"] and "station_directions" in report
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
     return report
 
@@ -223,19 +245,28 @@ def main(argv=None) -> int:
     parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--station-walks", action="store_true",
                         help="Also inspect directed station walks up to 1,600 metres, without a transit journey.")
+    parser.add_argument("--station-directions", action="store_true",
+                        help="Include station walks, inspect escalator directions and test filtered alternatives.")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     report = inspect_network(args.jar, args.work_root, project_root=args.project_root, station_walks=args.station_walks,
+                             station_directions=args.station_directions,
                              progress=lambda text: print(text, file=sys.stderr, flush=True))
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
     else:
         print("DEVELOPMENT NETWORK INSPECTION:", report["status"].upper())
         print("Inspection complete:", report["network_inspection_complete"])
-        if args.station_walks:
+        if args.station_walks or args.station_directions:
             print("Station walk inspection complete:", report["station_walks_complete"])
             for row in report.get("station_walks", {}).get("walks", []):
                 print(row["kind"], row["stop_key"], row["status"], row["distance_mm"], "mm")
+        if args.station_directions:
+            print("Direction check complete:", report["station_directions_complete"])
+            for row in report.get("station_directions", {}).get("walks", []):
+                if "original" in row:
+                    policies = ("direction", "unpowered", "no_added_steps")
+                    print(row["stop_key"], *(f"{k}={row[k]['status']}" for k in policies if k in row))
         print("Routing ready:", report["routing_ready"], "| Journeys computed:", report["journeys_computed"])
         for error in report["errors"]:
             print(error)
