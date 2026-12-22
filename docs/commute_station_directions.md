@@ -8,8 +8,8 @@ disabled. It computes no passenger times.
 
 ## Platform 9
 
-The Linux run on 22 December 2026 used the full reviewed Victoria street
-extract and the metropolitan train feed for 13 October 2026. The first
+The Windows and Linux runs on 22 December 2026 used the full reviewed
+Victoria street extract and the metropolitan train feed for 13 October 2026. The first
 path runs against the direction tagged on escalator way `1420649124`.
 The alternatives came from new forward R5 searches between the original
 vertices `1715495` and `282339` for stop `2:12204`.
@@ -106,12 +106,34 @@ for the unchanged `worker.observation`, `worker.station_walks` and
 decode of the raw PBF matched the order and relevant tags on all 102 ways
 in the boarding paths and alternatives, plus the coordinates and relevant
 tags of 408 distinct nodes. A separate path replay checked edge continuity,
-stop links, direction and distance. The new alternatives have so far been
-observed on Linux only.
+stop links, direction and distance.
 
-The offline regression test checks the Windows report hash, reconstructs
-the baseline and replays the Linux observations. The second command checks
-the fictional grid with the pinned JAR in the routing environment.
+## Windows verification
+
+The [original Windows direction report](evidence/routing_station_directions_windows_2026-12-22.json)
+passed in 193.734 seconds. It recorded no errors or worker warnings.
+The input preservation and temporary workspace checks passed. The
+runner maps this status to exit 0. The upload did not include a
+separate terminal exit code.
+
+The [comparison](evidence/routing_station_directions_comparison_2026-12-22.json)
+verified the 22 execution source files and 12 preparation source files
+against [the running revision](https://github.com/HeomapTV123/homereach-melbourne/commit/79ca65665132b70705f07f6b81d6efb47dfb39e5).
+Reconstructing the Windows worker manifest reproduced its exact digest.
+The original network observation, raw walks and 22 boarding paths
+matched the baseline. Both the raw direction observations and the
+reviewed results matched Linux exactly, including all 22 additional
+searches and both platform 9 alternatives. The two bounded searches
+without a route were the same on both platforms.
+
+The train inventory was regenerated from the original feed, including
+all 688,380 stop-time rows. Replaying the [gate and level check](commute_station_pathways.md)
+with the new Windows observations reproduced every result for all 274
+entrance and platform pairs. Physical access remains unverified.
+
+The offline tests check the report hashes and replay both hosts' evidence.
+The second command checks the fictional grid with the pinned JAR in the
+routing environment.
 
 ```bat
 python -B -m pytest tests\test_routing_station_directions.py tests\test_routing_station_walks.py tests\test_routing_development_network_runner.py
@@ -119,6 +141,8 @@ python -I -B tests\probe_routing_station_walks.py --station-directions --jar "%H
 ```
 
 ## Windows comparison
+
+The comparison is complete. These commands reproduce it if needed.
 
 Use Anaconda Prompt in CMD mode with the [same local inputs](commute_station_walks.md#windows-run).
 The following command includes the original walk inspection. Only one

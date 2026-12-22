@@ -275,3 +275,28 @@ def test_all_boarding_rows_have_distinct_direction_and_lift_results(melbourne):
                         or candidate["ambiguous_geometry"])
             if policy == "unpowered":
                 assert not (candidate["with_movement"] or candidate["lift_edges"])
+
+
+def test_windows_directions_match_linux_and_replay_station_pathways():
+    import check_routing_station_pathways as pathways
+    from routing_development_network_runtime import read_json_object
+
+    folder = ROOT / "docs/evidence"
+    baseline, linux = pathways.baseline()
+    comparison = read_json_object(folder / "routing_station_directions_comparison_2026-12-22.json")
+    upload = folder / "routing_station_directions_windows_2026-12-22.json"
+    assert hashlib.sha256(upload.read_bytes()).hexdigest() == comparison["windows"]["report_sha256"]
+    windows = read_json_object(upload)
+    assert windows["status"] == "passed" and windows["station_directions_complete"] is True
+    assert windows["execution_source_sha256"] == linux["linux_run"]["execution_source_sha256"]
+    worker = windows["worker"]
+    assert worker["observation"] == baseline["worker"]["observation"]
+    assert worker["station_walks"] == baseline["worker"]["station_walks"]
+    assert worker["station_directions"] == linux["worker"]["station_directions"]
+    walks = review_walks(worker["observation"], windows["input_preparation"], worker["station_walks"])
+    assert walks == windows["station_walks"] == baseline["station_walks"]
+    result = directions.review_directions(worker["observation"], walks, worker["station_walks"],
+                                          worker["station_directions"])
+    assert result == windows["station_directions"] == linux["station_directions"]
+    report = read_json_object(folder / "routing_station_pathways_2026-12-22.json")
+    assert pathways.analyse(windows, windows, report["source"]) == report["stations"]

@@ -66,3 +66,5 @@ docs/evidence/routing_station_walks_comparison_2026-12-22.json -text
 docs/evidence/routing_station_walks_review_2026-12-22.json -text
 docs/evidence/routing_station_directions_linux_2026-12-22.json -text
 docs/evidence/routing_station_pathways_2026-12-22.json -text
+docs/evidence/routing_station_directions_windows_2026-12-22.json -text whitespace=cr-at-eol
+docs/evidence/routing_station_directions_comparison_2026-12-22.json -text

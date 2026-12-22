@@ -8,9 +8,9 @@ probes return to the same vertex. Do not use these results as journey times.
 Production routing remains disabled.
 
 The [direction check](commute_station_directions.md) preserves all 22
-original walks. A separate Linux run found both a stairs route and a
-forward escalator route for platform 9. The Windows evidence on this page
-covers the original walks only.
+original walks. The [Windows and Linux comparison](commute_station_directions.md#windows-verification)
+confirmed the same stairs and forward escalator alternatives for platform 9.
+The baseline below preserves the original path.
 
 ## Melbourne results
 

@@ -10,8 +10,9 @@ Myki turnstile. Keep passenger estimates disabled.
 This is an independent inspection of the metropolitan train feed for
 13 October 2026. The [report](evidence/routing_station_pathways_2026-12-22.json)
 uses the earlier Windows walk observations and Linux direction evidence.
-It does not require a new native run. A Windows comparison of the direction
-searches is a separate check.
+The [Windows direction comparison](commute_station_directions.md#windows-verification)
+then reproduced all 1,096 entrance and platform results from the new
+Windows observations. Replaying the archived pathways requires no native run.
 
 ## Footscray platform 5
 
