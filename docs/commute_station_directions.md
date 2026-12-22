@@ -53,8 +53,9 @@ The two [cross-level probes](commute_station_walks.md#shared-level-probe)
 remain separate. Returning to the same vertex does not demonstrate a
 change of level. No screen verifies actual escalator operation, fare
 permissions, a step-free route or agreement with GTFS station pathways.
-The next access check should establish which gate and level transitions
-the station pathways support before combining any walking and train legs.
+The [gate and level check](commute_station_pathways.md) compares those
+paths with the train feed. Entrance identity and fare access still need
+evidence before combining walking and train legs.
 
 ## How the check works
 
