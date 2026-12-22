@@ -108,8 +108,10 @@ python -I -B docs\evidence\flinders_access_probe_2026-12-22.py.txt --jar "%HOMER
 
 ## Next implementation checkpoint
 
-Run the [directed station walking check](commute_station_walks.md) on the
-complete reviewed Melbourne inputs. Inspect the paths, gates, stairs,
-shared vertices and source levels before attempting a passenger journey.
+The [directed station walking check](commute_station_walks.md#melbourne-results)
+has run on both hosts. The complete PBF also identifies Footscray
+turnstile `6208159034` on the paths to platforms 4 and 5. Check the
+platform 9 escalator direction and explicit level changes at Flinders
+before using the paths in a passenger journey.
 Keep the filtered highway file out of routing. The October 2026 timetable,
 earlier OSM snapshot and 2025Q3 rental data retain their separate dates.

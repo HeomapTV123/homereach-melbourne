@@ -1,10 +1,119 @@
 # Directed station walking check
 
-**Ready for the first Melbourne run.** The [accepted Windows inspection](commute_development_network.md#accepted-windows-inspection)
-verified street links at the two stations. This optional check asks which
-boarding records the pinned R5 street graph can reach in the passenger's
-direction of travel. It performs no transit search, estimates no journey
-time and leaves production routing disabled.
+**Windows and Linux agree on the street paths. Physical access remains unresolved.**
+The [earlier network inspection](commute_development_network.md#accepted-windows-inspection)
+verified the street links. The walking check follows them in the passenger's
+direction of travel. One route runs against a mapped escalator and two level
+probes return to the same vertex. Do not use these results as journey times.
+Production routing remains disabled.
+
+## Melbourne results
+
+On 22 December 2026 the [original Windows report](evidence/routing_station_walks_windows_2026-12-22.json)
+passed in 164.235 seconds. The upload contained no separate terminal exit
+code. The recorded status maps to exit 0. A fresh Linux run exited 0 in
+169.180 seconds. Neither reported errors or worker warnings. Both reported
+successful cleanup. No repeat Windows run is needed.
+
+The [comparison](evidence/routing_station_walks_comparison_2026-12-22.json)
+uses commit [`d23939f`](https://github.com/HeomapTV123/homereach-melbourne/commit/d23939fc4b8a75be1f289c73222a4f1582d816b8).
+The 20 execution-source fingerprints, 12 preparation-source fingerprints,
+seven r5py pins, JAR and original inputs matched. The review reconstructed
+the Windows worker manifest and replayed the parent validation. The new
+network observation matched the accepted link inspection. The two hosts
+produced identical network observations, raw searches, directed geometry
+and reviewed paths, including all 330 edge traversals over 153 distinct
+directed edges. The [independent review](evidence/routing_station_walks_review_2026-12-22.json)
+records each stop, service count, distance, step way and turnstile match.
+
+| Direction | Paths returned | With active trips | Paths with steps or escalators | Paths touching a mapped turnstile |
+| --- | ---: | ---: | ---: | ---: |
+| Footscray access | 8 of 8 | 4 | 4 | 2 |
+| Flinders Street exit | 14 of 14 | 12 | 13 | 12 |
+
+### Which paths matter for this commute
+
+The train feed contains **170 distinct scheduled trips** with Footscray
+before Flinders Street on 13 October 2026. All use Footscray platform 5
+(`26508`). Its access path covers 66.589 m. The table shows the corresponding
+exits. The morning count uses scheduled Footscray departures from 07:00
+inclusive to 09:00 exclusive, Melbourne time.
+
+| Flinders platform | Stop | Full day | Morning | R5 exit distance | First escalator relative to mapped movement |
+| --- | --- | ---: | ---: | ---: | --- |
+| 8 | `12205` | 93 | 14 | 142.094 m | With |
+| 9 | `12204` | 75 | 12 | 142.448 m | Against |
+| 10 | `12203` | 2 | 0 | 167.733 m | With |
+
+The review applied Tuesday service and date exceptions to the complete
+metropolitan train feed, checked the 98 selected stop records and read
+all 688,380 stop-time rows. It counted distinct active trip IDs having
+both stops in increasing numeric `stop_sequence`. A separate SQL join
+reproduced the counts. These describe service in the schedule. They do
+not establish passenger use, missed connections or a feasible departure
+from the approach. All 22 active trips at stop `26170` have the replacement
+bus route label. None contributes to the 170.
+
+### Platform 9 direction conflict
+
+The original PBF lists escalator way `1420649124` in node order
+`13055350539` to `13055350540`. Its [`conveying=forward` tag](https://wiki.openstreetmap.org/wiki/Key:conveying)
+describes movement in that order. The 15.072 m R5 edge `4406981` has
+exactly the opposite endpoints. The tag alone cannot confirm operating
+conditions on the service date. Hold this exit out of passenger estimates.
+
+The platform 8 and 9 paths share their entire suffix from street vertex
+`623750`. The PBF shows a candidate connection from the platform 9 side
+along footway `1159871374` to the base of escalator `1420649122`. That
+escalator leads in its tagged direction to corridor `1420649123`. The
+station feed also lists separate steps and escalator pathways between
+stop `12204` and `vic:rail:FSS_DP5`. It does not assign a specific OSM way.
+The next check should test this connection and a stairs alternative with
+the original platform 9 stop link. No substitute path was applied here.
+
+### Shared level probe
+
+Both directions between Degraves St DP 4 (`vic:rail:FSS_dDP4`, Level −1)
+and Platform 1 lift (`vic:rail:FSS_LI7`, Level 0) report 10.460 m. The two
+stop links account for 3.651 m and 0.489 m. The remaining 6.320 m is the
+same indoor footway walked out and back. Edges `4420509` and `4420508`
+return to vertex `1636546`. Its coordinates match elevator node
+`13104592760`. A return to that coordinate provides no evidence of lift
+travel. None of the 22 boarding paths visits this shared vertex.
+
+The [GTFS pathway records](https://gtfs.org/documentation/schedule/reference/#pathwaystxt)
+describe a direct bidirectional lift with 120 seconds of traversal time.
+Summing the supplied times on the directed station graph also gives a
+96-second alternative via platform 1, with 90 seconds of stairs and six
+seconds of walkway. Removing stairs, escalators and lifts disconnects
+the pair in both directions. These are pathway records, not measured
+journey times. OSM and GTFS levels have no assumed numeric equivalence.
+
+### Gate and source checks
+
+The full PBF review covered all 79 non-LINK ways in the paths and their
+359 referenced nodes. It also checked adjacent ways separately. The
+earlier two OPL extracts agreed with the original PBF on all 24 distinct
+nodes and eight ways. A turnstile match requires its exact coordinate in
+the path geometry on the corresponding way.
+
+- Footscray node `6208159034` appears on the walks to platforms 4 and 5.
+  It sits inside edge `1502690` on way `241661382`. The initial two-gate
+  diagnostic covered Flinders Street only. The original JSON is unchanged.
+- Flinders node `6738750072` appears on 12 paths, including all three exits
+  above. Each also descends the final nine mapped steps. The platform 1
+  exit takes the steps without touching either reviewed Flinders gate.
+- The selected GTFS records contain 63 Footscray and 157 Flinders pathways.
+  Only Footscray has explicit fare or exit gate modes in this subset.
+  An absent gate flag cannot establish an unrestricted path.
+
+Street evidence © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL](https://opendatacommons.org/licenses/odbl/1-0/), from the
+[1 October Victoria extract](https://download.geofabrik.de/australia-oceania/australia/victoria-261001.osm.pbf)
+provided by Geofabrik. Timetable and pathways derived from the State of
+Victoria, Department of Transport and Planning, Transport Victoria
+[GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## What the command checks
 
@@ -78,6 +187,8 @@ pathway, level or transfer rules to these street searches.
 
 ## Windows run
 
+These instructions reproduce the completed diagnostic.
+
 Use Anaconda Prompt in CMD mode with the same reviewed originals and
 JAR used for the [network inspection](commute_development_network.md).
 The repository uses `data\raw\routing\victoria-261001.osm.pbf` and
@@ -130,5 +241,5 @@ using r5py 1.1.7, Java 21 and the reviewed R5 7.5.1-r5py JAR.
 On the grid the cross-level probes took a street edge and its reverse
 between stop links, returning to the same shared vertex. The report
 retains the loop for review. These fictional outcomes test the worker
-and replay logic. The Melbourne distances, barriers and physical station
-access still require separate evidence.
+and replay logic. The Melbourne observations and their limitations are
+recorded [above](#melbourne-results).

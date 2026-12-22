@@ -244,11 +244,11 @@ if exist "%HOMEREACH_DEVELOPMENT_NETWORK_REPORT%" explorer /select,"%HOMEREACH_D
 Retain the complete JSON and immediate exit code, including a failed or blocked
 result. The command does not retry with permissive loading or substitute data.
 
-## Remaining gate
+## Follow-up walking inspection
 
-Use the [station walking command](commute_station_walks.md#windows-run)
-for the next run. Adding `--station-walks` to the command above checks
-access at Footscray and exit at Flinders Street on the same fresh network.
-Without that flag the command ends after the link inspection. Spatial-index
-completeness, physical access, timetable compatibility and journey times
-still need separate evidence.
+The [Melbourne walking results](commute_station_walks.md#melbourne-results)
+reproduced this inspection and added forward street searches. The optional
+`--station-walks` flag checks access at Footscray and exit at Flinders Street
+on the same fresh network. Without it the command ends after the link
+inspection. The recorded escalator and lift issues need attention before
+these distances can support passenger estimates.
