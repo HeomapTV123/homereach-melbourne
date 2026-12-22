@@ -154,9 +154,9 @@ python -B -m pytest tests\test_routing_station_pathways.py
 Use `--gtfs` for a different location of the same original ZIP. Exit 0
 means the diagnostic completed, 2 indicates a missing prerequisite and
 1 signals failed validation. The offline tests replay the archived source
-rows without the full ZIP. The next check should compare evidence for the
-actual McNab approach to EN9 and the Flinders gate to the concourse before
-selecting entrances or combining station and street legs.
+rows without the full ZIP. The [entrance and overlap check](commute_station_entrances.md)
+now compares the McNab platform fork and the Flinders gate with these
+pathways. It keeps the two entrance matches provisional.
 
 Street evidence © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), from Geofabrik's
