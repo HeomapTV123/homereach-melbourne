@@ -118,6 +118,41 @@ def lifecycle(tmp_path, monkeypatch):
     return SimpleNamespace(jar=jar, source=source, work=work, root=tmp_path, child=child)
 
 
+@pytest.mark.parametrize("requested, returned", [(True, False), (False, True)])
+def test_walk_request_must_match_worker_scope(lifecycle, monkeypatch, requested, returned):
+    def execute(work, *args):
+        manifest = support.read_json_object(work / support.MANIFEST_NAME)
+        assert manifest.get("station_walks", False) is requested
+        child = dict(lifecycle.child)
+        if returned:
+            child.update(station_walks_requested=True, station_walks={})
+        return child, []
+    monkeypatch.setattr(subject, "_execute_worker", execute)
+    result = subject.inspect_network(lifecycle.jar, lifecycle.root, station_walks=requested)
+    assert result["status"] == "failed" and "scope" in result["errors"][0]
+    assert result.get("station_walks_complete", False) is False
+    assert result["temporary_workspace_removed"] is True
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_walk_cli_finishes_after_preservation_checks(lifecycle, monkeypatch, capsys, changed):
+    import routing_station_walks as walks
+    def execute(work, *args):
+        assert support.read_json_object(work / support.MANIFEST_NAME)["station_walks"] is True
+        if changed:
+            lifecycle.source.write_bytes(b"changed")
+        return dict(lifecycle.child, station_walks_requested=True, observation={}, station_walks={}), []
+    monkeypatch.setattr(subject, "_execute_worker", execute)
+    monkeypatch.setattr(walks, "review_walks", lambda *args: {"walks": []})
+    code = subject.main(["--jar", str(lifecycle.jar), "--work-root", str(lifecycle.root),
+                         "--station-walks", "--json"])
+    report = json.loads(capsys.readouterr().out)
+    assert code == int(changed)
+    assert report["station_walks_complete"] is (not changed)
+    assert report["temporary_workspace_removed"] is True
+    assert not report["routing_ready"] and report["journeys_computed"] == 0
+
+
 def test_success_is_finalized_after_context_cleanup_and_rechecks(lifecycle):
     result = subject.inspect_network(lifecycle.jar, lifecycle.root)
     assert result["status"] == "passed"

@@ -38,6 +38,8 @@ SOURCE_PATHS = (
     "scripts/routing_development_network_runtime.py",
     "scripts/routing_development_network_native.py",
     "scripts/routing_development_network_validation.py",
+    "scripts/routing_station_walks.py",
+    "scripts/routing_station_walks_native.py",
     "scripts/check_routing_runtime.py",
     "src/homereach/__init__.py", "src/homereach/routing/__init__.py",
     "src/homereach/routing/development_inputs.py",

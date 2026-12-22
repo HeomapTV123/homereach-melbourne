@@ -9,7 +9,7 @@ The [completed boundary diagnostic](commute_walk_boundary_review.md#completed-re
 | Origin | Footscray, McNab Avenue pedestrian approach | `2311217158` | -37.8019695 | 144.9018732 |
 | Destination | Flinders Street, lower endpoint of mapped entrance stairs | `591431019` | -37.8177265 | 144.9671961 |
 
-Coordinates use EPSG:4326. These points support a **stair-capable walking and scheduled-transit development experiment**. Their public access at the service time, engine linkage and routes to transit platforms remain unvalidated. They are not certified entrances, wheelchair-accessible routes or residential locations. The original entrance candidates remain in their existing configuration files; this manifest records a different purpose.
+Coordinates use EPSG:4326. These points support a **stair-capable walking and scheduled-transit development experiment**. The [Windows network inspection](commute_development_network.md#accepted-windows-inspection) matched both coordinates to street edges. Public access at the service time and routes to platforms remain unverified. The original entrance candidates and the November selection manifest retain their historical scope.
 
 The other three origins remain available for later expansion. `config/routing_pilot.json` keeps its null street-network and location fields until the corresponding input checks are implemented. The provisional manifest is not currently loaded by that preflight. Selecting coordinates now enables the next development stage; checks that depend on an itinerary will be assessed on an explicitly labelled development run.
 
@@ -67,10 +67,49 @@ Corridor `185737824` connects the upper stair node through Myki turnstile `67387
 
 The figure plots only the supplied objects with equal horizontal and vertical scales. Metre offsets are a local approximation. The tags, IDs and coordinates in the OPL record remain the primary evidence.
 
+## Flinders footway and turnstile check
+
+The [additional 17-line OPL extract](evidence/flinders_access_2026-12-21.opl.txt)
+contains 13 nodes and four ways covering 12 segments. The [22 December review](evidence/flinders_access_review_2026-12-22.json)
+matched 14 rows to the November extract. The additions are nodes `13038330043`
+and `591431017` and footway `46324976`. The 1,988-byte file matches the
+original SHA-256 `9a5078408cd20a04081a10616b0d7d07c025a63d4a5f78181cdce8318119f82d`.
+The review used the supplied extracts and captured Windows observations.
+It did not rerun Osmium on the complete Victoria PBF or observe an extraction exit code.
+OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+
+**The footway and steps share node `591431019`.** All three ordered footway
+coordinates match edge `531244` of the accepted Windows build. The lower stair
+point is exactly its final vertex. The split reports zero perpendicular offset
+and 5 mm remaining along the edge. The latter is retained in the evidence.
+
+| From junction `1964021911` | Mapped objects in order | Implication for the exit check |
+| --- | --- | --- |
+| Corridor `185737824` | Myki gate `6738750072`, upper landing `13293687371`, then way `46325052` downhill to the reference | This sequence passes one mapped turnstile and descends nine steps with `ramp=no`. |
+| Corridor `1420649145` | Myki gate `6738695240`, candidate `13316343402`, then node `591431015` | This gate lies on the other branch. A passenger's starting point matters. |
+
+Only the footway meets the earlier conservative surface-way filter. The
+[isolated tag diagnostic](evidence/flinders_access_probe_2026-12-22.py.txt)
+checked the actual permission labeler and loader methods in the pinned R5
+JAR. All four ways received pedestrian permission in both directions. The
+steps received no wheelchair permission. Neither Myki node was classified
+as impassable with either value of the loader's boolean argument. These
+checks concern individual objects. They cannot establish actual gate operation,
+payment eligibility, platform connectivity or a step-free route.
+
+To reproduce the review in the existing routing environment from the repository
+root, run the following command with the reviewed local JAR. Compare the JSON
+on standard output with the review above.
+
+```bat
+python -I -B docs\evidence\flinders_access_probe_2026-12-22.py.txt --jar "%HOMEREACH_ROUTING_ROOT%\r5-engine\r5-v7.5.1-r5py-all.jar"
+```
+
 ## Next implementation checkpoint
 
-Run the [routing prerequisite inventory](commute_routing_runtime.md) in a separate environment. It checks the interpreter, installed package metadata and Java version without importing r5py or downloading an R5 executable. A successful inventory prepares for a tiny synthetic engine smoke test; it does not establish that the engine can build or route a network.
-
-After the synthetic test, validate the original street source and complete GTFS timing/reference data, then run one explicitly labelled Footscray-to-Flinders development itinerary. That itinerary supplies evidence about linking the two coordinates to the network, reaching platforms, transfers and timing. Investigate failed or surprising links directly instead of broadening the earlier strict component filter.
-
-The filtered highway diagnostic file is not an approved routing input. The first development itinerary precedes expansion to the other origins or explorer integration. The fixed October 2026 timetable, earlier OSM snapshot and 2025Q3 rental data retain their separate dates.
+Run the [directed station walking check](commute_station_walks.md) on the
+complete reviewed Melbourne inputs. Inspect the paths, gates, stairs,
+shared vertices and source levels before attempting a passenger journey.
+Keep the filtered highway file out of routing. The October 2026 timetable,
+earlier OSM snapshot and 2025Q3 rental data retain their separate dates.

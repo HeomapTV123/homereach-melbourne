@@ -18,6 +18,10 @@ def _verify_inputs(work: Path, report: dict) -> dict:
     if (type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 1
             or manifest.get("stage") != "development_network_inspection"):
         raise ValueError("Unexpected development worker manifest.")
+    if "station_walks" in manifest:
+        if manifest["station_walks"] is not True:
+            raise ValueError("Invalid station walking request.")
+        report["station_walks_requested"] = True
     _, sources = support.capture_sources()
     report["execution_source_sha256"] = sources
     if sources != manifest.get("execution_source_sha256"):
@@ -91,6 +95,9 @@ def execute(work: Path, report: dict) -> None:
     report["loader_behavior"] = dict(support.LOADER_BEHAVIOR)
     from routing_development_network_native import observe_network
     report["observation"] = observe_network(network, prepared, gtfs_path=work / "train.gtfs.zip")
+    if report.get("station_walks_requested"):
+        from routing_station_walks_native import observe_walks
+        report["station_walks"] = observe_walks(network, report["observation"], prepared)
     report["status"] = "completed"
 
 

@@ -95,7 +95,16 @@ def _execute_worker(work: Path, prepared: dict, source_hashes: dict, inputs: dic
     return result, problems
 
 
-def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, progress=None) -> dict:
+def _review_station_walks(child, prepared, requested):
+    if child.get("station_walks_requested", False) is not requested or ("station_walks" in child) != requested:
+        raise ValueError("Worker station walking scope differs from the request.")
+    if requested:
+        from routing_station_walks import review_walks
+        return review_walks(child["observation"], prepared, child["station_walks"])
+
+
+def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, progress=None,
+                    station_walks: bool = False) -> dict:
     """Finalize observation success only after staging cleanup and byte rechecks."""
     started = time.monotonic()
     progress = progress or (lambda message: None)
@@ -109,6 +118,9 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                   execution_sources_unchanged=None, temporary_workspace_removed=True,
                   loader_behavior=dict(support.LOADER_BEHAVIOR),
                   not_validated=list(NOT_VALIDATED))
+    if station_walks:
+        report.update(station_walks_requested=True, station_walks_complete=False)
+        report["not_validated"][0] = "Physical station access, paid barriers, level changes or step-free access."
     originals, sources = {}, {}
     report["runtime_inventory"] = runtime.inspect_runtime()
     if report["runtime_inventory"]["blockers"]:
@@ -134,6 +146,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
             support.check_engine(work / support.ENGINE_NAME)
             manifest = dict(schema_version=1, stage="development_network_inspection",
                             input_preparation=prepared.report, execution_source_sha256=canonical)
+            if station_walks:
+                manifest["station_walks"] = True
             manifest_path = work / support.MANIFEST_NAME
             with manifest_path.open("x", encoding="utf-8", newline="\n") as handle:
                 json.dump(manifest, handle, indent=2, ensure_ascii=False, allow_nan=False)
@@ -145,7 +159,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                                **{path.name: digest for path, digest in staged.items()}}
             report["worker_input_sha256"] = expected_inputs
             try:
-                progress("Loading the unmodified native network and inspecting links (up to 15 minutes).")
+                action = "inspecting links and directed station walks" if station_walks else "inspecting links"
+                progress(f"Loading the unmodified native network and {action} (up to 15 minutes).")
                 child, problems = _execute_worker(work, prepared.report, canonical, expected_inputs)
                 report["worker"] = child
                 report["errors"].extend(problems)
@@ -153,6 +168,10 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
                                        ("network_loaded", "native_network_loaded")):
                     value = child.get(source)
                     report[target] = value if type(value) is bool else None
+                if not problems:
+                    review = _review_station_walks(child, prepared.report, station_walks)
+                    if station_walks:
+                        report["station_walks"] = review
             finally:
                 unchanged, errors = support.check_preservation(staged)
                 report["staged_runtime_inputs_unchanged"] = unchanged
@@ -160,7 +179,7 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
     except FileNotFoundError as error:
         report["errors"].append(str(error))
         report["status"] = "blocked" if not originals else "failed"
-    except (OSError, ValueError, KeyError, TypeError, UnicodeError, csv.Error, BadZipFile, zlib.error) as error:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, UnicodeError, csv.Error, BadZipFile, zlib.error) as error:
         report["errors"].append(f"{type(error).__name__}: {error}")
         report["status"] = "failed"
     except ImportError as error:
@@ -191,6 +210,8 @@ def inspect_network(jar: Path, work_root: Path, *, project_root: Path = ROOT, pr
             (originals, "original_jar_unchanged"), (sources, "execution_sources_unchanged"))):
             report["status"] = "failed"
             report["network_inspection_complete"] = False
+        if station_walks:
+            report["station_walks_complete"] = report["network_inspection_complete"] and "station_walks" in report
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
     return report
 
@@ -200,15 +221,21 @@ def main(argv=None) -> int:
     parser.add_argument("--jar", type=Path, required=True)
     parser.add_argument("--work-root", type=Path, required=True)
     parser.add_argument("--project-root", type=Path, default=ROOT)
+    parser.add_argument("--station-walks", action="store_true",
+                        help="Also inspect directed station walks up to 1,600 metres, without a transit journey.")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    report = inspect_network(args.jar, args.work_root, project_root=args.project_root,
+    report = inspect_network(args.jar, args.work_root, project_root=args.project_root, station_walks=args.station_walks,
                              progress=lambda text: print(text, file=sys.stderr, flush=True))
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
     else:
         print("DEVELOPMENT NETWORK INSPECTION:", report["status"].upper())
         print("Inspection complete:", report["network_inspection_complete"])
+        if args.station_walks:
+            print("Station walk inspection complete:", report["station_walks_complete"])
+            for row in report.get("station_walks", {}).get("walks", []):
+                print(row["kind"], row["stop_key"], row["status"], row["distance_mm"], "mm")
         print("Routing ready:", report["routing_ready"], "| Journeys computed:", report["journeys_computed"])
         for error in report["errors"]:
             print(error)

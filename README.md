@@ -742,9 +742,16 @@ run's failed route-count check.
 All 2,859 location identities matched. Each of the 98 selected Footscray and
 Flinders Street records had pedestrian links in both directions. The engine
 uses `OSM_ONLY` transfers and does not interpret station pathways or levels.
-The next step is to check the walking paths between the approaches and boarding
-locations, including stairs and paid barriers. No journey was computed.
-Production routing remains disabled and PR #5 stays in draft.
+The [additional Flinders extract](docs/commute_station_access_review.md#flinders-footway-and-turnstile-check)
+confirms that the footway R5 selected joins the nine steps at their lower end.
+R5's isolated tag checks allow walking on both corridors and do not block
+either Myki turnstile. A returned path still needs a paid-area review.
+
+The [directed station walking check](docs/commute_station_walks.md) is ready for
+its first Windows run with the Melbourne inputs. It covers all eight Footscray
+and 14 Flinders Street boarding records, including unserved records and the
+replacement-bus stop. No passenger journey was computed. Production routing
+remains disabled and PR #5 stays in draft.
 
 ## Sources, attribution and project ownership
 

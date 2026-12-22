@@ -62,9 +62,11 @@ Keep that record separate when assessing rail access.
 Both coordinates coincide with the end of the recorded edge geometry.
 The table preserves the raw distances returned by the engine. At Flinders
 Street, the [mapped stair way](commute_station_access_review.md#flinders-street)
-starts at the reference point. The supplied OPL extract omits the way R5
-matched there. Equal coordinates alone cannot establish a shared traversable
-node or a path through the stairs and Myki gates.
+starts at the reference point. The November extract omitted the way R5
+matched there. The [additional December extract](commute_station_access_review.md#flinders-footway-and-turnstile-check)
+shows that way `46324976` ends at the same OSM node where the steps start.
+This resolves the way identity. The path through the station still needs
+review.
 
 ## First Melbourne network build
 
@@ -244,11 +246,9 @@ result. The command does not retry with permissive loading or substitute data.
 
 ## Remaining gate
 
-Check walking in the intended direction at each station. At Footscray, start
-at the McNab Avenue approach and check access to the boarding records. At
-Flinders Street, start at the boarding records and check exit to the lower
-stair approach. Trace the matched way and its junction with the stairs,
-shared street vertices, level changes and paid barriers. Keep unserved and
-replacement records visible so they cannot silently substitute for a rail
-boarding point. Spatial-index completeness, public access, timetable
-compatibility and real journey times still need separate evidence.
+Use the [station walking command](commute_station_walks.md#windows-run)
+for the next run. Adding `--station-walks` to the command above checks
+access at Footscray and exit at Flinders Street on the same fresh network.
+Without that flag the command ends after the link inspection. Spatial-index
+completeness, physical access, timetable compatibility and journey times
+still need separate evidence.
