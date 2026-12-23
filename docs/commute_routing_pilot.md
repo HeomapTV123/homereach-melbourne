@@ -8,9 +8,10 @@ approach at Footscray to the lower steps at Flinders Street. Both reference
 points are provisional. Passenger estimates remain disabled.
 
 The wider pilot supports the project charter's renter who has a weekly rent
-budget and a maximum commute preference. Its public origin sample still
-needs review. A station approach cannot represent rental properties or
-all residents in an LGA.
+budget and a maximum commute preference. The next
+[Footscray comparison](commute_footscray_residential.md) tests three
+public sidewalks near mapped residential land. Each example describes
+one point and route. The wider origin sample still needs review.
 
 The original **input preflight** checks the existing audited archive and small
 tables and reports missing prerequisites. A separate

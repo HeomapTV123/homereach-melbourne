@@ -11,6 +11,10 @@ figures describe a fixed timetable and two provisional reference points.
 They cannot establish actual travel times, accessibility or the commute
 from a rental property. Passenger estimates and routing remain disabled.
 
+The [Footscray sidewalk comparison](commute_footscray_residential.md)
+uses this calculation as its control. It replaces the McNab Avenue walk
+with three routes near residential land and tests commute budgets.
+
 ![Modelled trip duration by street start. Each of the 27 slopes covers starts that select the same train. The highlighted 08:00 start takes 23 minutes 42 seconds.](evidence/routing_research_commute_2026-12-23.svg)
 
 [Full results and train selection windows](evidence/routing_research_commute_2026-12-23.json)
