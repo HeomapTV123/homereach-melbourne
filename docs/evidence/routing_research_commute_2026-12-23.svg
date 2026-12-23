@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="584" viewBox="0 0 1140 584" role="img" aria-labelledby="title desc">
+<title id="title">Modelled elapsed time from Footscray to Flinders Street</title>
+<desc id="desc">The sloping lines group starts that take the same train. At 07:59:54 the model switches from the 08:02 to the 08:07 train. Across 7,200 possible starts the median duration is 20 minutes 30 seconds. Gate operation is assumed.</desc>
+<rect width="1140" height="584" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="44" y="36" font-size="14" fill="#00786F" font-weight="700" text-anchor="start">HOMEREACH     /     RESEARCH ONLY</text>
+<text x="1096" y="36" font-size="14" fill="#46606F" font-weight="700" text-anchor="end">TUE  13  OCT  2026     /     MELBOURNE TIME</text>
+<text x="44" y="78" font-size="32" fill="#112E3C" font-weight="700" text-anchor="start">Footscray to Flinders Street</text>
+<text x="44" y="110" font-size="18" fill="#46606F" font-weight="400" text-anchor="start">Start time determines which train you can board in the model. Each slope follows one train.</text>
+<text x="44" y="145" font-size="15" fill="#46606F" font-weight="700" text-anchor="start">Trip duration in minutes</text>
+<path d="M785.00 140.00L828.00 140.00" fill="none" stroke="#46606F" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="838" y="145" font-size="15" fill="#46606F" font-weight="400" text-anchor="start">Median 20m 30s</text>
+<circle cx="999.00" cy="140.00" r="6" fill="#B64414" stroke="white" stroke-width="2"/>
+<text x="1012" y="145" font-size="15" fill="#B64414" font-weight="700" text-anchor="start">08:00 start</text>
+<path d="M76.00 433.00L1096.00 433.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="438.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">16</text>
+<path d="M76.00 379.00L1096.00 379.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="384.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">18</text>
+<path d="M76.00 325.00L1096.00 325.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="330.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">20</text>
+<path d="M76.00 271.00L1096.00 271.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="276.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">22</text>
+<path d="M76.00 217.00L1096.00 217.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="222.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">24</text>
+<path d="M76.00 163.00L1096.00 163.00" fill="none" stroke="#DDE5E9" stroke-width="1"/>
+<text x="59" y="168.0" font-size="16" fill="#46606F" font-weight="400" text-anchor="end">26</text>
+<path d="M76.00 163.00L76.00 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="76.0" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">07:00</text>
+<path d="M203.50 163.00L203.50 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="203.5" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">07:15</text>
+<path d="M331.00 163.00L331.00 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="331.0" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">07:30</text>
+<path d="M458.50 163.00L458.50 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="458.5" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">07:45</text>
+<path d="M586.00 163.00L586.00 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="586.0" y="460" font-size="16" fill="#B64414" font-weight="700" text-anchor="middle">08:00</text>
+<path d="M713.50 163.00L713.50 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="713.5" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">08:15</text>
+<path d="M841.00 163.00L841.00 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="841.0" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">08:30</text>
+<path d="M968.50 163.00L968.50 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="968.5" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">08:45</text>
+<path d="M1096.00 163.00L1096.00 433.00" fill="none" stroke="#EBEFF2" stroke-width="1"/>
+<text x="1096.0" y="460" font-size="16" fill="#46606F" font-weight="400" text-anchor="middle">09:00</text>
+<path d="M76.00 311.50L1096.00 311.50" fill="none" stroke="#46606F" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M76.00 279.10L100.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M100.51 356.95L100.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M100.65 303.40L126.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M126.01 383.95L126.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M126.15 168.40L185.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M185.51 356.95L185.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M185.65 303.40L211.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M211.01 383.95L211.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M211.15 168.40L270.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M270.51 356.95L270.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M270.65 303.40L296.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M296.01 383.95L296.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M296.15 168.40L355.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M355.51 356.95L355.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M355.65 303.40L381.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M381.01 383.95L381.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M381.15 168.40L440.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M440.51 356.95L440.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M440.65 303.40L466.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M466.01 383.95L466.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M466.15 168.40L525.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M525.51 356.95L525.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M525.65 303.40L551.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M551.01 383.95L551.15 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M551.15 303.40L585.01 410.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M585.01 410.95L585.15 222.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M585.15 222.40L627.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M627.51 356.95L627.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M627.65 303.40L653.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M653.01 383.95L653.15 222.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M653.15 222.40L695.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M695.51 356.95L695.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M695.65 303.40L721.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M721.01 383.95L721.15 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M721.15 303.40L755.01 410.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M755.01 410.95L755.15 222.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M755.15 222.40L797.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M797.51 356.95L797.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M797.65 303.40L823.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M823.01 383.95L823.15 222.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M823.15 222.40L865.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M865.51 356.95L865.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M865.65 303.40L891.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M891.01 383.95L891.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M891.15 168.40L950.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M950.51 356.95L950.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M950.65 303.40L976.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M976.01 383.95L976.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M976.15 168.40L1035.51 356.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M1035.51 356.95L1035.65 303.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M1035.65 303.40L1061.01 383.95" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<path d="M1061.01 383.95L1061.15 168.40" fill="none" stroke="#ABCBC8" stroke-width="1.8"/>
+<path d="M1061.15 168.40L1095.86 278.65" fill="none" stroke="#00786F" stroke-width="3.6"/>
+<circle cx="586.00" cy="225.10" r="7" fill="#B64414" stroke="white" stroke-width="2"/>
+<text x="586" y="493" font-size="16" fill="#112E3C" font-weight="700" text-anchor="middle">Street departure at McNab Avenue</text>
+<rect x="44" y="512" width="1052" height="57" rx="6" fill="#EFF6F5"/>
+<text x="60" y="536" font-size="17" fill="#112E3C" font-weight="700" text-anchor="start">At 08:00, the model selects the 08:07 train and reaches the lower steps at 08:23:42.</text>
+<text x="60" y="557" font-size="15" fill="#46606F" font-weight="400" text-anchor="start">The calculation assumes operating gates and a 1 m/s street walk. It excludes delays to scheduled trains.</text>
+</g>
+</svg>

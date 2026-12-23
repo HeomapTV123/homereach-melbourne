@@ -118,6 +118,10 @@ could refine the locations but cannot establish historic availability.
 The 0.493 m and 1.350 m gaps remain mapping discrepancies with no assigned
 walking cost. Keep passenger estimates disabled.
 
+The [research calculation](commute_research_pilot.md) assumes the gates
+operate and shows how a hypothetical extra minute at each station changes
+the result. These scenarios leave the physical review open.
+
 ## Reproduce the data checks
 
 Run from the repository root with Python 3.12. The check reads archived

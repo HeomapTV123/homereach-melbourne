@@ -2,13 +2,15 @@
 
 ## Purpose and current boundary
 
-The next feature supports the project charter's renter who has a weekly rent
-budget and a maximum commute preference. The first experiment will estimate
-scheduled public-transport journeys from a small set of documented public origin
-points to one destination. The proposed demonstration destination is a reviewed
-public entrance to Flinders Street Station; its exact coordinates and the origin
-sample still need source checks. These points will illustrate journeys, rather
-than represent all residents or rental properties in an LGA.
+The [first research calculation](commute_research_pilot.md) now combines a
+scheduled direct train with conditional walking times from the McNab Avenue
+approach at Footscray to the lower steps at Flinders Street. Both reference
+points are provisional. Passenger estimates remain disabled.
+
+The wider pilot supports the project charter's renter who has a weekly rent
+budget and a maximum commute preference. Its public origin sample still
+needs review. A station approach cannot represent rental properties or
+all residents in an LGA.
 
 The original **input preflight** checks the existing audited archive and small
 tables and reports missing prerequisites. A separate
@@ -18,8 +20,8 @@ for all 11,847,183 source rows and 1,311,746 active rows. Its 8,430 active rows
 with times at or beyond `24:00:00` motivate the separate
 [fictional service-day compatibility experiment](commute_routing_service_day_check.md).
 Both input commands have regression tests with fictional feeds. They produce no journey
-times, suitability scores or app output. No real Melbourne journey has been
-calculated or validated at this checkpoint.
+times, suitability scores or app output. The research calculation runs
+separately and leaves these checks and the explorer unchanged.
 
 ## Fixed timetable context
 
