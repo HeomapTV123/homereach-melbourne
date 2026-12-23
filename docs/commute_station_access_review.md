@@ -113,7 +113,9 @@ has run on both hosts. The complete PBF also identifies Footscray
 turnstile `6208159034` on the paths to platforms 4 and 5. The
 [direction check](commute_station_directions.md#platform-9) excludes
 the wrong-way escalator. The [gate and level review](commute_station_pathways.md)
-and [entrance comparison](commute_station_entrances.md) leave the
-Flinders paid boundary unresolved. Passenger estimates remain disabled.
+and [entrance comparison](commute_station_entrances.md) inform the
+[paid boundary review](commute_station_boundaries.md). The crossing towards
+the clocks falls between the mapped decision point and the Outer Concourse.
+Gate operation remains unverified. Passenger estimates remain disabled.
 Keep the filtered highway file out of routing. The October 2026 timetable,
 earlier OSM snapshot and 2025Q3 rental data retain their separate dates.

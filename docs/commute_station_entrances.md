@@ -127,10 +127,10 @@ python -B -m pytest tests\test_routing_station_entrances.py
 ```
 
 Exit 0 means the comparison passed. Exit 2 indicates missing evidence and
-exit 1 signals failed validation. The next step is to verify the entrance
-locations and the paid boundary with dated station evidence, especially
-the exit from the paid concourse towards the clocks. Keep the gate
-unresolved until its location and direction of passage are supported.
+exit 1 signals failed validation. The [paid boundary review](commute_station_boundaries.md)
+compares the two platform branches and the two Flinders corridors with
+dated photographs. The operating direction of the physical gates on the
+service date remains unresolved.
 
 Street data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), from

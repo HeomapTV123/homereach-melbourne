@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="672" viewBox="0 0 1160 672" role="img" aria-labelledby="title desc">
+<title id="title">Two station approaches and the mapped barriers</title>
+<desc id="desc">North is up. At Footscray the gate comes before two entrance markers. At Flinders the six walks follow the west branch to steps. The east branch is the comparison corridor. Each panel has the same scale.</desc>
+<rect width="1160" height="672" fill="#f5f8fb"/>
+<text x="34" y="44" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#172e47">Where the walks cross the ticket barriers</text>
+<text x="34" y="76" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#50657a">Map snapshot from 1 October 2026  •  Scheduled service on 13 October 2026</text>
+<text x="1118" y="44" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#172e47">N</text>
+<polyline points="1118.00,81.00 1118.00,58.00" fill="none" stroke="#172e47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-8 -8L8 0 -8 8z" transform="translate(1118 59) rotate(-90)" fill="#172e47"/>
+<rect x="28" y="99" width="543" height="456" rx="10" fill="white" stroke="#cbd8e1"/>
+<text x="50" y="136" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172e47">Footscray</text>
+<text x="50" y="163" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#50657a">McNab Avenue towards platform 5</text>
+<rect x="589" y="99" width="543" height="456" rx="10" fill="white" stroke="#cbd8e1"/>
+<text x="611" y="136" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172e47">Flinders Street</text>
+<text x="611" y="163" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#50657a">Towards the clocks from platforms 8, 9 and 10</text>
+<polyline points="130.00,500.00 151.48,483.90 343.43,339.63 365.44,315.69" fill="none" stroke="#007766" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="365.44,315.69 419.47,267.24 462.96,303.52 489.85,324.20" fill="none" stroke="#5453a9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="419.47,267.24 400.10,221.46 377.50,198.11" fill="none" stroke="#8292a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M-8 -8L8 0 -8 8z" transform="translate(217 435) rotate(-37)" fill="#007766"/>
+<path d="M-8 -8L8 0 -8 8z" transform="translate(440 285) rotate(39)" fill="#5453a9"/>
+<polyline points="400.10,221.46 281.00,222.00" fill="none" stroke="#cbd8e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="270" y="218" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#172e47">Towards platform 4</text>
+<text x="270" y="239" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#50657a">OSM entrance=main</text>
+<polyline points="365.44,315.69 318.00,287.00 271.00,287.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="260" y="284" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#172e47">Turnstile</text>
+<text x="260" y="305" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#50657a">6208159034</text>
+<polyline points="339.73,339.42 288.00,342.00 276.00,354.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="358" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#172e47">EN9</text>
+<text x="265" y="380" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#50657a">0.493 m gap</text>
+<polyline points="462.96,303.52 421.00,355.00 421.00,379.00" fill="none" stroke="#cbd8e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="427" y="400" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#172e47">Towards platform 5</text>
+<text x="427" y="422" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#50657a">OSM entrance=main</text>
+<text x="145" y="506" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">McNab approach</text>
+<circle cx="130.00" cy="500.00" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<circle cx="400.10" cy="221.46" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<circle cx="462.96" cy="303.52" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<path d="M365.44 304.69l11 11 -11 11 -11 -11z" fill="#f5b743" stroke="#172e47" stroke-width="2"/>
+<rect x="334.73" y="334.42" width="10" height="10" fill="#172e47" stroke="white" stroke-width="1"/>
+<polyline points="746.00,500.00 737.57,474.56 726.24,440.04 718.33,411.77 737.77,369.82" fill="none" stroke="#5453a9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="737.77,369.82 757.66,307.19 783.62,236.22 794.69,208.45" fill="none" stroke="#007766" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="746.00,500.00 879.08,454.13 918.01,440.79 948.98,430.11" fill="none" stroke="#8292a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M-8 -8L8 0 -8 8z" transform="translate(724 425) rotate(-108)" fill="#5453a9"/>
+<path d="M-8 -8L8 0 -8 8z" transform="translate(762 293) rotate(-70)" fill="#007766"/>
+<polyline points="794.88,198.32 823.00,198.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="834" y="205" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">sEN1  /  Flinders St</text>
+<text x="834" y="227" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">1.350 m gap</text>
+<polyline points="783.62,236.22 809.00,270.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="820" y="276" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#007766">9 steps</text>
+<polyline points="747.07,332.56 799.00,333.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="810" y="331" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">CN1</text>
+<text x="810" y="352" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">Outer concourse</text>
+<polyline points="737.77,369.82 696.00,343.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="608" y="316" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">Turnstile</text>
+<text x="608" y="337" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">6738750072</text>
+<text x="725" y="526" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#172e47">Junction</text>
+<polyline points="939.61,426.95 960.00,399.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="969" y="394" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">sEN2</text>
+<text x="969" y="415" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">Swanston St</text>
+<text x="969" y="436" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">1.318 m gap</text>
+<polyline points="879.08,454.13 915.00,489.00" fill="none" stroke="#8292a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="926" y="492" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#172e47">Other turnstile</text>
+<text x="926" y="514" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">6738695240</text>
+<circle cx="746.00" cy="500.00" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<path d="M737.77 358.82l11 11 -11 11 -11 -11z" fill="#f5b743" stroke="#172e47" stroke-width="2"/>
+<path d="M879.08 443.13l11 11 -11 11 -11 -11z" fill="#f5b743" stroke="#172e47" stroke-width="2"/>
+<circle cx="783.62" cy="236.22" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<circle cx="918.01" cy="440.79" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<rect x="742.07" y="327.56" width="10" height="10" fill="#172e47" stroke="white" stroke-width="1"/>
+<rect x="789.88" y="193.32" width="10" height="10" fill="#172e47" stroke="white" stroke-width="1"/>
+<rect x="934.61" y="421.95" width="10" height="10" fill="#172e47" stroke="white" stroke-width="1"/>
+<circle cx="794.69" cy="208.45" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<circle cx="948.98" cy="430.11" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<polyline points="40.00,588.00 67.00,588.00" fill="none" stroke="#007766" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="79" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">Street side</text>
+<polyline points="205.00,588.00 232.00,588.00" fill="none" stroke="#5453a9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="244" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">Platform side</text>
+<polyline points="388.00,588.00 418.00,588.00" fill="none" stroke="#8292a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="430" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">Comparison</text>
+<path d="M576.00 577.00l11 11 -11 11 -11 -11z" fill="#f5b743" stroke="#172e47" stroke-width="2"/>
+<text x="596" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">Gate</text>
+<rect x="683.00" y="583.00" width="10" height="10" fill="#172e47" stroke="white" stroke-width="1"/>
+<text x="705" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">GTFS point</text>
+<circle cx="845.00" cy="588.00" r="5" stroke="#172e47" stroke-width="2" fill="white"/>
+<text x="861" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">OSM point</text>
+<polyline points="1003.00,584.00 1003.00,593.00 1078.00,593.00 1078.00,584.00" fill="none" stroke="#172e47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1087" y="594" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e47">10 m</text>
+<text x="35" y="627" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#50657a">Colours show the inferred sides of each crossing. Gate operation and exact entrance identity remain unverified.</text>
+<text x="35" y="651" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#50657a">© OpenStreetMap contributors (ODbL 1.0) via Geofabrik   /   Transport Victoria, GTFS Schedule (CC BY 4.0)</text>
+</svg>
