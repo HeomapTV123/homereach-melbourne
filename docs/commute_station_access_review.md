@@ -119,3 +119,8 @@ the clocks falls between the mapped decision point and the Outer Concourse.
 Gate operation remains unverified. Passenger estimates remain disabled.
 Keep the filtered highway file out of routing. The October 2026 timetable,
 earlier OSM snapshot and 2025Q3 rental data retain their separate dates.
+
+The [William Cooper Bridge review](commute_cooper_bridge.md#physical-station-access)
+extends the layout checks to Hyde Street and Irving Street. It separates
+the supported physical layout from the remaining service-date questions
+and includes a draft request for operator records.

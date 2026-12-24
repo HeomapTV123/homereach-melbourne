@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "stage": "william_cooper_bridge",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "mode": "direct_train_only",
+  "start_window_seconds": [
+    25200,
+    32400
+  ],
+  "interval_s": 1,
+  "csv_interval_s": 60,
+  "duration_limit_s": 3600,
+  "boarding": "platform_wait_s > margin_s",
+  "p90": "nearest_rank",
+  "access": {
+    "layout_review": "supported",
+    "physical_review": "partial",
+    "historical_operations_verified": false,
+    "exact_gate_identity_verified": false,
+    "gate_operation_assumed": true,
+    "entry": {
+      "gate": 6208159034,
+      "direction": "unpaid_to_paid",
+      "platform_stop": "26508",
+      "gtfs_gate": "vic:rail:FSY_EN9_26508_fare_gate_0",
+      "open_on_service_date": null
+    },
+    "exit": {
+      "gate": 6738750072,
+      "direction": "paid_to_unpaid",
+      "gtfs_gate": null,
+      "open_on_service_date": null,
+      "extra_gate_s": null,
+      "exit_steps": 9
+    },
+    "bridge_stairs_open_on_service_date": null,
+    "measured_stair_times_s": null
+  },
+  "comparisons": [
+    {
+      "route": {
+        "street": "Hyde Street",
+        "start_node": 13751814167,
+        "ascent": 1032787630,
+        "descent": 51335781,
+        "anchors": [
+          {
+            "stop": "EN11",
+            "index": 20,
+            "node": 12888161651,
+            "gap_mm": 1592
+          },
+          {
+            "stop": "DP9",
+            "index": 24,
+            "node": 655123970,
+            "gap_mm": 1006
+          },
+          {
+            "stop": "DP6",
+            "index": 25,
+            "node": 655123861,
+            "gap_mm": 1002
+          },
+          {
+            "stop": "DP5",
+            "index": 26,
+            "node": 2382446612,
+            "gap_mm": 4253
+          },
+          {
+            "stop": "EN7",
+            "index": 27,
+            "node": 655123860,
+            "gap_mm": 351
+          },
+          {
+            "stop": "EN9",
+            "index": 28,
+            "node": 2492542319,
+            "gap_mm": 495
+          }
+        ],
+        "pathways": [
+          {
+            "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_stairs_1",
+            "mode": "2",
+            "seconds": 30,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+            "mode": "1",
+            "seconds": 18,
+            "reverse": true
+          },
+          {
+            "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+            "mode": "1",
+            "seconds": 24,
+            "reverse": true
+          },
+          {
+            "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+            "mode": "2",
+            "seconds": 30,
+            "reverse": true
+          },
+          {
+            "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+            "mode": "1",
+            "seconds": 12,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+            "mode": "6",
+            "seconds": 30,
+            "reverse": false
+          }
+        ],
+        "signal_nodes": 2,
+        "full_mm": 569574,
+        "prefix_mm": 467184,
+        "replaced_mm": 102390,
+        "stairs_mm": 43575,
+        "stair_s": 60,
+        "walkway_s": 54,
+        "gate_path_s": 30,
+        "control_mm": 791520,
+        "control_signals": 4
+      },
+      "scenarios": {
+        "baseline": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 792,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 822,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1765,
+            "median_s": 1986.0,
+            "p90_s": 2214,
+            "max_s": 2304,
+            "within_30_min": 72
+          },
+          "bridge": {
+            "walk_mm": 467184,
+            "street_s": 468,
+            "signal_s": 0,
+            "station_walkway_s": 54,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 612,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1555,
+            "median_s": 1776.0,
+            "p90_s": 2004,
+            "max_s": 2094,
+            "within_30_min": 4152
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 2100,
+            "earlier": 5100,
+            "tied": 2100,
+            "later": 0,
+            "median_saved_s": 120.0
+          },
+          "anchors": [
+            {
+              "research_only": "true",
+              "street": "Hyde Street",
+              "start": "07:00:00",
+              "footway_status": "modelled",
+              "footway_train": "07:15:00",
+              "footway_trip_id": "02-WER--70-T5-6208",
+              "footway_finish": "07:31:42",
+              "footway_total_s": 1902,
+              "bridge_status": "modelled",
+              "bridge_ready": "07:10:12",
+              "bridge_wait_s": 288,
+              "bridge_train": "07:15:00",
+              "bridge_trip_id": "02-WER--70-T5-6208",
+              "bridge_arrival": "07:29:00",
+              "bridge_platform": "8",
+              "bridge_finish": "07:31:42",
+              "bridge_total_s": 1902,
+              "saved_s": 0
+            },
+            {
+              "research_only": "true",
+              "street": "Hyde Street",
+              "start": "07:30:00",
+              "footway_status": "modelled",
+              "footway_train": "07:45:00",
+              "footway_trip_id": "02-WIL--70-T5-6316",
+              "footway_finish": "08:01:42",
+              "footway_total_s": 1902,
+              "bridge_status": "modelled",
+              "bridge_ready": "07:40:12",
+              "bridge_wait_s": 288,
+              "bridge_train": "07:45:00",
+              "bridge_trip_id": "02-WIL--70-T5-6316",
+              "bridge_arrival": "07:59:00",
+              "bridge_platform": "8",
+              "bridge_finish": "08:01:42",
+              "bridge_total_s": 1902,
+              "saved_s": 0
+            },
+            {
+              "research_only": "true",
+              "street": "Hyde Street",
+              "start": "08:00:00",
+              "footway_status": "modelled",
+              "footway_train": "08:15:00",
+              "footway_trip_id": "02-WER--70-T5-6214",
+              "footway_finish": "08:31:42",
+              "footway_total_s": 1902,
+              "bridge_status": "modelled",
+              "bridge_ready": "08:10:12",
+              "bridge_wait_s": 288,
+              "bridge_train": "08:15:00",
+              "bridge_trip_id": "02-WER--70-T5-6214",
+              "bridge_arrival": "08:29:00",
+              "bridge_platform": "8",
+              "bridge_finish": "08:31:42",
+              "bridge_total_s": 1902,
+              "saved_s": 0
+            },
+            {
+              "research_only": "true",
+              "street": "Hyde Street",
+              "start": "08:30:00",
+              "footway_status": "modelled",
+              "footway_train": "08:45:00",
+              "footway_trip_id": "02-WIL--70-T5-6322",
+              "footway_finish": "09:01:42",
+              "footway_total_s": 1902,
+              "bridge_status": "modelled",
+              "bridge_ready": "08:40:12",
+              "bridge_wait_s": 288,
+              "bridge_train": "08:45:00",
+              "bridge_trip_id": "02-WIL--70-T5-6322",
+              "bridge_arrival": "08:59:00",
+              "bridge_platform": "8",
+              "bridge_finish": "09:01:42",
+              "bridge_total_s": 1902,
+              "saved_s": 0
+            }
+          ]
+        },
+        "slow": {
+          "speed_mm_s": 800,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 990,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1020,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 26,
+            "min_s": 1963,
+            "median_s": 2184.0,
+            "p90_s": 2412,
+            "max_s": 2502,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 467184,
+            "street_s": 584,
+            "signal_s": 0,
+            "station_walkway_s": 54,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 728,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1671,
+            "median_s": 1892.0,
+            "p90_s": 2120,
+            "max_s": 2210,
+            "within_30_min": 1220
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 1056,
+            "earlier": 6144,
+            "tied": 1056,
+            "later": 0,
+            "median_saved_s": 300.0
+          }
+        },
+        "fast": {
+          "speed_mm_s": 1400,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 566,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 596,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1539,
+            "median_s": 1760.0,
+            "p90_s": 1988,
+            "max_s": 2078,
+            "within_30_min": 4344
+          },
+          "bridge": {
+            "walk_mm": 467184,
+            "street_s": 334,
+            "signal_s": 0,
+            "station_walkway_s": 54,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 478,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1421,
+            "median_s": 1642.0,
+            "p90_s": 1870,
+            "max_s": 1960,
+            "within_30_min": 5760
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 4132,
+            "earlier": 3068,
+            "tied": 4132,
+            "later": 0,
+            "median_saved_s": 0.0
+          }
+        },
+        "signals": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 792,
+            "signal_s": 80,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 902,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1845,
+            "median_s": 2066.0,
+            "p90_s": 2294,
+            "max_s": 2384,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 467184,
+            "street_s": 468,
+            "signal_s": 40,
+            "station_walkway_s": 54,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 652,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1595,
+            "median_s": 1816.0,
+            "p90_s": 2044,
+            "max_s": 2134,
+            "within_30_min": 3196
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 1560,
+            "earlier": 5640,
+            "tied": 1560,
+            "later": 0,
+            "median_saved_s": 120.0
+          }
+        },
+        "double_stair_time": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 792,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 822,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1765,
+            "median_s": 1986.0,
+            "p90_s": 2214,
+            "max_s": 2304,
+            "within_30_min": 72
+          },
+          "bridge": {
+            "walk_mm": 467184,
+            "street_s": 468,
+            "signal_s": 0,
+            "station_walkway_s": 54,
+            "stair_s": 120,
+            "gate_path_s": 30,
+            "to_platform_s": 672,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1615,
+            "median_s": 1836.0,
+            "p90_s": 2064,
+            "max_s": 2154,
+            "within_30_min": 2676
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 3300,
+            "earlier": 3900,
+            "tied": 3300,
+            "later": 0,
+            "median_saved_s": 120.0
+          }
+        },
+        "mapped_flat_sections": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 791520,
+            "street_s": 792,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 822,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1765,
+            "median_s": 1986.0,
+            "p90_s": 2214,
+            "max_s": 2304,
+            "within_30_min": 72
+          },
+          "bridge": {
+            "walk_mm": 525999,
+            "street_s": 526,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 616,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1559,
+            "median_s": 1780.0,
+            "p90_s": 2008,
+            "max_s": 2098,
+            "within_30_min": 4104
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 2156,
+            "earlier": 5044,
+            "tied": 2156,
+            "later": 0,
+            "median_saved_s": 120.0
+          }
+        }
+      }
+    },
+    {
+      "route": {
+        "street": "Railway Place",
+        "start_node": 13816381486,
+        "ascent": 1392028868,
+        "descent": 51335781,
+        "anchors": [
+          {
+            "stop": "EN4",
+            "index": 56,
+            "node": 13003647730,
+            "gap_mm": 219
+          },
+          {
+            "stop": "CN1",
+            "index": 59,
+            "node": 6004987048,
+            "gap_mm": 228
+          },
+          {
+            "stop": "DP4",
+            "index": 61,
+            "node": 12886033104,
+            "gap_mm": 652
+          },
+          {
+            "stop": "DP5",
+            "index": 64,
+            "node": 12888161640,
+            "gap_mm": 1240
+          },
+          {
+            "stop": "EN7",
+            "index": 66,
+            "node": 655123860,
+            "gap_mm": 351
+          },
+          {
+            "stop": "EN9",
+            "index": 67,
+            "node": 2492542319,
+            "gap_mm": 495
+          }
+        ],
+        "pathways": [
+          {
+            "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_stairs_1",
+            "mode": "2",
+            "seconds": 30,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+            "mode": "1",
+            "seconds": 18,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+            "mode": "1",
+            "seconds": 18,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+            "mode": "2",
+            "seconds": 30,
+            "reverse": true
+          },
+          {
+            "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+            "mode": "1",
+            "seconds": 12,
+            "reverse": false
+          },
+          {
+            "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+            "mode": "6",
+            "seconds": 30,
+            "reverse": false
+          }
+        ],
+        "signal_nodes": 2,
+        "full_mm": 735472,
+        "prefix_mm": 641998,
+        "replaced_mm": 93474,
+        "stairs_mm": 39451,
+        "stair_s": 60,
+        "walkway_s": 48,
+        "gate_path_s": 30,
+        "control_mm": 1204406,
+        "control_signals": 4
+      },
+      "scenarios": {
+        "baseline": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 1205,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1235,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 2178,
+            "median_s": 2399.0,
+            "p90_s": 2620,
+            "max_s": 2717,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 641998,
+            "street_s": 642,
+            "signal_s": 0,
+            "station_walkway_s": 48,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 780,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1723,
+            "median_s": 1944.0,
+            "p90_s": 2172,
+            "max_s": 2262,
+            "within_30_min": 372
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 0,
+            "earlier": 7200,
+            "tied": 0,
+            "later": 0,
+            "median_saved_s": 480.0
+          },
+          "anchors": [
+            {
+              "research_only": "true",
+              "street": "Railway Place",
+              "start": "07:00:00",
+              "footway_status": "modelled",
+              "footway_train": "07:25:00",
+              "footway_trip_id": "02-WIL--70-T5-6314",
+              "footway_finish": "07:41:42",
+              "footway_total_s": 2502,
+              "bridge_status": "modelled",
+              "bridge_ready": "07:13:00",
+              "bridge_wait_s": 120,
+              "bridge_train": "07:15:00",
+              "bridge_trip_id": "02-WER--70-T5-6208",
+              "bridge_arrival": "07:29:00",
+              "bridge_platform": "8",
+              "bridge_finish": "07:31:42",
+              "bridge_total_s": 1902,
+              "saved_s": 600
+            },
+            {
+              "research_only": "true",
+              "street": "Railway Place",
+              "start": "07:30:00",
+              "footway_status": "modelled",
+              "footway_train": "07:55:00",
+              "footway_trip_id": "02-WER--70-T5-6212",
+              "footway_finish": "08:11:42",
+              "footway_total_s": 2502,
+              "bridge_status": "modelled",
+              "bridge_ready": "07:43:00",
+              "bridge_wait_s": 120,
+              "bridge_train": "07:45:00",
+              "bridge_trip_id": "02-WIL--70-T5-6316",
+              "bridge_arrival": "07:59:00",
+              "bridge_platform": "8",
+              "bridge_finish": "08:01:42",
+              "bridge_total_s": 1902,
+              "saved_s": 600
+            },
+            {
+              "research_only": "true",
+              "street": "Railway Place",
+              "start": "08:00:00",
+              "footway_status": "modelled",
+              "footway_train": "08:22:00",
+              "footway_trip_id": "02-WER--70-T5-6430",
+              "footway_finish": "08:36:42",
+              "footway_total_s": 2202,
+              "bridge_status": "modelled",
+              "bridge_ready": "08:13:00",
+              "bridge_wait_s": 120,
+              "bridge_train": "08:15:00",
+              "bridge_trip_id": "02-WER--70-T5-6214",
+              "bridge_arrival": "08:29:00",
+              "bridge_platform": "8",
+              "bridge_finish": "08:31:42",
+              "bridge_total_s": 1902,
+              "saved_s": 300
+            },
+            {
+              "research_only": "true",
+              "street": "Railway Place",
+              "start": "08:30:00",
+              "footway_status": "modelled",
+              "footway_train": "08:55:00",
+              "footway_trip_id": "02-WER--70-T5-6218",
+              "footway_finish": "09:11:42",
+              "footway_total_s": 2502,
+              "bridge_status": "modelled",
+              "bridge_ready": "08:43:00",
+              "bridge_wait_s": 120,
+              "bridge_train": "08:45:00",
+              "bridge_trip_id": "02-WIL--70-T5-6322",
+              "bridge_arrival": "08:59:00",
+              "bridge_platform": "8",
+              "bridge_finish": "09:01:42",
+              "bridge_total_s": 1902,
+              "saved_s": 600
+            }
+          ]
+        },
+        "slow": {
+          "speed_mm_s": 800,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 1506,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1536,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 2479,
+            "median_s": 2697.0,
+            "p90_s": 2921,
+            "max_s": 3018,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 641998,
+            "street_s": 803,
+            "signal_s": 0,
+            "station_walkway_s": 48,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 941,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1884,
+            "median_s": 2105.0,
+            "p90_s": 2333,
+            "max_s": 2423,
+            "within_30_min": 0
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 0,
+            "earlier": 7200,
+            "tied": 0,
+            "later": 0,
+            "median_saved_s": 600.0
+          }
+        },
+        "fast": {
+          "speed_mm_s": 1400,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 861,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 891,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1834,
+            "median_s": 2055.0,
+            "p90_s": 2283,
+            "max_s": 2373,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 641998,
+            "street_s": 459,
+            "signal_s": 0,
+            "station_walkway_s": 48,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 597,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1540,
+            "median_s": 1761.0,
+            "p90_s": 1989,
+            "max_s": 2079,
+            "within_30_min": 4332
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 1032,
+            "earlier": 6168,
+            "tied": 1032,
+            "later": 0,
+            "median_saved_s": 300.0
+          }
+        },
+        "signals": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 1205,
+            "signal_s": 80,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1315,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 2258,
+            "median_s": 2478.0,
+            "p90_s": 2700,
+            "max_s": 2797,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 641998,
+            "street_s": 642,
+            "signal_s": 40,
+            "station_walkway_s": 48,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 820,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1763,
+            "median_s": 1984.0,
+            "p90_s": 2212,
+            "max_s": 2302,
+            "within_30_min": 76
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 0,
+            "earlier": 7200,
+            "tied": 0,
+            "later": 0,
+            "median_saved_s": 540.0
+          }
+        },
+        "double_stair_time": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 1205,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1235,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 2178,
+            "median_s": 2399.0,
+            "p90_s": 2620,
+            "max_s": 2717,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 641998,
+            "street_s": 642,
+            "signal_s": 0,
+            "station_walkway_s": 48,
+            "stair_s": 120,
+            "gate_path_s": 30,
+            "to_platform_s": 840,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 26,
+            "min_s": 1783,
+            "median_s": 2004.0,
+            "p90_s": 2232,
+            "max_s": 2322,
+            "within_30_min": 36
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 200,
+            "earlier": 7000,
+            "tied": 200,
+            "later": 0,
+            "median_saved_s": 480.0
+          }
+        },
+        "mapped_flat_sections": {
+          "speed_mm_s": 1000,
+          "footway": {
+            "walk_mm": 1204406,
+            "street_s": 1205,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 0,
+            "gate_path_s": 30,
+            "to_platform_s": 1235,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 2178,
+            "median_s": 2399.0,
+            "p90_s": 2620,
+            "max_s": 2717,
+            "within_30_min": 0
+          },
+          "bridge": {
+            "walk_mm": 696021,
+            "street_s": 697,
+            "signal_s": 0,
+            "station_walkway_s": 0,
+            "stair_s": 60,
+            "gate_path_s": 30,
+            "to_platform_s": 787,
+            "starts": 7200,
+            "served": 7200,
+            "unserved": 0,
+            "distinct_trains": 27,
+            "min_s": 1730,
+            "median_s": 1951.0,
+            "p90_s": 2179,
+            "max_s": 2269,
+            "within_30_min": 274
+          },
+          "paired": {
+            "both_served": 7200,
+            "same_train": 0,
+            "earlier": 7200,
+            "tied": 0,
+            "later": 0,
+            "median_saved_s": 480.0
+          }
+        }
+      }
+    }
+  ],
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "osm_evidence_sha256": "e9203cce15da9b99d2f5676e6f8557672aee34c4eecaf43c2b0355979451a20e",
+  "previous_sha256": "5239b03ea2753aac3a492165879e306a4e126678126f62694786dd834e4b7f9b",
+  "csv_sha256": "c6c771bee2001e91b50bd3182a7a2381c91c2540326fb1ecedc26cdff737dba4",
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "physical_review": "partial",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

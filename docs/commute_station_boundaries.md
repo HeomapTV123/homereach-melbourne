@@ -122,6 +122,10 @@ The [research calculation](commute_research_pilot.md) assumes the gates
 operate and shows how a hypothetical extra minute at each station changes
 the result. These scenarios leave the physical review open.
 
+The [24 December access review](commute_cooper_bridge.md#physical-station-access)
+checks both William Cooper Bridge approaches against these same barriers.
+It records the remaining evidence needed from the operator for each site.
+
 ## Reproduce the data checks
 
 Run from the repository root with Python 3.12. The check reads archived

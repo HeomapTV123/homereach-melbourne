@@ -75,3 +75,6 @@ docs/evidence/routing_research_commute_2026-12-23.csv -text
 docs/evidence/routing_footscray_walks_2026-12-23.geojson -text
 docs/evidence/routing_footscray_residential_2026-12-23.json -text
 docs/evidence/routing_footscray_residential_2026-12-23.csv -text
+docs/evidence/routing_cooper_bridge_osm_2026-12-24.json -text
+docs/evidence/routing_cooper_bridge_2026-12-24.json -text
+docs/evidence/routing_cooper_bridge_2026-12-24.csv -text

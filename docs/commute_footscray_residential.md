@@ -6,9 +6,10 @@ Street within that budget for 5,964 of 7,200 start times (82.8%). Hyde
 Street met it for 72 starts (1.0%) and Railway Place for none. Each result
 describes one public point, one walking route and one scheduled morning.
 
-Two shorter routes over William Cooper Bridge could change the comparison.
-They use stairs whose travel time is still unknown. Keep these as research
-results. The sample cannot establish the best route from a home or describe
+This first comparison timed the footways only. The [William Cooper Bridge
+study](commute_cooper_bridge.md) uses published stair times for two shorter
+routes and tests how the train choice changes. Both studies assume usable
+gates. The sample cannot establish the best route from a home or describe
 typical travel for a street, suburb or rental property.
 
 ![Three public sidewalks, the selected footways, two untimed bridge alternatives and the share of morning starts within 30 and 40 minutes](evidence/routing_footscray_residential_2026-12-23.svg)
@@ -127,8 +128,9 @@ from Nicholson Street stays the same length. The alternatives from Hyde
 Street (569.6 m) and Railway Place (735.5 m) use William Cooper Bridge and
 the stairs on way `51335781`. These lengths omit vertical effort. The
 dashed map segments show where these alternatives leave the timed paths.
-Validate stair travel times and access before deciding which route is
-quicker. The whole journey involves stairs even on the timed routes.
+The [stair timing comparison](commute_cooper_bridge.md#how-the-stair-times-enter-the-calculation)
+retains these original walks as controls. The whole journey involves
+stairs even on the footway routes.
 
 ## Run and verify
 

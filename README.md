@@ -745,13 +745,21 @@ uses `OSM_ONLY` transfers and does not interpret station pathways or levels.
 The [additional Flinders extract](docs/commute_station_access_review.md#flinders-footway-and-turnstile-check)
 confirms that the footway R5 selected joins the nine steps at their lower end.
 R5's isolated tag checks allow walking on both corridors and do not block
-either Myki turnstile. A returned path still needs a paid-area review.
+either Myki turnstile.
 
-The [directed station walking check](docs/commute_station_walks.md) is ready for
-its first Windows run with the Melbourne inputs. It covers all eight Footscray
-and 14 Flinders Street boarding records, including unserved records and the
-replacement-bus stop. No passenger journey was computed. Production routing
-remains disabled and PR #5 stays in draft.
+Windows and Linux agree on the [22 station walks](docs/commute_station_walks.md).
+The [direction check](docs/commute_station_directions.md) identified a
+wrong-way escalator and checked alternatives. The [paid boundary review](docs/commute_station_boundaries.md)
+locates the likely crossings into platform 5 and out towards the clocks.
+
+The [direct train study](docs/commute_research_pilot.md) uses the timetable
+for 13 October 2026. The [Footscray sidewalk comparison](docs/commute_footscray_residential.md)
+extends it to three public starting points. The [William Cooper Bridge
+comparison](docs/commute_cooper_bridge.md) tests the two shorter approaches
+using published stair times. The [station access review](docs/commute_cooper_bridge.md#physical-station-access)
+supports the layout. Gate and stair operation that morning remains unverified.
+The research assumes open access. Passenger estimates and production routing
+remain disabled.
 
 ## Sources, attribution and project ownership
 

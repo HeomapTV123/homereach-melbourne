@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 710" width="1216" height="710" role="img" aria-labelledby="title desc">
+<title id="title">From Footscray sidewalks to Flinders Street via William Cooper Bridge</title>
+<desc id="desc">The bridge cuts modelled access to platform 5 from 13 minutes 42 seconds to 10 minutes 12 seconds at Hyde Street, and from 20 minutes 35 seconds to 13 minutes at Railway Place. The four paired half-hour examples miss all Hyde Street gains. The calculation assumes operating gates and stairs.</desc>
+<rect width="1216" height="710" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="42.00" y="38" font-size="15" fill="#0B756B" font-weight="700" text-anchor="start">HOMEREACH     /     FOOTSCRAY TO FLINDERS STREET</text>
+<text x="1174.00" y="38" font-size="15" fill="#466271" font-weight="700" text-anchor="end">RESEARCH ONLY     •     13 OCT 2026</text>
+<text x="42.00" y="91" font-size="38" fill="#112F40" font-weight="700" text-anchor="start">When does the bridge save time?</text>
+<text x="42.00" y="127" font-size="20" fill="#466271" font-weight="400" text-anchor="start">Same sidewalk start, same train timetable. The bridge changes when you reach platform 5.</text>
+<rect x="43.00" y="160" width="17.00" height="17" fill="#37688A" rx="3"/>
+<text x="69.00" y="174" font-size="16" fill="#466271" font-weight="400" text-anchor="start">Street walk</text>
+<rect x="230.00" y="160" width="17.00" height="17" fill="#DB782C" rx="3"/>
+<text x="256.00" y="174" font-size="16" fill="#466271" font-weight="400" text-anchor="start">Two stairways</text>
+<rect x="443.00" y="160" width="17.00" height="17" fill="#15776D" rx="3"/>
+<text x="469.00" y="174" font-size="16" fill="#466271" font-weight="400" text-anchor="start">Station walkways</text>
+<rect x="662.00" y="160" width="17.00" height="17" fill="#734E83" rx="3"/>
+<text x="688.00" y="174" font-size="16" fill="#466271" font-weight="400" text-anchor="start">Fare gate path</text>
+<text x="1174.00" y="174" font-size="16" fill="#466271" font-weight="400" text-anchor="end">Minutes and seconds</text>
+<rect x="42.00" y="199" width="1132.00" height="1" fill="#D8E3E6" rx="0"/>
+<text x="43.00" y="231" font-size="16" fill="#466271" font-weight="700" text-anchor="start">Route</text>
+<text x="204.00" y="231" font-size="16" fill="#466271" font-weight="700" text-anchor="start">Time to reach platform 5</text>
+<text x="953.00" y="231" font-size="16" fill="#466271" font-weight="700" text-anchor="middle">Median trip</text>
+<text x="1111.00" y="231" font-size="16" fill="#466271" font-weight="700" text-anchor="middle">Within 30 min</text>
+<text x="205.00" y="258" font-size="13" fill="#466271" font-weight="400" text-anchor="middle">0 min</text>
+<rect x="205.00" y="270" width="1.00" height="281" fill="#E6EDEF" rx="0"/>
+<text x="342.25" y="258" font-size="13" fill="#466271" font-weight="400" text-anchor="middle">5 min</text>
+<rect x="342.25" y="270" width="1.00" height="281" fill="#E6EDEF" rx="0"/>
+<text x="479.49" y="258" font-size="13" fill="#466271" font-weight="400" text-anchor="middle">10 min</text>
+<rect x="479.49" y="270" width="1.00" height="281" fill="#E6EDEF" rx="0"/>
+<text x="616.74" y="258" font-size="13" fill="#466271" font-weight="400" text-anchor="middle">15 min</text>
+<rect x="616.74" y="270" width="1.00" height="281" fill="#E6EDEF" rx="0"/>
+<text x="753.99" y="258" font-size="13" fill="#466271" font-weight="400" text-anchor="middle">20 min</text>
+<rect x="753.99" y="270" width="1.00" height="281" fill="#E6EDEF" rx="0"/>
+<text x="43.00" y="292" font-size="20" fill="#112F40" font-weight="700" text-anchor="start">Hyde Street</text>
+<text x="43.00" y="330" font-size="17" fill="#466271" font-weight="400" text-anchor="start">Footway</text>
+<rect x="205.00" y="312" width="362.33" height="24" fill="#37688A" rx="0"/>
+<rect x="567.33" y="312" width="13.72" height="24" fill="#734E83" rx="0"/>
+<text x="591.06" y="330" font-size="17" fill="#112F40" font-weight="700" text-anchor="start">13:42</text>
+<text x="953.00" y="331" font-size="22" fill="#112F40" font-weight="700" text-anchor="middle">33:06</text>
+<text x="1111.00" y="331" font-size="22" fill="#112F40" font-weight="700" text-anchor="middle">1.0%</text>
+<text x="43.00" y="373" font-size="17" fill="#0B756B" font-weight="700" text-anchor="start">Via bridge</text>
+<rect x="205.00" y="355" width="214.11" height="24" fill="#37688A" rx="0"/>
+<rect x="419.11" y="355" width="27.45" height="24" fill="#DB782C" rx="0"/>
+<rect x="446.55" y="355" width="24.70" height="24" fill="#15776D" rx="0"/>
+<rect x="471.26" y="355" width="13.72" height="24" fill="#734E83" rx="0"/>
+<text x="494.98" y="373" font-size="17" fill="#112F40" font-weight="700" text-anchor="start">10:12</text>
+<text x="953.00" y="374" font-size="22" fill="#0B756B" font-weight="700" text-anchor="middle">29:36</text>
+<text x="1111.00" y="374" font-size="22" fill="#0B756B" font-weight="700" text-anchor="middle">57.7%</text>
+<rect x="42.00" y="395" width="1132.00" height="1" fill="#D8E3E6" rx="0"/>
+<text x="43.00" y="445" font-size="20" fill="#112F40" font-weight="700" text-anchor="start">Railway Place</text>
+<text x="43.00" y="483" font-size="17" fill="#466271" font-weight="400" text-anchor="start">Footway</text>
+<rect x="205.00" y="465" width="551.28" height="24" fill="#37688A" rx="0"/>
+<rect x="756.28" y="465" width="13.72" height="24" fill="#734E83" rx="0"/>
+<text x="780.00" y="483" font-size="17" fill="#112F40" font-weight="700" text-anchor="start">20:35</text>
+<text x="953.00" y="484" font-size="22" fill="#112F40" font-weight="700" text-anchor="middle">39:59</text>
+<text x="1111.00" y="484" font-size="22" fill="#112F40" font-weight="700" text-anchor="middle">0.0%</text>
+<text x="43.00" y="526" font-size="17" fill="#0B756B" font-weight="700" text-anchor="start">Via bridge</text>
+<rect x="205.00" y="508" width="293.71" height="24" fill="#37688A" rx="0"/>
+<rect x="498.71" y="508" width="27.45" height="24" fill="#DB782C" rx="0"/>
+<rect x="526.16" y="508" width="21.96" height="24" fill="#15776D" rx="0"/>
+<rect x="548.12" y="508" width="13.72" height="24" fill="#734E83" rx="0"/>
+<text x="571.84" y="526" font-size="17" fill="#112F40" font-weight="700" text-anchor="start">13:00</text>
+<text x="953.00" y="527" font-size="22" fill="#0B756B" font-weight="700" text-anchor="middle">32:24</text>
+<text x="1111.00" y="527" font-size="22" fill="#0B756B" font-weight="700" text-anchor="middle">5.2%</text>
+<rect x="42.00" y="563" width="1132.00" height="87" fill="#EDF6F3" rx="8"/>
+<text x="61.00" y="595" font-size="20" fill="#0B756B" font-weight="700" text-anchor="start">Earlier at Flinders Street for 70.8% of Hyde Street starts and all Railway Place starts</text>
+<text x="61.00" y="626" font-size="17" fill="#112F40" font-weight="400" text-anchor="start">At Hyde Street the other 29.2% catch the same train. All four half-hour examples fall in that group.</text>
+<text x="42.00" y="680" font-size="16" fill="#466271" font-weight="400" text-anchor="start">7,200 starts per route, 07:00–08:59:59. Assumes open stairs and gates. Travel times come from the schedule.</text>
+</g>
+</svg>
