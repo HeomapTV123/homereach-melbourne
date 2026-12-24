@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_sen2_gradient",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "fixed_finish_node": 591431019,
+  "prior_sha256": "5c6fc85d1bfd3e54bd8582c21e1f4f22c7f4627acaacde894389a230e91ee0e6",
+  "city_sha256": "8981d4e3873d100247180be69ba3392c896e57371568a5ebab0748c75a0410cf",
+  "asset": {
+    "id": 1388660,
+    "records": 24,
+    "polygons": 21,
+    "missing_polygons": 3,
+    "distinct_measurements": 1,
+    "low_m": 7.75,
+    "high_m": 9.43,
+    "range_m": 1.68,
+    "distance_m": 20.08,
+    "percent": 8.37
+  },
+  "capture_month": "2018-05",
+  "sweep": {
+    "first_start_mm": 5055,
+    "last_start_mm": 28570,
+    "placements": 23516,
+    "distinct_cell_pairs": 606,
+    "windows": [
+      {
+        "width_px": 1,
+        "matching_pairs": [],
+        "numeric_level_pair_matches": 0
+      },
+      {
+        "width_px": 3,
+        "matching_pairs": [],
+        "numeric_level_pair_matches": 0
+      },
+      {
+        "width_px": 5,
+        "matching_pairs": [],
+        "numeric_level_pair_matches": 0
+      },
+      {
+        "width_px": 7,
+        "matching_pairs": [
+          {
+            "first_start_mm": 28455,
+            "last_start_mm": 28460,
+            "first_end_mm": 48535,
+            "last_end_mm": 48540,
+            "start_surface_m": 9.687053,
+            "end_surface_m": 8.00649
+          }
+        ],
+        "numeric_level_pair_matches": 0
+      },
+      {
+        "width_px": 9,
+        "matching_pairs": [
+          {
+            "first_start_mm": 28505,
+            "last_start_mm": 28551,
+            "first_end_mm": 48585,
+            "last_end_mm": 48631,
+            "start_surface_m": 9.705327,
+            "end_surface_m": 8.025162
+          }
+        ],
+        "numeric_level_pair_matches": 0
+      },
+      {
+        "width_px": 11,
+        "matching_pairs": [],
+        "numeric_level_pair_matches": 0
+      }
+    ]
+  },
+  "terminal": {
+    "start_mm": 28570,
+    "end_mm": 48650,
+    "after_outline_mm": 724,
+    "chord_mm": 18699,
+    "shifts": [
+      {
+        "east_mm": -500,
+        "north_mm": 500,
+        "start_surface_m": 9.533206,
+        "end_surface_m": 8.232511,
+        "apparent_drop_m": 1.300695,
+        "apparent_percent": 6.48
+      },
+      {
+        "east_mm": 0,
+        "north_mm": 500,
+        "start_surface_m": 9.483324,
+        "end_surface_m": 8.040897,
+        "apparent_drop_m": 1.442427,
+        "apparent_percent": 7.18
+      },
+      {
+        "east_mm": 500,
+        "north_mm": 500,
+        "start_surface_m": 9.446559,
+        "end_surface_m": 7.950471,
+        "apparent_drop_m": 1.496088,
+        "apparent_percent": 7.45
+      },
+      {
+        "east_mm": -500,
+        "north_mm": 0,
+        "start_surface_m": 9.70693,
+        "end_surface_m": 8.144303,
+        "apparent_drop_m": 1.562627,
+        "apparent_percent": 7.78
+      },
+      {
+        "east_mm": 0,
+        "north_mm": 0,
+        "start_surface_m": 9.632405,
+        "end_surface_m": 8.015826,
+        "apparent_drop_m": 1.616579,
+        "apparent_percent": 8.05
+      },
+      {
+        "east_mm": 500,
+        "north_mm": 0,
+        "start_surface_m": 9.570804,
+        "end_surface_m": 8.013385,
+        "apparent_drop_m": 1.557419,
+        "apparent_percent": 7.76
+      },
+      {
+        "east_mm": -500,
+        "north_mm": -500,
+        "start_surface_m": 10.255424,
+        "end_surface_m": 8.077856,
+        "apparent_drop_m": 2.177568,
+        "apparent_percent": 10.84
+      },
+      {
+        "east_mm": 0,
+        "north_mm": -500,
+        "start_surface_m": 12.236207,
+        "end_surface_m": 8.056787,
+        "apparent_drop_m": 4.17942,
+        "apparent_percent": 20.81
+      },
+      {
+        "east_mm": 500,
+        "north_mm": -500,
+        "start_surface_m": 15.010574,
+        "end_surface_m": 8.085984,
+        "apparent_drop_m": 6.92459,
+        "apparent_percent": 34.49
+      }
+    ]
+  },
+  "samples": [
+    {
+      "from_gate_mm": 0,
+      "dsm_median_7px_m": 17.313789,
+      "points": 12,
+      "las_low_m": 17.236,
+      "las_high_m": 17.316,
+      "las_span_m": 0.08
+    },
+    {
+      "from_gate_mm": 5498,
+      "dsm_median_7px_m": 15.538951,
+      "points": 18,
+      "las_low_m": 15.456,
+      "las_high_m": 16.016,
+      "las_span_m": 0.56
+    },
+    {
+      "from_gate_mm": 9873,
+      "dsm_median_7px_m": 16.918556,
+      "points": 14,
+      "las_low_m": 16.536,
+      "las_high_m": 17.036,
+      "las_span_m": 0.5
+    },
+    {
+      "from_gate_mm": 27846,
+      "dsm_median_7px_m": 15.165358,
+      "points": 45,
+      "las_low_m": 9.486,
+      "las_high_m": 15.636,
+      "las_span_m": 6.15
+    },
+    {
+      "from_gate_mm": 28010,
+      "dsm_median_7px_m": 14.977788,
+      "points": 45,
+      "las_low_m": 9.476,
+      "las_high_m": 15.636,
+      "las_span_m": 6.16
+    },
+    {
+      "from_gate_mm": 28570,
+      "dsm_median_7px_m": 9.632405,
+      "points": 42,
+      "las_low_m": 9.306,
+      "las_high_m": 15.206,
+      "las_span_m": 5.9
+    },
+    {
+      "from_gate_mm": 30000,
+      "dsm_median_7px_m": 9.474118,
+      "points": 11,
+      "las_low_m": 9.466,
+      "las_high_m": 9.526,
+      "las_span_m": 0.06
+    },
+    {
+      "from_gate_mm": 32144,
+      "dsm_median_7px_m": 9.539781,
+      "points": 15,
+      "las_low_m": 9.396,
+      "las_high_m": 9.946,
+      "las_span_m": 0.55
+    },
+    {
+      "from_gate_mm": 35050,
+      "dsm_median_7px_m": 9.202007,
+      "points": 10,
+      "las_low_m": 8.926,
+      "las_high_m": 9.806,
+      "las_span_m": 0.88
+    },
+    {
+      "from_gate_mm": 38000,
+      "dsm_median_7px_m": 8.958272,
+      "points": 12,
+      "las_low_m": 8.906,
+      "las_high_m": 9.036,
+      "las_span_m": 0.13
+    },
+    {
+      "from_gate_mm": 40000,
+      "dsm_median_7px_m": 8.915868,
+      "points": 8,
+      "las_low_m": 8.856,
+      "las_high_m": 8.916,
+      "las_span_m": 0.06
+    },
+    {
+      "from_gate_mm": 42000,
+      "dsm_median_7px_m": 8.759745,
+      "points": 16,
+      "las_low_m": 8.696,
+      "las_high_m": 8.836,
+      "las_span_m": 0.14
+    },
+    {
+      "from_gate_mm": 44000,
+      "dsm_median_7px_m": 8.637498,
+      "points": 18,
+      "las_low_m": 8.496,
+      "las_high_m": 8.746,
+      "las_span_m": 0.25
+    },
+    {
+      "from_gate_mm": 46000,
+      "dsm_median_7px_m": 8.395589,
+      "points": 12,
+      "las_low_m": 8.216,
+      "las_high_m": 8.526,
+      "las_span_m": 0.31
+    },
+    {
+      "from_gate_mm": 48650,
+      "dsm_median_7px_m": 8.015826,
+      "points": 11,
+      "las_low_m": 7.916,
+      "las_high_m": 8.176,
+      "las_span_m": 0.26
+    }
+  ],
+  "las_height_reference_conflict": true,
+  "ground_surface_identified": false,
+  "section_endpoints": null,
+  "walk_grade_percent": null,
+  "crossfall_percent": null,
+  "threshold_height_mm": null,
+  "physical_review": "partial",
+  "level_continuity_verified": false,
+  "wide_lane_identity_verified": false,
+  "continuous_access_verified": false,
+  "historical_operations_verified": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "city_attribution": "City of Melbourne, CC BY 4.0. Selected footpath records and May 2018 surface cells and points. Raster values rounded for storage.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

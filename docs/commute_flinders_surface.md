@@ -70,6 +70,11 @@ The municipal metadata records processing on 14 December 2022 for the
 footpath datasets and 13 November 2022 for the tactile data. Those
 dates do not establish surface conditions on 13 October 2026.
 
+The [follow-up on the 8.37% grade](commute_flinders_gradient.md)
+checks the entire asset and tests possible positions using 2018
+surface heights and 3D points. It identifies an area to survey near
+the building edge and the approach to the clocks.
+
 ## Trace the fence to its endpoints
 
 The station building footprint (1418831738, layer 1) ends in plan
