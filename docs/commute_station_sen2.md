@@ -138,6 +138,11 @@ The extra digits support reproducibility. They do not imply survey accuracy.
 
 ## What would complete the physical review
 
+The [follow-up on LI5 and the wide gate](commute_flinders_levels.md)
+compares the two Swanston entrances with eleven concourse points and
+checks 17 turnstiles on the fence. The map supports a candidate crossing.
+The accessible lane and continuous surface remain unverified.
+
 1. **Concourse and gate.** Match the platforms 8 and 9 lift landing,
    wide outbound lane and street threshold to a dimensioned station
    plan or a continuous documented walk. Resolve the level change and
