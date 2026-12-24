@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 912" width="1340" height="912" role="img" aria-labelledby="heading caption">
+<title id="heading">From the Swanston Street Myki gate to the foot of the clocks steps</title>
+<desc id="caption">The candidate walk follows 9.873 m of corridor and 38.777 m of paving stones. A lower rail fence crosses in plan. The city grade has no verified alignment with this walk.</desc>
+<rect width="1340" height="912" fill="white"/><g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="40" y="40" text-anchor="start" font-weight="700" font-size="16" fill="#00695f">HOMEREACH    /    FOOTSCRAY TO FLINDERS STREET</text>
+<text x="1299" y="40" text-anchor="end" font-weight="700" font-size="16" fill="#486477">RESEARCH ONLY     •     13 OCT 2026 SERVICE</text>
+<text x="40" y="97" text-anchor="start" font-weight="700" font-size="41" fill="#152f44">From the Swanston gate to the clocks</text>
+<text x="40" y="138" text-anchor="start" font-weight="400" font-size="20" fill="#486477">The mapped walk stops at the foot of the steps. The height of the entrance threshold and the slope remain unknown.</text>
+<polyline points="40.00,167.00 1300.00,167.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<g transform="translate(40 197)">
+<defs><clipPath id="window"><rect width="590" height="548" rx="12"/></clipPath></defs>
+<g id="plan" clip-path="url(#window)" font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="590" height="548" rx="9" fill="#f1f6f7"/>
+<g id="asset">
+<polyline points="306.98,135.19 697.12,1134.66 750.25,1278.68 748.51,1279.35 714.15,1282.69 669.60,1287.02 313.81,374.84 317.97,373.21 309.28,350.93 305.11,352.55 288.03,308.54 292.08,306.91 283.03,284.32 267.97,290.36 219.11,268.67 224.47,256.59 230.18,259.13 239.93,237.17 236.88,235.82 236.96,235.56 237.02,235.31 237.07,235.05 237.12,234.79 237.16,234.53 237.19,234.27 237.20,234.00 237.21,233.74 237.21,233.48 237.21,233.21 237.19,232.95 237.16,232.69 237.13,232.42 237.08,232.16 237.03,231.91 236.97,231.65 236.90,231.39 236.82,231.14 236.73,230.89 236.63,230.65 236.53,230.41 236.41,230.17 236.29,229.93 236.16,229.70 236.02,229.48 235.88,229.26 235.73,229.04 235.57,228.83 235.40,228.63 235.23,228.43 235.05,228.24 234.86,228.05 234.67,227.87 234.47,227.70 234.26,227.53 234.05,227.37 233.83,227.22 233.61,227.08 233.39,226.94 234.76,223.86 218.41,216.60 219.67,213.75 201.81,205.82 203.07,202.97 182.63,193.89 183.90,191.04 169.17,184.50 170.43,181.65 152.75,173.80 154.02,170.95 139.29,164.40 140.55,161.55 120.02,152.44 121.29,149.59 106.75,143.13 108.01,140.28 81.25,128.39 235.19,68.35 253.28,76.15 266.13,84.27 272.14,88.91 277.85,93.93 283.24,99.29 288.27,104.97 297.21,117.23 306.98,135.19" fill="#d5eee6" stroke="#77b4a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<polyline points="366.22,502.46 370.45,513.30 377.22,510.57 372.99,499.74 366.22,502.46" fill="#d5eee6" stroke="#77b4a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<polyline points="375.11,529.51 379.34,540.35 386.11,537.62 381.88,526.78 375.11,529.51" fill="#d5eee6" stroke="#77b4a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<polyline points="357.27,479.53 361.50,490.36 368.27,487.64 364.04,476.80 357.27,479.53" fill="#d5eee6" stroke="#77b4a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+</g>
+<polyline points="175.23,146.41 216.13,47.50 219.17,40.04 214.84,30.44" fill="none" stroke="#79919e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="5 5"/>
+<polyline points="175.23,146.41 160.69,185.18" fill="none" stroke="#486477" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" stroke-dasharray="2 6"/>
+<polyline points="809.82,55.48 -276.75,442.24" fill="none" stroke="#674796" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="8 7"/>
+<polyline points="299.91,483.84 353.61,464.20 396.32,448.49 330.96,273.38 330.37,271.77 304.79,203.17 175.23,146.41" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+<polyline points="299.91,483.84 353.61,464.20 396.32,448.49" fill="none" stroke="#a6431b" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+<polyline points="396.32,448.49 330.96,273.38 330.37,271.77 304.79,203.17 175.23,146.41" fill="none" stroke="#00695f" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+<circle cx="299.91" cy="483.84" r="9" fill="#152f44" stroke="white" stroke-width="2" />
+<circle cx="353.61" cy="464.20" r="6" fill="#a6431b" stroke="white" stroke-width="2" />
+<circle cx="396.32" cy="448.49" r="6" fill="#00695f" stroke="white" stroke-width="2" />
+<circle cx="330.37" cy="271.77" r="6" fill="#00695f" stroke="white" stroke-width="2" />
+<circle cx="304.79" cy="203.17" r="6" fill="#00695f" stroke="white" stroke-width="2" />
+<circle cx="175.23" cy="146.41" r="9" fill="#152f44" stroke="white" stroke-width="2" />
+<circle cx="214.84" cy="30.44" r="6" fill="#486477" stroke="white" stroke-width="2" />
+<circle cx="315.35" cy="231.49" r="5" fill="white" stroke="#674796" stroke-width="3" />
+<circle cx="386.09" cy="452.25" r="6" fill="#305c75" stroke="white" stroke-width="2" />
+<polyline points="227.00,31.00 259.00,31.00" fill="none" stroke="#486477" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="270" y="37" text-anchor="start" font-weight="700" font-size="16" fill="#486477">Flush kerb beyond finish</text>
+<text x="270" y="59" text-anchor="start" font-weight="400" font-size="15" fill="#486477">12.079 m along sidewalk</text>
+<text x="23" y="81" text-anchor="start" font-weight="700" font-size="18" fill="#152f44">Clocks steps</text>
+<text x="23" y="103" text-anchor="start" font-weight="400" font-size="16" fill="#486477">Finish at base</text>
+<polyline points="125.00,109.00 150.00,145.00 164.00,145.00" fill="none" stroke="#486477" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="23" y="208" text-anchor="start" font-weight="700" font-size="16" fill="#486477">Nine stairs</text>
+<text x="23" y="229" text-anchor="start" font-weight="400" font-size="16" fill="#486477">Excluded</text>
+<polyline points="142.00,201.00 143.00,197.00 154.00,181.00" fill="none" stroke="#486477" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="559" y="108" text-anchor="middle" font-weight="700" font-size="14" fill="#305c75">Grid N</text>
+<polyline points="559.00,83.00 559.00,37.00" fill="none" stroke="#305c75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="552.00,53.00 559.00,37.00 566.00,53.00" fill="#305c75" stroke="#305c75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="361" y="132" text-anchor="start" font-weight="700" font-size="17" fill="#674796">Lower rail fence</text>
+<polyline points="406.00,142.00 423.00,201.00" fill="none" stroke="#674796" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="395" y="272" text-anchor="start" font-weight="700" font-size="18" fill="#00695f">Paving stones</text>
+<polyline points="387.00,270.00 340.00,270.00" fill="none" stroke="#00695f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<text x="395" y="296" text-anchor="start" font-weight="400" font-size="16" fill="#00695f">38.777 m total</text>
+<text x="24" y="355" text-anchor="start" font-weight="700" font-size="17" fill="#00695f">City footpath</text>
+<text x="24" y="378" text-anchor="start" font-weight="400" font-size="16" fill="#00695f">Asset 1388660</text>
+<polyline points="160.00,361.00 283.00,361.00 327.00,350.00" fill="none" stroke="#00695f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="24" y="454" text-anchor="start" font-weight="700" font-size="19" fill="#152f44">Myki gate</text>
+<text x="24" y="477" text-anchor="start" font-weight="400" font-size="16" fill="#486477">Start</text>
+<polyline points="143.00,458.00 206.00,458.00 287.00,482.00" fill="none" stroke="#152f44" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<polyline points="411.00,448.00 439.00,448.00" fill="none" stroke="#a6431b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+<text x="445" y="444" text-anchor="start" font-weight="700" font-size="17" fill="#a6431b">Corridor</text>
+<text x="445" y="466" text-anchor="start" font-weight="400" font-size="16" fill="#a6431b">9.873 m</text>
+<polyline points="354.00,475.00 354.00,498.00" fill="none" stroke="#a6431b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="354" y="521" text-anchor="middle" font-weight="700" font-size="16" fill="#a6431b">sEN2 marker</text>
+<polyline points="24.00,513.00 76.00,513.00" fill="none" stroke="#152f44" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="24.00,508.00 24.00,518.00" fill="none" stroke="#152f44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="76.00,508.00 76.00,518.00" fill="none" stroke="#152f44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="86" y="519" text-anchor="start" font-weight="400" font-size="15" fill="#152f44">5 m</text>
+</g>
+</g>
+<text x="668" y="226" text-anchor="start" font-weight="700" font-size="25" fill="#152f44">Where the surface changes</text>
+<text x="668" y="259" text-anchor="start" font-weight="400" font-size="17" fill="#486477">Distance along the mapped walk from the Myki gate</text>
+<text x="669" y="306" text-anchor="start" font-weight="400" font-size="19" fill="#a6431b">Entrance marker</text>
+<text x="1292" y="306" text-anchor="end" font-weight="700" font-size="19" fill="#a6431b">5.498 m</text>
+<polyline points="668.00,321.00 1298.00,321.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<text x="669" y="354" text-anchor="start" font-weight="400" font-size="19" fill="#305c75">GTFS sEN2 projected onto the walk</text>
+<text x="1292" y="354" text-anchor="end" font-weight="700" font-size="19" fill="#305c75">8.825 m</text>
+<polyline points="668.00,369.00 1298.00,369.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<text x="669" y="402" text-anchor="start" font-weight="400" font-size="19" fill="#00695f">Start of mapped paving stones</text>
+<text x="1292" y="402" text-anchor="end" font-weight="700" font-size="19" fill="#00695f">9.873 m</text>
+<polyline points="668.00,417.00 1298.00,417.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<text x="669" y="450" text-anchor="start" font-weight="400" font-size="19" fill="#674796">Lower fence crosses in plan</text>
+<text x="1292" y="450" text-anchor="end" font-weight="700" font-size="19" fill="#674796">32.144 m</text>
+<polyline points="668.00,465.00 1298.00,465.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<text x="669" y="498" text-anchor="start" font-weight="700" font-size="19" fill="#152f44">Foot of the clocks steps</text>
+<text x="1292" y="498" text-anchor="end" font-weight="700" font-size="19" fill="#152f44">48.650 m</text>
+<polyline points="668.00,513.00 1298.00,513.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+<rect x="665" y="545" width="635" height="200" rx="9" fill="#fcf4e9"/>
+<text x="687" y="582" text-anchor="start" font-weight="700" font-size="21" fill="#a6431b">Why the grade is still unknown</text>
+<text x="687" y="620" text-anchor="start" font-weight="400" font-size="18" fill="#152f44">The city footpath overlaps 43.595 m of this walk.</text>
+<text x="687" y="650" text-anchor="start" font-weight="400" font-size="18" fill="#152f44">Its 8.37% grade record describes a 20.08 m section.</text>
+<text x="687" y="680" text-anchor="start" font-weight="400" font-size="18" fill="#152f44">The record gives no endpoints or travel direction for</text>
+<text x="687" y="710" text-anchor="start" font-weight="400" font-size="18" fill="#152f44">that section. Check the threshold and slope on site.</text>
+<text x="40" y="790" text-anchor="start" font-weight="400" font-size="18" fill="#486477">Shading shows the city footpath. The dashed purple fence joins platform edges 14 and 1 on the lower rail level.</text>
+<polyline points="40.00,817.00 1300.00,817.00" fill="none" stroke="#c8d8de" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="40" y="851" text-anchor="start" font-weight="400" font-size="16" fill="#486477">© OpenStreetMap contributors, ODbL 1.0 via Geofabrik     •     City of Melbourne, Footpaths and Footpath steepness, CC BY 4.0</text>
+<text x="40" y="879" text-anchor="start" font-weight="400" font-size="16" fill="#486477">State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0     •     Distances are map calculations.</text>
+</g></svg>

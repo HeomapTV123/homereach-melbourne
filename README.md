@@ -763,9 +763,11 @@ tests alternative paths at both stations. The exit under the clocks
 still requires stairs. The [Swanston Street sEN2 review](docs/commute_station_sen2.md)
 traces a possible alternative through a mapped Myki gate to the same
 finish. The [Flinders Street level and gate review](docs/commute_flinders_levels.md)
-compares four shared lifts and checks the mapped turnstiles. Continuous
-step-free access is unverified. Passenger estimates and production routing
-remain disabled.
+compares four shared lifts and checks the mapped turnstiles. The
+[sEN2 threshold and surface review](docs/commute_flinders_surface.md)
+traces the last 48.650 m and checks a municipal gradient record.
+The actual slope, threshold and continuous step-free access remain
+unverified. Passenger estimates and production routing remain disabled.
 
 ## Sources, attribution and project ownership
 

@@ -46,6 +46,10 @@ Flinders and Swanston Streets. The diagram depicts an earlier construction
 stage. It supports the broad layout only. Neither document supplies a
 surveyed gradient, GTFS ID or operating record for the mapped lane.
 
+The [threshold and surface review](commute_flinders_surface.md) follows
+the walk from the gate to the clocks and tests how much of it the
+city's gradient data can describe.
+
 ## Test the explanation against the whole station
 
 The train feed contains 58 child locations at Flinders Street. All
