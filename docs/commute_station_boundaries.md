@@ -126,6 +126,11 @@ The [24 December access review](commute_cooper_bridge.md#physical-station-access
 checks both William Cooper Bridge approaches against these same barriers.
 It records the remaining evidence needed from the operator for each site.
 
+The [Swanston Street sEN2 review](commute_station_sen2.md) follows a
+different outbound path from the platforms 8 and 9 lift. It crosses
+the same fence at another turnstile before reaching the exit marker.
+Wide lane identity and historical operation remain open.
+
 ## Reproduce the data checks
 
 Run from the repository root with Python 3.12. The check reads archived

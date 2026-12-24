@@ -760,8 +760,10 @@ using published stair times. The [station access review](docs/commute_cooper_bri
 supports the layout. Gate and stair operation that morning remains unverified.
 The [lift and escalator comparison](docs/commute_station_equipment.md)
 tests alternative paths at both stations. The exit under the clocks
-still requires stairs. Passenger estimates and production routing remain
-disabled.
+still requires stairs. The [Swanston Street sEN2 review](docs/commute_station_sen2.md)
+traces a possible alternative through a mapped Myki gate to the same
+finish. Continuous step-free access is unverified. Passenger estimates
+and production routing remain disabled.
 
 ## Sources, attribution and project ownership
 

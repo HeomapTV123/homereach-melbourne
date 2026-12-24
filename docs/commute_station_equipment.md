@@ -154,11 +154,12 @@ the GTFS point is a separate diagnostic and contributes no walking cost.
 | sEN3 | `13306187130` | 3.329 m | 35.328 m | 95.463 m | None identified |
 | sEN3 | `13306187131` | 9.237 m | 36.457 m | 86.776 m | None identified |
 
-**Check sEN2 first.** The corridor on way `1420649145` crosses the mapped
+The [sEN2 fare boundary review](commute_station_sen2.md) checks the
+three paths against the mapped fences. Both sEN3 paths intersect
+fences without a shared gate node. The corridor on way `1420649145` crosses the mapped
 barrier line `717565131` at the turnstile before reaching the marker.
 Ways `1163237368` and `46324976` continue towards the foot of the clocks
-stairs. Neither sEN3 trace identifies a gate. This does not establish
-free passage. The map has no stairs on these three traces, but some
+stairs. The map has no stairs on these three traces, but some
 links lack explicit levels. Confirm the gate direction, ground levels,
 kerbs and continuous public passage before timing any of them as a
 step-free journey.
