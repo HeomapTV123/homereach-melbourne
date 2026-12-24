@@ -1,0 +1,146 @@
+{
+  "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "ways": {
+    "1159871378": {
+      "tags": {
+        "highway": "footway",
+        "layer": "-1",
+        "level": "-1",
+        "lit": "yes"
+      },
+      "refs": [
+        10786862360,
+        638049332,
+        10786862361
+      ]
+    },
+    "1416655784": {
+      "tags": {
+        "foot": "yes",
+        "highway": "footway",
+        "indoor": "yes",
+        "layer": "-2",
+        "level": "-2",
+        "lit": "24/7",
+        "tunnel": "yes"
+      },
+      "refs": [
+        638049332,
+        638049333
+      ]
+    },
+    "1416655785": {
+      "tags": {
+        "highway": "footway",
+        "indoor": "yes",
+        "layer": "-2",
+        "level": "-2",
+        "lit": "24/7",
+        "name": "Degraves Street Subway",
+        "tunnel": "yes"
+      },
+      "refs": [
+        243097405,
+        638049333
+      ]
+    },
+    "1416655787": {
+      "tags": {
+        "highway": "footway",
+        "indoor": "yes",
+        "layer": "-2",
+        "level": "-2",
+        "lit": "24/7",
+        "name": "Degraves Street Subway",
+        "tunnel": "yes"
+      },
+      "refs": [
+        638049333,
+        638049352
+      ]
+    }
+  },
+  "nodes": {
+    "243097405": {
+      "point": [
+        144.9664906,
+        -37.8188516
+      ],
+      "tags": {}
+    },
+    "613987395": {
+      "point": [
+        144.96732,
+        -37.817967
+      ],
+      "tags": {
+        "amenity": "police",
+        "level": "0",
+        "name": "Flinders Street Station Police Booth"
+      }
+    },
+    "638049332": {
+      "point": [
+        144.9665348,
+        -37.8186657
+      ],
+      "tags": {
+        "highway": "elevator",
+        "layer": "-2",
+        "level": "-2;-1"
+      }
+    },
+    "638049333": {
+      "point": [
+        144.966421,
+        -37.8186901
+      ],
+      "tags": {}
+    },
+    "638049352": {
+      "point": [
+        144.9663561,
+        -37.8185557
+      ],
+      "tags": {}
+    },
+    "2163364028": {
+      "point": [
+        144.9673546,
+        -37.8180641
+      ],
+      "tags": {
+        "level": "0",
+        "name": "Flinders Street Bakehouse",
+        "shop": "bakery"
+      }
+    },
+    "5856680722": {
+      "point": [
+        144.9674844,
+        -37.8183544
+      ],
+      "tags": {
+        "amenity": "fast_food",
+        "level": "0",
+        "name": "Rozzis"
+      }
+    },
+    "10786862360": {
+      "point": [
+        144.9665179,
+        -37.8186179
+      ],
+      "tags": {}
+    },
+    "10786862361": {
+      "point": [
+        144.9665499,
+        -37.8187048
+      ],
+      "tags": {}
+    }
+  },
+  "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0, via Geofabrik Victoria 2026-10-01",
+  "license": "https://www.openstreetmap.org/copyright"
+}

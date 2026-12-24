@@ -128,6 +128,10 @@ does not cover relations, other tags or the physical surface itself.
 
 ### What would settle the open questions
 
+The [plan and photo review](commute_flinders_landmarks.md) distinguishes
+the Degraves lift from LI5 and tests the order of the three map points
+against a historical photograph of the gate bank near the police booth.
+
 1. Establish the upper lift doors and the corner-side entrance on one
    dated plan or continuous observation. Trace the tactile strip through
    the fare line. Record the lane relative to both fence ends and fixed

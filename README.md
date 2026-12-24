@@ -769,9 +769,11 @@ traces the last 48.650 m. The [8.37% gradient investigation](docs/commute_flinde
 compares the city record with 2018 surface heights and 3D points.
 The [Swanston turnstile comparison](docs/commute_flinders_turnstiles.md)
 traces the indoor corridors from LI5 and explains why the exact wide
-lane remains unknown. The final approach needs a pavement survey. Continuous step-free
-access remains unverified. Passenger estimates and production routing
-remain disabled.
+lane remains unknown. The [plan and photo review](docs/commute_flinders_landmarks.md)
+distinguishes the two lifts serving platforms 8 and 9 and compares
+landmarks at both Swanston entrances. The final approach needs a
+pavement survey. Continuous step-free access remains unverified.
+Passenger estimates and production routing remain disabled.
 
 ## Sources, attribution and project ownership
 
