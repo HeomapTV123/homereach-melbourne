@@ -78,3 +78,6 @@ docs/evidence/routing_footscray_residential_2026-12-23.csv -text
 docs/evidence/routing_cooper_bridge_osm_2026-12-24.json -text
 docs/evidence/routing_cooper_bridge_2026-12-24.json -text
 docs/evidence/routing_cooper_bridge_2026-12-24.csv -text
+docs/evidence/routing_station_equipment_osm_2026-12-24.json -text
+docs/evidence/routing_station_equipment_2026-12-24.json -text
+docs/evidence/routing_station_equipment_2026-12-24.csv -text

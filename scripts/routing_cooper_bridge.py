@@ -20,10 +20,15 @@ TAGS = KEYS | {"incline", "step_count", "ramp", "handrail", "height", "ele", "na
 
 def extract(path, features):
     """Collect original way order, walking restrictions and both end stations' gates."""
+    wanted = GATE_WAYS | {k for f in features for k in f["properties"]["ways"]}
+    return extract_ways(path, wanted)
+
+
+def extract_ways(path, wanted):
+    """Read all referenced nodes and the original order of a fixed set of ways."""
     require(sha256_file(path) == OSM_HASH, "Expected Victoria 1 October 2026.")
     import osmium
 
-    wanted = GATE_WAYS | {k for f in features for k in f["properties"]["ways"]}
     ways = {}
     for w in osmium.FileProcessor(path, osmium.osm.WAY).with_filter(osmium.filter.IdFilter(sorted(wanted))):
         ways[str(w.id)] = dict(refs=[i.ref for i in w.nodes],

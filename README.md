@@ -758,8 +758,10 @@ extends it to three public starting points. The [William Cooper Bridge
 comparison](docs/commute_cooper_bridge.md) tests the two shorter approaches
 using published stair times. The [station access review](docs/commute_cooper_bridge.md#physical-station-access)
 supports the layout. Gate and stair operation that morning remains unverified.
-The research assumes open access. Passenger estimates and production routing
-remain disabled.
+The [lift and escalator comparison](docs/commute_station_equipment.md)
+tests alternative paths at both stations. The exit under the clocks
+still requires stairs. Passenger estimates and production routing remain
+disabled.
 
 ## Sources, attribution and project ownership
 

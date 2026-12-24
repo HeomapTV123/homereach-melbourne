@@ -13,6 +13,11 @@ The [physical review](#physical-station-access) remains partial.
 [Map evidence](evidence/routing_cooper_bridge_osm_2026-12-24.json) ·
 [Sidewalks and route map](commute_footscray_residential.md)
 
+The [lift and escalator study](commute_station_equipment.md) tests all
+nine combinations of bridge ascent and descent while keeping the same
+finish at Flinders Street. It also checks the two Swanston Street exits
+separately for routes avoiding stairs.
+
 ## How the train choice changes
 
 Each row covers one start per second from 07:00:00 through 08:59:59 on

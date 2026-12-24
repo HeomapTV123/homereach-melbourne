@@ -10,6 +10,7 @@ LIMIT_S = 3600
 
 @dataclass(frozen=True)
 class Scenario:
+    allowed_ascents = ("escalator", "stairs")
     name: str
     speed_mm_s: int = 1000
     margin_s: int = 60
@@ -21,7 +22,7 @@ class Scenario:
         values = self.speed_mm_s, self.margin_s, self.entry_delay_s, self.exit_delay_s
         if any(type(n) is not int or n < 0 for n in values) or not self.speed_mm_s:
             raise ValueError("Expected positive walking speed and nonnegative whole seconds.")
-        if self.ascent not in ("escalator", "stairs"):
+        if self.ascent not in self.allowed_ascents:
             raise ValueError("Unknown ascent type.")
 
 

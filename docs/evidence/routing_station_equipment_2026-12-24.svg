@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 826" width="1320" height="826" role="img" aria-labelledby="title desc">
+<title id="title">William Cooper Bridge access and scheduled median commute from two Footscray sidewalks</title>
+<desc id="desc">Each grid compares three ways up and three ways down, with a fixed escalator ascent at Flinders Street. The fastest nominal result saves six seconds over fixed stairs. Timings assume equipment operates, and the final exit has nine fixed steps.</desc>
+<rect width="1320" height="826" fill="#fff"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="44" y="44" font-size="17" font-weight="700" fill="#07695F" text-anchor="start">HOMEREACH   /   FOOTSCRAY TO FLINDERS STREET</text>
+<text x="1276" y="44" font-size="17" font-weight="700" fill="#496576" text-anchor="end">RESEARCH ONLY    •    13 OCT 2026</text>
+<text x="44" y="111" font-size="44" font-weight="700" fill="#133044" text-anchor="start">Which way up and down the bridge?</text>
+<text x="44" y="153" font-size="21" font-weight="400" fill="#496576" text-anchor="start">Each cell shows the median trip and the time to reach platform 5. All durations use minutes and seconds.</text>
+<text x="44" y="219" font-size="28" font-weight="700" fill="#133044" text-anchor="start">Hyde Street</text>
+<text x="44" y="270" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Going up</text>
+<text x="634" y="218" font-size="17" font-weight="400" fill="#496576" text-anchor="end">Going down →</text>
+<text x="247" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Stairs</text>
+<text x="405" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Escalator</text>
+<text x="563" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Lift</text>
+<text x="44" y="335" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Stairs</text>
+<rect x="171" y="286" width="151" height="87" rx="9" fill="#D8F0EB"/>
+<text x="246.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">29:36</text>
+<text x="246.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 10:12</text>
+<rect x="329" y="286" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="404.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">29:42</text>
+<text x="404.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 10:18</text>
+<rect x="487" y="286" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="562.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">30:30</text>
+<text x="562.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 11:06</text>
+<text x="44" y="429" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Escalator</text>
+<rect x="171" y="380" width="151" height="87" rx="9" fill="#07695F"/>
+<text x="246.5" y="419" font-size="28" font-weight="700" fill="white" text-anchor="middle">29:30</text>
+<text x="246.5" y="446" font-size="15" font-weight="400" fill="#E3FFFA" text-anchor="middle">Platform 10:06</text>
+<rect x="329" y="380" width="151" height="87" rx="9" fill="#D8F0EB"/>
+<text x="404.5" y="419" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">29:36</text>
+<text x="404.5" y="446" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 10:12</text>
+<rect x="487" y="380" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="562.5" y="419" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">30:24</text>
+<text x="562.5" y="446" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 11:00</text>
+<text x="44" y="523" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Lift</text>
+<rect x="171" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="246.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">30:40</text>
+<text x="246.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 11:16</text>
+<rect x="329" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="404.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">30:46</text>
+<text x="404.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 11:22</text>
+<rect x="487" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="562.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">31:34</text>
+<text x="562.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 12:10</text>
+<text x="671" y="219" font-size="28" font-weight="700" fill="#133044" text-anchor="start">Railway Place</text>
+<text x="671" y="270" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Going up</text>
+<text x="1261" y="218" font-size="17" font-weight="400" fill="#496576" text-anchor="end">Going down →</text>
+<text x="874" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Stairs</text>
+<text x="1032" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Escalator</text>
+<text x="1190" y="269" font-size="18" font-weight="700" fill="#496576" text-anchor="middle">Lift</text>
+<text x="671" y="335" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Stairs</text>
+<rect x="798" y="286" width="151" height="87" rx="9" fill="#D8F0EB"/>
+<text x="873.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">32:24</text>
+<text x="873.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:00</text>
+<rect x="956" y="286" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1031.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:18</text>
+<text x="1031.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:54</text>
+<rect x="1114" y="286" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1189.5" y="325" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:18</text>
+<text x="1189.5" y="352" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:54</text>
+<text x="671" y="429" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Escalator</text>
+<rect x="798" y="380" width="151" height="87" rx="9" fill="#07695F"/>
+<text x="873.5" y="419" font-size="28" font-weight="700" fill="white" text-anchor="middle">32:18</text>
+<text x="873.5" y="446" font-size="15" font-weight="400" fill="#E3FFFA" text-anchor="middle">Platform 12:54</text>
+<rect x="956" y="380" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1031.5" y="419" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:12</text>
+<text x="1031.5" y="446" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:48</text>
+<rect x="1114" y="380" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1189.5" y="419" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:12</text>
+<text x="1189.5" y="446" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:48</text>
+<text x="671" y="523" font-size="18" font-weight="700" fill="#496576" text-anchor="start">Lift</text>
+<rect x="798" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="873.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:02</text>
+<text x="873.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 13:38</text>
+<rect x="956" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1031.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:56</text>
+<text x="1031.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 14:32</text>
+<rect x="1114" y="474" width="151" height="87" rx="9" fill="#F1F5F8"/>
+<text x="1189.5" y="513" font-size="28" font-weight="700" fill="#133044" text-anchor="middle">33:56</text>
+<text x="1189.5" y="540" font-size="15" font-weight="400" fill="#496576" text-anchor="middle">Platform 14:32</text>
+<rect x="44" y="592" width="20" height="20" rx="4" fill="#07695F"/>
+<text x="74" y="608" font-size="17" font-weight="400" fill="#496576" text-anchor="start">6 s faster than stairs both ways</text>
+<rect x="494" y="592" width="20" height="20" rx="4" fill="#D8F0EB"/>
+<text x="524" y="608" font-size="17" font-weight="400" fill="#496576" text-anchor="start">Same median</text>
+<rect x="744" y="592" width="20" height="20" rx="4" fill="#F1F5F8"/>
+<text x="774" y="608" font-size="17" font-weight="400" fill="#496576" text-anchor="start">Longer median</text>
+<rect x="44" y="640" width="1232" height="104" rx="9" fill="#ECF6F3"/>
+<text x="66" y="680" font-size="21" font-weight="700" fill="#07695F" text-anchor="start">At Flinders Street, every comparison above uses the escalator up and nine steps down.</text>
+<text x="66" y="718" font-size="20" font-weight="400" fill="#133044" text-anchor="start">For platforms 8 and 9, taking the stairs up adds 24 seconds. Taking the lift up adds 42 seconds.</text>
+<text x="44" y="790" font-size="18" font-weight="400" fill="#496576" text-anchor="start">7,200 starts per route from 07:00 to 08:59:59. Gate and equipment operation assumed. No step-free journey verified.</text>
+</g></svg>
