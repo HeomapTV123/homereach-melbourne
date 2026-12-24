@@ -767,7 +767,9 @@ compares four shared lifts and checks the mapped turnstiles. The
 [sEN2 threshold and surface review](docs/commute_flinders_surface.md)
 traces the last 48.650 m. The [8.37% gradient investigation](docs/commute_flinders_gradient.md)
 compares the city record with 2018 surface heights and 3D points.
-The final approach needs a pavement survey. Continuous step-free
+The [Swanston turnstile comparison](docs/commute_flinders_turnstiles.md)
+traces the indoor corridors from LI5 and explains why the exact wide
+lane remains unknown. The final approach needs a pavement survey. Continuous step-free
 access remains unverified. Passenger estimates and production routing
 remain disabled.
 

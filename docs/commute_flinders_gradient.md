@@ -137,7 +137,9 @@ method and uncertainty. Separate historical evidence for 13 October
 supports a corner-side Swanston wide barrier and tactile guidance.
 It does not name an OSM turnstile or measure the approach to the
 clocks. Keep the [LI5 level and fare-lane questions](commute_flinders_levels.md)
-open. A dated route survey and operating records serve different purposes.
+open. The [turnstile comparison](commute_flinders_turnstiles.md)
+locates the mapped crossing and examines nearby tactile tags. A dated
+route survey and operating records serve different purposes.
 
 ## Reproduce the review
 

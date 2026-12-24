@@ -148,6 +148,11 @@ map does not distinguish those features.
   review in the map. It shares no highway way. The one-metre window
   retrieves nearby records only. The point remains disconnected.
 
+The [three-turnstile comparison](commute_flinders_turnstiles.md)
+checks the corridor connections, both entrance coordinates and nearby
+tactile features. The mapped crossing and the nearest point to the
+feed entrance differ.
+
 ### What would settle this section
 
 1. Match the upper LI5 doors and the corner-side Swanston entrance
