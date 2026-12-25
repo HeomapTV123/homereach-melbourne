@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_architecture",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "f594b835b0a9401564fa73f5aa06db0575a657c845ce8851e8e81f97da2ec4a6",
+  "sources_sha256": "8320c20cfacd1448615425669317987ec4d58a47ab56d6afa46bb4a57dbad287",
+  "footpaths_sha256": "1beaa64c0dba962cff1038194685837f79eb38a0caa1cf14c02c09df1a8f4dc1",
+  "tour_build_year": 2021,
+  "capture_date": null,
+  "manual_visual_review": true,
+  "local_axis": {
+    "origin": 6738695240,
+    "positive_x_towards": 13316343402,
+    "positive_y": "left",
+    "unit": "metre"
+  },
+  "earlier_opening_to_fence_m": 7.41,
+  "match": {
+    "in_photo_order": [
+      1486723,
+      1486722,
+      1508624,
+      1508623
+    ],
+    "assignments": 24,
+    "rms_m": 0.202,
+    "next_rms_m": 0.707,
+    "next_order": [
+      1508623,
+      1508624,
+      1486722,
+      1486723
+    ],
+    "metres_per_interval": 4.411,
+    "errors_m": [
+      0.049,
+      0.129,
+      0.306,
+      0.225
+    ]
+  },
+  "frontage": {
+    "side": {
+      "separation_m": 1.663,
+      "footpath": {
+        "angle_deg": 1.86,
+        "length_m": 4.54,
+        "perpendicular_m": [
+          0.63,
+          0.58
+        ],
+        "within_span": true
+      },
+      "building": {
+        "angle_deg": 0.13,
+        "length_m": 8.21,
+        "perpendicular_m": [
+          0.62,
+          0.63
+        ],
+        "within_span": true
+      }
+    },
+    "angled": {
+      "separation_m": 2.315,
+      "footpath": {
+        "angle_deg": 3.58,
+        "length_m": 5.14,
+        "perpendicular_m": [
+          0.81,
+          0.96
+        ],
+        "within_span": true
+      },
+      "building": {
+        "angle_deg": 4.68,
+        "length_m": 6.13,
+        "perpendicular_m": [
+          1.02,
+          1.21
+        ],
+        "within_span": true
+      }
+    }
+  },
+  "columns": {
+    "A": {
+      "local_m": [
+        -8.28,
+        9.85
+      ],
+      "approximate_lon_lat": [
+        144.9672,
+        -37.81796
+      ],
+      "max_radial_residual_m": 0.04,
+      "close_centres_apart_m": 0.06,
+      "c36_centre_error_m": 0.6
+    },
+    "B": {
+      "local_m": [
+        -13.08,
+        9.87
+      ],
+      "approximate_lon_lat": [
+        144.96715,
+        -37.81798
+      ],
+      "max_radial_residual_m": 0.16,
+      "close_centres_apart_m": 0.23,
+      "c36_centre_error_m": 1.52
+    },
+    "separation_m": 4.8
+  },
+  "upper_alignment": [
+    {
+      "z_range": [
+        18,
+        24
+      ],
+      "count": 363,
+      "slope": 0.02379,
+      "intercept": 9.6223,
+      "column_to_line_m": {
+        "A": 0.42,
+        "B": 0.55
+      }
+    },
+    {
+      "z_range": [
+        18,
+        20
+      ],
+      "count": 137,
+      "slope": 0.02243,
+      "intercept": 9.6061,
+      "column_to_line_m": {
+        "A": 0.43,
+        "B": 0.55
+      }
+    },
+    {
+      "z_range": [
+        20,
+        22
+      ],
+      "count": 105,
+      "slope": 0.02496,
+      "intercept": 9.6285,
+      "column_to_line_m": {
+        "A": 0.43,
+        "B": 0.56
+      }
+    },
+    {
+      "z_range": [
+        22,
+        24
+      ],
+      "count": 121,
+      "slope": 0.02482,
+      "intercept": 9.6147,
+      "column_to_line_m": {
+        "A": 0.44,
+        "B": 0.58
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "fit": "four_posts",
+      "opening_to_fence_m": 9.11,
+      "opening_local_m": [
+        -9.12,
+        4.67
+      ],
+      "opening_to_turnstile_m": 9.34,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.23,
+        12.97
+      ],
+      "crossing_to_turnstile_m": 8.75,
+      "centres_local_m": {
+        "A": [
+          -8.28,
+          9.85
+        ],
+        "B": [
+          -13.08,
+          9.87
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.9672,
+          -37.81796
+        ],
+        "B": [
+          144.96715,
+          -37.81798
+        ]
+      }
+    },
+    {
+      "fit": "omit_1486723",
+      "opening_to_fence_m": 9.07,
+      "opening_local_m": [
+        -9.09,
+        4.86
+      ],
+      "opening_to_turnstile_m": 9.34,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.26,
+        12.98
+      ],
+      "crossing_to_turnstile_m": 8.71,
+      "centres_local_m": {
+        "A": [
+          -8.22,
+          9.99
+        ],
+        "B": [
+          -12.98,
+          10.03
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.9672,
+          -37.81796
+        ],
+        "B": [
+          144.96715,
+          -37.81797
+        ]
+      },
+      "excluded_errors_m": [
+        0.12
+      ]
+    },
+    {
+      "fit": "omit_1486722",
+      "opening_to_fence_m": 9.23,
+      "opening_local_m": [
+        -9.24,
+        4.46
+      ],
+      "opening_to_turnstile_m": 9.42,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.21,
+        12.96
+      ],
+      "crossing_to_turnstile_m": 8.76,
+      "centres_local_m": {
+        "A": [
+          -8.39,
+          9.71
+        ],
+        "B": [
+          -13.25,
+          9.72
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.9672,
+          -37.81796
+        ],
+        "B": [
+          144.96715,
+          -37.81798
+        ]
+      },
+      "excluded_errors_m": [
+        0.22
+      ]
+    },
+    {
+      "fit": "omit_1508624",
+      "opening_to_fence_m": 9.4,
+      "opening_local_m": [
+        -9.41,
+        4.35
+      ],
+      "opening_to_turnstile_m": 9.56,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.36,
+        13.01
+      ],
+      "crossing_to_turnstile_m": 8.6,
+      "centres_local_m": {
+        "A": [
+          -8.59,
+          9.66
+        ],
+        "B": [
+          -13.51,
+          9.64
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.9672,
+          -37.81796
+        ],
+        "B": [
+          144.96714,
+          -37.81798
+        ]
+      },
+      "excluded_errors_m": [
+        0.5
+      ]
+    },
+    {
+      "fit": "omit_1508623",
+      "opening_to_fence_m": 8.49,
+      "opening_local_m": [
+        -8.51,
+        5.29
+      ],
+      "opening_to_turnstile_m": 8.9,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.0,
+        12.89
+      ],
+      "crossing_to_turnstile_m": 8.99,
+      "centres_local_m": {
+        "A": [
+          -7.66,
+          10.21
+        ],
+        "B": [
+          -12.22,
+          10.28
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.9672,
+          -37.81796
+        ],
+        "B": [
+          144.96716,
+          -37.81797
+        ]
+      },
+      "excluded_errors_m": [
+        0.58
+      ]
+    },
+    {
+      "fit": "side_only",
+      "opening_to_fence_m": 9.87,
+      "opening_local_m": [
+        -9.86,
+        2.82
+      ],
+      "opening_to_turnstile_m": 9.87,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -3.5,
+        13.06
+      ],
+      "crossing_to_turnstile_m": 8.46,
+      "centres_local_m": {
+        "A": [
+          -9.29,
+          8.54
+        ],
+        "B": [
+          -14.54,
+          8.23
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.96719,
+          -37.81798
+        ],
+        "B": [
+          144.96714,
+          -37.81799
+        ]
+      },
+      "excluded_errors_m": [
+        1.04,
+        0.74
+      ]
+    },
+    {
+      "fit": "angled_only",
+      "opening_to_fence_m": 13.28,
+      "opening_local_m": [
+        -13.28,
+        0.49
+      ],
+      "opening_to_turnstile_m": 13.28,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -1.85,
+        12.5
+      ],
+      "crossing_to_turnstile_m": 9.94,
+      "centres_local_m": {
+        "A": [
+          -11.95,
+          7.15
+        ],
+        "B": [
+          -18.16,
+          7.39
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.96717,
+          -37.81799
+        ],
+        "B": [
+          144.9671,
+          -37.81801
+        ]
+      },
+      "excluded_errors_m": [
+        2.27,
+        2.02
+      ]
+    },
+    {
+      "fit": "include_clocks_marker",
+      "opening_to_fence_m": 6.59,
+      "opening_local_m": [
+        -6.62,
+        5.86
+      ],
+      "opening_to_turnstile_m": 7.33,
+      "unpaid_crosses_fence": true,
+      "crossing_local_m": [
+        -2.3,
+        12.65
+      ],
+      "crossing_to_turnstile_m": 9.73,
+      "centres_local_m": {
+        "A": [
+          -6.13,
+          10.31
+        ],
+        "B": [
+          -10.22,
+          10.12
+        ]
+      },
+      "centre_lon_lat": {
+        "A": [
+          144.96722,
+          -37.81795
+        ],
+        "B": [
+          144.96718,
+          -37.81796
+        ]
+      }
+    }
+  ],
+  "pixel_check": {
+    "variants": 256,
+    "crossings": 256,
+    "opening_to_fence_m": [
+      8.92,
+      9.29
+    ]
+  },
+  "trace_local_m": [
+    [
+      -8.54,
+      5.51
+    ],
+    [
+      -2.33,
+      14.23
+    ],
+    [
+      4.95,
+      14.29
+    ]
+  ],
+  "clock_post_to_marker_m": 3.43,
+  "side_pair_midpoint_m": [
+    5.37,
+    14.18
+  ],
+  "side_pair_to_feed_m": 13.81,
+  "side_pair_to_osm_marker_m": 14.18,
+  "frontage_from_booth_m": {
+    "side": 8.38,
+    "feed": -4.99
+  },
+  "grid_field_offsets_m": [
+    1.552,
+    1.552,
+    1.552,
+    1.552
+  ],
+  "boundary_way": 717565131,
+  "retained_turnstiles": 27,
+  "physical_review": "partial",
+  "historical_post_match": "candidate",
+  "column_centres_surveyed": false,
+  "original_fabric_verified": false,
+  "second_physical_gate": null,
+  "gate_node": null,
+  "arch_marker": null,
+  "new_edges": 0,
+  "clear_width_mm": null,
+  "threshold_mm": null,
+  "trip_seconds": null,
+  "tactile_continuity_verified": false,
+  "wide_lane_identity_verified": false,
+  "unpaid_connection_to_sen2_verified": false,
+  "continuous_access_verified": false,
+  "historical_operations_verified": false,
+  "feed_levels_changed": false,
+  "city_attribution": "City of Melbourne, Street furniture, 2023 Building Footprints, Footpaths and 3D Point Cloud 2018, CC BY 4.0.",
+  "tour_attribution": "Metro Trains Melbourne, Flinders Street virtual tour via Turbo360",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

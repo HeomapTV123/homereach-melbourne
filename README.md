@@ -776,8 +776,12 @@ locates the upper 8/9 lift doors in Metro’s tour and a candidate wide
 barrier in the long row opposite the arches. The [unpaid concourse
 review](docs/commute_flinders_concourse.md) traces the strip in overlapping
 views to a two-bollard arch. All five photo overlays cross the archived
-fare fence away from the photographed opening. The gate and arch remain
-unassigned. Continuous step-free access remains unverified.
+fare fence away from the photographed opening. The [architectural
+alignment](docs/commute_flinders_architecture.md) compares the two round
+columns with a scan of the upper façade. Four council bollards distinguish
+two candidate openings along Swanston Street. The fitted trace still
+crosses the archived fare fence. The gate and arch remain unassigned.
+Continuous step-free access remains unverified.
 Passenger estimates and production routing remain disabled.
 
 ## Sources, attribution and project ownership

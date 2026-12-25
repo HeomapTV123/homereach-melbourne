@@ -22,6 +22,11 @@ platforms 8/9 on 13 October 2026 remains unverified.
 [Map supplement](evidence/routing_flinders_concourse_osm_2026-12-25.json) ·
 [Earlier LI5 trace](commute_flinders_tactile.md)
 
+**Follow-up** — The [architectural comparison](commute_flinders_architecture.md)
+matches four candidate bollards to the straight and angled frontages.
+It estimates both column centres independently of the four indoor
+references above. The fare-fence conflict persists.
+
 ## Follow the landmarks in the original photographs
 
 [Metro’s guide, pages 4–6](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx.pdf#page=4)
