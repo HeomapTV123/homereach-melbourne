@@ -779,8 +779,12 @@ views to a two-bollard arch. All five photo overlays cross the archived
 fare fence away from the photographed opening. The [architectural
 alignment](docs/commute_flinders_architecture.md) compares the two round
 columns with a scan of the upper façade. Four council bollards distinguish
-two candidate openings along Swanston Street. The fitted trace still
-crosses the archived fare fence. The gate and arch remain unassigned.
+two candidate openings along Swanston Street. The [fare boundary
+review](docs/commute_flinders_fareline.md) checks a third column against
+two historical plans and pairs eight tour markers with four candidate
+wide openings. The tactile strip approaches H7–H8 in the local count.
+All five plan fits still cross the archived fare fence. The official
+lane number and street entrance remain unassigned.
 Continuous step-free access remains unverified.
 Passenger estimates and production routing remain disabled.
 

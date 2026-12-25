@@ -20,6 +20,10 @@ gate, attach the opening to a turnstile or extend the route from LI5 to
 [Photo samples and council observations](evidence/routing_flinders_architecture_sources_2026-12-25.json) ·
 [Previous indoor comparison](commute_flinders_concourse.md)
 
+The [fare boundary follow-up](commute_flinders_fareline.md) uses a third
+support as a check on two historical plans. It distinguishes local
+housing labels from the tour markers and the station exit numbers.
+
 ## Identify the columns and the two openings
 
 Use the [Metro tour](https://www.metrotrains.com.au/station-accessibility-features/virtual-station-tours/)
