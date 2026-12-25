@@ -7,6 +7,11 @@ platforms 8 and 9. Within these sources, no image identifies the upper
 LI5 doors and follows the tactile strip through a particular gate.
 The physical review remains partial for 13 October 2026.
 
+**Follow-up** — The [panorama review](commute_flinders_tactile.md)
+identifies the signed upper doors and a different gate row to inspect
+first. The earlier comparison below preserves the limits of the
+original eleven sources. The route to G1 remains a map comparison.
+
 ![The LI5 corridor, Degraves subway connection, neighbouring lift, two Swanston entrances and gate order near the police booth](evidence/routing_flinders_landmarks_2026-12-25.svg)
 
 [Source records and observations](evidence/routing_flinders_landmarks_sources_2026-12-25.json) ·

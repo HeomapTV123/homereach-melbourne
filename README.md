@@ -771,8 +771,11 @@ The [Swanston turnstile comparison](docs/commute_flinders_turnstiles.md)
 traces the indoor corridors from LI5 and explains why the exact wide
 lane remains unknown. The [plan and photo review](docs/commute_flinders_landmarks.md)
 distinguishes the two lifts serving platforms 8 and 9 and compares
-landmarks at both Swanston entrances. The final approach needs a
-pavement survey. Continuous step-free access remains unverified.
+landmarks at both Swanston entrances. The [tactile guidance review](docs/commute_flinders_tactile.md)
+locates the upper 8/9 lift doors in Metro’s tour and a candidate wide
+barrier in the long row opposite the arches. The connection beyond
+that row to the Swanston arch still needs a survey. Continuous
+step-free access remains unverified.
 Passenger estimates and production routing remain disabled.
 
 ## Sources, attribution and project ownership

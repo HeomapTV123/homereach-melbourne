@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "publisher": "Metro Trains Melbourne, Flinders Street virtual tour via Turbo360",
+  "tour_index": "https://www.metrotrains.com.au/station-accessibility-features/virtual-station-tours/",
+  "base": "https://virtual.turbo360.com.au/metrotrains/flindersstreet/indexdata/",
+  "index_sha256": "64510a92f838ba3fc542a295013b65a10d8130f9e230807ab24f4fa84b49b2e0",
+  "messages_sha256": "01cfbb8181be9019bfa3db3f9a10666587c29ffc21be3cc0f4a18b4dc202b907",
+  "build_year": 2021,
+  "capture_date": null,
+  "scene_count": 272,
+  "concourse_count": 41,
+  "marker_fields": [
+    "label",
+    "horizontal_degrees",
+    "vertical_degrees"
+  ],
+  "scenes": {
+    "C13": {
+      "pano": "pano174",
+      "directory": "c13_174",
+      "faces": {
+        "0": "8bd5ef6c797d5e011df909ad2b37dfc34fc6a96e881196572f03f426c96c40e9"
+      },
+      "links": [
+        "C14",
+        "C15"
+      ],
+      "markers": {}
+    },
+    "C14": {
+      "pano": "pano175",
+      "directory": "c14_175",
+      "faces": {
+        "0": "68fc676ba50a222b767d30144cb4c0af7d58e5e3308ce890d6b4f7a281e35bd6",
+        "1": "1026f27dfc1009560fb3946353cc99532d01408eeec06809243a670cfff7fd42",
+        "5": "5e361d0c284230b1e3d2d86d0a6c31771914317c086cbbf36ea52c82845246fe"
+      },
+      "links": [
+        "C13",
+        "C15",
+        "C24",
+        "P9-16"
+      ],
+      "markers": {
+        "2109": [
+          "To Platform 8 & 9",
+          0.548286,
+          5.487843
+        ]
+      }
+    },
+    "C15": {
+      "pano": "pano176",
+      "directory": "c15_176",
+      "faces": {
+        "0": "fd112ad21b24ca36c5d5861d368b383bb3f89a484fec3bdf4217ef17df334f8d",
+        "1": "08f89831b1583084e7c776888ca9f73459125a444248a0a5e0ac9c7902f8fc84",
+        "2": "384026ce1ab7c74e5b67041a1a2d5b630997d8a0328f39543c79757c827ea6ed",
+        "5": "446b96d11b38ef99469e6c3bce2f0d45a8d55f23e734135c4092161b421dde3b"
+      },
+      "links": [
+        "C13",
+        "C14",
+        "C16",
+        "C24"
+      ],
+      "markers": {}
+    },
+    "C16": {
+      "pano": "pano177",
+      "directory": "c16_177",
+      "faces": {
+        "0": "bb41f236f13d58b81a9bea56713c632bee50527dcb4f3ece39a0775bc4bc6556",
+        "2": "8e7f5ace363fb4cf09363fabc5df8eaeb84a11492c046424148f2f7fda9a7fbd",
+        "3": "3489a62fad1e8a3ac907d78ff5db39fb60fe78835757cde065bfcab58bd24b4c",
+        "5": "94f16377aa20cefa9284efb1497af291d8b08196a3c9e16412915993142084ee"
+      },
+      "links": [
+        "C13",
+        "C15",
+        "C24",
+        "C43"
+      ],
+      "markers": {
+        "15758": [
+          "Directional Tactiles",
+          -27.383401,
+          34.390265
+        ]
+      }
+    },
+    "C17": {
+      "pano": "pano178",
+      "directory": "c17_178",
+      "faces": {
+        "0": "8516712cb38e4a30c104e7f0d4421ae9bd657e629e09427a1414b88fecfb1843",
+        "2": "9900851fa953b4b870168fee3f42f7f5320ae864615c8e3a9356fdd625c4b030",
+        "3": "add703ad50828f119f2485d5ac373c43bc6df55caa0350ab691e442db81b6370",
+        "5": "e036e0eb2c481fef2be0376b645a59408a18fed9d5b94a2c94d19a4793d1a572"
+      },
+      "links": [
+        "C18",
+        "C19",
+        "C21",
+        "C43"
+      ],
+      "markers": {
+        "15761": [
+          "Directional Tactiles",
+          -154.850291,
+          32.759997
+        ]
+      }
+    },
+    "C18": {
+      "pano": "pano179",
+      "directory": "c18_179",
+      "faces": {
+        "0": "c37f679e61be9596652b96d548956a7179b465d796e58c450ccd470d967cb439",
+        "1": "1d79b0da24911c8bd2ff3bf99b202c01847d4db343e7080a1b50b1f9efd30d06",
+        "2": "bd3cd93e69854e0c5894ecd50968f62a98fbd21e913d01e54854220847903395",
+        "5": "0b27bcc1245db72fbc01c77ee6ad89a7d455e6145364852d8196debd32be8000"
+      },
+      "links": [
+        "C17",
+        "C19"
+      ],
+      "markers": {
+        "15765": [
+          "Directional Tactiles",
+          -155.837449,
+          29.177102
+        ]
+      }
+    },
+    "C19": {
+      "pano": "pano180",
+      "directory": "c19_180",
+      "faces": {
+        "0": "5b412460f7b697e82c176f07260e664910b49b48d8d3b13affc9a46c692d587d",
+        "3": "95180214bf1e7fa6675819be36d8d78c0389a6dd53fe91b80667b410f51d70bc"
+      },
+      "links": [
+        "C17",
+        "C18",
+        "C20",
+        "C21"
+      ],
+      "markers": {}
+    },
+    "C20": {
+      "pano": "pano181",
+      "directory": "c20_181",
+      "faces": {
+        "0": "f30456e6ccf4e206f3a667ff619e2cc7701d0f86850987abd0de62717201ef06",
+        "1": "2dd171f4e45839ea6509354013510a0e8b8386d0d959d72de06de24aba457fd0",
+        "3": "dedef3d19f366f0991fc5f27a9df82e0579820d59c72a37546ca37930374d91d"
+      },
+      "links": [
+        "C19",
+        "C21",
+        "C22",
+        "C37",
+        "C38"
+      ],
+      "markers": {
+        "15774": [
+          "Wide Barrier",
+          -17.027639,
+          14.927942
+        ],
+        "15775": [
+          "Wide Barrier",
+          51.40548,
+          9.519299
+        ],
+        "32937": [
+          "Wide Barrier",
+          -88.066084,
+          5.678097
+        ]
+      }
+    },
+    "C21": {
+      "pano": "pano182",
+      "directory": "c21_182",
+      "faces": {
+        "2": "17b0d380066ee4388bb896bf20e7f2b45e0697052697e0282cf6a4a0a103d245",
+        "3": "661fdc478281877c9a7c6903df076c7d9f250ff339fda8f60c7e3feb3933390d"
+      },
+      "links": [
+        "C18",
+        "C19",
+        "C20",
+        "C35"
+      ],
+      "markers": {
+        "22599": [
+          "Directional Tactiles",
+          -167.23404,
+          22.5
+        ]
+      }
+    },
+    "C22": {
+      "pano": "pano183",
+      "directory": "c22_183",
+      "faces": {
+        "3": "d548f5defc4115edffcf16e6f21eed98344db36201a7fc462a0c806a5a2231cc"
+      },
+      "links": [
+        "C20",
+        "C30"
+      ],
+      "markers": {
+        "15781": [
+          "Wide Barrier",
+          -79.976885,
+          13.19634
+        ]
+      }
+    },
+    "C24": {
+      "pano": "pano185",
+      "directory": "c24_185",
+      "faces": {
+        "3": "eb6fcc23231fcd672e9254c12ab4e8b3e1eca806667a14cac735ccb40b297b9d"
+      },
+      "links": [
+        "C15",
+        "C16",
+        "C25"
+      ],
+      "markers": {
+        "15786": [
+          "Directional Tactiles",
+          -79.126915,
+          33.292619
+        ]
+      }
+    },
+    "C25": {
+      "pano": "pano186",
+      "directory": "c25_186",
+      "faces": {
+        "0": "cb0e1c77617b626ed02e33956b16941b6551d0dd3f9b780cd72a93d0a7ad8e43"
+      },
+      "links": [
+        "C24",
+        "C27"
+      ],
+      "markers": {
+        "15787": [
+          "Wide Barrier",
+          -34.850156,
+          23.760005
+        ]
+      }
+    },
+    "C27": {
+      "pano": "pano188",
+      "directory": "c27_188",
+      "faces": {
+        "2": "d45b4fcecdfd832769d2ccf12017f094c1e4742568d62c660c4a4f3050b113cf"
+      },
+      "links": [
+        "C25",
+        "C28"
+      ],
+      "markers": {
+        "32944": [
+          "Wide Barrier",
+          -169.34814,
+          7.078682
+        ]
+      }
+    },
+    "C28": {
+      "pano": "pano189",
+      "directory": "c28_189",
+      "faces": {
+        "1": "9646d70bbbfcab6cb4989bc9240628ca15f942b629b40f4cb478aa64bb53e04a"
+      },
+      "links": [
+        "C27"
+      ],
+      "markers": {
+        "15799": [
+          "Wide Barrier",
+          111.73645,
+          8.639996
+        ],
+        "22601": [
+          "Directional Tactiles",
+          120.255489,
+          34.261379
+        ]
+      }
+    },
+    "C30": {
+      "pano": "pano191",
+      "directory": "c30_191",
+      "faces": {
+        "3": "a87388b236cd329c362fa3b2ea121cd0132a984aee602ea548f534a5a40a3111"
+      },
+      "links": [
+        "C31",
+        "C38"
+      ],
+      "markers": {
+        "32945": [
+          "Wide Barrier",
+          -107.649719,
+          2.571477
+        ]
+      }
+    },
+    "C31": {
+      "pano": "pano192",
+      "directory": "c31_192",
+      "faces": {
+        "2": "3c8c140faf0e9dd7e763ff13d241e86c05d1bdb3578ed4201159b01dbeb872f6",
+        "3": "c93b1c9b5d2bed76c743a505f877c057a79da649fcf66d2161679b58af6e8fc2"
+      },
+      "links": [
+        "C30",
+        "C36"
+      ],
+      "markers": {}
+    },
+    "C35": {
+      "pano": "pano196",
+      "directory": "c35_196",
+      "faces": {
+        "3": "f59d2607020c0a76c0ccb28f1b3e10a11730a6badd8fd7debab506adf4289880"
+      },
+      "links": [
+        "C21",
+        "C36",
+        "C37"
+      ],
+      "markers": {
+        "22602": [
+          "Directional Tactiles",
+          -48.263401,
+          14.184723
+        ]
+      }
+    },
+    "C36": {
+      "pano": "pano197",
+      "directory": "c36_197",
+      "faces": {
+        "0": "6055d8b629e7d3ba45a1c7dc756741685c191f385993b86ed6bbc1a541842789",
+        "2": "77d420835382815066a3993e26729750b0411712c8d8926a8ea98697a97bc3d7",
+        "5": "d27cb4deac72beafb12a7e33448f352b55c1a1898ee04d1dd73bb11f19b2d69d"
+      },
+      "links": [
+        "C31",
+        "C35",
+        "C38"
+      ],
+      "markers": {
+        "32946": [
+          "Directional Tactiles",
+          169.836488,
+          24.107223
+        ]
+      }
+    },
+    "C37": {
+      "pano": "pano198",
+      "directory": "c37_198",
+      "faces": {
+        "0": "f7f17814e42c37f64982848a6288d5912ce7a443835aa794fabf08b9088a2c08",
+        "1": "e3e5fc3b28dc81f7d11c8748bfc23a0a0004033ed60454d602f302d0288b5ac2",
+        "3": "ba155ab21e87bb81ae65a9e7b9fa7be817a753323151610d18d2bd14bb4f8ac4"
+      },
+      "links": [
+        "C20",
+        "C35",
+        "C36",
+        "C38"
+      ],
+      "markers": {
+        "29420": [
+          "Wide Barrier",
+          100.31039,
+          7.05672
+        ],
+        "29423": [
+          "Directional Tactiles",
+          118.997641,
+          15.090483
+        ],
+        "29424": [
+          "Wide Barrier",
+          15.680151,
+          12.702062
+        ]
+      }
+    },
+    "C38": {
+      "pano": "pano199",
+      "directory": "c38_199",
+      "faces": {
+        "1": "0481c8f2b7772e3ae4330216a2e9c1e70cfc6a722e014aa810ba15f1cf6f6f44",
+        "2": "c39f419bec25cb65477812fee611613a33fb21e5555167e5e35f060fc991b58e"
+      },
+      "links": [
+        "C20",
+        "C30",
+        "C37"
+      ],
+      "markers": {
+        "32938": [
+          "Wide Barrier",
+          137.220118,
+          9.606782
+        ]
+      }
+    },
+    "C43": {
+      "pano": "pano204",
+      "directory": "c43_204",
+      "faces": {
+        "1": "c4588b41c939d256c13c4ed66d6c834b45d0136dd903a5453760924d473f8632",
+        "3": "6e3199ae399bec6815692a450d674649afdef3ae25405d67ce482f586036fc83",
+        "5": "cc9e3cee4d0258d1eaff3332c7831e0793722b94833baa0b361674883fddbebe"
+      },
+      "links": [
+        "C16",
+        "C17"
+      ],
+      "markers": {
+        "15837": [
+          "Directional Tactiles",
+          -39.161518,
+          38.519998
+        ]
+      }
+    },
+    "P9-16": {
+      "pano": "pano2064",
+      "directory": "fl8_2266_panorama_2064",
+      "faces": {
+        "1": "e6bba77dd8fa8c65389adf76a24ff229aebbc84c605bde249689bd24f8550c17",
+        "5": "0780f7f778a608978bc45504a79be2f5512cb772d6ded30c60301fd29e1f1266"
+      },
+      "links": [
+        "C14"
+      ],
+      "markers": {
+        "2108": [
+          "To Concourse",
+          89.106481,
+          7.670517
+        ],
+        "19178": [
+          "Directional Tactiles",
+          89.106481,
+          51.136379
+        ]
+      }
+    }
+  },
+  "lamp_x_tenths_px": {
+    "C20": {
+      "132": [
+        8922,
+        9137,
+        9389,
+        9688,
+        10041,
+        10472,
+        11335,
+        12136,
+        13204
+      ],
+      "154": [
+        8919,
+        9138,
+        9389,
+        9686,
+        10040,
+        10472,
+        11334,
+        12135,
+        13200
+      ],
+      "176": [
+        8920,
+        9137,
+        9389,
+        9683,
+        10041,
+        10471,
+        11334,
+        12130,
+        13198
+      ]
+    },
+    "C37": {
+      "132": [
+        13500,
+        13355,
+        13192,
+        12997,
+        12768,
+        12494,
+        12158,
+        11469,
+        10839
+      ],
+      "154": [
+        13495,
+        13358,
+        13192,
+        12998,
+        12770,
+        12494,
+        12158,
+        11468,
+        10842
+      ],
+      "176": [
+        13497,
+        13359,
+        13195,
+        12999,
+        12768,
+        12494,
+        12156,
+        11470,
+        10842
+      ]
+    }
+  }
+}
