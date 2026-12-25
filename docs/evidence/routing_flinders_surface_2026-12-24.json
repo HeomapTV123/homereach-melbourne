@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_sen2_surface",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "8acea71bad3265e03e7ab25616e880bee0ccdc4c3faaef41829965d85f709387",
+  "supplement_sha256": "b2eb0c067ae24a0c5ed04c2bedbc663f7deb7a9d17aaa5bc93ad33a2bf16f13a",
+  "city_sha256": "1beaa64c0dba962cff1038194685837f79eb38a0caa1cf14c02c09df1a8f4dc1",
+  "fixed_finish_node": 591431019,
+  "walk": {
+    "nodes": [
+      6738695240,
+      13316343402,
+      591431015,
+      13293687372,
+      13038330043,
+      591431017,
+      591431019
+    ],
+    "from_gate_mm": {
+      "6738695240": 0,
+      "13316343402": 5498,
+      "591431015": 9873,
+      "13293687372": 27846,
+      "13038330043": 28010,
+      "591431017": 35050,
+      "591431019": 48650
+    },
+    "segments": [
+      {
+        "way": 1420649145,
+        "start": 6738695240,
+        "end": 13316343402,
+        "length_mm": 5498,
+        "surface": null,
+        "lit": null
+      },
+      {
+        "way": 1420649145,
+        "start": 13316343402,
+        "end": 591431015,
+        "length_mm": 4375,
+        "surface": null,
+        "lit": null
+      },
+      {
+        "way": 1163237368,
+        "start": 591431015,
+        "end": 13038330043,
+        "length_mm": 18137,
+        "surface": "paving_stones",
+        "lit": "yes"
+      },
+      {
+        "way": 46324976,
+        "start": 13038330043,
+        "end": 591431019,
+        "length_mm": 20640,
+        "surface": "paving_stones",
+        "lit": "no"
+      }
+    ],
+    "total_mm": 48650,
+    "indoor_surface_unknown_mm": 9873,
+    "paved_mm": 38777,
+    "after_marker_mm": 43152,
+    "feed_projection_mm": 8825,
+    "feed_lateral_mm": 804,
+    "after_projection_mm": 39825,
+    "possible_overlap_mm": 3327,
+    "overlap_correction_s": null
+  },
+  "adjacent": {
+    "stair_way": 46325052,
+    "step_count": 9,
+    "sidewalk_way": 1173260390,
+    "flush_kerb": 10901587555,
+    "beyond_finish_mm": 12079,
+    "stairs_used": false,
+    "kerb_on_walk": false
+  },
+  "rail_context": {
+    "footprint_change_mm": 27846,
+    "building_node": 8816580546,
+    "plaza_node": 13293687372,
+    "rails": [
+      {
+        "way": 1193102926,
+        "from_gate_mm": 12315
+      },
+      {
+        "way": 708795914,
+        "from_gate_mm": 23839
+      },
+      {
+        "way": 340881501,
+        "from_gate_mm": 27824
+      },
+      {
+        "way": 529188722,
+        "from_gate_mm": 28573
+      },
+      {
+        "way": 292492931,
+        "from_gate_mm": 31541
+      }
+    ],
+    "fence": 1079618329,
+    "attachments": [
+      {
+        "node": 9896212005,
+        "platform": "14",
+        "edge": 1079190323,
+        "outline": 292444942
+      },
+      {
+        "node": 9896212006,
+        "platform": "1",
+        "edge": 1079190324,
+        "outline": 1492421527
+      }
+    ],
+    "fence_from_gate_mm": 32144,
+    "shared_pedestrian_node": false,
+    "interpretation": "lower_rail_feature_supported",
+    "vertical_clearance_mm": null
+  },
+  "municipal": {
+    "asset": 1388660,
+    "from_gate_mm": 5055,
+    "before_marker_mm": 443,
+    "coverage_mm": 43595,
+    "gradient_records": 21,
+    "intersecting_fragments": 2,
+    "record_distance_m": 20.08,
+    "record_height_range_m": 1.68,
+    "record_grade_percent": 8.37,
+    "record_one_in": 12.0,
+    "grade_applies_to_walk": null,
+    "walk_grade_percent": null,
+    "downhill_direction": null,
+    "tactile_asset": 1506993,
+    "tactile_offset_at_finish_mm": 7307
+  },
+  "li5_to_sen2_feed_s": 84,
+  "physical_review": "partial",
+  "threshold_height_mm": null,
+  "minimum_width_mm": null,
+  "crossfall_percent": null,
+  "kerb_height_mm": null,
+  "level_continuity_verified": false,
+  "wide_lane_identity_verified": false,
+  "continuous_access_verified": false,
+  "historical_operations_verified": false,
+  "gate_extra_seconds": null,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "city_attribution": "City of Melbourne, Footpaths, Footpath steepness and Tactile Ground Surface Indicator. Filtered records and selected fields, CC BY 4.0.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

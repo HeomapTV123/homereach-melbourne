@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-25",
+  "credit": "Photographs by Marcus Wong, Wongm's Rail Gallery. Historical panoramas by Metro Trains Melbourne / Turbo360. Links and manual observations only.",
+  "coordinates": "Native pixels from the top left. Horizontal centres of front panels in image order. Boxes are [left, top, right, bottom) with exclusive right and bottom edges.",
+  "dates": "DateTimeOriginal as recorded. Compare calendar dates with the gallery by day. No time zone inferred.",
+  "scope": "A complete transcription is a visible string only. Blank values mean that the review did not resolve all characters.",
+  "public_guidance": {
+    "Metro station guide pp. 4-6": "https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx.pdf#page=6",
+    "Transport Victoria equipment": "https://transport.vic.gov.au/help-and-support/public-transport-ticketing-help/myki-equipment",
+    "Victorian Auditor-General, Modernising myki": "https://www.audit.vic.gov.au/report/modernising-myki?section=35346--1-our-key-findings"
+  },
+  "operator_lane_crosswalk": null,
+  "tour_controls": {
+    "C24": {
+      "face": 3,
+      "url": "https://virtual.turbo360.com.au/metrotrains/flindersstreet/indexdata/c24_185/html5/3.jpg",
+      "sha256": "eb6fcc23231fcd672e9254c12ab4e8b3e1eca806667a14cac735ccb40b297b9d",
+      "x": [],
+      "context": "Two separate groups with a central advertising panel and divider. Continue around the right edge of the face."
+    },
+    "C27": {
+      "face": 2,
+      "url": "https://virtual.turbo360.com.au/metrotrains/flindersstreet/indexdata/c27_188/html5/2.jpg",
+      "sha256": "d45b4fcecdfd832769d2ccf12017f094c1e4742568d62c660c4a4f3050b113cf",
+      "x": [
+        50,
+        221,
+        396,
+        574,
+        754,
+        936,
+        1214
+      ],
+      "context": "Shop and fluted post on the right."
+    },
+    "C28": {
+      "face": 1,
+      "url": "https://virtual.turbo360.com.au/metrotrains/flindersstreet/indexdata/c28_189/html5/1.jpg",
+      "sha256": "9646d70bbbfcab6cb4989bc9240628ca15f942b629b40f4cb478aa64bb53e04a",
+      "x": [
+        716,
+        814,
+        927,
+        1061,
+        1220,
+        1414,
+        1794
+      ],
+      "context": "Plain wall on the left. Ticket machines on the right."
+    }
+  },
+  "photos": {
+    "H110_7078": {
+      "role": "long",
+      "page": "https://railgallery.wongm.com/flinders-street-station/H110_7078.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/flinders-street-station/H110_7078.jpg",
+      "sha256": "dac1bbdf977a60007def21f54927e8b3e2a5503ce2c437ee0b06b187fbbb7c10",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2025-10-14T19:07:14",
+      "gallery_day": "2025-10-14",
+      "context": "Looking out. ATM pair, round supports, clocks and Exit 1, rail, police booth. The sixth front is partly visible and people obscure the next part of the row.",
+      "rows": {
+        "to_rail": [
+          653,
+          731,
+          810,
+          887,
+          965,
+          1043,
+          1235,
+          1311,
+          1386
+        ]
+      },
+      "labels": [
+        {
+          "position": "ATM end",
+          "box": [
+            642,
+            793,
+            663,
+            802
+          ],
+          "read": null
+        },
+        {
+          "position": "before rail",
+          "box": [
+            1374,
+            786,
+            1397,
+            795
+          ],
+          "read": null
+        },
+        {
+          "position": "booth end",
+          "box": [
+            1720,
+            780,
+            1738,
+            789
+          ],
+          "read": null
+        }
+      ]
+    },
+    "H110_7238": {
+      "role": "long_end",
+      "page": "https://railgallery.wongm.com/melbourne-station-signs/H110_7238.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/melbourne-station-signs/H110_7238.jpg",
+      "sha256": "a0e0dae6cd9095a33096a806f08e5fed4c41a298c4c538a65f3840021ee57dcf",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2025-10-15T07:31:44",
+      "gallery_day": "2025-10-15",
+      "context": "Looking in between the supports. Four unobstructed fronts plus parts of others. The end fence is on the right. The central gap is out of view.",
+      "rows": {
+        "reverse_end": [
+          352,
+          554,
+          756,
+          956
+        ]
+      },
+      "labels": []
+    },
+    "H111_7954": {
+      "role": "split",
+      "page": "https://railgallery.wongm.com/melbourne-station-signs/H111_7954.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/melbourne-station-signs/H111_7954.jpg",
+      "sha256": "3384e605a9ff82647872c078571acfa46e8d953d7a4ab5cc5671cd531f39f630",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2025-11-25T12:41:26",
+      "gallery_day": "2025-11-25",
+      "context": "Looking in. Coffee HQ and the platforms 2/3 lift. Two groups separated at the adjacent labelled ends. A post covers part of the far left face.",
+      "rows": {
+        "bakery": [
+          110,
+          366,
+          530,
+          686,
+          835
+        ],
+        "middle": [
+          875,
+          989,
+          1096,
+          1198,
+          1346
+        ]
+      },
+      "labels": [
+        {
+          "position": "bakery outer",
+          "box": [
+            90,
+            1017,
+            122,
+            1030
+          ],
+          "read": null
+        },
+        {
+          "position": "bakery divider",
+          "box": [
+            821,
+            994,
+            851,
+            1007
+          ],
+          "read": "EG-140"
+        },
+        {
+          "position": "middle divider",
+          "box": [
+            865,
+            950,
+            893,
+            964
+          ],
+          "read": null
+        },
+        {
+          "position": "middle outer",
+          "box": [
+            1333,
+            937,
+            1359,
+            950
+          ],
+          "read": null
+        }
+      ]
+    },
+    "H111_8202": {
+      "role": "divider",
+      "page": "https://railgallery.wongm.com/melbourne-station-signs/H111_8202.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/melbourne-station-signs/H111_8202.jpg",
+      "sha256": "b295ab8b415b7dacb2c9673b84ee666b123a2cf1ef769a3805d6ef6fa35d4542",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2025-11-26T07:53:15",
+      "gallery_day": "2025-11-26",
+      "context": "Looking in under the completed sign. White tiled kiosk and short rail between the two groups. Two base plates are visible. Keep indistinct final digits unresolved.",
+      "rows": {
+        "rail_ends": [
+          670,
+          995
+        ]
+      },
+      "labels": [
+        {
+          "position": "bakery divider",
+          "box": [
+            658,
+            1026,
+            684,
+            1038
+          ],
+          "read": null
+        },
+        {
+          "position": "middle divider",
+          "box": [
+            981,
+            1004,
+            1009,
+            1017
+          ],
+          "read": null
+        }
+      ]
+    },
+    "H111_8219": {
+      "role": "shop",
+      "page": "https://railgallery.wongm.com/melbourne-station-signs/H111_8219.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/melbourne-station-signs/H111_8219.jpg",
+      "sha256": "c4c06f959efc2a41a57fc32630b0988b5545519f1e854f6166f87b34556c0913",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2025-11-26T07:54:29",
+      "gallery_day": "2025-11-26",
+      "context": "Looking in. Ticket machines and standalone reader on the left, Rozzis and a fluted post on the right. The right plate is less distinct.",
+      "rows": {
+        "seven": [
+          746,
+          885,
+          1014,
+          1127,
+          1233,
+          1328,
+          1459
+        ]
+      },
+      "labels": [
+        {
+          "position": "left",
+          "box": [
+            732,
+            1139,
+            764,
+            1154
+          ],
+          "read": "EG-142"
+        },
+        {
+          "position": "right",
+          "box": [
+            1451,
+            1046,
+            1470,
+            1058
+          ],
+          "read": null
+        }
+      ]
+    },
+    "H112_8807": {
+      "role": "wall",
+      "page": "https://railgallery.wongm.com/myki/H112_8807.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/myki/H112_8807.jpg",
+      "sha256": "127666e0821d3a8b81ecc640827e33b9570dafe3861d155bf4e96d4b5378206b",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2026-01-23T18:02:43",
+      "gallery_day": "2026-01-23",
+      "context": "Looking in. Plain wall and fans to the left, platform numbers 9 and 8 beyond. A gap is open on the right of this group in this frame.",
+      "rows": {
+        "seven": [
+          279,
+          459,
+          648,
+          852,
+          1068,
+          1295,
+          1662
+        ]
+      },
+      "labels": [
+        {
+          "position": "left",
+          "box": [
+            260,
+            936,
+            296,
+            953
+          ],
+          "read": "EG-142"
+        },
+        {
+          "position": "right",
+          "box": [
+            1637,
+            1022,
+            1689,
+            1041
+          ],
+          "read": "EG-142"
+        }
+      ]
+    },
+    "H117_7048": {
+      "role": "dusk",
+      "page": "https://railgallery.wongm.com/flinders-street-station/H117_7048.jpg.html",
+      "original": "https://railgallery.wongm.com/albums/flinders-street-station/H117_7048.jpg",
+      "sha256": "605c16ce278b2405e6847918e1c63e40c8c10b3e51297b3d0c04d4fce03a6e53",
+      "size": [
+        1920,
+        1280
+      ],
+      "exif_local": "2026-11-10T19:36:46",
+      "gallery_day": "2026-11-10",
+      "context": "Looking in. Swanston sign, Coffee HQ, central rail and police chequers. The right group is measurable. Glare, bollards and people limit coverage.",
+      "rows": {
+        "middle": [
+          976,
+          1075,
+          1179,
+          1278,
+          1433
+        ]
+      },
+      "labels": []
+    }
+  }
+}

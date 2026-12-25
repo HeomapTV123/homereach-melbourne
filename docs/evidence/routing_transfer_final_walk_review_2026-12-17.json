@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "review_id": "transfer_final_walk_linux_2026-12-17",
+  "status": "passed_linux_windows_pending",
+  "repository": "HeomapTV123/homereach-melbourne",
+  "branch": "feat/commute-location-review",
+  "baseline_commit": "b33a87b88b8a52a84f1760ba173cee5fb92b4629",
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "routing_ready": false,
+    "production_correction": false,
+    "pull_request_number": 5,
+    "pull_request_remains_draft": true,
+    "merged": false
+  },
+  "evidence": {
+    "path": "docs/evidence/routing_transfer_final_walk_linux_2026-12-17.json",
+    "bytes": 4806091,
+    "sha256": "0dbcceb404da57a8aae0638fc8828347786593d7a47d5f850649efb1c44beef5",
+    "retained_verbatim_from_parent_stdout": true
+  },
+  "source_binding": {
+    "historical_execution_sources": 77,
+    "execution_sources": 83,
+    "historical_sources_unchanged": true,
+    "historical_inventory_sha256": "e09967643ecbaa25353ee572594bc9c8d994ca46f034ea79a49f4eacb670f7f9",
+    "complete_inventory_sha256": "4458dff1f470ba0b5583952c0079f1fa9245ddbbb18dabb10200e4bedb321880"
+  },
+  "input_binding": {
+    "staged_inputs": 7,
+    "original_feeds": 2,
+    "projected_feeds": 2,
+    "calendar_sidecars": 1,
+    "fingerprints_verified": true,
+    "coverage_max_trip_duration_minutes": 40
+  },
+  "native_run": {
+    "command": "python -B scripts/run_routing_transfer_final_walk_test.py --jar <verified-r5-jar> --work-root <external-temporary-directory> --json",
+    "exit_code": 0,
+    "elapsed_seconds": 11.359,
+    "networks": 2,
+    "transit_searches": 6,
+    "independent_walking_controls": 30,
+    "scenario_copies": 0,
+    "fallback_searches": 0,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "warnings": [
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ]
+  },
+  "recomputed_totals": {
+    "native_samples": 360,
+    "native_options": 456,
+    "candidate_options": 780,
+    "candidate_legs": 3900,
+    "added_options": 324,
+    "final_options": 228,
+    "no_path_samples": 132,
+    "stop_only_mistakes": 76,
+    "destination_ties": 76,
+    "saved_1_second": 76
+  },
+  "replay": {
+    "derived_fields_cleared_and_recomputed": 13,
+    "entire_parsed_report_reproduced": true,
+    "raw_observations_unchanged": true,
+    "parent_input_and_source_bindings_rechecked": true
+  },
+  "verification": {
+    "focused_tests": {
+      "adapter_and_graph": 31,
+      "fixture": 33,
+      "oracle": 96,
+      "runner": 16,
+      "total": 176,
+      "all_passed": true
+    },
+    "full_suite": {
+      "command": "python -m pytest -o addopts='' -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 4840,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 143.84,
+      "log_sha256": "d5089125e13bb5f18c45071c7dd2e9878c46ca0ac531f2f5520cad60b10316ae"
+    },
+    "compileall": {
+      "command": "python -m compileall -q src app scripts",
+      "exit_code": 0
+    },
+    "wheel_build": {
+      "command": "python -m build --wheel --no-isolation --outdir <external-build-directory>",
+      "exit_code": 0
+    },
+    "dependency_check": {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "result": "No broken requirements found."
+    }
+  },
+  "independent_review": {
+    "all_five_native_states_per_path_checked": true,
+    "all_five_serialized_legs_per_candidate_checked": true,
+    "service_date_instances_checked": 32,
+    "full_graph_and_index_lifecycle_checked": true,
+    "actual_native_and_planner_walking_limits_before_after_checked": true,
+    "multiple_native_path_provenance_checked": true,
+    "native_and_timetable_order_independence_checked": true,
+    "source_and_input_corruption_rejected": true,
+    "projected_bus_distance_tolerance_metres": 1e-06,
+    "winning_options_all_native_in_this_fixture": true,
+    "root_recomputed_candidates_clocks_and_winners": true
+  },
+  "remaining_checks": {
+    "windows": {
+      "status": "not_run_for_this_new_five_stop_experiment",
+      "previous_four_stop_windows_checkpoint_remains_accepted": true
+    },
+    "sonarcloud": {
+      "baseline_analyzed_commit": "b33a87b88b8a52a84f1760ba173cee5fb92b4629",
+      "baseline_new_duplicated_lines_density_percent": 2.6,
+      "baseline_reliability_rating": "C",
+      "baseline_open_reliability_issues": 3,
+      "issue_status_changes_performed": false,
+      "reason": "SonarCloud browser session is signed out; authenticated issue triage is pending.",
+      "issue_keys": [
+        "AaJqvxkX4g4v9mwIbuC3",
+        "AaJqbq-hzVP6PkO6Ugk5",
+        "AaJpXIxyFgSv61fTgjb3"
+      ],
+      "new_commit_ci_and_analysis": "Checked after publication; this prepublication review does not assert their result."
+    }
+  },
+  "limits": [
+    "Exactly five fictional stops, one walking transfer and at most two active scheduled trips per corridor.",
+    "Fixed non-DST service-date axis and six passenger queries.",
+    "No real Melbourne commute or production routing readiness claim."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_landmarks",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "abd6fba8249d5311ab2ebb8ff317d8de374b8dc5a4eb02afecbb68d68657dc89",
+  "supplement_sha256": "604beff30631389c28dab32d291f4b3edb14c65d785c5b88930ee03f3040574a",
+  "sources_sha256": "860d3815e94992af1eabd2a045bfa21ff27740bad67e81c6c59bd72bb5bed21a",
+  "sources": {
+    "method": "manual_annotations",
+    "checked_sources": 11,
+    "dated_photos": 7,
+    "first_capture": "2013-02-22",
+    "latest_capture": "2026-03-24",
+    "capture_on_service_date": false,
+    "bank_photo": "E120_7797",
+    "direct_observation": {
+      "li5_upper_doors": null,
+      "continuous_guidance": null,
+      "wide_lane_node": null,
+      "service_date_operation": null
+    },
+    "operator_guidance_documented": true,
+    "photo_analysis_automated": false
+  },
+  "lifts": {
+    "li5": {
+      "feed": "vic:rail:FSS_LI5",
+      "node": 5856680745,
+      "join": 13055350562,
+      "feed_levels": [
+        0,
+        1
+      ],
+      "map_levels": [
+        -1,
+        0
+      ],
+      "seconds": [
+        120,
+        120
+      ],
+      "to_feed_mm": 6963,
+      "join_to_feed_mm": 2065
+    },
+    "degraves": {
+      "feed": "vic:rail:FSS_dDP8",
+      "node": 638049332,
+      "join": 638049333,
+      "feed_levels": [
+        0,
+        -1
+      ],
+      "map_levels": [
+        -1,
+        -2
+      ],
+      "seconds": [
+        120,
+        120
+      ],
+      "to_feed_mm": 10290,
+      "join_to_feed_mm": 766
+    },
+    "platforms": {
+      "8": "12205",
+      "9": "12204"
+    },
+    "node_separation_mm": 62847,
+    "feed_point_separation_mm": 80008,
+    "side_leaving_lift_at_platform": {
+      "8": "right",
+      "9": "left"
+    },
+    "platform_spur_bearing_deg": 249.72,
+    "upper_spur_bearing_deg": 71.694,
+    "adjacent_li4_mm": 16975,
+    "upper_door_bearing_deg": null
+  },
+  "entrances": [
+    {
+      "marker": 13293687371,
+      "osm_ref": "1",
+      "feed": "sEN1",
+      "feed_gap_mm": 5263,
+      "police_mm": 26122,
+      "rozzis_mm": 71254,
+      "stairs": true,
+      "shared_gate": 6738750072
+    },
+    {
+      "marker": 13316343402,
+      "osm_ref": "1",
+      "feed": "sEN2",
+      "feed_gap_mm": 3424,
+      "police_mm": 6996,
+      "rozzis_mm": 39779,
+      "stairs": false,
+      "shared_gate": 6738695240
+    },
+    {
+      "marker": 13306187131,
+      "osm_ref": "2",
+      "feed": "sEN3",
+      "feed_gap_mm": 9237,
+      "police_mm": 48677,
+      "rozzis_mm": 5385,
+      "stairs": false,
+      "shared_gate": null
+    },
+    {
+      "marker": 13306187130,
+      "osm_ref": "2",
+      "feed": "sEN3",
+      "feed_gap_mm": 3329,
+      "police_mm": 56911,
+      "rozzis_mm": 12147,
+      "stairs": false,
+      "shared_gate": null
+    }
+  ],
+  "gate_order": [
+    {
+      "node": 6738792186,
+      "police_mm": 3455,
+      "bakery_mm": 8170
+    },
+    {
+      "node": 6738792185,
+      "police_mm": 4751,
+      "bakery_mm": 6749
+    },
+    {
+      "node": 6738695240,
+      "police_mm": 6016,
+      "bakery_mm": 5472
+    }
+  ],
+  "order_test": {
+    "from_booth": [
+      6738792186,
+      6738792185,
+      6738695240
+    ],
+    "historical_spaces": 4,
+    "possible_assignments": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ]
+    ],
+    "far_end_unmatched": 1,
+    "one_to_one_assumed_for_routing": false,
+    "confirmed_assignment": null
+  },
+  "physical_review": "partial",
+  "li5_upper_landing_verified": false,
+  "tactile_continuity_verified": false,
+  "level_continuity_verified": false,
+  "continuous_access_verified": false,
+  "wide_lane_identity_verified": false,
+  "historical_operations_verified": false,
+  "feed_levels_changed": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

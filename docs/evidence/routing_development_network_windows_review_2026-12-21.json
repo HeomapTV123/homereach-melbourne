@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "stage": "windows_development_network_review",
+  "status": "passed_for_native_network_and_link_inspection",
+  "reviewed_runtime_commit": "d3754ece5fa6789104c6871fce7743500f1b37fd",
+  "original_report": {
+    "path": "docs/evidence/routing_development_network_windows_2026-12-21.json",
+    "uploaded_filename": "routing-development-network-9086-23252.json",
+    "bytes": 550176,
+    "sha256": "12a8efed80e2591cc467364e5d4ed3a39fe5637993b9088c843c815c32435a35",
+    "crlf_lines": 14630,
+    "preserved_byte_for_byte": true
+  },
+  "observed_terminal_exit_code": null,
+  "expected_exit_code_from_status": 0,
+  "report_status": "passed",
+  "started_at_utc": "2026-12-21T13:20:23.213244+00:00",
+  "elapsed_seconds_reported": 167.125,
+  "network_inspection_complete": true,
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "verification": {
+    "strict_json_parse": true,
+    "execution_sources_matching_published_lf_bytes": 18,
+    "preparation_source_hashes_matched": 12,
+    "worker_execution_hashes_match_parent": true,
+    "r5py_source_pins_matched": 7,
+    "repository_evidence_bindings": [
+      {
+        "path": "config/routing_pilot.json",
+        "matching_form": "CRLF"
+      },
+      {
+        "path": "config/gtfs_snapshot.json",
+        "matching_form": "committed"
+      },
+      {
+        "path": "config/routing_development_references.json",
+        "matching_form": "CRLF"
+      },
+      {
+        "path": "docs/evidence/footscray_flinders_access_2026-11-18.opl.txt",
+        "matching_form": "CRLF"
+      },
+      {
+        "path": "docs/evidence/routing_timetable_windows_2026-11-22.json",
+        "matching_form": "committed"
+      }
+    ],
+    "reconstructed_worker_manifest_sha256": "367eeb413f5d00192308aff4195195aee7f1b5f878e705e69f68aee75595855f",
+    "reconstruction": "Restored the input-preparation fields as they were when the parent staged the worker manifest, removed elapsed_seconds and serialized with the published UTF-8 and LF settings.",
+    "worker_manifest_matches_parent_and_worker": true,
+    "worker_input_fingerprints": {
+      "victoria-261001.osm.pbf": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+      "train.gtfs.zip": "2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea",
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "worker-input.json": "367eeb413f5d00192308aff4195195aee7f1b5f878e705e69f68aee75595855f"
+    },
+    "worker_validation_replayed_with_provisional_and_final_inputs": true,
+    "worker_validation_errors": [],
+    "observation_validation_errors": [],
+    "input_baseline": "docs/evidence/routing_development_inputs_windows_2026-12-21.json",
+    "input_baseline_exclusions": [
+      "started_at_utc",
+      "elapsed_seconds",
+      "execution_source_sha256.src/homereach/routing/development_gtfs.py",
+      "train_feed.service.route_inventory"
+    ],
+    "remaining_preparation_fields_match_baseline": true,
+    "reported_preservation_and_cleanup_passed": true,
+    "reported_errors": [],
+    "reported_worker_warnings": [],
+    "focused_tests": {
+      "runner": "python -B -m pytest -q -o addopts= -p no:cacheprovider tests/test_routing_development_gtfs.py tests/test_routing_development_inputs.py tests/test_routing_development_network_native.py tests/test_routing_development_network_validation.py tests/test_routing_development_network_runner.py --tb=short",
+      "passed": 198,
+      "failed": 0,
+      "exit_code": 0
+    }
+  },
+  "previous_attempt": {
+    "path": "docs/evidence/routing_development_network_windows_failed_2026-12-21.json",
+    "status": "failed",
+    "errors": [
+      "Native development observation validation: Native route count differs from the full source."
+    ],
+    "same_runtime_inventory_and_engine": true,
+    "same_original_and_staged_dataset_fingerprints": true,
+    "native_observations_identical_excluding_new_catalog_route_inventory": true
+  },
+  "routes": {
+    "declared": 36,
+    "with_trips_any_date": 26,
+    "with_trips_on_service_date": 19,
+    "with_trips_only_on_other_dates": 7,
+    "without_trips": 10,
+    "native": 26,
+    "source_trip_records": 40556,
+    "active_trip_records": 2828,
+    "native_schedules": 40556,
+    "native_patterns": 711,
+    "native_ids_and_types_match_routes_with_trips": true,
+    "missing_referenced_ids": [],
+    "extra_native_ids": [],
+    "type_mismatches": [],
+    "present_only_on_other_dates_and_retained": [
+      "aus:vic:vic-02-ALM-R:",
+      "aus:vic:vic-02-CGB-R:",
+      "aus:vic:vic-02-HBE-R:",
+      "aus:vic:vic-02-LIL-R:",
+      "aus:vic:vic-02-MDD-R:",
+      "aus:vic:vic-02-RCE:",
+      "aus:vic:vic-02-SUY-R:"
+    ],
+    "declared_without_trips_and_absent": [
+      "aus:vic:vic-02-BEG-R:",
+      "aus:vic:vic-02-CBE-R:",
+      "aus:vic:vic-02-CCL:",
+      "aus:vic:vic-02-FKN-R:",
+      "aus:vic:vic-02-GWY-R:",
+      "aus:vic:vic-02-PKM-R:",
+      "aus:vic:vic-02-RCE-R:",
+      "aus:vic:vic-02-SHM-R:",
+      "aus:vic:vic-02-STY-R:",
+      "aus:vic:vic-02-WIL-R:"
+    ],
+    "active_trips_labelled_replacement": 52,
+    "comparison_scope": "All 26 referenced IDs and route types match. Equal schedule and trip totals do not establish per-trip identity, timing or real-world service mode."
+  },
+  "network": {
+    "native_graph_counts_before_and_after": {
+      "vertices": 1719205,
+      "directed_edges": 4765016
+    },
+    "source_location_records": 2859,
+    "native_location_records": 2859,
+    "scoped_id_hashes_match": true,
+    "reported_duplicate_missing_extra_or_mismatched_stop_records": 0,
+    "selected_location_records": 98,
+    "distinct_stop_vertices": 98,
+    "directed_pedestrian_link_edges": 196,
+    "street_side_vertices": 94,
+    "shared_street_side_vertices": [
+      {
+        "vertex_index": 623765,
+        "source_stop_ids": [
+          "22238",
+          "vic:rail:FSS"
+        ]
+      },
+      {
+        "vertex_index": 1622860,
+        "source_stop_ids": [
+          "vic:rail:FSY_EN12",
+          "vic:rail:FSY_LI4"
+        ]
+      },
+      {
+        "vertex_index": 1636546,
+        "source_stop_ids": [
+          "vic:rail:FSS_LI7",
+          "vic:rail:FSS_dDP4"
+        ]
+      },
+      {
+        "vertex_index": 1715948,
+        "source_stop_ids": [
+          "15520",
+          "22240"
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "reference_id": "orig_footscray_approach",
+        "role": "origin",
+        "station": "Footscray Railway Station",
+        "selected_records": 39,
+        "linked_records": 39,
+        "groups": {
+          "station": 1,
+          "boarding_platforms": 8,
+          "other_descendants": 30
+        },
+        "directed_pedestrian_link_edges": 78,
+        "distinct_street_side_vertices": 37,
+        "link_length_range_mm": [
+          167,
+          4943
+        ],
+        "boarding_records_with_active_trips": 4,
+        "boarding_records": [
+          {
+            "stop_id": "15518",
+            "platform_code": "1",
+            "active_trip_records": 161,
+            "link_length_mm": 766
+          },
+          {
+            "stop_id": "15519",
+            "platform_code": "2",
+            "active_trip_records": 163,
+            "link_length_mm": 496
+          },
+          {
+            "stop_id": "15520",
+            "platform_code": "3",
+            "active_trip_records": 0,
+            "link_length_mm": 1761
+          },
+          {
+            "stop_id": "15521",
+            "platform_code": "4",
+            "active_trip_records": 0,
+            "link_length_mm": 167
+          },
+          {
+            "stop_id": "22240",
+            "platform_code": "",
+            "active_trip_records": 0,
+            "link_length_mm": 1469
+          },
+          {
+            "stop_id": "26171",
+            "platform_code": "Replacement bus",
+            "active_trip_records": 0,
+            "link_length_mm": 1237
+          },
+          {
+            "stop_id": "26508",
+            "platform_code": "5",
+            "active_trip_records": 170,
+            "link_length_mm": 4943
+          },
+          {
+            "stop_id": "26509",
+            "platform_code": "6",
+            "active_trip_records": 171,
+            "link_length_mm": 1680
+          }
+        ],
+        "approach": {
+          "osm_reference_node": 2311217158,
+          "reference_way_ids": [
+            28615601
+          ],
+          "matched_osm_way_id": 28615601,
+          "edge_index": 269968,
+          "endpoint_coordinates_match": true,
+          "distance_to_edge_mm": 0,
+          "distance0_mm": 31444,
+          "distance1_mm": 11,
+          "edge_length_mm": 31455
+        }
+      },
+      {
+        "reference_id": "dest_flinders_stair_approach",
+        "role": "destination",
+        "station": "Flinders Street Railway Station",
+        "selected_records": 59,
+        "linked_records": 59,
+        "groups": {
+          "station": 1,
+          "boarding_platforms": 14,
+          "other_descendants": 44
+        },
+        "directed_pedestrian_link_edges": 118,
+        "distinct_street_side_vertices": 57,
+        "link_length_range_mm": [
+          153,
+          17771
+        ],
+        "boarding_records_with_active_trips": 12,
+        "boarding_records": [
+          {
+            "stop_id": "11212",
+            "platform_code": "1",
+            "active_trip_records": 334,
+            "link_length_mm": 1216
+          },
+          {
+            "stop_id": "11213",
+            "platform_code": "2",
+            "active_trip_records": 211,
+            "link_length_mm": 17029
+          },
+          {
+            "stop_id": "11214",
+            "platform_code": "3",
+            "active_trip_records": 215,
+            "link_length_mm": 17279
+          },
+          {
+            "stop_id": "11215",
+            "platform_code": "4",
+            "active_trip_records": 116,
+            "link_length_mm": 16462
+          },
+          {
+            "stop_id": "11216",
+            "platform_code": "5",
+            "active_trip_records": 220,
+            "link_length_mm": 16899
+          },
+          {
+            "stop_id": "11217",
+            "platform_code": "6",
+            "active_trip_records": 226,
+            "link_length_mm": 17771
+          },
+          {
+            "stop_id": "11218",
+            "platform_code": "7",
+            "active_trip_records": 62,
+            "link_length_mm": 17309
+          },
+          {
+            "stop_id": "12201",
+            "platform_code": "13",
+            "active_trip_records": 2,
+            "link_length_mm": 1593
+          },
+          {
+            "stop_id": "12202",
+            "platform_code": "12",
+            "active_trip_records": 0,
+            "link_length_mm": 153
+          },
+          {
+            "stop_id": "12203",
+            "platform_code": "10",
+            "active_trip_records": 218,
+            "link_length_mm": 13257
+          },
+          {
+            "stop_id": "12204",
+            "platform_code": "9",
+            "active_trip_records": 166,
+            "link_length_mm": 16821
+          },
+          {
+            "stop_id": "12205",
+            "platform_code": "8",
+            "active_trip_records": 212,
+            "link_length_mm": 16641
+          },
+          {
+            "stop_id": "22238",
+            "platform_code": "",
+            "active_trip_records": 0,
+            "link_length_mm": 8437
+          },
+          {
+            "stop_id": "26170",
+            "platform_code": "Replacement bus",
+            "active_trip_records": 22,
+            "link_length_mm": 836
+          }
+        ],
+        "approach": {
+          "osm_reference_node": 591431019,
+          "reference_way_ids": [
+            46325052
+          ],
+          "matched_osm_way_id": 46324976,
+          "edge_index": 531244,
+          "endpoint_coordinates_match": true,
+          "distance_to_edge_mm": 0,
+          "distance0_mm": 20611,
+          "distance1_mm": 5,
+          "edge_length_mm": 20616
+        }
+      }
+    ],
+    "transfer_configuration": "OSM_ONLY",
+    "gtfs_transfer_source_count": 0
+  },
+  "interpretation": [
+    "Each selected record has two opposite pedestrian LINK edges of equal length. Shared street-side vertices warrant a check for shortcuts between levels or paid areas.",
+    "Both coordinates coincide with the end of their matched edge geometries. The reported remaining lengths are 11 mm at Footscray and 5 mm at Flinders Street. The raw split values are preserved.",
+    "At Flinders Street the matched way 46324976 differs from the mapped stair way 46325052. The lower endpoint coordinates agree. The limited OPL evidence does not contain way 46324976, so common node identity and usable stair access remain unverified.",
+    "Stop 26170 at Flinders Street has platform code Replacement bus and 22 active trip records. Treat platform codes and service labels separately from route types."
+  ],
+  "review_limits": [
+    "The uploaded JSON contains no separately recorded terminal exit code. The published runner maps passed to 0.",
+    "The original Victoria PBF and GTFS archives were unavailable in the review workspace. Input preservation, cleanup, full-catalog observations and route counts rely on the Windows capture, with consistency checks against the earlier evidence.",
+    "The reviewer replayed the validators on the captured data. The review did not rebuild the Melbourne network, rerun the complete timetable audit or verify a public or step-free path.",
+    "The unmodified spatial index may omit candidates. The loader uses OSM_ONLY transfers and does not interpret GTFS station pathways, levels or platform codes."
+  ],
+  "next_gate": "Check directed pedestrian access from McNab Avenue to Footscray boarding records and from Flinders Street boarding records to the lower stair approach. Inspect shared vertices, stairs, paid barriers and replacement-service records before interpreting a journey.",
+  "journeys_computed": 0,
+  "routing_ready": false,
+  "production_correction": false
+}

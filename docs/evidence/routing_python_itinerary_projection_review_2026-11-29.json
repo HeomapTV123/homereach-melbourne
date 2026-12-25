@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "review_type": "offline_replay_and_preserved_baseline_comparison",
+  "candidate": {
+    "path": "docs/evidence/routing_python_itinerary_projection_linux_2026-11-29.json",
+    "bytes": 1928405,
+    "sha256": "9b7652f8aed98cbe51c879954c261857a3451313fec95a0c80db2e9124655c32",
+    "native_elapsed_seconds": 8.562,
+    "cases_passed": 12,
+    "positive_cases_passed": 8,
+    "negative_cases_passed": 4,
+    "serialized_itineraries": 326,
+    "serialized_legs": 978,
+    "direct_walking_controls": 1,
+    "execution_sources_verified": 24,
+    "staged_input_hashes": 5
+  },
+  "validation": {
+    "worker_status_for_replay": "completed",
+    "derived_fields_removed_before_replay": [
+      "case_diagnostics",
+      "positive_cases_passed",
+      "negative_cases_passed",
+      "itinerary_projection_diagnostics",
+      "projection_catalog_verified",
+      "cases_passed"
+    ],
+    "parent_validator_problems": [],
+    "staged_binding_problems": [],
+    "derived_diagnostics_match_retained": true,
+    "execution_source_matches": {
+      "scripts/routing_diagnostic_runner.py": true,
+      "scripts/run_routing_service_day_test.py": true,
+      "scripts/_routing_service_day_worker.py": true,
+      "scripts/routing_service_day_fixture.py": true,
+      "scripts/run_routing_smoke_test.py": true,
+      "scripts/_routing_smoke_worker.py": true,
+      "scripts/routing_smoke_fixture.py": true,
+      "scripts/routing_walk_geometry.py": true,
+      "scripts/routing_leg_isolation.py": true,
+      "scripts/routing_street_index_correction.py": true,
+      "scripts/routing_street_origin_correction.py": true,
+      "scripts/routing_street_geometry_correction.py": true,
+      "scripts/routing_native/HomeReachStreetOrigins.java": true,
+      "scripts/check_routing_runtime.py": true,
+      "scripts/_routing_service_day_anchor_worker.py": true,
+      "scripts/routing_service_day_anchor.py": true,
+      "scripts/routing_native_transit_worker.py": true,
+      "scripts/routing_service_day_transfer.py": true,
+      "scripts/routing_service_day_projection.py": true,
+      "scripts/routing_service_day_projection_oracle.py": true,
+      "scripts/routing_itinerary_projection_adapter.py": true,
+      "scripts/routing_itinerary_projection_oracle.py": true,
+      "scripts/_routing_itinerary_projection_worker.py": true,
+      "scripts/run_routing_itinerary_projection_test.py": true
+    }
+  },
+  "preserved_service_day_baseline": {
+    "path": "docs/evidence/routing_service_day_linux_2026-11-22.json",
+    "sha256": "c2dca7b07f2a1c33e5ebc63cb8e54db2b75b286b8760c5faabc0d8d409d99dcd",
+    "status": "failed",
+    "cases_passed": 8,
+    "case_comparison": [
+      {
+        "id": "daytime_control",
+        "baseline_status": "passed",
+        "baseline_options": 38,
+        "candidate_options": 38,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "next_date_daytime_control",
+        "baseline_status": "passed",
+        "baseline_options": 38,
+        "candidate_options": 38,
+        "raw_rows_identical": false,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "daytime_calendar_addition",
+        "baseline_status": "passed",
+        "baseline_options": 38,
+        "candidate_options": 38,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "daytime_calendar_removal",
+        "baseline_status": "passed",
+        "baseline_options": 0,
+        "candidate_options": 0,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "midnight_crossing",
+        "baseline_status": "passed",
+        "baseline_options": 60,
+        "candidate_options": 60,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "previous_service_24h",
+        "baseline_status": "failed",
+        "baseline_options": 0,
+        "candidate_options": 38,
+        "raw_rows_identical": false,
+        "complete_options_equal_ignoring_enumeration": false
+      },
+      {
+        "id": "previous_service_25h",
+        "baseline_status": "failed",
+        "baseline_options": 0,
+        "candidate_options": 38,
+        "raw_rows_identical": false,
+        "complete_options_equal_ignoring_enumeration": false
+      },
+      {
+        "id": "previous_service_32h",
+        "baseline_status": "failed",
+        "baseline_options": 0,
+        "candidate_options": 38,
+        "raw_rows_identical": false,
+        "complete_options_equal_ignoring_enumeration": false
+      },
+      {
+        "id": "calendar_addition",
+        "baseline_status": "failed",
+        "baseline_options": 0,
+        "candidate_options": 38,
+        "raw_rows_identical": false,
+        "complete_options_equal_ignoring_enumeration": false
+      },
+      {
+        "id": "calendar_removal",
+        "baseline_status": "passed",
+        "baseline_options": 0,
+        "candidate_options": 0,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "same_date_must_not_wrap",
+        "baseline_status": "passed",
+        "baseline_options": 0,
+        "candidate_options": 0,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      },
+      {
+        "id": "inactive_date",
+        "baseline_status": "passed",
+        "baseline_options": 0,
+        "candidate_options": 0,
+        "raw_rows_identical": true,
+        "complete_options_equal_ignoring_enumeration": true
+      }
+    ],
+    "comparison_rule": "For semantic comparison only, group each complete option, remove its enumeration number and sort by the unchanged segment numbers. Raw reports are not edited. The Wednesday control differs only in option enumeration; all eight previously passing controls preserve their complete options."
+  },
+  "preserved_native_checkpoint": {
+    "path": "docs/evidence/routing_service_instance_projection_linux_2026-11-29.json",
+    "sha256": "d2526b2b8f40f5d5f04dab126af512f8c3eaed2fbf429af3b05dbeac2d808448",
+    "cases_passed": 20,
+    "all_24_execution_sources_unchanged": true,
+    "native_engine_rerun": false
+  },
+  "regression_validation": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /workspace/scratch/a83c039c1663/.forecast-venv/bin/python -m pytest",
+    "tests_passed": 1946,
+    "seconds": 41.36,
+    "new_tests": 155,
+    "coverage_measurement": false
+  },
+  "bounds": {
+    "windows_itinerary_result_reviewed": false,
+    "original_identity_basis": "inferred_unique_match_to_independently_validated_native_schedule",
+    "three_stop_walking_validated": false,
+    "general_date_dst_validated": false,
+    "production_correction": false,
+    "routing_ready": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0
+  }
+}

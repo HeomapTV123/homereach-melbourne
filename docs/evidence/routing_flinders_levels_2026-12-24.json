@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_li5_levels",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "e1ad014d862d702c0d2a4a33f08cdece052a87568a10655c68148abba3025c14",
+  "supplement_sha256": "c9f2ae8278e13189f42ec40d604708c68acc99c6319007581ad3eead975a49a3",
+  "feed": {
+    "stops": 58,
+    "stops_by_level": {
+      "-1": 18,
+      "0": 27,
+      "1": 13
+    },
+    "street_entrances_at_zero": 11,
+    "station_rows": 157,
+    "walkway_rows": 91,
+    "changing_walkways": 37,
+    "swanston_changing_walkways": 22,
+    "peers": {
+      "DP1": {
+        "sEN2_s": 66,
+        "sEN3_s": 108,
+        "CN1_s": 42,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "DP2": {
+        "sEN2_s": 48,
+        "sEN3_s": 96,
+        "CN1_s": 36,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": true
+      },
+      "DP3": {
+        "sEN2_s": 48,
+        "sEN3_s": 84,
+        "CN1_s": 48,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "DP4": {
+        "sEN2_s": 66,
+        "sEN3_s": 60,
+        "CN1_s": 66,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "DP5": {
+        "sEN2_s": 90,
+        "sEN3_s": 48,
+        "CN1_s": 84,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "DP6": {
+        "sEN2_s": 102,
+        "sEN3_s": 54,
+        "CN1_s": 102,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "DP7": {
+        "sEN2_s": 96,
+        "sEN3_s": 48,
+        "CN1_s": 90,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": false
+      },
+      "LI2": {
+        "sEN2_s": 42,
+        "sEN3_s": 36,
+        "CN1_s": 30,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": true
+      },
+      "LI3": {
+        "sEN2_s": 48,
+        "sEN3_s": 54,
+        "CN1_s": 36,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": true
+      },
+      "LI4": {
+        "sEN2_s": 66,
+        "sEN3_s": 72,
+        "CN1_s": 54,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": true
+      },
+      "LI5": {
+        "sEN2_s": 84,
+        "sEN3_s": 90,
+        "CN1_s": 72,
+        "clocks_stairs_s": 12,
+        "equal_to_clocks": true
+      }
+    },
+    "equal_seconds": [
+      "DP2",
+      "LI2",
+      "LI3",
+      "LI4",
+      "LI5"
+    ],
+    "controls_used_for_routing": false,
+    "li5_to_sen2": {
+      "pathway": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+      "reverse": true,
+      "from_level": 1,
+      "to_level": 0,
+      "mode": "1",
+      "seconds": 84,
+      "grade": null,
+      "same_level": false
+    },
+    "diagnostic_relabels": [
+      {
+        "stop": "vic:rail:FSS_LI5",
+        "original": 1.0,
+        "hypothetical": 0,
+        "affected": [
+          {
+            "peer": "12204",
+            "mode": "5",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "12205",
+            "mode": "5",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_sEN2",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_sEN3",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_CN1",
+            "mode": "1",
+            "crosses_before": false,
+            "crosses_after": true
+          }
+        ]
+      },
+      {
+        "stop": "vic:rail:FSS_sEN2",
+        "original": 0.0,
+        "hypothetical": 1,
+        "affected": [
+          {
+            "peer": "26170",
+            "mode": "1",
+            "crosses_before": false,
+            "crosses_after": true
+          },
+          {
+            "peer": "vic:rail:FSS_DP1",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP2",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP3",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP4",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP5",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP6",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_DP7",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_LI2",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_LI3",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_LI4",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          },
+          {
+            "peer": "vic:rail:FSS_LI5",
+            "mode": "1",
+            "crosses_before": true,
+            "crosses_after": false
+          }
+        ]
+      }
+    ]
+  },
+  "lifts": {
+    "LI2": {
+      "elevator": 5856680740,
+      "shaft": 1166108788,
+      "platforms": {
+        "2": {
+          "stop": "11213",
+          "outline": 292446009,
+          "lower_join": 13055350558,
+          "tagged_stop": null,
+          "local_ref": null,
+          "reference_check": "absent"
+        },
+        "3": {
+          "stop": "11214",
+          "outline": 1476663840,
+          "lower_join": 13095377757,
+          "tagged_stop": "11213",
+          "local_ref": "2",
+          "reference_check": "conflict"
+        }
+      },
+      "nearest_of_four_mm": 3138,
+      "upper_join": 13055350565,
+      "upper_way_level": null,
+      "osm_lift_levels": [
+        -1,
+        0
+      ],
+      "feed_lift_levels": [
+        0,
+        1
+      ]
+    },
+    "LI3": {
+      "elevator": 5856680727,
+      "shaft": 1166108789,
+      "platforms": {
+        "4": {
+          "stop": "11215",
+          "outline": 1476663839,
+          "lower_join": 2960412642,
+          "tagged_stop": "11215",
+          "local_ref": "4",
+          "reference_check": "match"
+        },
+        "5": {
+          "stop": "11216",
+          "outline": 292492436,
+          "lower_join": 10846033627,
+          "tagged_stop": "11216",
+          "local_ref": "5",
+          "reference_check": "match"
+        }
+      },
+      "nearest_of_four_mm": 7172,
+      "upper_join": 13055350564,
+      "upper_way_level": null,
+      "osm_lift_levels": [
+        -1,
+        0
+      ],
+      "feed_lift_levels": [
+        0,
+        1
+      ]
+    },
+    "LI4": {
+      "elevator": 5856680736,
+      "shaft": 1166108790,
+      "platforms": {
+        "6": {
+          "stop": "11217",
+          "outline": 1476663838,
+          "lower_join": 10846033632,
+          "tagged_stop": null,
+          "local_ref": null,
+          "reference_check": "absent"
+        },
+        "7": {
+          "stop": "11218",
+          "outline": 113689450,
+          "lower_join": 10846033630,
+          "tagged_stop": null,
+          "local_ref": null,
+          "reference_check": "absent"
+        }
+      },
+      "nearest_of_four_mm": 7556,
+      "upper_join": 13055350563,
+      "upper_way_level": null,
+      "osm_lift_levels": [
+        -1,
+        0
+      ],
+      "feed_lift_levels": [
+        0,
+        1
+      ]
+    },
+    "LI5": {
+      "elevator": 5856680745,
+      "shaft": 1166108791,
+      "platforms": {
+        "8": {
+          "stop": "12205",
+          "outline": 113689449,
+          "lower_join": 10846033635,
+          "tagged_stop": "12204",
+          "local_ref": "9",
+          "reference_check": "conflict"
+        },
+        "9": {
+          "stop": "12204",
+          "outline": 1476663841,
+          "lower_join": 10846033633,
+          "tagged_stop": "12204",
+          "local_ref": "9",
+          "reference_check": "match"
+        }
+      },
+      "nearest_of_four_mm": 6963,
+      "upper_join": 13055350562,
+      "upper_way_level": null,
+      "osm_lift_levels": [
+        -1,
+        0
+      ],
+      "feed_lift_levels": [
+        0,
+        1
+      ]
+    }
+  },
+  "fare_boundary": {
+    "fence": 717565131,
+    "radius_m": 1,
+    "on_fence": [
+      6738792188,
+      6738695240,
+      6738792185,
+      6738792186,
+      6738750083,
+      6738750082,
+      6738750081,
+      6738750080,
+      6738750079,
+      6738750078,
+      6738750077,
+      6738750076,
+      6738750075,
+      6738750074,
+      6738750073,
+      6738750084,
+      6738750072
+    ],
+    "detached": [
+      {
+        "node": 6738750071,
+        "fence_gap_mm": 635,
+        "position_flagged": true
+      }
+    ],
+    "corridor_gates": {
+      "185737824": 6738750072,
+      "1420649145": 6738695240
+    },
+    "candidate": 6738695240,
+    "gate_attributes": {
+      "name": "Myki Turnstile",
+      "entrance": "yes",
+      "barrier": "turnstile",
+      "level": "0"
+    },
+    "mapped_clear_width_mm": null,
+    "wheelchair_lane_node": null,
+    "exit_direction_on_date": null,
+    "operation_on_date": null,
+    "gate_seconds": null
+  },
+  "physical_review": "partial",
+  "level_continuity_verified": false,
+  "continuous_access_verified": false,
+  "wide_lane_identity_verified": false,
+  "historical_operations_verified": false,
+  "feed_levels_changed": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

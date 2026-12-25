@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "stage": "station_directions_windows_linux_comparison",
+  "reviewed_on": "2026-12-22",
+  "reviewed_runtime_commit": "79ca65665132b70705f07f6b81d6efb47dfb39e5",
+  "status": "matched",
+  "service_date": "2026-10-13",
+  "windows": {
+    "report_path": "docs/evidence/routing_station_directions_windows_2026-12-22.json",
+    "uploaded_filename": "routing-station-directions-9517-27953.json",
+    "bytes": 977871,
+    "report_sha256": "83736154c7e47be91860d5ea9659fec465271bf192fe9d22c008afe065245f83",
+    "started_at_utc": "2026-12-22T13:14:57.968811+00:00",
+    "elapsed_seconds": 193.734,
+    "status": "passed",
+    "python": "3.12.16",
+    "java": "21.0.10",
+    "r5py": "1.1.7",
+    "errors": 0,
+    "worker_warnings": 0,
+    "temporary_workspace_removed": true,
+    "expected_exit_code_from_status": 0,
+    "observed_terminal_exit_code": null,
+    "manifest_sha256": "701e23feb8afb1eb6a47b382c53c8b2b2bc5914fe3d740807ae5a6832bf562e3"
+  },
+  "linux": {
+    "evidence_path": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+    "evidence_sha256": "8020f7ec30de2d169cf1b99c0234abbfe68ece3173550aee3c580f498e80233f",
+    "report_sha256": "7736e82ac63ec18855face7ec9c44a1b030b185d9357796cdbd31ccbd8d31d85",
+    "elapsed_seconds": 182.672,
+    "status": "passed",
+    "exit_code": 0,
+    "java": "21.0.13.1",
+    "r5py": "1.1.7",
+    "shared_baseline_path": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+    "shared_baseline_sha256": "b8889dbf0c834f3251db2bf4b7a07b0026e74e91ff4e4ca891354fa485b37225"
+  },
+  "method": "Compared the uploaded run with the published Linux evidence. The Linux excerpt references the original Windows walks for three unchanged fields. This review did not start R5 again.",
+  "canonicalization": "SHA-256 of UTF-8 JSON with Python json.dumps, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(\",\", \":\") and no final newline.",
+  "verification": {
+    "strict_json": true,
+    "windows_roundtrip_crlf": true,
+    "execution_source_files": 22,
+    "preparation_source_files": 12,
+    "pinned_r5py_sources": 7,
+    "verified_line_endings": {
+      "config/routing_pilot.json": "CRLF",
+      "config/gtfs_snapshot.json": "LF",
+      "config/routing_development_references.json": "CRLF",
+      "docs/evidence/footscray_flinders_access_2026-11-18.opl.txt": "CRLF",
+      "docs/evidence/routing_timetable_windows_2026-11-22.json": "CRLF"
+    },
+    "original_inputs": {
+      "osm": {
+        "path": "data/raw/routing/victoria-261001.osm.pbf",
+        "size_bytes": 241895835,
+        "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0"
+      },
+      "gtfs": {
+        "path": "data/raw/transport/gtfs.zip",
+        "size_bytes": 229799804,
+        "sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814"
+      }
+    },
+    "engine_input": {
+      "filename": "r5-v7.5.1-r5py-all.jar",
+      "size_bytes": 64437972,
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+    },
+    "windows_manifest_rebuilt": true,
+    "worker_fingerprints_matched": true,
+    "parent_network_validation_replayed": true,
+    "walk_and_direction_reviews_replayed": true,
+    "independent_check": "Checked directed endpoint continuity, stop links, distance sums, source movement order, lift and turnstile matches and cumulative direction exclusions. Unreached targets remain bounded R5 observations.",
+    "source_limit": "The street and JAR fingerprints agree with the accepted runs. The PBF and JAR were not independently reopened for this comparison."
+  },
+  "comparisons": [
+    {
+      "field": "engine_input",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "b2aa7c72ef06587ba5c5903c33e35ca965586c101710bcf94a5134e8cbd4b13e",
+      "reference_sha256": "b2aa7c72ef06587ba5c5903c33e35ca965586c101710bcf94a5134e8cbd4b13e",
+      "equal": true
+    },
+    {
+      "field": "execution_source_sha256",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "a40c68adeacc9821a53b7789f138da2bffca965df95a2a257141ecf056965e86",
+      "reference_sha256": "a40c68adeacc9821a53b7789f138da2bffca965df95a2a257141ecf056965e86",
+      "equal": true
+    },
+    {
+      "field": "input_preparation.inputs",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "9491ef2a936a50307db2c5abf41a973fdd9bff89c2d359472d91b5438a3140de",
+      "reference_sha256": "9491ef2a936a50307db2c5abf41a973fdd9bff89c2d359472d91b5438a3140de",
+      "equal": true
+    },
+    {
+      "field": "input_preparation.staged_inputs",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "58aa9e50929aea1ef461ca76c6adf6fe082d4d080e46e989f921821b90e70747",
+      "reference_sha256": "58aa9e50929aea1ef461ca76c6adf6fe082d4d080e46e989f921821b90e70747",
+      "equal": true
+    },
+    {
+      "field": "worker.observation",
+      "reference": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+      "windows_sha256": "ba09f9ece975b143a1aa79fff15f9a37120b35273e92aebdd5220c097cb9bdbd",
+      "reference_sha256": "ba09f9ece975b143a1aa79fff15f9a37120b35273e92aebdd5220c097cb9bdbd",
+      "equal": true
+    },
+    {
+      "field": "worker.station_walks",
+      "reference": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+      "windows_sha256": "1a0265f2027823840f092b428cea792f70a79be982e9092082958f18b0a022b5",
+      "reference_sha256": "1a0265f2027823840f092b428cea792f70a79be982e9092082958f18b0a022b5",
+      "equal": true
+    },
+    {
+      "field": "station_walks",
+      "reference": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+      "windows_sha256": "8069cafd578ced283ce90aa7c806e35b6e10a16559cf5f59b5b989de404c1261",
+      "reference_sha256": "8069cafd578ced283ce90aa7c806e35b6e10a16559cf5f59b5b989de404c1261",
+      "equal": true
+    },
+    {
+      "field": "worker.station_directions",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "e923a7ab98d7bd58663f09fbba335a089c2ec1b0b1d3f1a195f3b705ef15f60e",
+      "reference_sha256": "e923a7ab98d7bd58663f09fbba335a089c2ec1b0b1d3f1a195f3b705ef15f60e",
+      "equal": true
+    },
+    {
+      "field": "station_directions",
+      "reference": "docs/evidence/routing_station_directions_linux_2026-12-22.json",
+      "windows_sha256": "b8d0578bd0ebf1fcd2cbf7826d3d05d9d4a1b494588cdf34b4a906f96b931dd6",
+      "reference_sha256": "b8d0578bd0ebf1fcd2cbf7826d3d05d9d4a1b494588cdf34b4a906f96b931dd6",
+      "equal": true
+    }
+  ],
+  "search_summary": {
+    "boarding_records": 22,
+    "cross_level_probes": 2,
+    "original_searches": 17,
+    "original_edges": 153,
+    "additional_searches": 22,
+    "additional_searches_with_path": 20,
+    "additional_distinct_edges": 40,
+    "observed_ways": 102,
+    "distinct_way_nodes": 408,
+    "search_counts_by_policy": {
+      "unpowered": 16,
+      "direction": 5,
+      "no_added_steps": 1
+    },
+    "outcomes": {
+      "direction": {
+        "original_clear": 17,
+        "candidate": 5
+      },
+      "unpowered": {
+        "candidate": 12,
+        "original_clear": 8,
+        "no_path_within_limit": 2
+      },
+      "no_added_steps": {
+        "candidate": 1
+      }
+    },
+    "graph_counts_after": {
+      "vertices": 1719205,
+      "directed_edges": 4765016
+    }
+  },
+  "platform_9": {
+    "stop_key": "2:12204",
+    "kind": "egress",
+    "baseline_status": "path_found",
+    "original": {
+      "distance_mm": 142448,
+      "edge_indices": [
+        4757596,
+        4406981,
+        4406979,
+        4406982,
+        1263498,
+        1263500,
+        1263502,
+        1263504,
+        1263506,
+        4407033,
+        4359780,
+        4359782,
+        4359784,
+        1263520,
+        1263522,
+        1263524,
+        1263526,
+        1263528,
+        531247
+      ],
+      "with_movement": [],
+      "against_movement": [
+        4406981
+      ],
+      "unknown_direction": [],
+      "ambiguous_geometry": [],
+      "fixed_steps": [
+        531247
+      ],
+      "lift_edges": [],
+      "turnstile_nodes": [
+        6738750072
+      ]
+    },
+    "direction": {
+      "status": "candidate",
+      "attempts": 1,
+      "distance_mm": 142470,
+      "edge_indices": [
+        4757596,
+        3584545,
+        1263484,
+        4406982,
+        1263498,
+        1263500,
+        1263502,
+        1263504,
+        1263506,
+        4407033,
+        4359780,
+        4359782,
+        4359784,
+        1263520,
+        1263522,
+        1263524,
+        1263526,
+        1263528,
+        531247
+      ],
+      "with_movement": [],
+      "against_movement": [],
+      "unknown_direction": [],
+      "ambiguous_geometry": [],
+      "fixed_steps": [
+        1263484,
+        531247
+      ],
+      "lift_edges": [],
+      "turnstile_nodes": [
+        6738750072
+      ]
+    },
+    "unpowered": {
+      "status": "candidate",
+      "attempts": 1,
+      "distance_mm": 142470,
+      "edge_indices": [
+        4757596,
+        3584545,
+        1263484,
+        4406982,
+        1263498,
+        1263500,
+        1263502,
+        1263504,
+        1263506,
+        4407033,
+        4359780,
+        4359782,
+        4359784,
+        1263520,
+        1263522,
+        1263524,
+        1263526,
+        1263528,
+        531247
+      ],
+      "with_movement": [],
+      "against_movement": [],
+      "unknown_direction": [],
+      "ambiguous_geometry": [],
+      "fixed_steps": [
+        1263484,
+        531247
+      ],
+      "lift_edges": [],
+      "turnstile_nodes": [
+        6738750072
+      ]
+    },
+    "no_added_steps": {
+      "status": "candidate",
+      "attempts": 1,
+      "distance_mm": 145123,
+      "edge_indices": [
+        4757596,
+        3584545,
+        3584543,
+        4406974,
+        4406976,
+        4406982,
+        1263498,
+        1263500,
+        1263502,
+        1263504,
+        1263506,
+        4407033,
+        4359780,
+        4359782,
+        4359784,
+        1263520,
+        1263522,
+        1263524,
+        1263526,
+        1263528,
+        531247
+      ],
+      "with_movement": [
+        4406974
+      ],
+      "against_movement": [],
+      "unknown_direction": [],
+      "ambiguous_geometry": [],
+      "fixed_steps": [
+        531247
+      ],
+      "lift_edges": [],
+      "turnstile_nodes": [
+        6738750072
+      ]
+    }
+  },
+  "unresolved_unpowered": [
+    "2:11213",
+    "2:11215"
+  ],
+  "station_pathway_replay": {
+    "gtfs_archive_and_train_rehashed": true,
+    "train_inventory_regenerated": true,
+    "stop_times_checked": 688380,
+    "station_stops": 98,
+    "pathway_rows": 220,
+    "directional_station_results_identical": true,
+    "agency_pathway_report": "docs/evidence/routing_station_pathways_2026-12-22.json",
+    "pathway_report_sha256": "4be9aff97717316b02781398053928610c802001db4490f0b7471ea84f4ff7fc",
+    "entrance_platform_pairs": 274,
+    "profile_results": 1096,
+    "boardings_checked": 22
+  },
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "eligible_for_estimates": false,
+  "journeys_computed": 0,
+  "production_routing_enabled": false
+}

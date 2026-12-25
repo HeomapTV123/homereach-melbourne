@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "review_kind": "offline_full_report_evidence_audit",
+  "audit_date": "2026-11-29",
+  "audited_source_baseline": "f0ea037bfe99b9cb1c0c7fac8d0b01407e29d29b",
+  "windows_terminal_associated_commit": "135cede6fcb28357f0228c148581bf60665c9a0e",
+  "windows_report_embeds_git_commit": false,
+  "commit_association_limit": "135cede is supplied terminal-checkout context, not an embedded Git attestation. All 18 report fingerprints independently match both 135cede and f0ea037 after CRLF-to-LF normalization.",
+  "reports": {
+    "windows": {
+      "path": "docs/evidence/routing_service_day_transfer_windows_2026-11-29.json",
+      "bytes": 211809,
+      "sha256": "4202be08b6e63b4e226311572e26b18e0a59f43a40148e32c38572af41cf6c97",
+      "crlf_count": 7386,
+      "lf_count": 7386,
+      "bare_lf_count": 0,
+      "utf8_bom": false,
+      "sha256_after_crlf_to_lf": "aa11349bb14d2d32c35ac9f9e4fd880c50bd048b31b3d19c55315059a1fe92f8",
+      "uploaded_filename": "routing-transfer-23300-5769.json"
+    },
+    "linux": {
+      "path": "docs/evidence/routing_service_day_transfer_refactored_linux_2026-11-28.json",
+      "bytes": 204351,
+      "sha256": "e4eaf3725ffa3599af26bdcad26d54c4bfca3d32f2bdce4c4b9c1d765b891116",
+      "crlf_count": 0,
+      "lf_count": 7386,
+      "bare_lf_count": 7386,
+      "utf8_bom": false,
+      "sha256_after_crlf_to_lf": "e4eaf3725ffa3599af26bdcad26d54c4bfca3d32f2bdce4c4b9c1d765b891116"
+    }
+  },
+  "validator_replay": {
+    "method": "Frozen f0ea037 validator modules; deep copies reset from final status failed to worker status completed; retained derived diagnostics removed before independent recomputation. Original attachment preserved byte for byte.",
+    "windows": {
+      "parent": {
+        "problems": [
+          "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+        ],
+        "derived_status": "failed",
+        "problem_list_matches_retained_report": true,
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 7,
+        "same_day_control_passed": true
+      },
+      "oracle": {
+        "problems": [
+          "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+        ],
+        "derived_status": "failed",
+        "problem_list_matches_retained_report": true,
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 7,
+        "same_day_control_passed": true
+      }
+    },
+    "linux": {
+      "parent": {
+        "problems": [
+          "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+        ],
+        "derived_status": "failed",
+        "problem_list_matches_retained_report": true,
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 7,
+        "same_day_control_passed": true
+      },
+      "oracle": {
+        "problems": [
+          "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+        ],
+        "derived_status": "failed",
+        "problem_list_matches_retained_report": true,
+        "reconstructed_fields_match_retained_report": true,
+        "cases_passed": 7,
+        "same_day_control_passed": true
+      }
+    }
+  },
+  "native_evidence": {
+    "all_cases_strictly_equal": true,
+    "all_case_diagnostics_strictly_equal": true,
+    "canonical_cases_sha256": "19fd4d9fb5997e0229af4a554cd6b44276cfb12d2be43681a4223225cdd24975",
+    "cases": 8,
+    "samples": 480,
+    "paths": 38,
+    "states": 152,
+    "case_details": [
+      {
+        "id": "mixed_day_transfer",
+        "status": "failed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "f2a31f6bd3f45a5ba6e92243b392968d9a31165683ae3362de66766b55c7194f",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "same_day_transfer",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 38,
+        "native_states": 152,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "b0b531a7f6e9649eca0e01314eed19cba188aea4ff12a52d4969c8e22ca9cdcc",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          0,
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "mixed_remove_first",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "8572d4a8fba18b77e272266a4e845e6c4b71eb4c659483e5cd7b893e42e5b168",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "mixed_remove_second",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "c6776ce663dd11b47235dafc5730856350b2d3d4a51d25dcded226643b54788a",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "mixed_impossible_connection",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "854ff25bff71ea416c0b4eaccaa3fabf4f05fca0b7fe9bec5a7ce8502464d518",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "same_day_remove_first",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "bfdb49b688638c3259fa03f6c552ff535632aa80015c05ed3e180129fe2097b6",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "same_day_remove_second",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "1834b04098f2586cfe44d0549b64ca54e9908b4db9e56e8ca9efe32e637e01b2",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          0
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      },
+      {
+        "id": "same_day_impossible_connection",
+        "status": "passed",
+        "native_samples": 60,
+        "native_paths": 0,
+        "native_states": 0,
+        "strictly_equal_to_linux": true,
+        "parsed_case_sha256": "2053f5715ee0efef116e5f091790eca3d2c742c4817eecb980ceb99df86e891e",
+        "request_matches_oracle": true,
+        "request_unchanged": true,
+        "catalogs_unchanged": true,
+        "costs_unchanged": true,
+        "active_services": [
+          0,
+          1
+        ],
+        "transfer_model_applied": true,
+        "transfer_model_restored": true,
+        "original_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_empty": true,
+        "scoped_transfer_inventory_unchanged": true,
+        "original_transfer_inventory_restored": true
+      }
+    ]
+  },
+  "source_fingerprint_checks": {
+    "normalization": "bytes.replace(CRLF, LF), then SHA-256; no other normalization",
+    "inventory_matches_validator": true,
+    "count": 18,
+    "all_match": true,
+    "sources": [
+      {
+        "path": "scripts/routing_diagnostic_runner.py",
+        "windows": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "linux": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "f0ea037_crlf_normalized": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "135cede_crlf_normalized": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "baseline_bytes": 7938,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/run_routing_service_day_transfer_test.py",
+        "windows": "f05627ac20f68b38d0ac3547b45dd056b75cb9b94d274eb2f99cfcdac6b8baa5",
+        "linux": "f05627ac20f68b38d0ac3547b45dd056b75cb9b94d274eb2f99cfcdac6b8baa5",
+        "f0ea037_crlf_normalized": "f05627ac20f68b38d0ac3547b45dd056b75cb9b94d274eb2f99cfcdac6b8baa5",
+        "135cede_crlf_normalized": "f05627ac20f68b38d0ac3547b45dd056b75cb9b94d274eb2f99cfcdac6b8baa5",
+        "baseline_bytes": 7603,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/_routing_service_day_transfer_worker.py",
+        "windows": "3de0444388a749198a8b60bb81342758ad7de68e8302d5ea4e19a7112846be08",
+        "linux": "3de0444388a749198a8b60bb81342758ad7de68e8302d5ea4e19a7112846be08",
+        "f0ea037_crlf_normalized": "3de0444388a749198a8b60bb81342758ad7de68e8302d5ea4e19a7112846be08",
+        "135cede_crlf_normalized": "3de0444388a749198a8b60bb81342758ad7de68e8302d5ea4e19a7112846be08",
+        "baseline_bytes": 12260,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_service_day_transfer.py",
+        "windows": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "linux": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "f0ea037_crlf_normalized": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "135cede_crlf_normalized": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "baseline_bytes": 24565,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/_routing_service_day_anchor_worker.py",
+        "windows": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "linux": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "f0ea037_crlf_normalized": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "135cede_crlf_normalized": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "baseline_bytes": 14931,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_service_day_anchor.py",
+        "windows": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "linux": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "f0ea037_crlf_normalized": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "135cede_crlf_normalized": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "baseline_bytes": 19330,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_service_day_fixture.py",
+        "windows": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "linux": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "f0ea037_crlf_normalized": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "135cede_crlf_normalized": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "baseline_bytes": 13484,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/_routing_service_day_worker.py",
+        "windows": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "linux": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "f0ea037_crlf_normalized": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "135cede_crlf_normalized": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "baseline_bytes": 6803,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/run_routing_smoke_test.py",
+        "windows": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "linux": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "f0ea037_crlf_normalized": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "135cede_crlf_normalized": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "baseline_bytes": 32468,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/_routing_smoke_worker.py",
+        "windows": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "linux": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "f0ea037_crlf_normalized": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "135cede_crlf_normalized": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "baseline_bytes": 8423,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_smoke_fixture.py",
+        "windows": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "linux": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "f0ea037_crlf_normalized": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "135cede_crlf_normalized": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "baseline_bytes": 5977,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_walk_geometry.py",
+        "windows": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "linux": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "f0ea037_crlf_normalized": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "135cede_crlf_normalized": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "baseline_bytes": 12508,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_leg_isolation.py",
+        "windows": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "linux": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "f0ea037_crlf_normalized": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "135cede_crlf_normalized": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "baseline_bytes": 4687,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_street_index_correction.py",
+        "windows": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "linux": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "f0ea037_crlf_normalized": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "135cede_crlf_normalized": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "baseline_bytes": 10317,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_street_origin_correction.py",
+        "windows": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "linux": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "f0ea037_crlf_normalized": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "135cede_crlf_normalized": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "baseline_bytes": 11931,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_street_geometry_correction.py",
+        "windows": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "linux": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "f0ea037_crlf_normalized": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "135cede_crlf_normalized": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "baseline_bytes": 14074,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/routing_native/HomeReachStreetOrigins.java",
+        "windows": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "linux": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "f0ea037_crlf_normalized": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "135cede_crlf_normalized": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "baseline_bytes": 4894,
+        "all_four_match": true
+      },
+      {
+        "path": "scripts/check_routing_runtime.py",
+        "windows": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "linux": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "f0ea037_crlf_normalized": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "135cede_crlf_normalized": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "baseline_bytes": 8843,
+        "all_four_match": true
+      }
+    ]
+  },
+  "staged_input_fingerprint_checks": {
+    "count": 10,
+    "windows_linux_equal": true,
+    "reported_hashes": {
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "streets.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "mixed_day_transfer.gtfs.zip": "fffe475c3cc628cbad5335367aa3cadbb5744d55175c42479f3885a2b184133e",
+      "same_day_transfer.gtfs.zip": "8785924315f2a8bea31123f191c75b088b844c8139e70a0b89e69507d77c3c1c",
+      "mixed_remove_first.gtfs.zip": "d962ed32f8462eab580aa1a561b1e047d6e004028a85f909089d072dea7b1658",
+      "mixed_remove_second.gtfs.zip": "8294646979c5f529df92397f6dc2f7026ac78c2778b4f66b4009c5047e639349",
+      "mixed_impossible_connection.gtfs.zip": "b27b6740f341b647a412db45c840657dab64486244d82cac7f3eef3aad12d88b",
+      "same_day_remove_first.gtfs.zip": "7be34ded957dd4cab2c80958416b5a689b09fb990f2816e129bec363d548596c",
+      "same_day_remove_second.gtfs.zip": "bc4c5c4191026a81a968d6f3cf2454bdd283012c4b20fbc1f721dfb3ab81a2ca",
+      "same_day_impossible_connection.gtfs.zip": "7331e900f1f0b20086cbc499fa2d68cc8abcbbc7ada69bc999bf1b894e1f0ff7"
+    },
+    "gtfs_regeneration_method": "f0ea037 write_gtfs, eight deterministic stored ZIP archives with fixed timestamps and permissions",
+    "regeneration_and_tracked_fixture": {
+      "mixed_day_transfer.gtfs.zip": {
+        "bytes": 2604,
+        "sha256": "fffe475c3cc628cbad5335367aa3cadbb5744d55175c42479f3885a2b184133e",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "same_day_transfer.gtfs.zip": {
+        "bytes": 2603,
+        "sha256": "8785924315f2a8bea31123f191c75b088b844c8139e70a0b89e69507d77c3c1c",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "mixed_remove_first.gtfs.zip": {
+        "bytes": 2773,
+        "sha256": "d962ed32f8462eab580aa1a561b1e047d6e004028a85f909089d072dea7b1658",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "mixed_remove_second.gtfs.zip": {
+        "bytes": 2775,
+        "sha256": "8294646979c5f529df92397f6dc2f7026ac78c2778b4f66b4009c5047e639349",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "mixed_impossible_connection.gtfs.zip": {
+        "bytes": 2613,
+        "sha256": "b27b6740f341b647a412db45c840657dab64486244d82cac7f3eef3aad12d88b",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "same_day_remove_first.gtfs.zip": {
+        "bytes": 2776,
+        "sha256": "7be34ded957dd4cab2c80958416b5a689b09fb990f2816e129bec363d548596c",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "same_day_remove_second.gtfs.zip": {
+        "bytes": 2778,
+        "sha256": "bc4c5c4191026a81a968d6f3cf2454bdd283012c4b20fbc1f721dfb3ab81a2ca",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "same_day_impossible_connection.gtfs.zip": {
+        "bytes": 2616,
+        "sha256": "7331e900f1f0b20086cbc499fa2d68cc8abcbbc7ada69bc999bf1b894e1f0ff7",
+        "matches_windows": true,
+        "matches_linux": true
+      },
+      "streets.osm.pbf": {
+        "source": "f0ea037 tracked binary fixture; not regenerated",
+        "bytes": 704,
+        "sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+        "matches_windows": true,
+        "matches_linux": true
+      }
+    },
+    "jar_reported_hash_matches_pinned_source": true,
+    "jar_bytes_rehashed_in_this_audit": false,
+    "jar_limit": "Reports agree with the reviewed JAR pin. No local JAR was supplied for this offline report audit, so this review does not freshly attest original Windows JAR bytes."
+  },
+  "request_source_fingerprint_checks": {
+    "windows_linux_equal": true,
+    "matches_frozen_validator_pins": true,
+    "reported_hashes": {
+      "r5/regional_task.py": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
+      "r5/trip_planner.py": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7"
+    }
+  },
+  "exact_parsed_report_differences": [
+    {
+      "path": "/elapsed_seconds",
+      "windows": 56.078,
+      "linux": 10.175,
+      "reason": "value"
+    },
+    {
+      "path": "/engine/java_version",
+      "windows": "21.0.10",
+      "linux": "21.0.13.1",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/java/executable",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing\\Library\\bin\\java.exe",
+      "linux": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/java/version_output",
+      "windows": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Zulu21.48+17-CA (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Zulu21.48+17-CA (build 21.0.10+7-LTS, mixed mode, sharing)",
+      "linux": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/next_check_command",
+      "windows": "conda run --no-capture-output --prefix D:\\homereach-conda\\envs\\homereach-routing python scripts/check_routing_runtime.py",
+      "linux": "conda run --no-capture-output -n homereach-routing python scripts/check_routing_runtime.py",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/packages/numpy/version",
+      "windows": "2.3.5",
+      "linux": "2.5.4",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/packages/pandas/version",
+      "windows": "3.0.3",
+      "linux": "3.1.1",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/python/conda_environment",
+      "windows": "homereach-routing",
+      "linux": null,
+      "reason": "type"
+    },
+    {
+      "path": "/runtime_inventory/python/conda_prefix",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+      "linux": null,
+      "reason": "type"
+    },
+    {
+      "path": "/runtime_inventory/python/executable",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing\\python.exe",
+      "linux": "/workspace/scratch/a83c039c1663/homereach-routing-native-nov28/bin/python",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/python/platform",
+      "windows": "Windows-11-10.0.26300-SP0",
+      "linux": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/python/prefix",
+      "windows": "D:\\homereach-conda\\envs\\homereach-routing",
+      "linux": "/workspace/scratch/a83c039c1663/homereach-routing-native-nov28",
+      "reason": "value"
+    },
+    {
+      "path": "/runtime_inventory/python/version",
+      "windows": "3.12.16",
+      "linux": "3.12.14",
+      "reason": "value"
+    },
+    {
+      "path": "/started_at_utc",
+      "windows": "2026-11-29T08:38:02.336179+00:00",
+      "linux": "2026-11-28T13:24:51.215870+00:00",
+      "reason": "value"
+    }
+  ],
+  "exact_parsed_report_difference_count": 14,
+  "reported_scope_and_lifecycle": {
+    "status": "failed",
+    "stage": "synthetic_service_day_transfer_baseline",
+    "synthetic_fixture_only": true,
+    "native_state_diagnostic_only": true,
+    "production_correction": false,
+    "uncorrected_current_date_baseline": true,
+    "date_service_projection_used": false,
+    "routing_ready": false,
+    "transit_itinerary_serialization_used": false,
+    "native_transit_router_modified": false,
+    "walking_queries_attempted": 0,
+    "physical_walking_validated": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "problems": [
+      "mixed_day_transfer: The required two-bus transfer itinerary is missing."
+    ]
+  },
+  "limitations": [
+    "Offline audit of supplied JSON and retained repository evidence; no rerun on the user Windows machine.",
+    "Reported cleanup, protected-input preservation and runtime identity are report evidence, not independent access to the original process or filesystem.",
+    "The uncorrected mixed-day transfer still fails; seven passing cases do not make this baseline production ready.",
+    "All native catalog and state observations are parsed from supplied reports; hashes associate them with reviewed source and fixture fingerprints but cannot authenticate report origin.",
+    "Only eight fictional timetables with fixed 12-second access/egress and empty interstop walking transfers were evaluated.",
+    "No Melbourne journey, real walking geometry, physical access, accessibility or general multi-day completeness was validated.",
+    "Different elapsed times are recorded without a performance conclusion."
+  ],
+  "source_attachment_bytes_unchanged_after_audit": true
+}

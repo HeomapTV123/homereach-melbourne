@@ -1,0 +1,108 @@
+# Preserve the evidence reports' exact bytes and recorded SHA-256 values.
+docs/evidence/routing_timetable_windows_2026-11-22.json -text whitespace=cr-at-eol
+docs/evidence/routing_service_day_windows_2026-11-23.json -text whitespace=cr-at-eol
+docs/evidence/routing_service_day_anchor_linux_2026-11-23.json -text
+docs/evidence/routing_service_day_anchor_windows_2026-11-28.json -text whitespace=cr-at-eol
+docs/evidence/routing_service_day_transfer_linux_2026-11-28.json -text
+docs/evidence/routing_service_day_transfer_refactored_linux_2026-11-28.json -text
+docs/evidence/routing_service_day_runner_refactor_linux_2026-11-28.json -text
+docs/evidence/routing_service_day_linux_2026-11-22.json -text
+docs/evidence/routing_service_day_transfer_windows_2026-11-29.json -text whitespace=cr-at-eol
+docs/evidence/routing_service_instance_projection_linux_2026-11-29.json -text
+docs/evidence/routing_service_day_transfer_shared_worker_linux_2026-11-29.json -text
+docs/evidence/routing_service_instance_projection_windows_2026-11-29.json -text whitespace=cr-at-eol
+docs/evidence/routing_python_itinerary_projection_linux_2026-11-29.json -text
+docs/evidence/routing_python_itinerary_projection_windows_2026-12-06.json -text whitespace=cr-at-eol
+docs/evidence/routing_python_transfer_itinerary_linux_2026-12-08.json -text
+docs/evidence/routing_python_transfer_itinerary_windows_2026-12-08.json -text whitespace=cr-at-eol
+docs/evidence/routing_python_interstop_transfer_linux_2026-12-09.json -text
+docs/evidence/routing_python_interstop_transfer_windows_2026-12-09.json -text whitespace=cr-at-eol
+docs/evidence/routing_python_interstop_chronology_linux_2026-12-09.json -text
+docs/evidence/routing_python_interstop_chronology_windows_2026-12-10.json -text whitespace=cr-at-eol
+docs/evidence/routing_boarding_boundary_linux_2026-12-11.json -text
+docs/evidence/routing_boarding_boundary_windows_2026-12-11.json -text whitespace=cr-at-eol
+docs/evidence/routing_alternatives_linux_2026-12-11.json -text
+docs/evidence/routing_alternatives_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_query_isolation_linux_2026-12-12.json -text
+docs/evidence/routing_query_isolation_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_mixed_feasibility_linux_2026-12-12.json -text
+docs/evidence/routing_competing_arrivals_linux_2026-12-12.json -text
+docs/evidence/routing_mixed_feasibility_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_competing_arrivals_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_valid_alternatives_linux_2026-12-12.json -text
+docs/evidence/routing_final_walk_linux_2026-12-12.json -text
+docs/evidence/routing_valid_alternatives_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_final_walk_windows_2026-12-12.json -text whitespace=cr-at-eol
+docs/evidence/routing_all_paths_linux_2026-12-13.json -text
+docs/evidence/routing_all_paths_windows_2026-12-13.json -text whitespace=cr-at-eol
+docs/evidence/routing_transfer_candidates_linux_2026-12-15.json -text
+docs/evidence/routing_transfer_candidates_windows_2026-12-17.json -text whitespace=cr-at-eol
+docs/evidence/routing_transfer_final_walk_linux_2026-12-17.json -text
+docs/evidence/routing_transfer_final_walk_windows_2026-12-17.json -text whitespace=cr-at-eol
+docs/evidence/routing_direct_transfer_linux_2026-12-18.json -text
+docs/evidence/routing_direct_transfer_windows_2026-12-18.json -text whitespace=cr-at-eol
+docs/evidence/routing_intermediate_stops_linux_2026-12-18.json -text
+docs/evidence/routing_intermediate_stops_windows_2026-12-18.json -text whitespace=cr-at-eol
+docs/evidence/routing_transfer_positions_linux_2026-12-18.json -text
+docs/evidence/routing_transfer_positions_windows_2026-12-20.json -text whitespace=cr-at-eol
+docs/evidence/routing_stop_permissions_linux_2026-12-20.json -text
+docs/evidence/routing_stop_permissions_windows_2026-12-20.json -text whitespace=cr-at-eol
+docs/evidence/routing_loop_visits_linux_2026-12-20.json -text
+docs/evidence/routing_loop_visits_windows_2026-12-20.json -text whitespace=cr-at-eol
+docs/evidence/routing_two_transfers_linux_2026-12-20.json -text
+docs/evidence/routing_two_transfers_windows_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_inputs_windows_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_network_fixture_linux_2026-12-21.json -text
+docs/evidence/routing_development_network_probe_source_2026-12-21.py.txt -text
+docs/evidence/routing_development_network_windows_failed_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/routing_development_network_route_fixture_linux_2026-12-21.json -text
+docs/evidence/routing_development_network_route_probe_2026-12-21.py.txt -text
+docs/evidence/routing_development_network_windows_2026-12-21.json -text whitespace=cr-at-eol
+docs/evidence/flinders_access_2026-12-21.opl.txt -text
+docs/evidence/flinders_access_probe_2026-12-22.py.txt -text
+docs/evidence/flinders_access_review_2026-12-22.json -text
+docs/evidence/routing_station_walks_windows_2026-12-22.json -text whitespace=cr-at-eol
+docs/evidence/routing_station_walks_comparison_2026-12-22.json -text
+docs/evidence/routing_station_walks_review_2026-12-22.json -text
+docs/evidence/routing_station_directions_linux_2026-12-22.json -text
+docs/evidence/routing_station_pathways_2026-12-22.json -text
+docs/evidence/routing_station_directions_windows_2026-12-22.json -text whitespace=cr-at-eol
+docs/evidence/routing_station_directions_comparison_2026-12-22.json -text
+docs/evidence/routing_station_entrances_2026-12-22.json -text
+docs/evidence/routing_station_boundaries_2026-12-23.json -text
+docs/evidence/routing_research_commute_2026-12-23.json -text
+docs/evidence/routing_research_commute_2026-12-23.csv -text
+docs/evidence/routing_footscray_walks_2026-12-23.geojson -text
+docs/evidence/routing_footscray_residential_2026-12-23.json -text
+docs/evidence/routing_footscray_residential_2026-12-23.csv -text
+docs/evidence/routing_cooper_bridge_osm_2026-12-24.json -text
+docs/evidence/routing_cooper_bridge_2026-12-24.json -text
+docs/evidence/routing_cooper_bridge_2026-12-24.csv -text
+docs/evidence/routing_station_equipment_osm_2026-12-24.json -text
+docs/evidence/routing_station_equipment_2026-12-24.json -text
+docs/evidence/routing_station_equipment_2026-12-24.csv -text
+docs/evidence/routing_station_sen2_osm_2026-12-24.json -text
+docs/evidence/routing_station_sen2_2026-12-24.json -text
+docs/evidence/routing_flinders_levels_osm_2026-12-24.json -text
+docs/evidence/routing_flinders_levels_2026-12-24.json -text
+docs/evidence/routing_flinders_surface_osm_2026-12-24.json -text
+docs/evidence/routing_flinders_surface_city_2026-12-24.json -text
+docs/evidence/routing_flinders_surface_2026-12-24.json -text
+docs/evidence/routing_flinders_gradient_city_2026-12-24.json -text
+docs/evidence/routing_flinders_gradient_2026-12-24.json -text
+docs/evidence/routing_flinders_turnstiles_osm_2026-12-24.json -text
+docs/evidence/routing_flinders_turnstiles_2026-12-24.json -text
+docs/evidence/routing_flinders_landmarks_osm_2026-12-25.json -text
+docs/evidence/routing_flinders_landmarks_sources_2026-12-25.json -text
+docs/evidence/routing_flinders_landmarks_2026-12-25.json -text
+docs/evidence/routing_flinders_tactile_tour_2026-12-25.json -text
+docs/evidence/routing_flinders_tactile_2026-12-25.json -text
+docs/evidence/routing_flinders_concourse_osm_2026-12-25.json -text
+docs/evidence/routing_flinders_concourse_views_2026-12-25.json -text
+docs/evidence/routing_flinders_concourse_2026-12-25.json -text
+docs/evidence/routing_flinders_architecture_sources_2026-12-25.json -text
+docs/evidence/routing_flinders_architecture_2026-12-25.json -text
+docs/evidence/routing_flinders_fareline_sources_2026-12-25.json -text
+docs/evidence/routing_flinders_fareline_2026-12-25.json -text
+docs/evidence/routing_flinders_labels_sources_2026-12-25.json -text
+docs/evidence/routing_flinders_labels_2026-12-25.json -text

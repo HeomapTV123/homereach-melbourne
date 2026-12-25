@@ -1,0 +1,155 @@
+{
+  "input_sha256": {
+    "footscray_flinders_access_2026-11-18.opl.txt": "f12daf766bad7e9d7ced70f2eb02c65f9e7bcaa58f75c782441e428f2a933a87",
+    "flinders_access_2026-12-21.opl.txt": "9a5078408cd20a04081a10616b0d7d07c025a63d4a5f78181cdce8318119f82d",
+    "routing_development_network_windows_2026-12-21.json": "12a8efed80e2591cc467364e5d4ed3a39fe5637993b9088c843c815c32435a35"
+  },
+  "old_opl_normalization": "CRLF to LF",
+  "new_opl_bytes": 1988,
+  "nodes": 13,
+  "ways": 4,
+  "segments": 12,
+  "identical_rows": 14,
+  "added": [
+    "n13038330043",
+    "n591431017",
+    "w46324976"
+  ],
+  "native_edge_index": 531244,
+  "native_way_id": 46324976,
+  "ordered_geometry_matches": true,
+  "exit_equals_edge_end": true,
+  "distance_to_edge_mm": 0,
+  "remaining_split_distance_mm": 5,
+  "lower_stair_node": 591431019,
+  "upper_stair_node": 13293687371,
+  "junction_to_lower_node_sequence": [
+    1964021911,
+    13055350568,
+    13055350565,
+    13055350566,
+    6738750072,
+    4714436860,
+    13293687371,
+    591431019
+  ],
+  "junction_to_lower_gates": [
+    6738750072
+  ],
+  "source_pbf_rechecked": false,
+  "public_access_verified": false,
+  "step_free_access_verified": false,
+  "paid_access_verified": false,
+  "journeys_computed": 0,
+  "routing_ready": false,
+  "jar_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+  "isolated_tag_probe": {
+    "permission_labeler": "com.conveyal.r5.labeling.USTraversalPermissionLabeler",
+    "ways": [
+      {
+        "way": 46324976,
+        "nodes": [
+          13038330043,
+          591431017,
+          591431019
+        ],
+        "highway": "footway",
+        "strict_exclusions": [],
+        "routable": true,
+        "forward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ],
+        "backward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ]
+      },
+      {
+        "way": 46325052,
+        "nodes": [
+          591431019,
+          13293687371
+        ],
+        "highway": "steps",
+        "strict_exclusions": [
+          "highway_outside_strict_subset"
+        ],
+        "routable": true,
+        "forward": [
+          "ALLOWS_PEDESTRIAN"
+        ],
+        "backward": [
+          "ALLOWS_PEDESTRIAN"
+        ]
+      },
+      {
+        "way": 185737824,
+        "nodes": [
+          1964021911,
+          13055350568,
+          13055350565,
+          13055350566,
+          6738750072,
+          4714436860,
+          13293687371
+        ],
+        "highway": "corridor",
+        "strict_exclusions": [
+          "highway_outside_strict_subset",
+          "indoor_yes",
+          "tunnel_present"
+        ],
+        "routable": true,
+        "forward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ],
+        "backward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ]
+      },
+      {
+        "way": 1420649145,
+        "nodes": [
+          1964021911,
+          6738695240,
+          13316343402,
+          591431015
+        ],
+        "highway": "corridor",
+        "strict_exclusions": [
+          "highway_outside_strict_subset",
+          "indoor_yes",
+          "tunnel_present"
+        ],
+        "routable": true,
+        "forward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ],
+        "backward": [
+          "ALLOWS_PEDESTRIAN",
+          "ALLOWS_WHEELCHAIR"
+        ]
+      }
+    ],
+    "turnstiles": [
+      {
+        "node": 6738695240,
+        "is_impassable_by_boolean_argument": {
+          "false": false,
+          "true": false
+        }
+      },
+      {
+        "node": 6738750072,
+        "is_impassable_by_boolean_argument": {
+          "false": false,
+          "true": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "stage": "station_entrances",
+  "status": "passed",
+  "evidence": {
+    "routing_station_directions_windows_2026-12-22.json": "83736154c7e47be91860d5ea9659fec465271bf192fe9d22c008afe065245f83",
+    "routing_station_pathways_2026-12-22.json": "4be9aff97717316b02781398053928610c802001db4490f0b7471ea84f4ff7fc",
+    "routing_station_walks_review_2026-12-22.json": "afae9620be37dd23b3279c365154dd364ca6b5ca0279b4ba73bae87690b6538c"
+  },
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "pairs": [
+    {
+      "from_stop": "26508",
+      "to_stop": "12205",
+      "from_platform": "5",
+      "to_platform": "8",
+      "full_day": 93,
+      "am": 14,
+      "day_route_labels": {
+        "Werribee": 50,
+        "Williamstown": 43
+      },
+      "am_route_labels": {
+        "Werribee": 8,
+        "Williamstown": 6
+      }
+    },
+    {
+      "from_stop": "26508",
+      "to_stop": "12204",
+      "from_platform": "5",
+      "to_platform": "9",
+      "full_day": 75,
+      "am": 12,
+      "day_route_labels": {
+        "Werribee": 71,
+        "Williamstown": 4
+      },
+      "am_route_labels": {
+        "Werribee": 12
+      }
+    },
+    {
+      "from_stop": "26508",
+      "to_stop": "12203",
+      "from_platform": "5",
+      "to_platform": "10",
+      "full_day": 2,
+      "am": 0,
+      "day_route_labels": {
+        "Werribee": 2
+      },
+      "am_route_labels": {}
+    }
+  ],
+  "screening_radius_m": 2,
+  "entrance_status": "candidates_only",
+  "overlap_status": "conditional_partition_only",
+  "reference_nodes": {
+    "origin": 2311217158,
+    "destination": 591431019
+  },
+  "access": {
+    "stop_id": "26508",
+    "policies": [
+      "direction",
+      "unpowered"
+    ],
+    "vertex": 722309,
+    "entrances": {
+      "stop_id": "vic:rail:FSY_EN9",
+      "gap_m": 0.493,
+      "counts_within_radius": {
+        "0.5": 1,
+        "1": 1,
+        "2": 1,
+        "5": 1
+      },
+      "ranked": [
+        {
+          "stop_id": "vic:rail:FSY_EN9",
+          "gap_m": 0.493
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN7",
+          "gap_m": 8.193
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN8",
+          "gap_m": 13.897
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN6",
+          "gap_m": 31.693
+        },
+        {
+          "stop_id": "vic:rail:FSY_LI3",
+          "gap_m": 32.706
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN10",
+          "gap_m": 33.744
+        },
+        {
+          "stop_id": "vic:rail:FSY_LI4",
+          "gap_m": 41.435
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN12",
+          "gap_m": 43.72
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN11",
+          "gap_m": 60.232
+        },
+        {
+          "stop_id": "vic:rail:FSY_LI1",
+          "gap_m": 62.126
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN2",
+          "gap_m": 63.595
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN3",
+          "gap_m": 69.459
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN1",
+          "gap_m": 78.503
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN4",
+          "gap_m": 81.096
+        },
+        {
+          "stop_id": "vic:rail:FSY_EN5",
+          "gap_m": 100.254
+        }
+      ]
+    },
+    "gate_edge": 1502690,
+    "gate_node": 6208159034,
+    "gate_geometry_index": 1,
+    "gate_to_entrance_m": 4.664,
+    "branches": [
+      {
+        "platform": "4",
+        "stop_id": "15521",
+        "turn": "left",
+        "edge": 1502701,
+        "fare_gate": "vic:rail:FSY_EN9_15521_fare_gate_0"
+      },
+      {
+        "platform": "5",
+        "stop_id": "26508",
+        "turn": "right",
+        "edge": 1502702,
+        "fare_gate": "vic:rail:FSY_EN9_26508_fare_gate_0"
+      }
+    ],
+    "gtfs": {
+      "pathway_seconds": 30,
+      "stop_ids": [
+        "vic:rail:FSY_EN9",
+        "26508"
+      ],
+      "level_indices": [
+        0.0,
+        0.0
+      ],
+      "pathway_ids": [
+        "vic:rail:FSY_EN9_26508_fare_gate_0"
+      ],
+      "reverse": [
+        false
+      ],
+      "gate_ids": [
+        "vic:rail:FSY_EN9_26508_fare_gate_0"
+      ],
+      "intermediate_platforms": [],
+      "level_changes_without_vertical_mode": []
+    },
+    "street": {
+      "kept_edges": [
+        3593936,
+        3593938
+      ],
+      "kept_mm": 35575,
+      "excluded_edges": [
+        1502690,
+        1502702,
+        1502704,
+        4759541
+      ],
+      "excluded_mm": 31014,
+      "stop_link": 4759541,
+      "walk_distance_mm": 66589
+    }
+  },
+  "exit": {
+    "stop_id": "vic:rail:FSS_sEN1",
+    "gap_m": 1.35,
+    "counts_within_radius": {
+      "0.5": 0,
+      "1": 0,
+      "2": 1,
+      "5": 1
+    },
+    "ranked": [
+      {
+        "stop_id": "vic:rail:FSS_sEN1",
+        "gap_m": 1.35
+      },
+      {
+        "stop_id": "vic:rail:FSS_sEN2",
+        "gap_m": 34.96
+      },
+      {
+        "stop_id": "vic:rail:FSS_sEN3",
+        "gap_m": 86.544
+      },
+      {
+        "stop_id": "vic:rail:FSS_dEN3",
+        "gap_m": 88.793
+      },
+      {
+        "stop_id": "vic:rail:FSS_dEN1",
+        "gap_m": 98.375
+      },
+      {
+        "stop_id": "vic:rail:FSS_dEN4",
+        "gap_m": 126.997
+      },
+      {
+        "stop_id": "vic:rail:FSS_dEN2",
+        "gap_m": 128.428
+      },
+      {
+        "stop_id": "vic:rail:FSS_eEN2",
+        "gap_m": 187.141
+      },
+      {
+        "stop_id": "vic:rail:FSS_eEN1",
+        "gap_m": 192.514
+      },
+      {
+        "stop_id": "vic:rail:FSS_yEN1",
+        "gap_m": 216.31
+      },
+      {
+        "stop_id": "vic:rail:FSS_yEN2",
+        "gap_m": 238.971
+      }
+    ]
+  },
+  "egress": [
+    {
+      "stop_id": "12205",
+      "platform": "8",
+      "policies": [
+        "direction"
+      ],
+      "ascent": "escalator",
+      "ascent_edge": 4406974,
+      "decision": {
+        "edge": 4406982,
+        "segment": 0,
+        "fraction": 0.798596,
+        "offset_on_edge_m": 4.175,
+        "gap_m": 0.632
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 162,
+        "stop_ids": [
+          "12205",
+          "vic:rail:FSS_DP5",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12205_vic:rail:FSS_DP5_escalator_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757598,
+          4406974,
+          4406976,
+          4406982,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 142094,
+        "stop_link": 4757598,
+        "walk_distance_mm": 142094
+      }
+    },
+    {
+      "stop_id": "12205",
+      "platform": "8",
+      "policies": [
+        "unpowered"
+      ],
+      "ascent": "stairs",
+      "ascent_edge": 1263484,
+      "decision": {
+        "edge": 4406982,
+        "segment": 0,
+        "fraction": 0.798596,
+        "offset_on_edge_m": 4.175,
+        "gap_m": 0.632
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 186,
+        "stop_ids": [
+          "12205",
+          "vic:rail:FSS_DP5",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12205_vic:rail:FSS_DP5_stairs_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757598,
+          3584542,
+          1263484,
+          4406982,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 142311,
+        "stop_link": 4757598,
+        "walk_distance_mm": 142311
+      }
+    },
+    {
+      "stop_id": "12204",
+      "platform": "9",
+      "policies": [
+        "direction",
+        "unpowered"
+      ],
+      "ascent": "stairs",
+      "ascent_edge": 1263484,
+      "decision": {
+        "edge": 4406982,
+        "segment": 0,
+        "fraction": 0.798596,
+        "offset_on_edge_m": 4.175,
+        "gap_m": 0.632
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 186,
+        "stop_ids": [
+          "12204",
+          "vic:rail:FSS_DP5",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12204_vic:rail:FSS_DP5_stairs_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757596,
+          3584545,
+          1263484,
+          4406982,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 142470,
+        "stop_link": 4757596,
+        "walk_distance_mm": 142470
+      }
+    },
+    {
+      "stop_id": "12204",
+      "platform": "9",
+      "policies": [
+        "no_added_steps"
+      ],
+      "ascent": "escalator",
+      "ascent_edge": 4406974,
+      "decision": {
+        "edge": 4406982,
+        "segment": 0,
+        "fraction": 0.798596,
+        "offset_on_edge_m": 4.175,
+        "gap_m": 0.632
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 162,
+        "stop_ids": [
+          "12204",
+          "vic:rail:FSS_DP5",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12204_vic:rail:FSS_DP5_escalator_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757596,
+          3584545,
+          3584543,
+          4406974,
+          4406976,
+          4406982,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 145123,
+        "stop_link": 4757596,
+        "walk_distance_mm": 145123
+      }
+    },
+    {
+      "stop_id": "12203",
+      "platform": "10",
+      "policies": [
+        "direction"
+      ],
+      "ascent": "escalator",
+      "ascent_edge": 4406954,
+      "decision": {
+        "edge": 1263494,
+        "segment": 0,
+        "fraction": 0.091916,
+        "offset_on_edge_m": 0.972,
+        "gap_m": 0.177
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 180,
+        "stop_ids": [
+          "12203",
+          "vic:rail:FSS_DP6",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12203_vic:rail:FSS_DP6_escalator_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP6_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757594,
+          4406954,
+          4406971,
+          4406964,
+          4406967,
+          1263494,
+          1263496,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 167733,
+        "stop_link": 4757594,
+        "walk_distance_mm": 167733
+      }
+    },
+    {
+      "stop_id": "12203",
+      "platform": "10",
+      "policies": [
+        "unpowered"
+      ],
+      "ascent": "stairs",
+      "ascent_edge": 1263492,
+      "decision": {
+        "edge": 1263494,
+        "segment": 0,
+        "fraction": 0.091916,
+        "offset_on_edge_m": 0.972,
+        "gap_m": 0.177
+      },
+      "gate_node": 6738750072,
+      "gate_status": "osm_only",
+      "concourse": {
+        "edge": 1263528,
+        "segment": 0,
+        "fraction": 0.583263,
+        "offset_on_edge_m": 5.111,
+        "gap_m": 0.322
+      },
+      "gate_to_lower_stair_mm": 22810,
+      "gtfs": {
+        "pathway_seconds": 204,
+        "stop_ids": [
+          "12203",
+          "vic:rail:FSS_DP6",
+          "vic:rail:FSS_CN1",
+          "vic:rail:FSS_sEN1"
+        ],
+        "level_indices": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "pathway_ids": [
+          "12203_vic:rail:FSS_DP6_stairs_1",
+          "vic:rail:FSS_CN1_vic:rail:FSS_DP6_walkway_1",
+          "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1"
+        ],
+        "reverse": [
+          false,
+          true,
+          true
+        ],
+        "gate_ids": [],
+        "intermediate_platforms": [],
+        "level_changes_without_vertical_mode": []
+      },
+      "street": {
+        "kept_edges": [],
+        "kept_mm": 0,
+        "excluded_edges": [
+          4757594,
+          3584550,
+          1263492,
+          4406964,
+          4406967,
+          1263494,
+          1263496,
+          1263498,
+          1263500,
+          1263502,
+          1263504,
+          1263506,
+          4407033,
+          4359780,
+          4359782,
+          4359784,
+          1263520,
+          1263522,
+          1263524,
+          1263526,
+          1263528,
+          531247
+        ],
+        "excluded_mm": 167899,
+        "stop_link": 4757594,
+        "walk_distance_mm": 167899
+      }
+    }
+  ],
+  "excluded_originals": [
+    {
+      "stop_id": "12204",
+      "against_movement": [
+        4406981
+      ]
+    }
+  ],
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "eligible_for_estimates": false,
+  "journeys_computed": 0,
+  "passenger_times_computed": 0,
+  "routing_ready": false,
+  "production_correction": false
+}

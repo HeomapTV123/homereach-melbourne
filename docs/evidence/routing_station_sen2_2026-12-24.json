@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "stage": "swanston_sen2_boundary",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "previous_sha256": "0601dafe55aa3194a0205d255caef3b865d49fdbeb36187077f222a5d9e20860",
+  "osm_supplement_sha256": "78df24ab2611c4f9fcb0a5b4157cf92cca9d0e81dee00722505fa1e9f8490943",
+  "station_paths_sha256": "4be9aff97717316b02781398053928610c802001db4490f0b7471ea84f4ff7fc",
+  "fixed_finish_node": 591431019,
+  "comparisons": [
+    {
+      "entrance": "sEN2",
+      "marker": 13316343402,
+      "nearest_entrance_gap_mm": 3424,
+      "from_lift_mm": 80254,
+      "to_finish_mm": 43152,
+      "crossings": [
+        {
+          "way": 717565131,
+          "kind": "shared_turnstile",
+          "from_lift_mm": 74756,
+          "shared_gate": 6738695240,
+          "nearest_turnstile": 6738695240,
+          "nearest_turnstile_gap_mm": 0
+        },
+        {
+          "way": 1079618329,
+          "kind": "other_layer_no_shared_node",
+          "from_lift_mm": 106900,
+          "shared_gate": null,
+          "nearest_turnstile": null,
+          "nearest_turnstile_gap_mm": null
+        }
+      ],
+      "route_uses_stairs": false
+    },
+    {
+      "entrance": "sEN3",
+      "marker": 13306187130,
+      "nearest_entrance_gap_mm": 3329,
+      "from_lift_mm": 35328,
+      "to_finish_mm": 95463,
+      "crossings": [
+        {
+          "way": 1420649154,
+          "kind": "line_crossing_only",
+          "from_lift_mm": 28159,
+          "shared_gate": null,
+          "nearest_turnstile": 13055350585,
+          "nearest_turnstile_gap_mm": 460
+        },
+        {
+          "way": 1079618329,
+          "kind": "other_layer_no_shared_node",
+          "from_lift_mm": 114285,
+          "shared_gate": null,
+          "nearest_turnstile": null,
+          "nearest_turnstile_gap_mm": null
+        }
+      ],
+      "route_uses_stairs": false
+    },
+    {
+      "entrance": "sEN3",
+      "marker": 13306187131,
+      "nearest_entrance_gap_mm": 9237,
+      "from_lift_mm": 36457,
+      "to_finish_mm": 86776,
+      "crossings": [
+        {
+          "way": 1420649155,
+          "kind": "line_crossing_only",
+          "from_lift_mm": 31259,
+          "shared_gate": null,
+          "nearest_turnstile": 6738695239,
+          "nearest_turnstile_gap_mm": 176
+        },
+        {
+          "way": 1079618329,
+          "kind": "other_layer_no_shared_node",
+          "from_lift_mm": 106727,
+          "shared_gate": null,
+          "nearest_turnstile": null,
+          "nearest_turnstile_gap_mm": null
+        }
+      ],
+      "route_uses_stairs": false
+    },
+    {
+      "entrance": "sEN1",
+      "marker": 13293687371,
+      "nearest_entrance_gap_mm": 5263,
+      "from_lift_mm": 93235,
+      "to_finish_mm": 3981,
+      "crossings": [
+        {
+          "way": 717565131,
+          "kind": "shared_turnstile",
+          "from_lift_mm": 74424,
+          "shared_gate": 6738750072,
+          "nearest_turnstile": 6738750072,
+          "nearest_turnstile_gap_mm": 0
+        },
+        {
+          "way": 1079618329,
+          "kind": "other_layer_no_shared_node",
+          "from_lift_mm": 81555,
+          "shared_gate": null,
+          "nearest_turnstile": null,
+          "nearest_turnstile_gap_mm": null
+        }
+      ],
+      "route_uses_stairs": true
+    }
+  ],
+  "north_exit": {
+    "nodes": [
+      5856680745,
+      13055350562,
+      13055350578,
+      13055350576,
+      13055350563,
+      13055350574,
+      13055350572,
+      13055350564,
+      13055350570,
+      1964021911,
+      6738695240,
+      13316343402,
+      591431015,
+      13293687372,
+      13038330043,
+      591431017,
+      591431019
+    ],
+    "ways": [
+      1420649139,
+      1388145058,
+      1420649145,
+      1163237368,
+      46324976
+    ],
+    "position_mm": {
+      "5856680745": 0,
+      "13055350562": 8940,
+      "13055350578": 13376,
+      "13055350576": 20085,
+      "13055350563": 26094,
+      "13055350574": 32697,
+      "13055350572": 43200,
+      "13055350564": 48520,
+      "13055350570": 52895,
+      "1964021911": 55952,
+      "6738695240": 74756,
+      "13316343402": 80254,
+      "591431015": 84629,
+      "13293687372": 102602,
+      "13038330043": 102766,
+      "591431017": 109806,
+      "591431019": 123406
+    },
+    "projected_locations": {
+      "LI5": {
+        "edge": [
+          5856680745,
+          13055350562
+        ],
+        "from_lift_mm": 6943,
+        "remaining_mm": 116463,
+        "lateral_mm": 526
+      },
+      "sEN2": {
+        "edge": [
+          13316343402,
+          591431015
+        ],
+        "from_lift_mm": 83581,
+        "remaining_mm": 39825,
+        "lateral_mm": 804
+      }
+    },
+    "projected_overlap_mm": 3327,
+    "crossing": "inferred_paid_to_unpaid",
+    "turnstile": 6738695240,
+    "marker": 13316343402,
+    "gate_to_marker_mm": 5498,
+    "ways_without_explicit_level": [
+      1420649139,
+      1388145058,
+      1420649145,
+      1163237368,
+      46324976
+    ],
+    "wheelchair_yes_nodes": [
+      5856680745,
+      13316343402
+    ],
+    "confirmed_wide_lane": null,
+    "gate_open_outbound_on_date": null,
+    "gate_extra_seconds": null,
+    "kerb_height_mm": null,
+    "minimum_width_mm": null,
+    "slope": null,
+    "permitted_for_timing": false
+  },
+  "feed": {
+    "arrivals": {
+      "8": {
+        "platform": "12205",
+        "steps": [
+          "12205",
+          "vic:rail:FSS_LI5",
+          "vic:rail:FSS_sEN2"
+        ],
+        "levels": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lift_pathway": "12205_vic:rail:FSS_LI5_elevator_1",
+        "walkway": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+        "lift_seconds": 120,
+        "walkway_seconds": 84,
+        "reverse_walkway": true,
+        "strict_path": null
+      },
+      "9": {
+        "platform": "12204",
+        "steps": [
+          "12204",
+          "vic:rail:FSS_LI5",
+          "vic:rail:FSS_sEN2"
+        ],
+        "levels": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lift_pathway": "12204_vic:rail:FSS_LI5_elevator_1",
+        "walkway": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+        "lift_seconds": 120,
+        "walkway_seconds": 84,
+        "reverse_walkway": true,
+        "strict_path": null
+      }
+    },
+    "station_rows": 157,
+    "explicit_gate_rows": 0,
+    "sen2_links": 12,
+    "sen2_level_changing_walkways": 11,
+    "same_level_peer": "26170",
+    "wheelchair_boarding_by_entrance": {
+      "vic:rail:FSS_dEN1": "1",
+      "vic:rail:FSS_dEN2": "1",
+      "vic:rail:FSS_dEN3": "1",
+      "vic:rail:FSS_dEN4": "1",
+      "vic:rail:FSS_eEN1": "1",
+      "vic:rail:FSS_eEN2": "1",
+      "vic:rail:FSS_sEN1": "1",
+      "vic:rail:FSS_sEN2": "1",
+      "vic:rail:FSS_sEN3": "1",
+      "vic:rail:FSS_yEN1": "1",
+      "vic:rail:FSS_yEN2": "1"
+    },
+    "gate_time_in_walkway": null,
+    "lift_to_entrance_cost_used": false,
+    "level_continuity_verified": false
+  },
+  "layout": "candidate_supported",
+  "physical_review": "partial",
+  "continuous_access_verified": false,
+  "equipment_operation_verified": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "stage": "station_boundaries",
+  "status": "passed",
+  "physical_review": "partial",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "evidence": {
+    "routing_station_entrances_2026-12-22.json": "44031868b75bc87abb931a687c599a9015dd81847a5c1ab08feb8f9a81ec9d66",
+    "footscray_flinders_access_2026-11-18.opl.txt": "f12daf766bad7e9d7ced70f2eb02c65f9e7bcaa58f75c782441e428f2a933a87",
+    "flinders_access_2026-12-21.opl.txt": "9a5078408cd20a04081a10616b0d7d07c025a63d4a5f78181cdce8318119f82d"
+  },
+  "shared_osm_nodes_checked": 16,
+  "screening_radius_m": 2,
+  "crossing_basis": "layout_inference_only",
+  "footscray": {
+    "entrances_checked": 15,
+    "matching_entrances": [
+      "vic:rail:FSY_EN9"
+    ],
+    "approach_nodes": [
+      2311217158,
+      12888161631,
+      2492542319,
+      6208159034,
+      2492542323
+    ],
+    "gate_node": 6208159034,
+    "crossing": "unpaid_to_paid",
+    "platforms": [
+      {
+        "platform": "4",
+        "stop_id": "15521",
+        "main_tag_after_gate": 3953464544,
+        "entry_id": "vic:rail:FSY_EN9_15521_fare_gate_0",
+        "exit_id": "15521_vic:rail:FSY_EN9_exit_gate_0"
+      },
+      {
+        "platform": "5",
+        "stop_id": "26508",
+        "main_tag_after_gate": 3953464542,
+        "entry_id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+        "exit_id": "26508_vic:rail:FSY_EN9_exit_gate_0"
+      }
+    ],
+    "physical_gate_id_verified": false,
+    "operating_direction_on_service_date": null,
+    "extra_gate_seconds": null
+  },
+  "flinders_street": {
+    "entrances_checked": 11,
+    "pathway_rows": 157,
+    "gtfs_gate_rows": 0,
+    "crossing": "paid_to_unpaid",
+    "missing_gate_intervals": [
+      [
+        "vic:rail:FSS_DP5",
+        "vic:rail:FSS_CN1"
+      ],
+      [
+        "vic:rail:FSS_DP6",
+        "vic:rail:FSS_CN1"
+      ]
+    ],
+    "corridors": [
+      {
+        "way": 185737824,
+        "gate": 6738750072,
+        "tagged_entrance": 13293687371,
+        "ref": "1",
+        "endpoint": 591431019,
+        "stairs": 9,
+        "nearby_entrance": "vic:rail:FSS_sEN1",
+        "matched_walks": 6,
+        "gap_m": {
+          "vic:rail:FSS_sEN1": 1.35,
+          "vic:rail:FSS_sEN2": 34.96,
+          "vic:rail:FSS_sEN3": 86.544,
+          "vic:rail:FSS_dEN3": 88.793,
+          "vic:rail:FSS_dEN1": 98.375,
+          "vic:rail:FSS_dEN4": 126.997,
+          "vic:rail:FSS_dEN2": 128.428,
+          "vic:rail:FSS_eEN2": 187.141,
+          "vic:rail:FSS_eEN1": 192.514,
+          "vic:rail:FSS_yEN1": 216.31,
+          "vic:rail:FSS_yEN2": 238.971
+        }
+      },
+      {
+        "way": 1420649145,
+        "gate": 6738695240,
+        "tagged_entrance": 13316343402,
+        "ref": "1",
+        "endpoint": 591431015,
+        "stairs": null,
+        "nearby_entrance": "vic:rail:FSS_sEN2",
+        "matched_walks": 0,
+        "gap_m": {
+          "vic:rail:FSS_sEN2": 1.318,
+          "vic:rail:FSS_sEN1": 37.112,
+          "vic:rail:FSS_sEN3": 51.481,
+          "vic:rail:FSS_dEN3": 113.878,
+          "vic:rail:FSS_dEN1": 114.047,
+          "vic:rail:FSS_dEN2": 149.707,
+          "vic:rail:FSS_dEN4": 157.61,
+          "vic:rail:FSS_eEN2": 199.994,
+          "vic:rail:FSS_eEN1": 205.262,
+          "vic:rail:FSS_yEN1": 212.03,
+          "vic:rail:FSS_yEN2": 237.966
+        }
+      }
+    ],
+    "physical_gate_id_verified": false,
+    "operating_direction_on_service_date": null,
+    "extra_gate_seconds": null
+  },
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "eligible_for_estimates": false,
+  "journeys_computed": 0,
+  "passenger_times_computed": 0,
+  "routing_ready": false,
+  "production_correction": false
+}

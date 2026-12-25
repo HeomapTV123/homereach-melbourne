@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "stage": "station_walks_windows_linux_comparison",
+  "reviewed_runtime_commit": "d23939fc4b8a75be1f289c73222a4f1582d816b8",
+  "reviewed_on": "2026-12-22",
+  "status": "matched_for_network_and_directed_station_searches",
+  "windows": {
+    "report_path": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+    "uploaded_filename": "routing-station-walks-5267-26691.json",
+    "report_sha256": "b8889dbf0c834f3251db2bf4b7a07b0026e74e91ff4e4ca891354fa485b37225",
+    "bytes": 751264,
+    "started_at_utc": "2026-12-22T06:05:01.201450+00:00",
+    "elapsed_seconds": 164.235,
+    "python": "3.12.16",
+    "java": "21.0.10",
+    "r5py": "1.1.7",
+    "status": "passed",
+    "worker_warnings": 0,
+    "errors": 0,
+    "temporary_workspace_removed": true,
+    "station_walks_complete": true,
+    "expected_exit_code_from_status": 0,
+    "observed_terminal_exit_code": null,
+    "manifest_sha256": "ce890d30f4a52cab8b9c739e272a9b4f59eb0e78dd65eed8c62f2333ad14f964"
+  },
+  "linux": {
+    "method": "Fresh run with the same --station-walks command, complete source archives and pinned JAR in an isolated project directory.",
+    "report_sha256": "e03f789bb103aa0072e48c055f5913323cf6234a5e0c231724effe8b1500c576",
+    "bytes": 729367,
+    "started_at_utc": "2026-12-22T06:13:54.124852+00:00",
+    "elapsed_seconds": 169.18,
+    "python": "3.12.16",
+    "java": "21.0.13.1",
+    "r5py": "1.1.7",
+    "status": "passed",
+    "worker_warnings": 0,
+    "errors": 0,
+    "temporary_workspace_removed": true,
+    "station_walks_complete": true,
+    "expected_exit_code_from_status": 0,
+    "observed_terminal_exit_code": 0,
+    "manifest_sha256": "7f3936fd58c4103ddf0f18139dd37be17026409ce553e72eb879052ea05731cd"
+  },
+  "inputs": {
+    "osm": {
+      "path": "data/raw/routing/victoria-261001.osm.pbf",
+      "size_bytes": 241895835,
+      "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0"
+    },
+    "gtfs": {
+      "path": "data/raw/transport/gtfs.zip",
+      "size_bytes": 229799804,
+      "sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814"
+    },
+    "metropolitan_train": {
+      "filename": "train.gtfs.zip",
+      "size_bytes": 25521728,
+      "sha256": "2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea",
+      "source_member": "2/google_transit.zip",
+      "complete_source_copy": true
+    },
+    "engine": {
+      "filename": "r5-v7.5.1-r5py-all.jar",
+      "size_bytes": 64437972,
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+    }
+  },
+  "verification": {
+    "strict_json": true,
+    "published_execution_sources": 20,
+    "preparation_sources": 12,
+    "pinned_r5py_sources": 7,
+    "windows_manifest_rebuilt": true,
+    "worker_inputs_matched": true,
+    "parent_validation_replayed_on_both": true,
+    "windows_network_observation_matches_previous_accepted_report": true,
+    "previous_network_report_sha256": "12a8efed80e2591cc467364e5d4ed3a39fe5637993b9088c843c815c32435a35",
+    "prepared_inventory_comparison": "Exact match after omitting start and elapsed times and verifying LF versus CRLF digests for routing_pilot.json, routing_development_references.json and the November OPL extract."
+  },
+  "canonicalization": "Each named JSON value is encoded with Python json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(\",\", \":\")) and UTF-8 without a final newline.",
+  "comparisons": [
+    {
+      "field": "input_preparation.inputs",
+      "windows_sha256": "9491ef2a936a50307db2c5abf41a973fdd9bff89c2d359472d91b5438a3140de",
+      "linux_sha256": "9491ef2a936a50307db2c5abf41a973fdd9bff89c2d359472d91b5438a3140de",
+      "equal": true
+    },
+    {
+      "field": "input_preparation.train_feed",
+      "windows_sha256": "f8783b8bdd3e17a7b2508f574ccdf7e2310e9c4969f6efabf287a7224d6ba665",
+      "linux_sha256": "f8783b8bdd3e17a7b2508f574ccdf7e2310e9c4969f6efabf287a7224d6ba665",
+      "equal": true
+    },
+    {
+      "field": "execution_source_sha256",
+      "windows_sha256": "a6c3d59b0cc63ccce1caec56540ce3a49654cfdacdbe86254d55ea0d1d378567",
+      "linux_sha256": "a6c3d59b0cc63ccce1caec56540ce3a49654cfdacdbe86254d55ea0d1d378567",
+      "equal": true
+    },
+    {
+      "field": "worker.observation",
+      "windows_sha256": "ba09f9ece975b143a1aa79fff15f9a37120b35273e92aebdd5220c097cb9bdbd",
+      "linux_sha256": "ba09f9ece975b143a1aa79fff15f9a37120b35273e92aebdd5220c097cb9bdbd",
+      "equal": true
+    },
+    {
+      "field": "worker.station_walks",
+      "windows_sha256": "1a0265f2027823840f092b428cea792f70a79be982e9092082958f18b0a022b5",
+      "linux_sha256": "1a0265f2027823840f092b428cea792f70a79be982e9092082958f18b0a022b5",
+      "equal": true
+    },
+    {
+      "field": "station_walks",
+      "windows_sha256": "8069cafd578ced283ce90aa7c806e35b6e10a16559cf5f59b5b989de404c1261",
+      "linux_sha256": "8069cafd578ced283ce90aa7c806e35b6e10a16559cf5f59b5b989de404c1261",
+      "equal": true
+    }
+  ],
+  "agreement_counts": {
+    "forward_searches": 17,
+    "boarding_walks": 22,
+    "level_probes": 2,
+    "unique_directed_edges": 153,
+    "directed_edge_traversals": 330
+  },
+  "limitations": [
+    "The two hosts use the same pinned R5 implementation. Matching output establishes reproducibility only.",
+    "Only the original Windows JSON and the comparison are archived here. The Linux report digest identifies this independent run.",
+    "The Windows terminal exit code was not included with the upload."
+  ],
+  "journeys_computed": 0,
+  "physical_access_verified": false,
+  "routing_ready": false
+}

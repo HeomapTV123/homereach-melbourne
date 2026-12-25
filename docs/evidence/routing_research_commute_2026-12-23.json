@@ -1,0 +1,1021 @@
+{
+  "schema_version": 1,
+  "stage": "research_direct_commute",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "start_window_seconds": [
+    25200,
+    32400
+  ],
+  "csv_start_interval_s": 60,
+  "duration_limit_s": 3600,
+  "selection": "earliest_finish_then_departure_then_trip_id",
+  "boarding": "platform_wait_s > margin_s",
+  "walk_rounding": "ceil_seconds",
+  "p90": "nearest_rank",
+  "boundary_sha256": "75b0f77753fe0e8a5101dab7d4beb41a7d4b5f7fe15a7c486aed8309d57d4c55",
+  "mode": "direct_train_only",
+  "physical_review": "partial",
+  "station": {
+    "street_mm": 35575,
+    "access_s": 30,
+    "exits": {
+      "12205": {
+        "platform": "8",
+        "escalator": 162,
+        "stairs": 186
+      },
+      "12204": {
+        "platform": "9",
+        "stairs": 186,
+        "escalator": 162
+      },
+      "12203": {
+        "platform": "10",
+        "escalator": 180,
+        "stairs": 204
+      }
+    },
+    "from_stop": "26508",
+    "entrance": "vic:rail:FSY_EN9",
+    "exit": "vic:rail:FSS_sEN1",
+    "reference_nodes": {
+      "origin": 2311217158,
+      "destination": 591431019
+    },
+    "unresolved_gaps_m": [
+      0.493,
+      1.35
+    ],
+    "additional_gate_time_s": null,
+    "gate_operation_assumed": true
+  },
+  "schedule": {
+    "feed_id": "2",
+    "source_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+    "stop_time_rows": 688380,
+    "active_trips": 2828,
+    "day_trains": 170,
+    "morning_trains": 26,
+    "departure_seconds_range": [
+      25200,
+      36000
+    ],
+    "trains": [
+      {
+        "trip_id": "02-WIL--70-T5-6312",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 25500,
+        "arrival": 26340
+      },
+      {
+        "trip_id": "02-WER--70-T5-6412",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 25680,
+        "arrival": 26460
+      },
+      {
+        "trip_id": "02-WER--70-T5-6208",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 26100,
+        "arrival": 26940
+      },
+      {
+        "trip_id": "02-WER--70-T5-6414",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 26280,
+        "arrival": 27060
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6314",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 26700,
+        "arrival": 27540
+      },
+      {
+        "trip_id": "02-WER--70-T5-6416",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 26880,
+        "arrival": 27660
+      },
+      {
+        "trip_id": "02-WER--70-T5-6210",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 27300,
+        "arrival": 28140
+      },
+      {
+        "trip_id": "02-WER--70-T5-6418",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 27480,
+        "arrival": 28260
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6316",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 27900,
+        "arrival": 28740
+      },
+      {
+        "trip_id": "02-WER--70-T5-6420",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 28080,
+        "arrival": 28860
+      },
+      {
+        "trip_id": "02-WER--70-T5-6212",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 28500,
+        "arrival": 29340
+      },
+      {
+        "trip_id": "02-WER--70-T5-6422",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 28680,
+        "arrival": 29460
+      },
+      {
+        "trip_id": "02-WER--70-T5-6424",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 28920,
+        "arrival": 29640
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6318",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 29220,
+        "arrival": 30060
+      },
+      {
+        "trip_id": "02-WER--70-T5-6426",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 29400,
+        "arrival": 30180
+      },
+      {
+        "trip_id": "02-WER--70-T5-6214",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 29700,
+        "arrival": 30540
+      },
+      {
+        "trip_id": "02-WER--70-T5-6428",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 29880,
+        "arrival": 30660
+      },
+      {
+        "trip_id": "02-WER--70-T5-6430",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 30120,
+        "arrival": 30840
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6320",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 30420,
+        "arrival": 31260
+      },
+      {
+        "trip_id": "02-WER--70-T5-6432",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 30600,
+        "arrival": 31380
+      },
+      {
+        "trip_id": "02-WER--70-T5-6216",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 30900,
+        "arrival": 31740
+      },
+      {
+        "trip_id": "02-WER--70-T5-6434",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 31080,
+        "arrival": 31860
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6322",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 31500,
+        "arrival": 32340
+      },
+      {
+        "trip_id": "02-WER--70-T5-6436",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 31680,
+        "arrival": 32460
+      },
+      {
+        "trip_id": "02-WER--70-T5-6218",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 32100,
+        "arrival": 32940
+      },
+      {
+        "trip_id": "02-WER--70-T5-6438",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 32280,
+        "arrival": 33060
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6324",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 32700,
+        "arrival": 33540
+      },
+      {
+        "trip_id": "02-WER--70-T5-6440",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 32880,
+        "arrival": 33660
+      },
+      {
+        "trip_id": "02-WER--70-T5-6220",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 33300,
+        "arrival": 34140
+      },
+      {
+        "trip_id": "02-WER--70-T5-6442",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 33480,
+        "arrival": 34260
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6326",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 33900,
+        "arrival": 34680
+      },
+      {
+        "trip_id": "02-WER--70-T5-6444",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 34080,
+        "arrival": 34800
+      },
+      {
+        "trip_id": "02-WER--70-T5-6222",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 34500,
+        "arrival": 35280
+      },
+      {
+        "trip_id": "02-WER--70-T5-6446",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 34680,
+        "arrival": 35400
+      },
+      {
+        "trip_id": "02-WIL--70-T5-6328",
+        "route": "Williamstown",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 8,
+        "to_sequence": 12,
+        "departure": 35100,
+        "arrival": 35880
+      },
+      {
+        "trip_id": "02-WER--70-T5-6448",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 35280,
+        "arrival": 36000
+      },
+      {
+        "trip_id": "02-WER--70-T5-6224",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_sequence": 9,
+        "to_sequence": 13,
+        "departure": 35700,
+        "arrival": 36480
+      },
+      {
+        "trip_id": "02-WER--70-T5-6450",
+        "route": "Werribee",
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_sequence": 7,
+        "to_sequence": 10,
+        "departure": 35880,
+        "arrival": 36600
+      }
+    ]
+  },
+  "baseline_anchors": [
+    {
+      "scenario": "baseline",
+      "start": "07:00:00",
+      "street_s": 36,
+      "access_s": 30,
+      "entry_delay_s": 0,
+      "platform_ready": "07:01:06",
+      "margin_s": 60,
+      "ascent": "escalator",
+      "exit_delay_s": 0,
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6312",
+      "route": "Williamstown",
+      "arrival_platform": "8",
+      "platform_wait_s": 234,
+      "train_departure": "07:05:00",
+      "ride_s": 840,
+      "train_arrival": "07:19:00",
+      "egress_s": 162,
+      "finish": "07:21:42",
+      "total_s": 1302
+    },
+    {
+      "scenario": "baseline",
+      "start": "07:30:00",
+      "street_s": 36,
+      "access_s": 30,
+      "entry_delay_s": 0,
+      "platform_ready": "07:31:06",
+      "margin_s": 60,
+      "ascent": "escalator",
+      "exit_delay_s": 0,
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6210",
+      "route": "Werribee",
+      "arrival_platform": "8",
+      "platform_wait_s": 234,
+      "train_departure": "07:35:00",
+      "ride_s": 840,
+      "train_arrival": "07:49:00",
+      "egress_s": 162,
+      "finish": "07:51:42",
+      "total_s": 1302
+    },
+    {
+      "scenario": "baseline",
+      "start": "08:00:00",
+      "street_s": 36,
+      "access_s": 30,
+      "entry_delay_s": 0,
+      "platform_ready": "08:01:06",
+      "margin_s": 60,
+      "ascent": "escalator",
+      "exit_delay_s": 0,
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6318",
+      "route": "Williamstown",
+      "arrival_platform": "8",
+      "platform_wait_s": 354,
+      "train_departure": "08:07:00",
+      "ride_s": 840,
+      "train_arrival": "08:21:00",
+      "egress_s": 162,
+      "finish": "08:23:42",
+      "total_s": 1422
+    },
+    {
+      "scenario": "baseline",
+      "start": "08:30:00",
+      "street_s": 36,
+      "access_s": 30,
+      "entry_delay_s": 0,
+      "platform_ready": "08:31:06",
+      "margin_s": 60,
+      "ascent": "escalator",
+      "exit_delay_s": 0,
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6216",
+      "route": "Werribee",
+      "arrival_platform": "8",
+      "platform_wait_s": 234,
+      "train_departure": "08:35:00",
+      "ride_s": 840,
+      "train_arrival": "08:49:00",
+      "egress_s": 162,
+      "finish": "08:51:42",
+      "total_s": 1302
+    }
+  ],
+  "scenarios": {
+    "baseline": {
+      "parameters": {
+        "name": "baseline",
+        "speed_mm_s": 1000,
+        "margin_s": 60,
+        "ascent": "escalator",
+        "entry_delay_s": 0,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1009,
+        "median_s": 1230.0,
+        "p90_s": 1458,
+        "max_s": 1548,
+        "changed_train_or_status": 0
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1062,
+        "median_s": 1242.0,
+        "p90_s": 1482,
+        "max_s": 1542,
+        "changed_train_or_status": 0
+      }
+    },
+    "slower_walk": {
+      "parameters": {
+        "name": "slower_walk",
+        "speed_mm_s": 800,
+        "margin_s": 60,
+        "ascent": "escalator",
+        "entry_delay_s": 0,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1018,
+        "median_s": 1239.0,
+        "p90_s": 1467,
+        "max_s": 1557,
+        "changed_train_or_status": 234
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1062,
+        "median_s": 1242.0,
+        "p90_s": 1482,
+        "max_s": 1542,
+        "changed_train_or_status": 0
+      }
+    },
+    "quicker_walk": {
+      "parameters": {
+        "name": "quicker_walk",
+        "speed_mm_s": 1400,
+        "margin_s": 60,
+        "ascent": "escalator",
+        "entry_delay_s": 0,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 999,
+        "median_s": 1220.0,
+        "p90_s": 1448,
+        "max_s": 1538,
+        "changed_train_or_status": 260
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1002,
+        "median_s": 1182.0,
+        "p90_s": 1422,
+        "max_s": 1482,
+        "changed_train_or_status": 26
+      }
+    },
+    "shorter_margin": {
+      "parameters": {
+        "name": "shorter_margin",
+        "speed_mm_s": 1000,
+        "margin_s": 30,
+        "ascent": "escalator",
+        "entry_delay_s": 0,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 979,
+        "median_s": 1200.0,
+        "p90_s": 1428,
+        "max_s": 1518,
+        "changed_train_or_status": 780
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1002,
+        "median_s": 1182.0,
+        "p90_s": 1422,
+        "max_s": 1482,
+        "changed_train_or_status": 26
+      }
+    },
+    "entry_delay": {
+      "parameters": {
+        "name": "entry_delay",
+        "speed_mm_s": 1000,
+        "margin_s": 60,
+        "ascent": "escalator",
+        "entry_delay_s": 60,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1069,
+        "median_s": 1290.0,
+        "p90_s": 1518,
+        "max_s": 1608,
+        "changed_train_or_status": 1560
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1122,
+        "median_s": 1302.0,
+        "p90_s": 1542,
+        "max_s": 1602,
+        "changed_train_or_status": 26
+      }
+    },
+    "exit_delay": {
+      "parameters": {
+        "name": "exit_delay",
+        "speed_mm_s": 1000,
+        "margin_s": 60,
+        "ascent": "escalator",
+        "entry_delay_s": 0,
+        "exit_delay_s": 60
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1069,
+        "median_s": 1290.0,
+        "p90_s": 1518,
+        "max_s": 1608,
+        "changed_train_or_status": 0
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1122,
+        "median_s": 1302.0,
+        "p90_s": 1542,
+        "max_s": 1602,
+        "changed_train_or_status": 0
+      }
+    },
+    "stairs": {
+      "parameters": {
+        "name": "stairs",
+        "speed_mm_s": 1000,
+        "margin_s": 60,
+        "ascent": "stairs",
+        "entry_delay_s": 0,
+        "exit_delay_s": 0
+      },
+      "every_second": {
+        "starts": 7200,
+        "served": 7200,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1033,
+        "median_s": 1254.0,
+        "p90_s": 1482,
+        "max_s": 1572,
+        "changed_train_or_status": 0
+      },
+      "every_minute": {
+        "starts": 120,
+        "served": 120,
+        "unserved": 0,
+        "distinct_trains": 27,
+        "min_s": 1086,
+        "median_s": 1266.0,
+        "p90_s": 1506,
+        "max_s": 1566,
+        "changed_train_or_status": 0
+      }
+    }
+  },
+  "baseline_selection_windows": [
+    {
+      "first_start": "07:00:00",
+      "last_start_inclusive": "07:02:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6312",
+      "departure": "07:05:00",
+      "arrival": "07:19:00",
+      "finish": "07:21:42"
+    },
+    {
+      "first_start": "07:02:54",
+      "last_start_inclusive": "07:05:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6412",
+      "departure": "07:08:00",
+      "arrival": "07:21:00",
+      "finish": "07:23:42"
+    },
+    {
+      "first_start": "07:05:54",
+      "last_start_inclusive": "07:12:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6208",
+      "departure": "07:15:00",
+      "arrival": "07:29:00",
+      "finish": "07:31:42"
+    },
+    {
+      "first_start": "07:12:54",
+      "last_start_inclusive": "07:15:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6414",
+      "departure": "07:18:00",
+      "arrival": "07:31:00",
+      "finish": "07:33:42"
+    },
+    {
+      "first_start": "07:15:54",
+      "last_start_inclusive": "07:22:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6314",
+      "departure": "07:25:00",
+      "arrival": "07:39:00",
+      "finish": "07:41:42"
+    },
+    {
+      "first_start": "07:22:54",
+      "last_start_inclusive": "07:25:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6416",
+      "departure": "07:28:00",
+      "arrival": "07:41:00",
+      "finish": "07:43:42"
+    },
+    {
+      "first_start": "07:25:54",
+      "last_start_inclusive": "07:32:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6210",
+      "departure": "07:35:00",
+      "arrival": "07:49:00",
+      "finish": "07:51:42"
+    },
+    {
+      "first_start": "07:32:54",
+      "last_start_inclusive": "07:35:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6418",
+      "departure": "07:38:00",
+      "arrival": "07:51:00",
+      "finish": "07:53:42"
+    },
+    {
+      "first_start": "07:35:54",
+      "last_start_inclusive": "07:42:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6316",
+      "departure": "07:45:00",
+      "arrival": "07:59:00",
+      "finish": "08:01:42"
+    },
+    {
+      "first_start": "07:42:54",
+      "last_start_inclusive": "07:45:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6420",
+      "departure": "07:48:00",
+      "arrival": "08:01:00",
+      "finish": "08:03:42"
+    },
+    {
+      "first_start": "07:45:54",
+      "last_start_inclusive": "07:52:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6212",
+      "departure": "07:55:00",
+      "arrival": "08:09:00",
+      "finish": "08:11:42"
+    },
+    {
+      "first_start": "07:52:54",
+      "last_start_inclusive": "07:55:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6422",
+      "departure": "07:58:00",
+      "arrival": "08:11:00",
+      "finish": "08:13:42"
+    },
+    {
+      "first_start": "07:55:54",
+      "last_start_inclusive": "07:59:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6424",
+      "departure": "08:02:00",
+      "arrival": "08:14:00",
+      "finish": "08:16:42"
+    },
+    {
+      "first_start": "07:59:54",
+      "last_start_inclusive": "08:04:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6318",
+      "departure": "08:07:00",
+      "arrival": "08:21:00",
+      "finish": "08:23:42"
+    },
+    {
+      "first_start": "08:04:54",
+      "last_start_inclusive": "08:07:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6426",
+      "departure": "08:10:00",
+      "arrival": "08:23:00",
+      "finish": "08:25:42"
+    },
+    {
+      "first_start": "08:07:54",
+      "last_start_inclusive": "08:12:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6214",
+      "departure": "08:15:00",
+      "arrival": "08:29:00",
+      "finish": "08:31:42"
+    },
+    {
+      "first_start": "08:12:54",
+      "last_start_inclusive": "08:15:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6428",
+      "departure": "08:18:00",
+      "arrival": "08:31:00",
+      "finish": "08:33:42"
+    },
+    {
+      "first_start": "08:15:54",
+      "last_start_inclusive": "08:19:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6430",
+      "departure": "08:22:00",
+      "arrival": "08:34:00",
+      "finish": "08:36:42"
+    },
+    {
+      "first_start": "08:19:54",
+      "last_start_inclusive": "08:24:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6320",
+      "departure": "08:27:00",
+      "arrival": "08:41:00",
+      "finish": "08:43:42"
+    },
+    {
+      "first_start": "08:24:54",
+      "last_start_inclusive": "08:27:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6432",
+      "departure": "08:30:00",
+      "arrival": "08:43:00",
+      "finish": "08:45:42"
+    },
+    {
+      "first_start": "08:27:54",
+      "last_start_inclusive": "08:32:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6216",
+      "departure": "08:35:00",
+      "arrival": "08:49:00",
+      "finish": "08:51:42"
+    },
+    {
+      "first_start": "08:32:54",
+      "last_start_inclusive": "08:35:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6434",
+      "departure": "08:38:00",
+      "arrival": "08:51:00",
+      "finish": "08:53:42"
+    },
+    {
+      "first_start": "08:35:54",
+      "last_start_inclusive": "08:42:53",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6322",
+      "departure": "08:45:00",
+      "arrival": "08:59:00",
+      "finish": "09:01:42"
+    },
+    {
+      "first_start": "08:42:54",
+      "last_start_inclusive": "08:45:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6436",
+      "departure": "08:48:00",
+      "arrival": "09:01:00",
+      "finish": "09:03:42"
+    },
+    {
+      "first_start": "08:45:54",
+      "last_start_inclusive": "08:52:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6218",
+      "departure": "08:55:00",
+      "arrival": "09:09:00",
+      "finish": "09:11:42"
+    },
+    {
+      "first_start": "08:52:54",
+      "last_start_inclusive": "08:55:53",
+      "status": "modelled",
+      "trip_id": "02-WER--70-T5-6438",
+      "departure": "08:58:00",
+      "arrival": "09:11:00",
+      "finish": "09:13:42"
+    },
+    {
+      "first_start": "08:55:54",
+      "last_start_inclusive": "08:59:59",
+      "status": "modelled",
+      "trip_id": "02-WIL--70-T5-6324",
+      "departure": "09:05:00",
+      "arrival": "09:19:00",
+      "finish": "09:21:42"
+    }
+  ],
+  "csv_sha256": "340c84bea740645d32d809da9b35929c344735f748894e7b5e725430fb0602c6",
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

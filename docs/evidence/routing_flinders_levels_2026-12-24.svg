@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 844" width="1340" height="844" role="img" aria-labelledby="heading caption">
+<title id="heading">Flinders Street level labels and the sEN2 fare gate</title>
+<desc id="caption">GTFS places platforms 8 and 9 at level 0, LI5 at 1 and sEN2 at 0. The 84 second walkway does not describe a surveyed gradient. The OSM lift connects minus 1 and 0. The turnstile is on level 0 but has no clear width. The entrance marker has no explicit level. The map shows a separate unconnected turnstile.</desc>
+<defs><clipPath id="bounds"><rect x="713" y="236" width="568" height="426" rx="10"/></clipPath></defs>
+<rect width="1340" height="844" fill="white"/><g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="40" y="38" text-anchor="start" font-weight="700" font-size="16" fill="#00695F">HOMEREACH    /    FOOTSCRAY TO FLINDERS STREET</text>
+<text x="1298" y="38" text-anchor="end" font-weight="700" font-size="16" fill="#486477">RESEARCH ONLY     •     13 OCT 2026 SERVICE</text>
+<text x="40" y="93" text-anchor="start" font-weight="700" font-size="40" fill="#122F44">The lift, the level change and the wide gate</text>
+<text x="40" y="134" text-anchor="start" font-weight="400" font-size="20" fill="#486477">All four lifts in this study show the same pattern. The published walkway changes level on the way to Swanston Street.</text>
+<polyline points="40.00,159.00 1300.00,159.00" fill="none" stroke="#C8D8DE" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="43" y="201" text-anchor="start" font-weight="700" font-size="24" fill="#122F44">How the two sources label the route</text>
+<text x="43" y="231" text-anchor="start" font-weight="400" font-size="17" fill="#486477">Read down each column. Levels are relative to each source.</text>
+<text x="56" y="278" text-anchor="start" font-weight="700" font-size="17" fill="#486477">From train to street</text>
+<text x="365" y="278" text-anchor="middle" font-weight="700" font-size="17" fill="#305C75">GTFS</text>
+<text x="555" y="278" text-anchor="middle" font-weight="700" font-size="17" fill="#00695F">OpenStreetMap</text>
+<text x="56" y="324" text-anchor="start" font-weight="400" font-size="18" fill="#122F44">Platforms 8 and 9</text>
+<rect x="280" y="294" width="170" height="43" rx="7" fill="#E9F2F7"/>
+<text x="365" y="322" text-anchor="middle" font-weight="700" font-size="21" fill="#305C75">0</text>
+<rect x="470" y="294" width="170" height="43" rx="7" fill="#E5F4F0"/>
+<text x="555" y="322" text-anchor="middle" font-weight="700" font-size="21" fill="#00695F">−1</text>
+<text x="56" y="381" text-anchor="start" font-weight="700" font-size="18" fill="#122F44">Lift landing · LI5</text>
+<rect x="280" y="351" width="170" height="43" rx="7" fill="#E9F2F7"/>
+<text x="365" y="379" text-anchor="middle" font-weight="700" font-size="21" fill="#305C75">1</text>
+<rect x="470" y="351" width="170" height="43" rx="7" fill="#E5F4F0"/>
+<text x="555" y="379" text-anchor="middle" font-weight="700" font-size="17" fill="#00695F">0 inferred</text>
+<text x="56" y="438" text-anchor="start" font-weight="400" font-size="18" fill="#122F44">Myki gate</text>
+<rect x="280" y="408" width="170" height="43" rx="7" fill="#F1F6F7"/>
+<text x="365" y="436" text-anchor="middle" font-weight="400" font-size="17" fill="#486477">No gate row</text>
+<rect x="470" y="408" width="170" height="43" rx="7" fill="#E5F4F0"/>
+<text x="555" y="436" text-anchor="middle" font-weight="700" font-size="21" fill="#00695F">0</text>
+<text x="56" y="495" text-anchor="start" font-weight="400" font-size="18" fill="#122F44">sEN2 entrance</text>
+<rect x="280" y="465" width="170" height="43" rx="7" fill="#E9F2F7"/>
+<text x="365" y="493" text-anchor="middle" font-weight="700" font-size="21" fill="#305C75">0</text>
+<rect x="470" y="465" width="170" height="43" rx="7" fill="#F1F6F7"/>
+<text x="555" y="493" text-anchor="middle" font-weight="400" font-size="17" fill="#486477">No level tag</text>
+<text x="45" y="558" text-anchor="start" font-weight="700" font-size="21" fill="#122F44">What would changing one label do?</text>
+<rect x="45" y="574" width="122" height="35" rx="7" fill="#F1EEFA"/>
+<text x="106" y="597" text-anchor="middle" font-weight="700" font-size="17" fill="#674796">LI5 to 0</text>
+<text x="187" y="597" text-anchor="start" font-weight="400" font-size="17" fill="#122F44">Both lift links would join equal levels.</text>
+<text x="187" y="622" text-anchor="start" font-weight="400" font-size="17" fill="#122F44">The walk to CN1 would change levels.</text>
+<rect x="45" y="646" width="122" height="35" rx="7" fill="#F1EEFA"/>
+<text x="106" y="669" text-anchor="middle" font-weight="700" font-size="17" fill="#674796">sEN2 to 1</text>
+<text x="187" y="669" text-anchor="start" font-weight="400" font-size="17" fill="#122F44">Eleven walkway changes disappear. The link</text>
+<text x="187" y="694" text-anchor="start" font-weight="400" font-size="17" fill="#122F44">to the replacement bus stop gains one.</text>
+<polyline points="675.00,190.00 675.00,708.00" fill="none" stroke="#C8D8DE" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="710" y="201" text-anchor="start" font-weight="700" font-size="24" fill="#122F44">Where the path meets the fence</text>
+<text x="710" y="226" text-anchor="start" font-weight="400" font-size="16" fill="#486477">Detail of the northern Swanston Street exit</text>
+<rect x="713" y="236" width="568" height="426" rx="12" fill="#F1F6F7"/>
+<g clip-path="url(#bounds)">
+<polyline points="1274.57,1223.71 969.00,423.00 960.85,396.83 949.52,369.10 880.87,188.98 628.17,194.71 622.99,194.83 618.74,194.92 614.49,195.01 609.31,195.12 604.69,195.22 598.96,195.35 593.42,195.47 588.61,195.57 583.80,195.68 577.33,195.82 572.16,195.93 567.35,196.04 461.54,161.04" fill="none" stroke="#AF4420" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="598.38,559.29 969.00,423.00 1077.44,383.34 1163.67,351.62" fill="none" stroke="#00695F" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+<circle cx="960.85" cy="396.83" r="7" fill="#AF4420" stroke="white" stroke-width="2"/>
+<circle cx="949.52" cy="369.10" r="7" fill="#AF4420" stroke="white" stroke-width="2"/>
+<circle cx="969.00" cy="423.00" r="10" fill="#AF4420" stroke="white" stroke-width="2"/>
+<circle cx="1077.44" cy="383.34" r="8" fill="white" stroke="#00695F" stroke-width="4"/>
+<circle cx="1027.72" cy="614.30" r="8" fill="white" stroke="#674796" stroke-width="3"/>
+</g>
+<text x="741" y="272" text-anchor="start" font-weight="700" font-size="16" fill="#486477">Paid side</text>
+<text x="1124" y="272" text-anchor="start" font-weight="700" font-size="16" fill="#486477">Street side</text>
+<text x="1255" y="269" text-anchor="middle" font-weight="700" font-size="14" fill="#122F44">N</text>
+<polyline points="1255.00,304.00 1255.00,277.00" fill="none" stroke="#122F44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="1248.00,284.00 1255.00,277.00 1262.00,284.00" fill="none" stroke="#122F44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="944.00,373.00 913.00,335.00 743.00,335.00" fill="none" stroke="#AF4420" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="743" y="322" text-anchor="start" font-weight="700" font-size="16" fill="#AF4420">Other turnstiles</text>
+<polyline points="1079.00,371.00 1104.00,336.00 1233.00,336.00" fill="none" stroke="#00695F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="1104" y="326" text-anchor="start" font-weight="700" font-size="16" fill="#00695F">sEN2 marker</text>
+<text x="744" y="451" text-anchor="start" font-weight="700" font-size="18" fill="#00695F">From LI5</text>
+<polyline points="873.00,445.00 891.00,452.00 882.00,468.00" fill="none" stroke="#00695F" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="982.00,435.00 1033.00,483.00 1053.00,483.00" fill="none" stroke="#AF4420" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<text x="1065" y="481" text-anchor="start" font-weight="700" font-size="17" fill="#AF4420">Shared turnstile</text>
+<text x="1065" y="505" text-anchor="start" font-weight="400" font-size="16" fill="#486477">6738695240</text>
+<text x="1065" y="529" text-anchor="start" font-weight="400" font-size="16" fill="#486477">Width unknown</text>
+<polyline points="1015.00,612.00 973.00,583.00 744.00,583.00" fill="none" stroke="#674796" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<text x="744" y="549" text-anchor="start" font-weight="700" font-size="17" fill="#674796">Detached point</text>
+<text x="744" y="572" text-anchor="start" font-weight="400" font-size="16" fill="#486477">0.635 m off the fence</text>
+<polyline points="1175.00,631.00 1238.00,631.00" fill="none" stroke="#122F44" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="1175.00,626.00 1175.00,636.00" fill="none" stroke="#122F44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="1238.00,626.00 1238.00,636.00" fill="none" stroke="#122F44" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="1207" y="617" text-anchor="middle" font-weight="400" font-size="15" fill="#122F44">3 m</text>
+<text x="714" y="696" text-anchor="start" font-weight="700" font-size="18" fill="#122F44">17 turnstiles on this fence. Two share corridor nodes.</text>
+<rect x="40" y="731" width="1260" height="58" rx="9" fill="#FCF1E9"/>
+<text x="61" y="768" text-anchor="start" font-weight="700" font-size="18" fill="#AF4420">The layout supports a possible level exit. The wide lane and its operation on the service date are unverified.</text>
+<text x="42" y="820" text-anchor="start" font-weight="400" font-size="15" fill="#486477">© OpenStreetMap contributors, ODbL 1.0 via Geofabrik, 1 Oct 2026   •   State of Victoria, Department of Transport and Planning, GTFS, CC BY 4.0</text>
+</g></svg>

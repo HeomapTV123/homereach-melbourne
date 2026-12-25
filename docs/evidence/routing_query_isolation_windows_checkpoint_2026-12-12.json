@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "checkpoint": "routing_query_isolation_windows",
+  "review_date": "2026-12-12",
+  "review_timezone": "Asia/Saigon",
+  "review_status": "passed",
+  "status": "passed",
+  "implementation_commit": "f4396c8bde91a40d0c332063a9959f3dfc836268",
+  "branch": "feat/commute-location-review",
+  "evidence_level": "supplied_terminal_and_complete_raw_JSON_with_frozen_validator_replay",
+  "supplied_terminal": {
+    "git_pull_from": "42c2da3a621d99e836d8a651c4c728ce32bda512",
+    "git_pull_to": "f4396c8bde91a40d0c332063a9959f3dfc836268",
+    "git_pull_result": "Fast-forward",
+    "git_log_line": "f4396c8 (HEAD -> feat/commute-location-review, origin/feat/commute-location-review) feat: isolate a rejected transfer in a private R5 scenario and verify base passenger access",
+    "git_status_short_branch": null,
+    "command": "conda run --no-capture-output --prefix \"D:\\homereach-conda\\envs\\homereach-routing\" python -B scripts/run_routing_query_isolation_test.py --jar \"D:\\homereach-conda\\r5-engine\\r5-v7.5.1-r5py-all.jar\" --work-root \"D:\\homereach-conda\\tmp\" --json > \"%HOMEREACH_ISOLATION_REPORT%\"",
+    "exit_code": 0,
+    "reported_output_path": "D:\\homereach-conda\\tmp\\routing-query-isolation-779-6031.json",
+    "reported_output_bytes": 7181787,
+    "overall": "passed",
+    "cases_passed": 8,
+    "native_cases_passed": 8,
+    "physical_cases_passed": 8,
+    "networks_attempted": 8,
+    "scenario_copies_attempted": 4,
+    "native_samples": 720,
+    "native_paths": 380,
+    "options_checked": 380,
+    "accepted_options": 228,
+    "rejected_options": 152,
+    "retries_checked": 4,
+    "controls_checked": 12,
+    "control_paths_using_excluded_trip": 12,
+    "recovered_options": 76,
+    "no_feasible_cases": 2,
+    "query_isolation_verified": true,
+    "projection_input_fingerprints_verified": true,
+    "adapter_source_fingerprints_verified": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "problems": [],
+    "note": "The directory listing and the first summary command were joined on one line after exit 0. The subsequent separate summary command parsed the report successfully. All displayed counts, flags and decisions match the uploaded file."
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_query_isolation_windows_2026-12-12.json",
+    "bytes": 7181787,
+    "sha256": "b69d1fab51924dcac390f5bc6ae6b2f6e6e8bd255dad57457a34d977a8be8ce0",
+    "lf_bytes": 229606,
+    "crlf_line_endings": 229606,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T11:03:38.875180+00:00",
+    "elapsed_seconds": 63.594
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "linux_report": {
+    "path": "docs/evidence/routing_query_isolation_linux_2026-12-12.json",
+    "bytes": 6952680,
+    "sha256": "3829c02ea2f947a928bcce6ed1b491505865ac9c49b1b0b860c9fafcc97d375c",
+    "lf_bytes": 229606,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-12T08:12:01.597130+00:00",
+    "elapsed_seconds": 14.83
+  },
+  "linux_implementation_review": "docs/evidence/routing_query_isolation_review_2026-12-12.json",
+  "platform_comparison": "docs/evidence/routing_query_isolation_platform_comparison_2026-12-12.json",
+  "platform_comparison_sha256": "ed98c825f2dae0fcbfe396ff8edef9ff1923ef99d129ab036fd54db47c660fe9",
+  "platform_comparison_counts": {
+    "total_parsed_differences": 1230,
+    "bus_distance_fields": 1216,
+    "distinct_bus_legs": 760,
+    "bus_distance_fields_by_array": {
+      "rows": 760,
+      "corrected_rows": 456
+    },
+    "runtime_or_execution_metadata_fields": 14,
+    "unclassified_differences": 0
+  },
+  "result_counts": {
+    "cases_passed": 8,
+    "native_cases_passed": 8,
+    "physical_cases_passed": 8,
+    "networks_attempted": 8,
+    "scenario_copies_attempted": 4,
+    "native_samples": 720,
+    "native_paths": 380,
+    "options_checked": 380,
+    "accepted_options": 228,
+    "rejected_options": 152,
+    "retries_checked": 4,
+    "controls_checked": 12,
+    "control_paths_using_excluded_trip": 12,
+    "recovered_options": 76,
+    "no_feasible_cases": 2
+  },
+  "decisions": [
+    {
+      "id": "mixed_tight",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retried": true,
+      "outcome": "recovered",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "mixed_valid",
+      "first_trip_id": "INTERSTOP_BC_61",
+      "retried": false,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_61",
+      "boarding_time": "2026-10-14T01:22:08",
+      "options": 38
+    },
+    {
+      "id": "mixed_none",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retried": true,
+      "outcome": "no_feasible_connection",
+      "selected_trip_id": null,
+      "boarding_time": null,
+      "options": 0
+    },
+    {
+      "id": "mixed_native_skip",
+      "first_trip_id": "INTERSTOP_BC_120",
+      "retried": false,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "same_day_tight",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retried": true,
+      "outcome": "recovered",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    },
+    {
+      "id": "same_day_valid",
+      "first_trip_id": "INTERSTOP_BC_61",
+      "retried": false,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_61",
+      "boarding_time": "2026-10-14T01:22:08",
+      "options": 38
+    },
+    {
+      "id": "same_day_none",
+      "first_trip_id": "INTERSTOP_BC_60",
+      "retried": true,
+      "outcome": "no_feasible_connection",
+      "selected_trip_id": null,
+      "boarding_time": null,
+      "options": 0
+    },
+    {
+      "id": "same_day_native_skip",
+      "first_trip_id": "INTERSTOP_BC_120",
+      "retried": false,
+      "outcome": "accepted_first_search",
+      "selected_trip_id": "INTERSTOP_BC_120",
+      "boarding_time": "2026-10-14T01:23:07",
+      "options": 38
+    }
+  ],
+  "runtime": {
+    "windows": {
+      "python": "3.12.16",
+      "java": "21.0.10",
+      "r5py": "1.1.7",
+      "numpy": "2.3.5",
+      "pandas": "3.0.3"
+    },
+    "linux": {
+      "python": "3.12.16",
+      "java": "21.0.13.1",
+      "r5py": "1.1.7",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1"
+    },
+    "warnings": [
+      "The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.",
+      "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+    ],
+    "warnings_match": true,
+    "jar_sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+  },
+  "offline_replay": {
+    "status": "passed",
+    "method": "Discard all 19 derived fields, reset status to completed and rerun the published validators and parent checks for each platform. Require strict equality of all parsed values and types.",
+    "matching_derived_fields": [
+      "case_diagnostics",
+      "retry_diagnostics",
+      "decisions",
+      "query_isolation_verified",
+      "retries_checked",
+      "controls_checked",
+      "control_paths_using_excluded_trip",
+      "recovered_options",
+      "no_feasible_cases",
+      "cases_passed",
+      "native_cases_passed",
+      "physical_cases_passed",
+      "native_samples",
+      "native_paths",
+      "options_checked",
+      "accepted_options",
+      "rejected_options",
+      "projection_input_fingerprints_verified",
+      "adapter_source_fingerprints_verified"
+    ],
+    "linux_complete_replay_matches": true,
+    "windows_complete_replay_matches": true,
+    "duplicate_json_keys": 0,
+    "execution_source_hashes_verified_against_commit": 52,
+    "staged_inputs_verified": 19,
+    "regenerated_original_and_projected_gtfs_archives": 16,
+    "regenerated_projection_ledgers": 8,
+    "street_grid_rehashed": true,
+    "independent_release_jar_rehashed": true
+  },
+  "independent_checks": {
+    "status": "passed",
+    "method": "Independent Python standard-library replay of catalog schedules, endpoint costs, native paths, five-leg timelines, private retries and direct passenger controls.",
+    "sha256": "b69d1fab51924dcac390f5bc6ae6b2f6e6e8bd255dad57457a34d977a8be8ce0",
+    "passenger_a": {
+      "samples": 720,
+      "native_paths": 380,
+      "raw_legs": 1900,
+      "rejected": 152,
+      "accepted": 228,
+      "recovered": 76,
+      "unrecoverable": 76,
+      "corrected_elapsed_range_seconds": [
+        1479.0,
+        1755.0
+      ],
+      "recovered_delay_seconds": 60,
+      "maximum_corrected_balance_error_seconds": 0
+    },
+    "passenger_b": {
+      "controls": 12,
+      "samples": 720,
+      "paths": 96,
+      "empty_samples": 624,
+      "refused_trip_catches_by_phase": {
+        "before_copy": 4,
+        "private_ready": 4,
+        "after_retry": 4
+      }
+    },
+    "decisions_recomputed": 8,
+    "scope": "Live JVM references and phase order are reported by the worker. The audit verifies the retained snapshots and outcomes."
+  },
+  "prior_rebuilt_network_comparison": {
+    "windows": {
+      "reference": "docs/evidence/routing_alternatives_windows_2026-12-12.json",
+      "original_queries_exactly_equal": 8,
+      "retry_queries_equal_except_for_identity_fields": 4,
+      "identity_changes": {
+        "id": 4,
+        "scoped_stop_id": 32,
+        "scoped_trip_id": 20,
+        "feed": 304,
+        "case_id": 4
+      },
+      "other_differences": 0
+    },
+    "linux": {
+      "reference": "docs/evidence/routing_alternatives_linux_2026-12-11.json",
+      "original_queries_exactly_equal": 8,
+      "retry_queries_equal_except_for_identity_fields": 4,
+      "identity_changes": {
+        "id": 4,
+        "scoped_stop_id": 32,
+        "scoped_trip_id": 20,
+        "feed": 304,
+        "case_id": 4
+      },
+      "other_differences": 0
+    }
+  },
+  "focused_linux_regression": {
+    "passed": 177,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "elapsed_seconds": 4.78,
+    "modules": [
+      "oracle",
+      "passenger",
+      "runner",
+      "worker"
+    ]
+  },
+  "production_correction": false,
+  "routing_ready": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "next_bounded_work": "Test a single search where some arrivals can board the early bus and others need a later connection.",
+  "evidence_limits": [
+    "The Windows terminal did not include a working-tree status. The 52 execution fingerprints match the published commit.",
+    "Offline review verifies the recorded Java identity checks and observable outcomes. Only the live worker observed the references.",
+    "The four-stop fixture uses serial queries. Concurrency, city-scale performance and real Melbourne journeys remain open."
+  ]
+}

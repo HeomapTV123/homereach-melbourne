@@ -1,0 +1,1393 @@
+{
+  "schema_version": 1,
+  "stage": "development_network_implementation_review",
+  "status": "implementation_verified_real_melbourne_run_pending",
+  "baseline_commit": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+  "purpose": "Bounded native construction and source-bound link observations for the provisional Footscray/Flinders development pair; no journey or production activation.",
+  "windows_input_acceptance": {
+    "report": "docs/evidence/routing_development_inputs_windows_2026-12-21.json",
+    "bytes": 92953,
+    "sha256": "c94eb90c9ac7a4dad9f19c58868c9c39c399f5fac41208ac53b9a11159333ab1",
+    "review": "docs/evidence/routing_development_inputs_windows_review_2026-12-21.json",
+    "original_upload_preserved": true,
+    "terminal_exit_separately_observed": false
+  },
+  "execution_source_sha256": {
+    "scripts/check_routing_development_network.py": "0e1af80d232b6cc39db80d6b9f343f68ea205144e94d01dc45ca6a4c4d414943",
+    "scripts/_routing_development_network_worker.py": "7901a07761ffe4342a2db91441395e2a96a39cd5f7eca2cc30522640b68097b0",
+    "scripts/routing_development_network_runtime.py": "74c1a8db25144de5427a6224eb029dfb8291c0b95f1a1a3525721bb8bb5b8c53",
+    "scripts/routing_development_network_native.py": "09f8dbf4257842684da4d9cbb5cbdfa65fc42d15d6b48514529856c05f191d16",
+    "scripts/routing_development_network_validation.py": "b6236be403d8a7ef1a9d67bedf74a41db4f22f3df819554298718c127962e21f",
+    "scripts/check_routing_runtime.py": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+    "src/homereach/__init__.py": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+    "src/homereach/routing/__init__.py": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+    "src/homereach/routing/development_inputs.py": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+    "src/homereach/routing/development_gtfs.py": "658b8eae76fbe16e0e6920876aa29b21c58765cd6ebdbba64c40656d9c54e395",
+    "src/homereach/routing/preflight.py": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+    "src/homereach/routing/timetable_audit.py": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+    "src/homereach/routing/stop_times_audit.py": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+    "src/homereach/transport/__init__.py": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+    "src/homereach/transport/gtfs.py": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+    "src/homereach/transport/snapshot.py": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+    "src/homereach/transport/service.py": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+    "scripts/check_routing_development_inputs.py": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee"
+  },
+  "native_runtime_contract": {
+    "jar": {
+      "filename": "r5-v7.5.1-r5py-all.jar",
+      "bytes": 64437972,
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+    },
+    "python": "3.12",
+    "r5py": "1.1.7",
+    "java_major": 21,
+    "max_heap_bytes": 4294967296,
+    "timeout_seconds": 900,
+    "report_limit_bytes": 16777216,
+    "r5py_source_sha256": {
+      "__init__.py": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+      "r5/transport_network.py": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+      "r5/transit_layer.py": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+      "r5/street_layer.py": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+      "util/working_copy.py": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+      "util/config.py": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+      "util/jvm.py": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022"
+    },
+    "loader_behavior": {
+      "allow_errors": false,
+      "transfer_configuration": "OSM_ONLY",
+      "source_transfer_rules_applied": false,
+      "source_pathways_interpreted": false,
+      "source_levels_interpreted": false,
+      "source_platform_codes_interpreted": false,
+      "shape_loading_requested": true,
+      "shape_semantics_verified": false,
+      "constructor_precomputes_street_transfers_and_distance_tables": true,
+      "source_tables_removed_or_rewritten": false
+    }
+  },
+  "native_fixture_verification": {
+    "report": "docs/evidence/routing_development_network_fixture_linux_2026-12-21.json",
+    "bytes": 84233,
+    "sha256": "33046c5445dc17ac73aac08cdc6165967ee45023d5a97addeb1a7f667fabca4f",
+    "worker_exit": 0,
+    "elapsed_seconds": 8.007,
+    "independent_checks_passed": 98,
+    "root_capture_audit": {
+      "status": "passed",
+      "raw_report": {
+        "bytes": 84233,
+        "sha256": "33046c5445dc17ac73aac08cdc6165967ee45023d5a97addeb1a7f667fabca4f"
+      },
+      "raw_worker": {
+        "bytes": 43407,
+        "sha256": "8ed3847e5297bb3eae73cb085947265c5fec2df1ef568b165c0ff88fd277685c"
+      },
+      "raw_worker_equals_nested": true,
+      "current_execution_source_hashes_matched": 18,
+      "parent_validation_problems": [],
+      "fixture_regenerated_byte_for_byte": {
+        "victoria-261001.osm.pbf": true,
+        "train.gtfs.zip": true
+      },
+      "prepared_inventory_regenerated_exactly": true,
+      "independent_fixture_checks": 98,
+      "worker_exit": 0,
+      "elapsed_seconds": 8.007,
+      "source_and_cleanup_flags_all_true": true,
+      "native_engine_reexecuted_by_root_audit": false
+    },
+    "source_locations": 10,
+    "native_catalog": {
+      "source_feed_id": "train.gtfs",
+      "native_feed_ids": [
+        "train.gtfs"
+      ],
+      "source_stop_count": 10,
+      "native_stop_count": 10,
+      "native_stop_record_count": 10,
+      "native_street_link_count": 10,
+      "source_stops_sha256": "fcdeccc0b0518499fef16550616effd4f92f4b3193cfdeaa2b8867e40d4f7d07",
+      "source_stop_ids_sha256": "9830b65b0e62ab45d9512b300dd128e8c5377b9d485b496eca70b83f9aeb4486",
+      "expected_native_stop_ids_sha256": "ed66dcb52cafe3fb87f5e9fa636584153086d13aef2e4f8959e95572a5a55bed",
+      "native_stop_ids_sha256": "ed66dcb52cafe3fb87f5e9fa636584153086d13aef2e4f8959e95572a5a55bed",
+      "native_duplicate_stop_ids": [],
+      "missing_native_stop_ids": [],
+      "extra_native_stop_ids": [],
+      "native_stop_field_mismatches": [],
+      "route_count": 2,
+      "trip_pattern_count": 2,
+      "trip_schedule_count": 3,
+      "service_count": 2,
+      "route_type_counts": {
+        "400": 2
+      },
+      "gtfs_transfer_source_count": 0
+    },
+    "link_summary": {
+      "linked_source_stop_ids": [
+        "test:station:west",
+        "test:west:platform:1",
+        "test:west:platform:unused",
+        "test:west:entry",
+        "test:west:hall",
+        "test:station:east",
+        "test:east:platform:1",
+        "test:east:entry",
+        "test:east:hall"
+      ],
+      "unlinked_source_stop_ids": [
+        "test:west:platform:far"
+      ]
+    },
+    "approach_candidates": [
+      true,
+      false
+    ],
+    "graph_counts": {
+      "vertices": 61,
+      "directed_edges": 190
+    },
+    "fixture_source": "tests/development_network_fixture.py",
+    "verification_driver_snapshot": "docs/evidence/routing_development_network_probe_source_2026-12-21.py.txt",
+    "driver_snapshot_note": "Exact verification source, including historical execution paths. The supported real-input CLI is scripts/check_routing_development_network.py."
+  },
+  "native_execution_history": [
+    {
+      "run": "first",
+      "capture": {
+        "bytes": 40830,
+        "sha256": "f7dafc2195b1331b76f11e8436e3cd652b1f4ca91c6ac981ccc10c32b93a4903"
+      },
+      "status": "failed",
+      "worker_exit": 1,
+      "elapsed_seconds": 7.928,
+      "classification": "Fixture defect: a header-only calendar_dates table was rejected under strict native loading. One valid exception was added; the selected-date counts stayed unchanged.",
+      "problems": [
+        "Worker did not complete the requested inspection.",
+        "Worker did not preserve the pinned loader's feature limitations.",
+        "Native network construction did not complete.",
+        "Native development observation validation: Native observations must be an object.",
+        "Native worker exited with code 1.",
+        "Worker returned no native observation."
+      ],
+      "worker_error": "GtfsFileError: Could not load GTFS file train.gtfs.zip. \nEmptyTableError: calendar_dates line 0: Table is present in zip file, but it has no entries.",
+      "preservation_and_cleanup": {
+        "staged_inputs_unchanged": true,
+        "original_inputs_unchanged": true,
+        "execution_sources_unchanged": true,
+        "temporary_workspace_removed": true
+      }
+    },
+    {
+      "run": "second",
+      "capture": {
+        "bytes": 39577,
+        "sha256": "15fd5fd1c2b33af050c964eeb29d674e5626d0b131150e4f80d44613bd548387"
+      },
+      "status": "failed",
+      "worker_exit": 1,
+      "elapsed_seconds": 8.855,
+      "classification": "Observer bridge defect: native Trove primitive lists lacked Python length/iteration protocols. Explicit size/toArray calls and faithful boundary regressions corrected it.",
+      "problems": [
+        "Worker did not complete the requested inspection.",
+        "Native development observation validation: Native observations must be an object.",
+        "Native worker exited with code 1.",
+        "Worker returned no native observation."
+      ],
+      "worker_error": "TypeError: object of type 'gnu.trove.list.array.TIntArrayList' has no len()",
+      "preservation_and_cleanup": {
+        "staged_inputs_unchanged": true,
+        "original_inputs_unchanged": true,
+        "execution_sources_unchanged": true,
+        "temporary_workspace_removed": true
+      }
+    },
+    {
+      "run": "third",
+      "capture": {
+        "bytes": 84233,
+        "sha256": "cdc3d7289ca757c94357566794933a9121fb45f12ddf4b9fffc87259e30cb9ef"
+      },
+      "status": "passed",
+      "worker_exit": 0,
+      "elapsed_seconds": 11.75,
+      "classification": "Successful integration before the final embedded-Java pre-load guard; retained as intermediate evidence.",
+      "problems": [],
+      "worker_error": null,
+      "preservation_and_cleanup": {
+        "staged_inputs_unchanged": true,
+        "original_inputs_unchanged": true,
+        "execution_sources_unchanged": true,
+        "temporary_workspace_removed": true
+      }
+    },
+    {
+      "run": "fourth",
+      "capture": {
+        "bytes": 84233,
+        "sha256": "33046c5445dc17ac73aac08cdc6165967ee45023d5a97addeb1a7f667fabca4f"
+      },
+      "status": "passed",
+      "worker_exit": 0,
+      "elapsed_seconds": 8.007,
+      "classification": "Successful integration on the final source bytes, including the embedded-Java guard.",
+      "problems": [],
+      "worker_error": null,
+      "preservation_and_cleanup": {
+        "staged_inputs_unchanged": true,
+        "original_inputs_unchanged": true,
+        "execution_sources_unchanged": true,
+        "temporary_workspace_removed": true
+      }
+    }
+  ],
+  "focused_verification": {
+    "tests": 127,
+    "passed": 127,
+    "elapsed_seconds": 1.36,
+    "groups": {
+      "lifecycle_process_and_worker": 43,
+      "native_observer": 11,
+      "independent_observation_validator": 73
+    },
+    "red_before_green": [
+      "Absent new entry point/observer/validator",
+      "Readable timeout result was discarded",
+      "Nonempty GTFS transfer map was accepted under OSM_ONLY",
+      "Trove list Python length/iteration assumption",
+      "Wrong embedded Java major reached network construction"
+    ]
+  },
+  "full_suite": {
+    "tests": 7402,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 536.693,
+    "command": [
+      "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-o",
+      "addopts=",
+      "--junitxml=/workspace/scratch/332aeafe9da6/development-network-verification/full-suite.xml"
+    ]
+  },
+  "ci_equivalent_gates": [
+    {
+      "name": "build",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-m",
+        "build",
+        "--wheel",
+        "--no-isolation",
+        "--outdir",
+        "/workspace/scratch/332aeafe9da6/development-network-verification/wheel"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "exit_code": 0,
+      "elapsed_seconds": 1.228
+    },
+    {
+      "name": "wheel-install",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--force-reinstall",
+        "--no-index",
+        "--no-deps",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "/workspace/scratch/332aeafe9da6/development-network-verification/wheel/requirements.txt"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "exit_code": 0,
+      "elapsed_seconds": 0.744
+    },
+    {
+      "name": "pip-check",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "exit_code": 0,
+      "elapsed_seconds": 0.511
+    },
+    {
+      "name": "installed-imports",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import homereach.routing.development_inputs as d; import homereach.routing.development_gtfs as g; import json; print(json.dumps({'development_inputs':d.__file__,'development_gtfs':g.__file__})); assert 'site-packages' in d.__file__ and 'site-packages' in g.__file__"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/development-network-verification",
+      "exit_code": 0,
+      "elapsed_seconds": 0.695
+    },
+    {
+      "name": "compile",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-c",
+        "import compileall,json,pathlib,sys; sys.pycache_prefix='/workspace/scratch/332aeafe9da6/development-network-verification/pycache'; roots=[pathlib.Path(p) for p in ('src','app','scripts')]; files=[f for p in roots for f in p.rglob('*.py')]; results=[compileall.compile_dir(str(p),quiet=2,force=True) for p in roots]; print(json.dumps({'python_files':len(files),'all_compiled':all(results)})); assert all(results)"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "exit_code": 0,
+      "elapsed_seconds": 0.657
+    },
+    {
+      "name": "full-suite",
+      "arguments": [
+        "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "addopts=",
+        "--junitxml=/workspace/scratch/332aeafe9da6/development-network-verification/full-suite.xml"
+      ],
+      "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+      "exit_code": 0,
+      "elapsed_seconds": 541.05
+    }
+  ],
+  "final_package_verification": {
+    "purpose": "Final README metadata update after successful full suite; runtime and wheel Python contents unchanged.",
+    "steps": [
+      {
+        "name": "build",
+        "arguments": [
+          "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+          "-m",
+          "build",
+          "--wheel",
+          "--no-isolation",
+          "--outdir",
+          "/workspace/scratch/332aeafe9da6/development-network-verification/wheel-final"
+        ],
+        "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+        "exit_code": 0,
+        "elapsed_seconds": 1.375
+      },
+      {
+        "name": "wheel-install",
+        "arguments": [
+          "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "--force-reinstall",
+          "--no-index",
+          "--no-deps",
+          "--require-hashes",
+          "--only-binary=:all:",
+          "-r",
+          "/workspace/scratch/332aeafe9da6/development-network-verification/wheel-final/requirements.txt"
+        ],
+        "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+        "exit_code": 0,
+        "elapsed_seconds": 1.083
+      },
+      {
+        "name": "pip-check",
+        "arguments": [
+          "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "cwd": "/workspace/scratch/332aeafe9da6/homereach-melbourne",
+        "exit_code": 0,
+        "elapsed_seconds": 0.4
+      },
+      {
+        "name": "installed-imports",
+        "arguments": [
+          "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import homereach.routing.development_inputs as d; import homereach.routing.development_gtfs as g; import json; print(json.dumps({'development_inputs':d.__file__,'development_gtfs':g.__file__})); assert 'site-packages' in d.__file__ and 'site-packages' in g.__file__"
+        ],
+        "cwd": "/workspace/scratch/332aeafe9da6/development-network-verification",
+        "exit_code": 0,
+        "elapsed_seconds": 0.805
+      }
+    ],
+    "wheel": {
+      "name": "homereach_melbourne-0.1.0-py3-none-any.whl",
+      "bytes": 136543,
+      "sha256": "7d975a50487a8ebf8c7ea287eb7fdf04fd1b640d0edb3ce22e12136fcfea3885"
+    },
+    "previous_wheel": {
+      "name": "homereach_melbourne-0.1.0-py3-none-any.whl",
+      "bytes": 136538,
+      "sha256": "276cfce079e05921dd19d039ed4692f2aea8d378292a4927b584b25b8f117f24"
+    },
+    "readme": {
+      "name": "README.md",
+      "bytes": 46281,
+      "sha256": "77bfb62283fac0c369873912f9fad39abcbb648977cf3894ff5c08e98fa7f493"
+    },
+    "metadata_readme_matches_checkout": true,
+    "changed_wheel_members": [
+      "homereach_melbourne-0.1.0.dist-info/METADATA",
+      "homereach_melbourne-0.1.0.dist-info/RECORD"
+    ],
+    "unchanged_python_member_count": 35,
+    "runtime_content_unchanged_since_full_suite": true
+  },
+  "compile_result": {
+    "python_files": 176,
+    "all_compiled": true
+  },
+  "independent_integrated_review": {
+    "schema_version": 1,
+    "scope": "Independent read-only integrated review of new development-network parent, worker, runtime boundaries, native observer, validator, tests and guide against 5edb729",
+    "baseline_commit": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+    "reviewed_file_sha256": {
+      "scripts/check_routing_development_network.py": "0e1af80d232b6cc39db80d6b9f343f68ea205144e94d01dc45ca6a4c4d414943",
+      "scripts/_routing_development_network_worker.py": "7901a07761ffe4342a2db91441395e2a96a39cd5f7eca2cc30522640b68097b0",
+      "scripts/routing_development_network_runtime.py": "74c1a8db25144de5427a6224eb029dfb8291c0b95f1a1a3525721bb8bb5b8c53",
+      "scripts/routing_development_network_native.py": "09f8dbf4257842684da4d9cbb5cbdfa65fc42d15d6b48514529856c05f191d16",
+      "scripts/routing_development_network_validation.py": "b6236be403d8a7ef1a9d67bedf74a41db4f22f3df819554298718c127962e21f",
+      "tests/development_network_fixture.py": "86ad05324d12c3731b9bda43fe6ba6ce0c8f2a1ee7aa4d4dccd9b6fbf2d1b3f3",
+      "tests/test_routing_development_network_runner.py": "6935668de14a0252d8679b061783c923057b429e5614d0551d10d27ae3e6dd87",
+      "tests/test_routing_development_network_native.py": "88d6c0c541e9e78b721a428189754cf05d92ab7e7274051b6bcdb3500cb406fb",
+      "tests/test_routing_development_network_validation.py": "4e7f8b5fc31f34522e62aeb6be30f6275de98c86c6a83dc400359d379f7a1ba4",
+      "docs/commute_development_network.md": "785c45a3910f2c77c7372cff5196401e5ec04e401def075f04f1131258c6fd84"
+    },
+    "verdict": "No unresolved material issue found after the embedded-Java pre-load guard correction; final native evidence binding and broad integrated verification remain root-owned gates.",
+    "findings": [
+      {
+        "id": "embedded-java-before-load",
+        "severity": "medium",
+        "confidence": "high",
+        "status": "resolved_and_focused_verification_passed",
+        "location": "scripts/_routing_development_network_worker.py::_start_runtime",
+        "finding": "The PATH java prerequisite did not prove which embedded JVM JPype selected; before correction the worker checked embedded major only after TransportNetwork loading via parent validation.",
+        "correction": "The worker now calls the existing Java-major parser and refuses a non-21 embedded JVM before returning the native engine for construction; the parent check remains.",
+        "red_evidence": "embedded-java-red.log shows a fake embedded Java22 reached the constructor before the change.",
+        "fresh_independent_check": {
+          "command": "/workspace/scratch/332aeafe9da6/development-inputs-verification/venv/bin/python -m pytest -q -o addopts= tests/test_routing_development_network_runner.py -k embedded",
+          "exit": 0,
+          "result": "1 passed, 42 deselected in 0.07s",
+          "log": "independent-embedded-java-check.log"
+        }
+      }
+    ],
+    "direct_evidence": {
+      "third_native_probe": {
+        "bytes": 84233,
+        "sha256": "cdc3d7289ca757c94357566794933a9121fb45f12ddf4b9fffc87259e30cb9ef",
+        "worker_bytes": 43407,
+        "worker_sha256": "808eaa4260f97f20a7b7959276d0f28035d4e112bd7aaabb54801b2921ff9c44",
+        "worker_report_exactly_retained": true,
+        "worker_exit": 0,
+        "independent_checks": 98,
+        "preservation_and_cleanup_all_true": true,
+        "facts": {
+          "full_source_and_native_locations": 10,
+          "selected_locations": 10,
+          "linked": 9,
+          "unlinked": 1,
+          "approach_candidates": [
+            true,
+            false
+          ],
+          "gtfs_transfer_origins": 0,
+          "graph_counts": {
+            "vertices": 61,
+            "directed_edges": 190
+          }
+        },
+        "scope_note": "This capture precedes the final embedded-Java guard addition; root is refreshing the native capture to bind final source bytes."
+      },
+      "baseline_preservation": {
+        "tracked_files": 584,
+        "changed_existing_paths": [
+          ".gitattributes",
+          "README.md",
+          "docs/commute_development_inputs.md"
+        ],
+        "all_other_baseline_files_unchanged": true
+      }
+    },
+    "review_axes": {
+      "specification": "Bounded implementation and failure semantics match requested inspection; no promotion of access or journey readiness.",
+      "engineering": "Pinned source/JAR guards, isolated child, staged cleanup, fail-closed process validation, complete source identity observer and independent selected-row validator are coherent.",
+      "interpretation": "Native loader precomputation, OSM_ONLY transfer exclusion, unlinked locations, null candidates, colon IDs, quantization and count-only graph observation limits are explicit."
+    },
+    "checks_reviewed": [
+      "Readable worker result is retained after timeout/nonzero invocation while errors prevent pass.",
+      "Original/staged JAR, manifest, source and preparation checks finalize only after cleanup.",
+      "Child observations remain nested and cannot replace parent-owned scope or preservation.",
+      "Native observer uses explicit Trove size/toArray and nondestructive findSplit, with no fictional correction imports.",
+      "Source feature limitations and full source vs selected inventory distinctions are documented."
+    ],
+    "limitations": [
+      "Actual Melbourne source archives are absent; their native load and street links remain unverified.",
+      "No physical access, paid barriers, vertical station movement, full native timetable retention or journey correctness is established.",
+      "This reviewer did not start Java/native routing, install packages, alter source, run the full suite, or publish anything.",
+      "A failed tool invocation due to a mistyped workdir was corrected before the fresh focused test; no test ran in that failed invocation."
+    ]
+  },
+  "runtime_setup": {
+    "status": "ready",
+    "python": {
+      "executable": "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/venv/bin/python",
+      "version": "3.12.16",
+      "prefix": "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/venv"
+    },
+    "jar": {
+      "url": "https://github.com/r5py/r5/releases/download/v7.5.1-r5py/r5-v7.5.1-r5py-all.jar",
+      "file": "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/r5-v7.5.1-r5py-all.jar",
+      "bytes": 64437972,
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+    },
+    "installed_wheels": 33,
+    "installed_versions": {
+      "affine": "3.0.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "ConfigArgParse": "1.10.2",
+      "filelock": "4.7.0",
+      "geohexgrid": "3.0.3",
+      "geopandas": "1.2.1",
+      "idna": "3.22",
+      "joblib": "1.6.0",
+      "jpype1": "1.8.1",
+      "narwhals": "2.31.0",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pyogrio": "0.13.0",
+      "pyparsing": "3.3.4",
+      "pyproj": "3.8.0",
+      "python-dateutil": "4.0.0",
+      "r5py": "1.1.7",
+      "rasterio": "1.5.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "simplification": "2.0.0",
+      "threadpoolctl": "3.8.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    },
+    "r5py_source_files_verified": 45,
+    "all_installed_r5py_sources_match_downloaded_wheel": true,
+    "checks": [
+      {
+        "command": "python -m venv <runtime>/venv",
+        "exit_code": 0
+      },
+      {
+        "command": "curl --fail --location --cacert /opt/codex/browser-runtime/acs-proxy-ca-bundle.pem --output r5-v7.5.1-r5py-all.jar https://github.com/r5py/r5/releases/download/v7.5.1-r5py/r5-v7.5.1-r5py-all.jar",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m pip --isolated download --index-url https://pypi.org/simple --only-binary=:all: --dest wheels -r requested-requirements.txt --log pip-download.log",
+        "exit_code": 0
+      },
+      {
+        "command": "<venv>/bin/python -m pip --isolated install --no-index --no-deps --require-hashes --only-binary=:all: -r verified-wheel-requirements.txt --report pip-install-report.json --log pip-install.log",
+        "exit_code": 0
+      },
+      {
+        "command": "<venv>/bin/python -m pip check",
+        "exit_code": 0,
+        "stdout": "No broken requirements found.\n"
+      },
+      {
+        "command": "<venv>/bin/python -B <repo>/scripts/check_routing_runtime.py --json",
+        "exit_code": 0,
+        "status": "prerequisites_passed",
+        "blockers": []
+      },
+      {
+        "command": "<venv>/bin/python -B <runtime>/verify_imports.py",
+        "exit_code": 0,
+        "result": {
+          "r5py": "1.1.7",
+          "jvm_started": true,
+          "java_version": "21.0.13.1",
+          "classpath": [
+            "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/r5-v7.5.1-r5py-all.jar",
+            "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/venv/lib/python3.12/site-packages/org.jpype.jar"
+          ],
+          "classpath_verified": true,
+          "java_temp_inside_workspace": true,
+          "max_heap_bytes": 1073741824,
+          "packages_imported": {
+            "rasterio": "1.5.2",
+            "geopandas": "1.2.1",
+            "pandas": "3.1.2",
+            "numpy": "2.5.5",
+            "shapely": "2.2.0",
+            "pyproj": "3.8.0"
+          },
+          "networks_loaded": 0,
+          "journeys_computed": 0,
+          "temporary_workspace_removed": true
+        }
+      }
+    ],
+    "limits": [
+      "Original Melbourne source archives are absent.",
+      "No network loaded and no route or journey computed.",
+      "No repository or pre-existing Python environment was modified.",
+      "The import write guard constrains Python operations, not Java/native IO."
+    ],
+    "evidence": {
+      "requested-requirements.txt": {
+        "bytes": 115,
+        "sha256": "3cf1a07686f2bb7fa4781c5e56d81760e5b6f6ad02c02eaf92f68aa323d7749b"
+      },
+      "verified-wheel-requirements.txt": {
+        "bytes": 7029,
+        "sha256": "6f9c0c2ea7baeaf1ad50e6eb43d452a1c66452e465e883352ec50920948929f7"
+      },
+      "download-manifest.json": {
+        "bytes": 8200,
+        "sha256": "d084b13ee904462ce579b59c15be3eae986986dade1e31157d0e9550dbb42d15"
+      },
+      "r5py-source-manifest.json": {
+        "bytes": 12736,
+        "sha256": "8f48e4d674d975a511a992671b3489cb5352337a36e49bf2b2ec5ddfe45043d9"
+      },
+      "pip-install-report.json": {
+        "bytes": 431718,
+        "sha256": "800d30f018b332631bc64343375c0c46f496b6e9c7fe9641973c1839b556b0da"
+      },
+      "import-result.json": {
+        "bytes": 689,
+        "sha256": "2601356cf8e568cf1a4ce27b4c75e62644fe1f4a4d3a53544eb0264ac470e862"
+      },
+      "import-smoke.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "conda_pypi_source_comparison": {
+    "source_url": "https://conda.anaconda.org/conda-forge/noarch/r5py-1.1.7-pyhd8ed1ab_0.conda",
+    "conda_artifact": {
+      "path": "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/r5py-1.1.7-pyhd8ed1ab_0.conda",
+      "bytes": 392042,
+      "sha256": "973d3c8c1b0f8109eb170214494c476cda7398b3b29b37d690a4dafb6f1ad867"
+    },
+    "wheel_artifact": {
+      "path": "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/wheels/r5py-1.1.7-py3-none-any.whl",
+      "bytes": 63844,
+      "sha256": "d28390cb4ad3d640dbea208e7c78c9cd5420ba112aecc12a725a2239468d424d"
+    },
+    "package_index": {
+      "arch": null,
+      "build": "pyhd8ed1ab_0",
+      "build_number": 0,
+      "depends": [
+        "configargparse",
+        "filelock",
+        "geohexgrid",
+        "geopandas",
+        "joblib",
+        "jpype1",
+        "numpy",
+        "openjdk >=21",
+        "pandas",
+        "psutil",
+        "pyproj",
+        "python >=3.10",
+        "rasterio",
+        "requests",
+        "scikit-learn",
+        "shapely",
+        "simplification",
+        "typing-extensions"
+      ],
+      "license": "GPL-3.0-or-later OR MIT",
+      "name": "r5py",
+      "noarch": "python",
+      "platform": null,
+      "subdir": "noarch",
+      "timestamp": 1782745578675,
+      "version": "1.1.7"
+    },
+    "archive_members": [
+      {
+        "name": "metadata.json",
+        "bytes": 31,
+        "sha256": "ffe74e3004bcb66df16fb0713bfeaed92b4256afab624fc1226641ed54b149ec"
+      },
+      {
+        "name": "pkg-r5py-1.1.7-pyhd8ed1ab_0.tar.zst",
+        "bytes": 42737,
+        "sha256": "908e390c588cdc7016a5298d35f7be4acf119b8636b88d3af9756418aac6a292"
+      },
+      {
+        "name": "info-r5py-1.1.7-pyhd8ed1ab_0.tar.zst",
+        "bytes": 348816,
+        "sha256": "7ea7322535b707e5e24c9cf9f210c5ff0b315c854c861bde5be895ca5d496f46"
+      }
+    ],
+    "wheel_python_files": 45,
+    "conda_python_files": 45,
+    "same_python_file_set": true,
+    "all_raw_match": true,
+    "all_canonical_lf_match": true,
+    "requested_files_found": true,
+    "selected_files": [
+      {
+        "file": "r5py/__init__.py",
+        "conda_bytes": 472,
+        "wheel_bytes": 472,
+        "conda_raw_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "wheel_raw_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "conda_canonical_lf_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "wheel_canonical_lf_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transport_network.py",
+        "conda_bytes": 12015,
+        "wheel_bytes": 12015,
+        "conda_raw_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "wheel_raw_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "conda_canonical_lf_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "wheel_canonical_lf_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transit_layer.py",
+        "conda_bytes": 2332,
+        "wheel_bytes": 2332,
+        "conda_raw_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "wheel_raw_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "conda_canonical_lf_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "wheel_canonical_lf_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/street_layer.py",
+        "conda_bytes": 2327,
+        "wheel_bytes": 2327,
+        "conda_raw_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "wheel_raw_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "conda_canonical_lf_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "wheel_canonical_lf_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/working_copy.py",
+        "conda_bytes": 1886,
+        "wheel_bytes": 1886,
+        "conda_raw_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "wheel_raw_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "conda_canonical_lf_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "wheel_canonical_lf_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/config.py",
+        "conda_bytes": 5515,
+        "wheel_bytes": 5515,
+        "conda_raw_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "wheel_raw_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "conda_canonical_lf_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "wheel_canonical_lf_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/jvm.py",
+        "conda_bytes": 5222,
+        "wheel_bytes": 5222,
+        "conda_raw_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "wheel_raw_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "conda_canonical_lf_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "wheel_canonical_lf_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "raw_match": true,
+        "canonical_lf_match": true
+      }
+    ],
+    "all_files": [
+      {
+        "file": "r5py/__init__.py",
+        "conda_bytes": 472,
+        "wheel_bytes": 472,
+        "conda_raw_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "wheel_raw_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "conda_canonical_lf_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "wheel_canonical_lf_sha256": "8afa458092d39b736c3d382b56802a7030d5431feb2d4f0d5318ab111d7b267d",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/__main__.py",
+        "conda_bytes": 81,
+        "wheel_bytes": 81,
+        "conda_raw_sha256": "5af9f40a10fb13e742499f1bf24fc78471b428c3a4d2a30d1648a31ae487dfed",
+        "wheel_raw_sha256": "5af9f40a10fb13e742499f1bf24fc78471b428c3a4d2a30d1648a31ae487dfed",
+        "conda_canonical_lf_sha256": "5af9f40a10fb13e742499f1bf24fc78471b428c3a4d2a30d1648a31ae487dfed",
+        "wheel_canonical_lf_sha256": "5af9f40a10fb13e742499f1bf24fc78471b428c3a4d2a30d1648a31ae487dfed",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/__init__.py",
+        "conda_bytes": 1008,
+        "wheel_bytes": 1008,
+        "conda_raw_sha256": "7147f8f86cebc83b218d45e36072aee46c773ce4f39f39aa93c966034ab70100",
+        "wheel_raw_sha256": "7147f8f86cebc83b218d45e36072aee46c773ce4f39f39aa93c966034ab70100",
+        "conda_canonical_lf_sha256": "7147f8f86cebc83b218d45e36072aee46c773ce4f39f39aa93c966034ab70100",
+        "wheel_canonical_lf_sha256": "7147f8f86cebc83b218d45e36072aee46c773ce4f39f39aa93c966034ab70100",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/access_leg.py",
+        "conda_bytes": 291,
+        "wheel_bytes": 291,
+        "conda_raw_sha256": "c65e2516e5be1a2f2be9001bb3fe11ec629fe59b44710b5827683289bbbb1877",
+        "wheel_raw_sha256": "c65e2516e5be1a2f2be9001bb3fe11ec629fe59b44710b5827683289bbbb1877",
+        "conda_canonical_lf_sha256": "c65e2516e5be1a2f2be9001bb3fe11ec629fe59b44710b5827683289bbbb1877",
+        "wheel_canonical_lf_sha256": "c65e2516e5be1a2f2be9001bb3fe11ec629fe59b44710b5827683289bbbb1877",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/base_travel_time_matrix.py",
+        "conda_bytes": 8776,
+        "wheel_bytes": 8776,
+        "conda_raw_sha256": "83630dc826cd019feaaf2333e329736aa36e9018449a513d9be73028209c67a6",
+        "wheel_raw_sha256": "83630dc826cd019feaaf2333e329736aa36e9018449a513d9be73028209c67a6",
+        "conda_canonical_lf_sha256": "83630dc826cd019feaaf2333e329736aa36e9018449a513d9be73028209c67a6",
+        "wheel_canonical_lf_sha256": "83630dc826cd019feaaf2333e329736aa36e9018449a513d9be73028209c67a6",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/detailed_itineraries.py",
+        "conda_bytes": 9086,
+        "wheel_bytes": 9086,
+        "conda_raw_sha256": "a8f56be6c13c2493ef8d967dd4716d71ca2725c1cd9cc94b64b2b31e4d3c00f0",
+        "wheel_raw_sha256": "a8f56be6c13c2493ef8d967dd4716d71ca2725c1cd9cc94b64b2b31e4d3c00f0",
+        "conda_canonical_lf_sha256": "a8f56be6c13c2493ef8d967dd4716d71ca2725c1cd9cc94b64b2b31e4d3c00f0",
+        "wheel_canonical_lf_sha256": "a8f56be6c13c2493ef8d967dd4716d71ca2725c1cd9cc94b64b2b31e4d3c00f0",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/direct_leg.py",
+        "conda_bytes": 1052,
+        "wheel_bytes": 1052,
+        "conda_raw_sha256": "8b25383a67eec7434d37931a2ef5055a03cc21aa6b9d191ffdadaeb6950bad1e",
+        "wheel_raw_sha256": "8b25383a67eec7434d37931a2ef5055a03cc21aa6b9d191ffdadaeb6950bad1e",
+        "conda_canonical_lf_sha256": "8b25383a67eec7434d37931a2ef5055a03cc21aa6b9d191ffdadaeb6950bad1e",
+        "wheel_canonical_lf_sha256": "8b25383a67eec7434d37931a2ef5055a03cc21aa6b9d191ffdadaeb6950bad1e",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/egress_leg.py",
+        "conda_bytes": 295,
+        "wheel_bytes": 295,
+        "conda_raw_sha256": "3577bef0191a6dac06bd28593b988c1549d0f737cdcd63325fb1ee2cf6fcfe58",
+        "wheel_raw_sha256": "3577bef0191a6dac06bd28593b988c1549d0f737cdcd63325fb1ee2cf6fcfe58",
+        "conda_canonical_lf_sha256": "3577bef0191a6dac06bd28593b988c1549d0f737cdcd63325fb1ee2cf6fcfe58",
+        "wheel_canonical_lf_sha256": "3577bef0191a6dac06bd28593b988c1549d0f737cdcd63325fb1ee2cf6fcfe58",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/elevation_cost_function.py",
+        "conda_bytes": 1085,
+        "wheel_bytes": 1085,
+        "conda_raw_sha256": "52f5abdb193b643a111e2d78f8b676def024e2a69f8eff5092a37d59863b2b28",
+        "wheel_raw_sha256": "52f5abdb193b643a111e2d78f8b676def024e2a69f8eff5092a37d59863b2b28",
+        "conda_canonical_lf_sha256": "52f5abdb193b643a111e2d78f8b676def024e2a69f8eff5092a37d59863b2b28",
+        "wheel_canonical_lf_sha256": "52f5abdb193b643a111e2d78f8b676def024e2a69f8eff5092a37d59863b2b28",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/elevation_model.py",
+        "conda_bytes": 4497,
+        "wheel_bytes": 4497,
+        "conda_raw_sha256": "75ed5557aca3481be502077ffc1ea0f12ab0217df835f34430e8fed1f1218ff0",
+        "wheel_raw_sha256": "75ed5557aca3481be502077ffc1ea0f12ab0217df835f34430e8fed1f1218ff0",
+        "conda_canonical_lf_sha256": "75ed5557aca3481be502077ffc1ea0f12ab0217df835f34430e8fed1f1218ff0",
+        "wheel_canonical_lf_sha256": "75ed5557aca3481be502077ffc1ea0f12ab0217df835f34430e8fed1f1218ff0",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/file_storage.py",
+        "conda_bytes": 1984,
+        "wheel_bytes": 1984,
+        "conda_raw_sha256": "fedfed107acb584806e0b7aff05fce97f243ffb391a850b861e3d0f1f5b6c06c",
+        "wheel_raw_sha256": "fedfed107acb584806e0b7aff05fce97f243ffb391a850b861e3d0f1f5b6c06c",
+        "conda_canonical_lf_sha256": "fedfed107acb584806e0b7aff05fce97f243ffb391a850b861e3d0f1f5b6c06c",
+        "wheel_canonical_lf_sha256": "fedfed107acb584806e0b7aff05fce97f243ffb391a850b861e3d0f1f5b6c06c",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/isochrones.py",
+        "conda_bytes": 12906,
+        "wheel_bytes": 12906,
+        "conda_raw_sha256": "f894511c74a8e18cc998064a1b9aa2a248ff9bca4650b367118108246e01d6a1",
+        "wheel_raw_sha256": "f894511c74a8e18cc998064a1b9aa2a248ff9bca4650b367118108246e01d6a1",
+        "conda_canonical_lf_sha256": "f894511c74a8e18cc998064a1b9aa2a248ff9bca4650b367118108246e01d6a1",
+        "wheel_canonical_lf_sha256": "f894511c74a8e18cc998064a1b9aa2a248ff9bca4650b367118108246e01d6a1",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/regional_task.py",
+        "conda_bytes": 23311,
+        "wheel_bytes": 23311,
+        "conda_raw_sha256": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
+        "wheel_raw_sha256": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
+        "conda_canonical_lf_sha256": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
+        "wheel_canonical_lf_sha256": "2cb5729eb461fc66d7e482f833373121e87e8b21cc68f81f46cc4d5ea8be6876",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/scenario.py",
+        "conda_bytes": 762,
+        "wheel_bytes": 762,
+        "conda_raw_sha256": "1f6bb929aae3c45ba64d4fe0adfaf22a4745a454723236423cb0d918052d0f6f",
+        "wheel_raw_sha256": "1f6bb929aae3c45ba64d4fe0adfaf22a4745a454723236423cb0d918052d0f6f",
+        "conda_canonical_lf_sha256": "1f6bb929aae3c45ba64d4fe0adfaf22a4745a454723236423cb0d918052d0f6f",
+        "wheel_canonical_lf_sha256": "1f6bb929aae3c45ba64d4fe0adfaf22a4745a454723236423cb0d918052d0f6f",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/street_layer.py",
+        "conda_bytes": 2327,
+        "wheel_bytes": 2327,
+        "conda_raw_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "wheel_raw_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "conda_canonical_lf_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "wheel_canonical_lf_sha256": "73dcf29a4e42f191af3fcc2acb91457636d51de0e8f26903355f281e92e84b4a",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/street_segment.py",
+        "conda_bytes": 1064,
+        "wheel_bytes": 1064,
+        "conda_raw_sha256": "f26b397dcdba7793ad56eb9eae6b5b72952733ae1a10778c66ed31068fcb93dc",
+        "wheel_raw_sha256": "f26b397dcdba7793ad56eb9eae6b5b72952733ae1a10778c66ed31068fcb93dc",
+        "conda_canonical_lf_sha256": "f26b397dcdba7793ad56eb9eae6b5b72952733ae1a10778c66ed31068fcb93dc",
+        "wheel_canonical_lf_sha256": "f26b397dcdba7793ad56eb9eae6b5b72952733ae1a10778c66ed31068fcb93dc",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transfer_leg.py",
+        "conda_bytes": 283,
+        "wheel_bytes": 283,
+        "conda_raw_sha256": "36516659d0defcce9f4e59716efa2214e770d75438a020dfc751113432d16ee1",
+        "wheel_raw_sha256": "36516659d0defcce9f4e59716efa2214e770d75438a020dfc751113432d16ee1",
+        "conda_canonical_lf_sha256": "36516659d0defcce9f4e59716efa2214e770d75438a020dfc751113432d16ee1",
+        "wheel_canonical_lf_sha256": "36516659d0defcce9f4e59716efa2214e770d75438a020dfc751113432d16ee1",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transit_layer.py",
+        "conda_bytes": 2332,
+        "wheel_bytes": 2332,
+        "conda_raw_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "wheel_raw_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "conda_canonical_lf_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "wheel_canonical_lf_sha256": "fb7be5b5600125a15044d4bcb537d107e8df6121697d2748ef27a0cb167b6b8f",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transit_leg.py",
+        "conda_bytes": 219,
+        "wheel_bytes": 219,
+        "conda_raw_sha256": "f0cae994accc9b9937962ec6439c842f838065e98d196b65f8d3df885768360f",
+        "wheel_raw_sha256": "f0cae994accc9b9937962ec6439c842f838065e98d196b65f8d3df885768360f",
+        "conda_canonical_lf_sha256": "f0cae994accc9b9937962ec6439c842f838065e98d196b65f8d3df885768360f",
+        "wheel_canonical_lf_sha256": "f0cae994accc9b9937962ec6439c842f838065e98d196b65f8d3df885768360f",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transport_mode.py",
+        "conda_bytes": 3692,
+        "wheel_bytes": 3692,
+        "conda_raw_sha256": "1b8855beeb0114ebb32355c90cde655a350ccbc7134a5218879ca6ed084f9a69",
+        "wheel_raw_sha256": "1b8855beeb0114ebb32355c90cde655a350ccbc7134a5218879ca6ed084f9a69",
+        "conda_canonical_lf_sha256": "1b8855beeb0114ebb32355c90cde655a350ccbc7134a5218879ca6ed084f9a69",
+        "wheel_canonical_lf_sha256": "1b8855beeb0114ebb32355c90cde655a350ccbc7134a5218879ca6ed084f9a69",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/transport_network.py",
+        "conda_bytes": 12015,
+        "wheel_bytes": 12015,
+        "conda_raw_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "wheel_raw_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "conda_canonical_lf_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "wheel_canonical_lf_sha256": "bf830fcbec6325e61421449337d2a7d581bb13641bfbf92e841b4f481b2069a1",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/travel_time_matrix.py",
+        "conda_bytes": 7066,
+        "wheel_bytes": 7066,
+        "conda_raw_sha256": "77b1e593b5b48ad6892209dde5778ab4b26240d167efa4cebc74ca1751879953",
+        "wheel_raw_sha256": "77b1e593b5b48ad6892209dde5778ab4b26240d167efa4cebc74ca1751879953",
+        "conda_canonical_lf_sha256": "77b1e593b5b48ad6892209dde5778ab4b26240d167efa4cebc74ca1751879953",
+        "wheel_canonical_lf_sha256": "77b1e593b5b48ad6892209dde5778ab4b26240d167efa4cebc74ca1751879953",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/trip.py",
+        "conda_bytes": 2908,
+        "wheel_bytes": 2908,
+        "conda_raw_sha256": "ae7b1123d35d780cc5c10a407bc61dfb6017f919586259139b68f637422e96a9",
+        "wheel_raw_sha256": "ae7b1123d35d780cc5c10a407bc61dfb6017f919586259139b68f637422e96a9",
+        "conda_canonical_lf_sha256": "ae7b1123d35d780cc5c10a407bc61dfb6017f919586259139b68f637422e96a9",
+        "wheel_canonical_lf_sha256": "ae7b1123d35d780cc5c10a407bc61dfb6017f919586259139b68f637422e96a9",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/trip_leg.py",
+        "conda_bytes": 6583,
+        "wheel_bytes": 6583,
+        "conda_raw_sha256": "1270678a17061467609296084bcf283bd472728729d13680614f839d6a9a31ea",
+        "wheel_raw_sha256": "1270678a17061467609296084bcf283bd472728729d13680614f839d6a9a31ea",
+        "conda_canonical_lf_sha256": "1270678a17061467609296084bcf283bd472728729d13680614f839d6a9a31ea",
+        "wheel_canonical_lf_sha256": "1270678a17061467609296084bcf283bd472728729d13680614f839d6a9a31ea",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/r5/trip_planner.py",
+        "conda_bytes": 23142,
+        "wheel_bytes": 23142,
+        "conda_raw_sha256": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7",
+        "wheel_raw_sha256": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7",
+        "conda_canonical_lf_sha256": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7",
+        "wheel_canonical_lf_sha256": "541bcf3ec644bb717195518699ad540d1c448330539e26b1f36cd850ff7674a7",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/__init__.py",
+        "conda_bytes": 940,
+        "wheel_bytes": 940,
+        "conda_raw_sha256": "de2ab379b46ded11354cccf3b86373c9771ad1205c071d6b1cbb3c796de28e8e",
+        "wheel_raw_sha256": "de2ab379b46ded11354cccf3b86373c9771ad1205c071d6b1cbb3c796de28e8e",
+        "conda_canonical_lf_sha256": "de2ab379b46ded11354cccf3b86373c9771ad1205c071d6b1cbb3c796de28e8e",
+        "wheel_canonical_lf_sha256": "de2ab379b46ded11354cccf3b86373c9771ad1205c071d6b1cbb3c796de28e8e",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/camel_to_snake_case.py",
+        "conda_bytes": 671,
+        "wheel_bytes": 671,
+        "conda_raw_sha256": "98aae9f4aa912f555c00924f9151dddadd110194df4d0b7025b247bb107d51ba",
+        "wheel_raw_sha256": "98aae9f4aa912f555c00924f9151dddadd110194df4d0b7025b247bb107d51ba",
+        "conda_canonical_lf_sha256": "98aae9f4aa912f555c00924f9151dddadd110194df4d0b7025b247bb107d51ba",
+        "wheel_canonical_lf_sha256": "98aae9f4aa912f555c00924f9151dddadd110194df4d0b7025b247bb107d51ba",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/classpath.py",
+        "conda_bytes": 2864,
+        "wheel_bytes": 2864,
+        "conda_raw_sha256": "b2cc8837767f8db97c4baec8adbe734f1396667f64149c5c90f22d0394b7d6a8",
+        "wheel_raw_sha256": "b2cc8837767f8db97c4baec8adbe734f1396667f64149c5c90f22d0394b7d6a8",
+        "conda_canonical_lf_sha256": "b2cc8837767f8db97c4baec8adbe734f1396667f64149c5c90f22d0394b7d6a8",
+        "wheel_canonical_lf_sha256": "b2cc8837767f8db97c4baec8adbe734f1396667f64149c5c90f22d0394b7d6a8",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/config.py",
+        "conda_bytes": 5515,
+        "wheel_bytes": 5515,
+        "conda_raw_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "wheel_raw_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "conda_canonical_lf_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "wheel_canonical_lf_sha256": "c8408e2e5f6a8125e0ca2b4f82424b55bc395dc822725acde72716159998f236",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/contains_gtfs_data.py",
+        "conda_bytes": 1209,
+        "wheel_bytes": 1209,
+        "conda_raw_sha256": "e3eefc6048ba97ddfa9f18697abd52e1214eeac4bc18b2130cc17aaa4196e929",
+        "wheel_raw_sha256": "e3eefc6048ba97ddfa9f18697abd52e1214eeac4bc18b2130cc17aaa4196e929",
+        "conda_canonical_lf_sha256": "e3eefc6048ba97ddfa9f18697abd52e1214eeac4bc18b2130cc17aaa4196e929",
+        "wheel_canonical_lf_sha256": "e3eefc6048ba97ddfa9f18697abd52e1214eeac4bc18b2130cc17aaa4196e929",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/data_validation.py",
+        "conda_bytes": 1037,
+        "wheel_bytes": 1037,
+        "conda_raw_sha256": "805f23d472a639f2ca218daa83b6d7863ae9702ad9d7bc0e4bcd97afcbbde409",
+        "wheel_raw_sha256": "805f23d472a639f2ca218daa83b6d7863ae9702ad9d7bc0e4bcd97afcbbde409",
+        "conda_canonical_lf_sha256": "805f23d472a639f2ca218daa83b6d7863ae9702ad9d7bc0e4bcd97afcbbde409",
+        "wheel_canonical_lf_sha256": "805f23d472a639f2ca218daa83b6d7863ae9702ad9d7bc0e4bcd97afcbbde409",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/environment.py",
+        "conda_bytes": 1140,
+        "wheel_bytes": 1140,
+        "conda_raw_sha256": "ba7bc17b5b3f093f0527d8fa1a3129b03d1ed6c497189d846049a173054c3dfd",
+        "wheel_raw_sha256": "ba7bc17b5b3f093f0527d8fa1a3129b03d1ed6c497189d846049a173054c3dfd",
+        "conda_canonical_lf_sha256": "ba7bc17b5b3f093f0527d8fa1a3129b03d1ed6c497189d846049a173054c3dfd",
+        "wheel_canonical_lf_sha256": "ba7bc17b5b3f093f0527d8fa1a3129b03d1ed6c497189d846049a173054c3dfd",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/exceptions.py",
+        "conda_bytes": 1120,
+        "wheel_bytes": 1120,
+        "conda_raw_sha256": "020ed40797bf880485abfde759046852bc9b893f1f928261ca0a29a73d6046fe",
+        "wheel_raw_sha256": "020ed40797bf880485abfde759046852bc9b893f1f928261ca0a29a73d6046fe",
+        "conda_canonical_lf_sha256": "020ed40797bf880485abfde759046852bc9b893f1f928261ca0a29a73d6046fe",
+        "wheel_canonical_lf_sha256": "020ed40797bf880485abfde759046852bc9b893f1f928261ca0a29a73d6046fe",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/file_digest.py",
+        "conda_bytes": 1059,
+        "wheel_bytes": 1059,
+        "conda_raw_sha256": "9bc0e35516675d9493fc43921ebac636cc6f8fb0b421f7a9c9a5b971eaedd7e0",
+        "wheel_raw_sha256": "9bc0e35516675d9493fc43921ebac636cc6f8fb0b421f7a9c9a5b971eaedd7e0",
+        "conda_canonical_lf_sha256": "9bc0e35516675d9493fc43921ebac636cc6f8fb0b421f7a9c9a5b971eaedd7e0",
+        "wheel_canonical_lf_sha256": "9bc0e35516675d9493fc43921ebac636cc6f8fb0b421f7a9c9a5b971eaedd7e0",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/good_enough_equidistant_crs.py",
+        "conda_bytes": 2456,
+        "wheel_bytes": 2456,
+        "conda_raw_sha256": "b187c68325fc46346c7c2a3f4956070046831dd08ffe72e467600be3fc5ced06",
+        "wheel_raw_sha256": "b187c68325fc46346c7c2a3f4956070046831dd08ffe72e467600be3fc5ced06",
+        "conda_canonical_lf_sha256": "b187c68325fc46346c7c2a3f4956070046831dd08ffe72e467600be3fc5ced06",
+        "wheel_canonical_lf_sha256": "b187c68325fc46346c7c2a3f4956070046831dd08ffe72e467600be3fc5ced06",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/jvm.py",
+        "conda_bytes": 5222,
+        "wheel_bytes": 5222,
+        "conda_raw_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "wheel_raw_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "conda_canonical_lf_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "wheel_canonical_lf_sha256": "d9b99afb535bbc7d544ed00dac7cde9dec85eb8232e4220e8956ab97bcd5b022",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/memory_footprint.py",
+        "conda_bytes": 4704,
+        "wheel_bytes": 4704,
+        "conda_raw_sha256": "379c4e9fa4d38c2a3d9931546e60db2eda0353fa8d065d45bc10d3a26772f0bf",
+        "wheel_raw_sha256": "379c4e9fa4d38c2a3d9931546e60db2eda0353fa8d065d45bc10d3a26772f0bf",
+        "conda_canonical_lf_sha256": "379c4e9fa4d38c2a3d9931546e60db2eda0353fa8d065d45bc10d3a26772f0bf",
+        "wheel_canonical_lf_sha256": "379c4e9fa4d38c2a3d9931546e60db2eda0353fa8d065d45bc10d3a26772f0bf",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/parse_int_date.py",
+        "conda_bytes": 605,
+        "wheel_bytes": 605,
+        "conda_raw_sha256": "1cb0495cbd3da4854e7f97e5164000ff7755b16fcfb7120e26244f890a192743",
+        "wheel_raw_sha256": "1cb0495cbd3da4854e7f97e5164000ff7755b16fcfb7120e26244f890a192743",
+        "conda_canonical_lf_sha256": "1cb0495cbd3da4854e7f97e5164000ff7755b16fcfb7120e26244f890a192743",
+        "wheel_canonical_lf_sha256": "1cb0495cbd3da4854e7f97e5164000ff7755b16fcfb7120e26244f890a192743",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/remote_file.py",
+        "conda_bytes": 3702,
+        "wheel_bytes": 3702,
+        "conda_raw_sha256": "160dad381dc9ae62d71d004d9a115d249ec0e5086993fcca1527b0a0817ce933",
+        "wheel_raw_sha256": "160dad381dc9ae62d71d004d9a115d249ec0e5086993fcca1527b0a0817ce933",
+        "conda_canonical_lf_sha256": "160dad381dc9ae62d71d004d9a115d249ec0e5086993fcca1527b0a0817ce933",
+        "wheel_canonical_lf_sha256": "160dad381dc9ae62d71d004d9a115d249ec0e5086993fcca1527b0a0817ce933",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/sample_data_set.py",
+        "conda_bytes": 344,
+        "wheel_bytes": 344,
+        "conda_raw_sha256": "37ba5275496b36be15f902215903c0642b8f71f14067495acaea28516ea05f67",
+        "wheel_raw_sha256": "37ba5275496b36be15f902215903c0642b8f71f14067495acaea28516ea05f67",
+        "conda_canonical_lf_sha256": "37ba5275496b36be15f902215903c0642b8f71f14067495acaea28516ea05f67",
+        "wheel_canonical_lf_sha256": "37ba5275496b36be15f902215903c0642b8f71f14067495acaea28516ea05f67",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/snake_to_camel_case.py",
+        "conda_bytes": 484,
+        "wheel_bytes": 484,
+        "conda_raw_sha256": "277334a1e35d0d4fbe4b41153b9be236fc707cf01c499177dfef348d89017394",
+        "wheel_raw_sha256": "277334a1e35d0d4fbe4b41153b9be236fc707cf01c499177dfef348d89017394",
+        "conda_canonical_lf_sha256": "277334a1e35d0d4fbe4b41153b9be236fc707cf01c499177dfef348d89017394",
+        "wheel_canonical_lf_sha256": "277334a1e35d0d4fbe4b41153b9be236fc707cf01c499177dfef348d89017394",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/spatially_clustered_geodataframe.py",
+        "conda_bytes": 1901,
+        "wheel_bytes": 1901,
+        "conda_raw_sha256": "9a6f5e46cec6674ba93f52fd61d1e16fdeba797fc0073afc7393544fda922c59",
+        "wheel_raw_sha256": "9a6f5e46cec6674ba93f52fd61d1e16fdeba797fc0073afc7393544fda922c59",
+        "conda_canonical_lf_sha256": "9a6f5e46cec6674ba93f52fd61d1e16fdeba797fc0073afc7393544fda922c59",
+        "wheel_canonical_lf_sha256": "9a6f5e46cec6674ba93f52fd61d1e16fdeba797fc0073afc7393544fda922c59",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/validating_requests_session.py",
+        "conda_bytes": 1840,
+        "wheel_bytes": 1840,
+        "conda_raw_sha256": "22b757542502abfe1d576c40797e4dee64aeef548d204cc11721b9d1cd939d60",
+        "wheel_raw_sha256": "22b757542502abfe1d576c40797e4dee64aeef548d204cc11721b9d1cd939d60",
+        "conda_canonical_lf_sha256": "22b757542502abfe1d576c40797e4dee64aeef548d204cc11721b9d1cd939d60",
+        "wheel_canonical_lf_sha256": "22b757542502abfe1d576c40797e4dee64aeef548d204cc11721b9d1cd939d60",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/warnings.py",
+        "conda_bytes": 139,
+        "wheel_bytes": 139,
+        "conda_raw_sha256": "0afc4a58a94d3bfa77ae20784a436a6d4e4018fb1a63fdfe3b3a9a04e6c4dc1f",
+        "wheel_raw_sha256": "0afc4a58a94d3bfa77ae20784a436a6d4e4018fb1a63fdfe3b3a9a04e6c4dc1f",
+        "conda_canonical_lf_sha256": "0afc4a58a94d3bfa77ae20784a436a6d4e4018fb1a63fdfe3b3a9a04e6c4dc1f",
+        "wheel_canonical_lf_sha256": "0afc4a58a94d3bfa77ae20784a436a6d4e4018fb1a63fdfe3b3a9a04e6c4dc1f",
+        "raw_match": true,
+        "canonical_lf_match": true
+      },
+      {
+        "file": "r5py/util/working_copy.py",
+        "conda_bytes": 1886,
+        "wheel_bytes": 1886,
+        "conda_raw_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "wheel_raw_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "conda_canonical_lf_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "wheel_canonical_lf_sha256": "60a6c865965430c4e7e1d04a8aaff7365ee57c320bfc80c94f2f0493c50bd770",
+        "raw_match": true,
+        "canonical_lf_match": true
+      }
+    ],
+    "installed_or_executed_conda_code": false
+  },
+  "local_missing_originals_check": {
+    "arguments": [
+      "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/venv/bin/python",
+      "-B",
+      "scripts/check_routing_development_network.py",
+      "--jar",
+      "/workspace/scratch/332aeafe9da6/development-network-verification/runtime/r5-v7.5.1-r5py-all.jar",
+      "--work-root",
+      "/tmp",
+      "--json"
+    ],
+    "exit_code": 2,
+    "status": "blocked",
+    "missing_inputs": [
+      "data/raw/routing/victoria-261001.osm.pbf",
+      "data/raw/transport/gtfs.zip"
+    ],
+    "native_engine_started": false,
+    "native_network_loaded": false,
+    "temporary_workspace_created": false,
+    "temporary_workspace_removed": true
+  },
+  "baseline_preservation": {
+    "tracked_files": 584,
+    "changed_existing_files": [
+      ".gitattributes",
+      "README.md",
+      "docs/commute_development_inputs.md"
+    ],
+    "other_tracked_files_unchanged": 581,
+    "previous_runtime_sources_tests_dependencies_configurations_and_evidence_unchanged": true
+  },
+  "remote_state_at_preparation": {
+    "branch": "refs/heads/feat/commute-location-review",
+    "head": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+    "pr": {
+      "number": 5,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "5edb729d85b4c2d0aa39de2d8fe3cbfaff5421c4",
+      "base": "9428e6f650ce590cd535fc39de825aba3d71cdbd",
+      "url": "https://github.com/HeomapTV123/homereach-melbourne/pull/5"
+    },
+    "mutations_performed": false
+  },
+  "prospective_github_checks": "Pending publication; current remote checks belong to the previous commit.",
+  "routing_ready": false,
+  "production_correction": false,
+  "melbourne_journeys_computed": 0,
+  "real_melbourne_network_loaded_here": false,
+  "remaining_boundaries": [
+    "Original Melbourne PBF/GTFS are absent locally; native construction and links must be observed on the existing Windows sources.",
+    "Native connectors/candidates do not establish public entrance access, paid barriers, levels, wheelchair access or a platform walk.",
+    "The unchanged native spatial index is not certified complete or globally nearest.",
+    "OSM_ONLY does not apply the supplied source transfer rules; pathways and levels are not station-routing semantics in this loader.",
+    "No native timetable compatibility, itinerary timing or real journey correctness is established."
+  ]
+}

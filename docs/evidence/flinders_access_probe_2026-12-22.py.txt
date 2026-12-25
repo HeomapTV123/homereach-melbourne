@@ -1,0 +1,134 @@
+"""Recheck the two small OPL extracts, the captured R5 edge and isolated tag rules."""
+import argparse
+from decimal import Decimal
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+import jpype
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE.parents[1] / "scripts"))
+from audit_routing_walk_topology import exclusion_reasons
+
+DIGESTS = {
+    "footscray_flinders_access_2026-11-18.opl.txt": "f12daf766bad7e9d7ced70f2eb02c65f9e7bcaa58f75c782441e428f2a933a87",
+    "flinders_access_2026-12-21.opl.txt": "9a5078408cd20a04081a10616b0d7d07c025a63d4a5f78181cdce8318119f82d",
+    "routing_development_network_windows_2026-12-21.json": "12a8efed80e2591cc467364e5d4ed3a39fe5637993b9088c843c815c32435a35",
+}
+JAR_SHA256 = "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+
+
+def check(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def inspect_extracts():
+    old, new, report = [(BASE / key).read_bytes() for key in DIGESTS]
+    old = old.replace(b"\r\n", b"\n")
+    for data, digest in zip((old, new, report), DIGESTS.values(), strict=True):
+        check(sha256(data).hexdigest() == digest, "Input fingerprint mismatch")
+    rows = new.decode("utf-8").splitlines()
+    shared = set(old.decode("utf-8").splitlines()).intersection(rows)
+    added = sorted(line.split()[0] for line in set(rows) - shared)
+    check(len(rows) == 17 and len(shared) == 14 and added == ["n13038330043", "n591431017", "w46324976"],
+          "Unexpected OPL overlap")
+    points, ways, tags = {}, {}, {}
+    # Only these pinned records are supported. Their only escape is an encoded space.
+    for row in rows:
+        key, *parts = row.split()
+        fields = {item[0]: item[1:] for item in parts}
+        tags[key] = dict(pair.replace("%20%", " ").split("=", 1) for pair in fields["T"].split(",") if pair)
+        if key.startswith("n"):
+            points[int(key[1:])] = [Decimal(fields["x"]), Decimal(fields["y"])]
+        else:
+            ways[int(key[1:])] = [int(item[1:]) for item in fields["N"].split(",")]
+    segments = sum(len(nodes) - 1 for nodes in ways.values())
+    check((len(points), len(ways), segments) == (13, 4, 12)
+          and {node for nodes in ways.values() for node in nodes} == points.keys(), "Missing OPL coordinates")
+    observation = json.loads(report, parse_float=Decimal)["worker"]["observation"]
+    [exit_point] = [p for p in observation["approach_points"] if p["reference_id"] == "dest_flinders_stair_approach"]
+    split = exit_point["split"]
+    edge = split["edge"]
+    lower, upper = ways[46325052]
+    footway = ways[46324976]
+    check(footway[-1] == lower == 591431019 and ways[185737824][-1] == upper == 13293687371,
+          "Footway, steps and corridor do not join")
+    check(edge["osm_way_id"] == 46324976 and edge["edge_index"] == 531244 and edge["allows_pedestrian"]
+          and edge["geometry"] == [points[node] for node in footway]
+          and [exit_point["longitude"], exit_point["latitude"]] == points[lower]
+          and [edge["to_vertex"]["longitude"], edge["to_vertex"]["latitude"]] == points[lower]
+          and split["distance_to_edge_mm"] == 0, "Unexpected native edge or coordinates")
+    gates = {i for i in points if tags[f"n{i}"].get("barrier") == "turnstile"}
+    junction = ways[185737824][0]
+    check(junction == ways[1420649145][0] == 1964021911 and gates == {6738750072, 6738695240}
+          and gates.intersection(ways[185737824]) == {6738750072}
+          and gates.intersection(ways[1420649145]) == {6738695240}, "Unexpected corridor or gate")
+    result = dict(input_sha256=DIGESTS, old_opl_normalization="CRLF to LF", new_opl_bytes=len(new),
+                  nodes=len(points), ways=len(ways), segments=segments, identical_rows=len(shared), added=added,
+                  native_edge_index=edge["edge_index"], native_way_id=edge["osm_way_id"],
+                  ordered_geometry_matches=True, exit_equals_edge_end=True, distance_to_edge_mm=0,
+                  remaining_split_distance_mm=split["distance1_mm"], lower_stair_node=lower, upper_stair_node=upper,
+                  junction_to_lower_node_sequence=ways[185737824] + [lower], junction_to_lower_gates=[6738750072],
+                  source_pbf_rechecked=False, public_access_verified=False, step_free_access_verified=False,
+                  paid_access_verified=False, journeys_computed=0, routing_ready=False)
+    return result, points, ways, tags, gates
+
+
+def inspect_tags(points, ways, tags, gates):
+    # Invoke the pinned loader on individual OSM objects, without building a network.
+    cls = jpype.JClass
+    layer = cls("com.conveyal.r5.streets.StreetLayer")
+    way_type, node_type = cls("com.conveyal.osmlib.Way"), cls("com.conveyal.osmlib.Node")
+    field = layer.class_.getDeclaredField("permissionLabeler")
+    routable = layer.class_.getDeclaredMethod("isWayRoutable", way_type.class_)
+    impassable = layer.class_.getDeclaredMethod("isImpassable", node_type.class_, cls("java.lang.Boolean").TYPE)
+    for member in (field, routable, impassable):
+        member.setAccessible(True)
+    labeler = field.get(layer())
+    way_rows, gate_rows = [], []
+    for identifier, refs in ways.items():
+        way = way_type()
+        way.nodes = jpype.JArray(jpype.JLong)(refs)
+        values = tags[f"w{identifier}"]
+        for key, value in values.items():
+            way.addTag(key, value)
+        flags = labeler.getPermissions(way)
+        row = dict(way=identifier, nodes=refs, highway=values["highway"], strict_exclusions=exclusion_reasons(values),
+                   routable=bool(routable.invoke(None, way)), forward=sorted(f.name() for f in flags.forward),
+                   backward=sorted(f.name() for f in flags.backward))
+        check(row["routable"] and all("ALLOWS_PEDESTRIAN" in row[k] for k in ("forward", "backward")),
+              "Unexpected walk permission")
+        way_rows.append(row)
+    for identifier in sorted(gates):
+        lon, lat = points[identifier]
+        node = node_type(float(lat), float(lon))
+        for key, value in tags[f"n{identifier}"].items():
+            node.addTag(key, value)
+        outcomes = {str(flag).lower(): bool(impassable.invoke(None, node, jpype.JBoolean(flag)))
+                    for flag in (False, True)}
+        check(not any(outcomes.values()), "Unexpected turnstile classification")
+        gate_rows.append(dict(node=identifier, is_impassable_by_boolean_argument=outcomes))
+    return dict(permission_labeler=labeler.getClass().getName(), ways=way_rows, turnstiles=gate_rows)
+
+
+def run(jar):
+    check(sha256(jar.read_bytes()).hexdigest() == JAR_SHA256, "Wrong R5 archive")
+    result, *objects = inspect_extracts()
+    with tempfile.TemporaryDirectory() as work:
+        jpype.startJVM("-Xmx512m", f"-Djava.io.tmpdir={work}", f"-Duser.home={work}",
+                       "-Djava.awt.headless=true", classpath=[str(jar.resolve())], convertStrings=True)
+        try:
+            result.update(jar_sha256=JAR_SHA256, isolated_tag_probe=inspect_tags(*objects))
+        finally:
+            jpype.shutdownJVM()
+    print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jar", type=Path, required=True)
+    run(parser.parse_args().jar)

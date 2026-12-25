@@ -1,0 +1,1401 @@
+{
+  "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "ways": {
+    "185737823": {
+      "refs": [
+        12856909796,
+        1964021917,
+        13055350580,
+        1964021891,
+        13055350579,
+        13055350577,
+        1964021910,
+        13055350575,
+        13055350573,
+        1964021906,
+        13055350571,
+        12679350412,
+        13055350569,
+        5856691446,
+        2960006640,
+        5856680721,
+        13055350567,
+        1964021898
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "185737824": {
+      "refs": [
+        1964021911,
+        13055350568,
+        13055350565,
+        13055350566,
+        6738750072,
+        4714436860,
+        13293687371
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "lit": "24/7",
+        "tunnel": "building_passage"
+      }
+    },
+    "1368969519": {
+      "refs": [
+        12174232707,
+        12679350406,
+        12679350407,
+        12679350408,
+        7397051069,
+        1964021892
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "1368969520": {
+      "refs": [
+        12679350407,
+        5856680718
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "level": "2",
+        "tunnel": "building_passage"
+      }
+    },
+    "1368969522": {
+      "refs": [
+        1964021898,
+        12679350407
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "1388145058": {
+      "refs": [
+        13019912857,
+        13055350581,
+        13055350562,
+        13055350578,
+        13055350576,
+        13055350563,
+        13055350574,
+        13055350572,
+        13055350564,
+        13055350570,
+        1964021911
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1388936528": {
+      "refs": [
+        12856909795,
+        13019912858,
+        12856909796
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1388936531": {
+      "refs": [
+        12856909795,
+        12856909798,
+        12856909799,
+        12856944703
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649118": {
+      "refs": [
+        13055253867,
+        13055350536
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "1420649119": {
+      "refs": [
+        12856909796,
+        13055350536,
+        13055350533,
+        12856944708
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649120": {
+      "refs": [
+        13055253867,
+        13055253869
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "1420649121": {
+      "refs": [
+        13055253870,
+        13055253867
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage",
+        "wheelchair": "yes"
+      }
+    },
+    "1420649123": {
+      "refs": [
+        13055350538,
+        13055350535,
+        13055350539
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649125": {
+      "refs": [
+        13055350535,
+        1964021891
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649126": {
+      "refs": [
+        13055350541,
+        1964021910
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649127": {
+      "refs": [
+        13055350541,
+        13055350544
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649128": {
+      "refs": [
+        13055350541,
+        13055350545
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649131": {
+      "refs": [
+        13055350551,
+        13055350548
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649132": {
+      "refs": [
+        13055350551,
+        13055350549
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649133": {
+      "refs": [
+        13055350551,
+        1964021906
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649134": {
+      "refs": [
+        13055350553,
+        13055350555
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649135": {
+      "refs": [
+        13055350553,
+        13055350556
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649136": {
+      "refs": [
+        13055350553,
+        5856691446
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649139": {
+      "refs": [
+        5856680745,
+        13055350562
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649140": {
+      "refs": [
+        5856680736,
+        13055350563
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649141": {
+      "refs": [
+        5856680727,
+        13544954205,
+        13055350564
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649142": {
+      "refs": [
+        5856680740,
+        13055350565
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649143": {
+      "refs": [
+        13055350566,
+        13055350567
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649144": {
+      "refs": [
+        13055350568,
+        13055350569
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649145": {
+      "refs": [
+        1964021911,
+        6738695240,
+        13316343402,
+        591431015
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649146": {
+      "refs": [
+        13055350570,
+        13055350571
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649147": {
+      "refs": [
+        13055350572,
+        13055350573
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649148": {
+      "refs": [
+        13055350574,
+        13055350575
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649149": {
+      "refs": [
+        13055350576,
+        13055350577
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649150": {
+      "refs": [
+        13055350578,
+        13055350579
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649151": {
+      "refs": [
+        13019912858,
+        13019912857
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649152": {
+      "refs": [
+        13055350580,
+        13055350581
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649157": {
+      "refs": [
+        13055350590,
+        13306187131,
+        13055350578
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649158": {
+      "refs": [
+        13055350581,
+        13306187130,
+        13055350591
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    }
+  },
+  "nodes": {
+    "591431015": {
+      "point": [
+        144.9674303,
+        -37.8179923
+      ],
+      "tags": {}
+    },
+    "1964021891": {
+      "point": [
+        144.9671312,
+        -37.8185177
+      ],
+      "tags": {}
+    },
+    "1964021892": {
+      "point": [
+        144.9668008,
+        -37.8179173
+      ],
+      "tags": {}
+    },
+    "1964021898": {
+      "point": [
+        144.9668848,
+        -37.8179903
+      ],
+      "tags": {}
+    },
+    "1964021906": {
+      "point": [
+        144.9669773,
+        -37.8181894
+      ],
+      "tags": {}
+    },
+    "1964021910": {
+      "point": [
+        144.9670647,
+        -37.8183755
+      ],
+      "tags": {}
+    },
+    "1964021911": {
+      "point": [
+        144.9671222,
+        -37.8180761
+      ],
+      "tags": {}
+    },
+    "1964021917": {
+      "point": [
+        144.9671646,
+        -37.8185893
+      ],
+      "tags": {}
+    },
+    "2960006640": {
+      "point": [
+        144.9669122,
+        -37.818049
+      ],
+      "tags": {}
+    },
+    "4714436860": {
+      "point": [
+        144.9671399,
+        -37.8178449
+      ],
+      "tags": {}
+    },
+    "5856680718": {
+      "point": [
+        144.9668468,
+        -37.8179058
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "0;-1",
+        "wheelchair": "yes"
+      }
+    },
+    "5856680721": {
+      "point": [
+        144.9669089,
+        -37.8180418
+      ],
+      "tags": {}
+    },
+    "5856680727": {
+      "point": [
+        144.9670547,
+        -37.8181649
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "-1;0",
+        "wheelchair": "yes"
+      }
+    },
+    "5856680736": {
+      "point": [
+        144.9671462,
+        -37.8183546
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "-1;0",
+        "wheelchair": "yes"
+      }
+    },
+    "5856680740": {
+      "point": [
+        144.9669976,
+        -37.8180312
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "-1;0",
+        "wheelchair": "yes"
+      }
+    },
+    "5856680745": {
+      "point": [
+        144.9672162,
+        -37.8184971
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "-1;0",
+        "wheelchair": "yes"
+      }
+    },
+    "5856691446": {
+      "point": [
+        144.9669158,
+        -37.8180566
+      ],
+      "tags": {}
+    },
+    "6738695240": {
+      "point": [
+        144.9673242,
+        -37.8180211
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750072": {
+      "point": [
+        144.9671097,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "7397051069": {
+      "point": [
+        144.9668058,
+        -37.8179271
+      ],
+      "tags": {}
+    },
+    "12174232707": {
+      "point": [
+        144.9668626,
+        -37.8179036
+      ],
+      "tags": {}
+    },
+    "12679350406": {
+      "point": [
+        144.9668693,
+        -37.8179171
+      ],
+      "tags": {}
+    },
+    "12679350407": {
+      "point": [
+        144.9668535,
+        -37.8179216
+      ],
+      "tags": {}
+    },
+    "12679350408": {
+      "point": [
+        144.9668402,
+        -37.817925
+      ],
+      "tags": {}
+    },
+    "12679350412": {
+      "point": [
+        144.9669479,
+        -37.8181254
+      ],
+      "tags": {}
+    },
+    "12856909795": {
+      "point": [
+        144.9674796,
+        -37.8186063
+      ],
+      "tags": {}
+    },
+    "12856909796": {
+      "point": [
+        144.9672063,
+        -37.8186785
+      ],
+      "tags": {}
+    },
+    "12856909798": {
+      "point": [
+        144.9674846,
+        -37.8186177
+      ],
+      "tags": {}
+    },
+    "12856909799": {
+      "point": [
+        144.967508,
+        -37.8186188
+      ],
+      "tags": {}
+    },
+    "12856944703": {
+      "point": [
+        144.9675054,
+        -37.8186122
+      ],
+      "tags": {}
+    },
+    "12856944708": {
+      "point": [
+        144.9672339,
+        -37.8186914
+      ],
+      "tags": {
+        "highway": "elevator",
+        "level": "0;-1"
+      }
+    },
+    "13019912857": {
+      "point": [
+        144.9673455,
+        -37.8185394
+      ],
+      "tags": {}
+    },
+    "13019912858": {
+      "point": [
+        144.9673865,
+        -37.8186309
+      ],
+      "tags": {}
+    },
+    "13055253867": {
+      "point": [
+        144.9670552,
+        -37.8187255
+      ],
+      "tags": {}
+    },
+    "13055253869": {
+      "point": [
+        144.9670502,
+        -37.818714
+      ],
+      "tags": {}
+    },
+    "13055253870": {
+      "point": [
+        144.9670601,
+        -37.818737
+      ],
+      "tags": {}
+    },
+    "13055350533": {
+      "point": [
+        144.9672144,
+        -37.8186971
+      ],
+      "tags": {}
+    },
+    "13055350535": {
+      "point": [
+        144.9670743,
+        -37.8185315
+      ],
+      "tags": {}
+    },
+    "13055350536": {
+      "point": [
+        144.9672093,
+        -37.818686
+      ],
+      "tags": {}
+    },
+    "13055350538": {
+      "point": [
+        144.9670699,
+        -37.818521
+      ],
+      "tags": {}
+    },
+    "13055350539": {
+      "point": [
+        144.9670793,
+        -37.8185433
+      ],
+      "tags": {}
+    },
+    "13055350541": {
+      "point": [
+        144.9670126,
+        -37.8183889
+      ],
+      "tags": {}
+    },
+    "13055350544": {
+      "point": [
+        144.9670074,
+        -37.8183778
+      ],
+      "tags": {}
+    },
+    "13055350545": {
+      "point": [
+        144.967018,
+        -37.8184004
+      ],
+      "tags": {}
+    },
+    "13055350548": {
+      "point": [
+        144.9669251,
+        -37.8181928
+      ],
+      "tags": {}
+    },
+    "13055350549": {
+      "point": [
+        144.9669361,
+        -37.8182155
+      ],
+      "tags": {}
+    },
+    "13055350551": {
+      "point": [
+        144.9669306,
+        -37.8182042
+      ],
+      "tags": {}
+    },
+    "13055350553": {
+      "point": [
+        144.966868,
+        -37.8180697
+      ],
+      "tags": {}
+    },
+    "13055350555": {
+      "point": [
+        144.966863,
+        -37.8180585
+      ],
+      "tags": {}
+    },
+    "13055350556": {
+      "point": [
+        144.9668731,
+        -37.8180808
+      ],
+      "tags": {}
+    },
+    "13055350562": {
+      "point": [
+        144.9673126,
+        -37.8184718
+      ],
+      "tags": {}
+    },
+    "13055350563": {
+      "point": [
+        144.9672425,
+        -37.8183276
+      ],
+      "tags": {}
+    },
+    "13055350564": {
+      "point": [
+        144.9671508,
+        -37.8181391
+      ],
+      "tags": {}
+    },
+    "13055350565": {
+      "point": [
+        144.9670922,
+        -37.8180042
+      ],
+      "tags": {}
+    },
+    "13055350566": {
+      "point": [
+        144.9670802,
+        -37.8179703
+      ],
+      "tags": {}
+    },
+    "13055350567": {
+      "point": [
+        144.9668985,
+        -37.8180197
+      ],
+      "tags": {}
+    },
+    "13055350568": {
+      "point": [
+        144.9671094,
+        -37.8180456
+      ],
+      "tags": {}
+    },
+    "13055350569": {
+      "point": [
+        144.9669334,
+        -37.8180944
+      ],
+      "tags": {}
+    },
+    "13055350570": {
+      "point": [
+        144.967134,
+        -37.818102
+      ],
+      "tags": {}
+    },
+    "13055350571": {
+      "point": [
+        144.9669591,
+        -37.8181498
+      ],
+      "tags": {}
+    },
+    "13055350572": {
+      "point": [
+        144.9671726,
+        -37.8181838
+      ],
+      "tags": {}
+    },
+    "13055350573": {
+      "point": [
+        144.9669983,
+        -37.8182341
+      ],
+      "tags": {}
+    },
+    "13055350574": {
+      "point": [
+        144.9672155,
+        -37.8182721
+      ],
+      "tags": {}
+    },
+    "13055350575": {
+      "point": [
+        144.967039,
+        -37.8183208
+      ],
+      "tags": {}
+    },
+    "13055350576": {
+      "point": [
+        144.9672671,
+        -37.8183781
+      ],
+      "tags": {}
+    },
+    "13055350577": {
+      "point": [
+        144.9670895,
+        -37.8184285
+      ],
+      "tags": {}
+    },
+    "13055350578": {
+      "point": [
+        144.9672945,
+        -37.8184345
+      ],
+      "tags": {}
+    },
+    "13055350579": {
+      "point": [
+        144.9671153,
+        -37.8184836
+      ],
+      "tags": {}
+    },
+    "13055350580": {
+      "point": [
+        144.9671476,
+        -37.8185515
+      ],
+      "tags": {}
+    },
+    "13055350581": {
+      "point": [
+        144.9673282,
+        -37.8185039
+      ],
+      "tags": {}
+    },
+    "13055350590": {
+      "point": [
+        144.9675996,
+        -37.8183532
+      ],
+      "tags": {}
+    },
+    "13055350591": {
+      "point": [
+        144.9676322,
+        -37.8184233
+      ],
+      "tags": {}
+    },
+    "13293687371": {
+      "point": [
+        144.9671793,
+        -37.8177598
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "name": "Flinders Street",
+        "railway": "subway_entrance",
+        "ref": "1",
+        "wheelchair": "yes"
+      }
+    },
+    "13306187130": {
+      "point": [
+        144.9675713,
+        -37.8184394
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "name": "Swanston Street",
+        "railway": "subway_entrance",
+        "ref": "2",
+        "wheelchair": "yes"
+      }
+    },
+    "13306187131": {
+      "point": [
+        144.967543,
+        -37.8183683
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "name": "Swanston Street",
+        "railway": "subway_entrance",
+        "ref": "2",
+        "wheelchair": "yes"
+      }
+    },
+    "13316343402": {
+      "point": [
+        144.9673833,
+        -37.8180051
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "name": "Flinders Street",
+        "railway": "subway_entrance",
+        "ref": "1",
+        "wheelchair": "yes"
+      }
+    },
+    "13544954205": {
+      "point": [
+        144.9670816,
+        -37.8181577
+      ],
+      "tags": {}
+    }
+  },
+  "tactile_keys": [
+    "tactile_paving",
+    "tactile_guiding_line",
+    "tactile_writing",
+    "tactile_map"
+  ],
+  "window_m": 1,
+  "tactile_nodes": {},
+  "tactile_ways": {
+    "113689449": {
+      "refs": [
+        13544664386,
+        13544664397,
+        13544664396,
+        13544664395,
+        13544664394,
+        13544664385,
+        9892925640,
+        13586763404,
+        13586763398,
+        10786862356,
+        13586763397,
+        10786862358,
+        10786862360,
+        13586763396,
+        10786862353,
+        3313210941,
+        13583653661,
+        10846033635,
+        9896212001,
+        13544664386
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "gtfs:stop_id": "12204",
+        "layer": "-1",
+        "level": "-1",
+        "local_ref": "9",
+        "name": "Platform 8",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    "113689450": {
+      "refs": [
+        13544664381,
+        9896212002,
+        10846033630,
+        13583653660,
+        3313210948,
+        10786862352,
+        13055350543,
+        13586658762,
+        10786862363,
+        10786862365,
+        13586658763,
+        10786862367,
+        9892925645,
+        13583653693,
+        13544664380,
+        591435981,
+        13792614719,
+        13544664387,
+        13544664388,
+        13544664381
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "layer": "-1",
+        "level": "-1",
+        "name": "Platform 7",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    "292492436": {
+      "refs": [
+        13544664382,
+        591435980,
+        13544664389,
+        13544664390,
+        13544664391,
+        13544664383,
+        9896211999,
+        10846033627,
+        13115712486,
+        13583653658,
+        10786862350,
+        13115712487,
+        10786862371,
+        10786862373,
+        13586658737,
+        10786862369,
+        9892925649,
+        13583653689,
+        13544664382
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "gtfs:stop_id": "11216",
+        "layer": "-1",
+        "level": "-1",
+        "local_ref": "5",
+        "name": "Platform 5",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    "1476663838": {
+      "refs": [
+        13544664380,
+        13583653690,
+        9892925646,
+        10786862366,
+        13586763347,
+        13586658759,
+        13586658760,
+        10786862364,
+        13586658761,
+        10786862362,
+        13055350542,
+        10786862351,
+        3313210944,
+        13583653657,
+        10846033632,
+        9896212003,
+        13544664381,
+        13544664388,
+        13544664387,
+        13792614719,
+        591435981,
+        13544664380
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "layer": "-1",
+        "level": "-1",
+        "name": "Platform 6",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    "1476663839": {
+      "refs": [
+        2960412642,
+        9896212004,
+        13544664383,
+        13544664391,
+        13544664390,
+        13544664389,
+        591435980,
+        13544664382,
+        13583653686,
+        9892925650,
+        10786862368,
+        13586658736,
+        10786862372,
+        10786862370,
+        10786862349,
+        13583653656,
+        2960412642
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "gtfs:stop_id": "11215",
+        "layer": "-1",
+        "level": "-1",
+        "local_ref": "4",
+        "name": "Platform 4",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    "1476663841": {
+      "refs": [
+        13544664385,
+        13544664394,
+        13544664395,
+        13544664396,
+        13544664397,
+        13544664386,
+        9896212000,
+        10846033633,
+        9892925636,
+        9892925635,
+        1288894257,
+        13038635879,
+        13055350534,
+        13586763403,
+        13586763402,
+        10786862361,
+        13586763401,
+        10786862359,
+        13586763400,
+        13586763399,
+        10786862357,
+        9892925639,
+        13583653697,
+        13544664385
+      ],
+      "tags": {
+        "area": "yes",
+        "bench": "yes",
+        "bin": "yes",
+        "covered": "yes",
+        "departures_board": "realtime",
+        "gtfs:stop_id": "12204",
+        "layer": "-1",
+        "level": "-1",
+        "local_ref": "9",
+        "name": "Platform 9",
+        "passenger_information_display": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "FSS",
+        "ref:ptv": "19854",
+        "shelter": "yes",
+        "surface": "concrete",
+        "tactile_paving": "yes",
+        "train": "yes",
+        "wheelchair": "yes"
+      }
+    }
+  },
+  "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0, via Geofabrik Victoria 2026-10-01",
+  "license": "https://www.openstreetmap.org/copyright"
+}

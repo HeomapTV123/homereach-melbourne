@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "stage": "directed_station_walks_evidence_review",
+  "reviewed_on": "2026-12-22",
+  "reviewed_runtime_commit": "d23939fc4b8a75be1f289c73222a4f1582d816b8",
+  "status": "accepted_for_reproducible_graph_observations_only",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "windows_report": "docs/evidence/routing_station_walks_windows_2026-12-22.json",
+  "windows_sha256": "b8889dbf0c834f3251db2bf4b7a07b0026e74e91ff4e4ca891354fa485b37225",
+  "comparison": "docs/evidence/routing_station_walks_comparison_2026-12-22.json",
+  "replay": {
+    "forward_searches": 17,
+    "directed_requests": 24,
+    "unique_directed_edges": 153,
+    "edge_traversals": 330,
+    "zero_length_edges": 0,
+    "missing_paths": 0,
+    "source_ids_trip_counts_directions_distances_and_links_checked": true,
+    "boarding_paths_revisiting_a_vertex": 0,
+    "boarding_paths_touching_shared_vertex_1636546": 0,
+    "footscray_access": {
+      "records": 8,
+      "with_active_trips": 4,
+      "with_replacement_labelled_trips": 0,
+      "paths_found": 8,
+      "paths_with_steps_including_escalators": 4,
+      "with_turnstile_coordinate_on_traversed_way": 2
+    },
+    "flinders_egress": {
+      "records": 14,
+      "with_active_trips": 12,
+      "with_replacement_labelled_trips": 1,
+      "paths_found": 14,
+      "paths_with_steps_including_escalators": 13,
+      "with_turnstile_coordinate_on_traversed_way": 12
+    }
+  },
+  "osm_review": {
+    "scope": "Decoded the dated PBF, retaining all positive way IDs used on non-LINK edges and their referenced nodes. Reviewed adjacent connections separately.",
+    "source_timestamp": "2026-10-01T20:22:06Z",
+    "source_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+    "unique_non_link_ways": 79,
+    "nodes_referenced_by_those_ways": 359,
+    "earlier_opl_overlaps_checked": {
+      "distinct_ways": 8,
+      "distinct_nodes": 24
+    },
+    "native_stairs_flags_match_highway_steps_for_non_link_edges": true,
+    "gate_method": "Require the exact node coordinate in the R5 geometry and the same OSM way. No inference about payment, opening hours or other gates.",
+    "turnstiles": [
+      {
+        "node": 6208159034,
+        "way": 241661382,
+        "observed_stop_keys": [
+          "2:15521",
+          "2:26508"
+        ]
+      },
+      {
+        "node": 6738750072,
+        "way": 185737824,
+        "observed_stop_keys": [
+          "2:11213",
+          "2:11214",
+          "2:11215",
+          "2:11216",
+          "2:11217",
+          "2:11218",
+          "2:12201",
+          "2:12202",
+          "2:12203",
+          "2:12204",
+          "2:12205",
+          "2:22238"
+        ]
+      }
+    ],
+    "direction_method": "Compare directed geometry endpoints to the ordered way nodes with up to one 1e-7 degree unit per axis for native truncation. The platform 9 reversal is exact on both endpoints."
+  },
+  "timetable_review": {
+    "source": "Transport Victoria GTFS Schedule, metropolitan train member 2/google_transit.zip",
+    "member_sha256": "2eca544f948e3cb09180afc4fe98da0c0ecd8a74f8ff2c96bed7820c1bbb8dea",
+    "service_rule": "Tuesday calendar on 2026-10-13 with same-day calendar_dates additions and removals.",
+    "all_stop_times": 688380,
+    "active_stop_times": 49389,
+    "active_trips": 2828,
+    "matched_selected_stops": 98,
+    "pair_rule": "Distinct active trip_id values with a Footscray boarding record before a Flinders Street boarding record by integer stop_sequence. All 8 by 14 pairs checked. No journey search or departure sampling.",
+    "am_rule": "07:00:00 inclusive to 09:00:00 exclusive, scheduled departure at Footscray. Verified in integer seconds and independently with SQL.",
+    "full_day_distinct_ordered_trips": 170,
+    "am_distinct_ordered_trips": 26,
+    "nonempty_ordered_pairs": [
+      {
+        "from_stop": "26508",
+        "to_stop": "12205",
+        "from_platform": "5",
+        "to_platform": "8",
+        "full_day": 93,
+        "am": 14,
+        "day_route_labels": {
+          "Werribee": 50,
+          "Williamstown": 43
+        },
+        "am_route_labels": {
+          "Werribee": 8,
+          "Williamstown": 6
+        }
+      },
+      {
+        "from_stop": "26508",
+        "to_stop": "12204",
+        "from_platform": "5",
+        "to_platform": "9",
+        "full_day": 75,
+        "am": 12,
+        "day_route_labels": {
+          "Werribee": 71,
+          "Williamstown": 4
+        },
+        "am_route_labels": {
+          "Werribee": 12
+        }
+      },
+      {
+        "from_stop": "26508",
+        "to_stop": "12203",
+        "from_platform": "5",
+        "to_platform": "10",
+        "full_day": 2,
+        "am": 0,
+        "day_route_labels": {
+          "Werribee": 2
+        },
+        "am_route_labels": {}
+      }
+    ],
+    "replacement_rule": "Case-insensitive route_short_name equals Replacement Bus. All 22 active calls by trip at 26170 match. None is among the 170 ordered trips."
+  },
+  "direction_conflict": {
+    "stop_id": "12204",
+    "platform": "9",
+    "edge": 4406981,
+    "way": 1420649124,
+    "length_mm": 15072,
+    "conveying": "forward",
+    "ordered_osm_nodes": [
+      13055350539,
+      13055350540
+    ],
+    "observed_node_order": [
+      13055350540,
+      13055350539
+    ],
+    "scheduled_records_using_arrival_platform": {
+      "day": 75,
+      "am": 12
+    },
+    "limitation": "The path opposes mapped escalator movement. Service-day operating conditions and actual passenger behaviour are unknown.",
+    "adjacent_topology_only": {
+      "footway": 1159871374,
+      "ordered_subpath_to_check": [
+        13055350540,
+        1964021887,
+        13055350537
+      ],
+      "adjacent_conveying_forward_way": 1420649122,
+      "ordered_nodes": [
+        13055350537,
+        13055350538
+      ],
+      "corridor": 1420649123,
+      "rejoin_node": 13055350535,
+      "native_rejoin_vertex": 623750,
+      "candidate_tested_as_passenger_walk": false
+    }
+  },
+  "cross_level_review": {
+    "stops": [
+      {
+        "stop_id": "vic:rail:FSS_dDP4",
+        "name": "Degraves St DP 4",
+        "level_id": "Level -1"
+      },
+      {
+        "stop_id": "vic:rail:FSS_LI7",
+        "name": "Platform 1 lift",
+        "level_id": "Level 0"
+      }
+    ],
+    "shared_vertex": 1636546,
+    "shared_coordinate_matches_osm_elevator": 13104592760,
+    "osm_elevator_level": "0;-2",
+    "repeated_indoor_footway": 1425690191,
+    "osm_footway_level": "-2",
+    "ordered_middle_edges": [
+      4420509,
+      4420508
+    ],
+    "middle_length_mm_each": 3160,
+    "full_length_mm_each_direction": 10460,
+    "source_pathway_counts": {
+      "full_feed": 3832,
+      "selected_stations": 220,
+      "footscray_by_mode": {
+        "1": 33,
+        "2": 7,
+        "4": 5,
+        "5": 5,
+        "6": 7,
+        "7": 6
+      },
+      "flinders_by_mode": {
+        "1": 91,
+        "2": 30,
+        "4": 12,
+        "5": 24
+      }
+    },
+    "direct_gtfs_link": {
+      "pathway_id": "vic:rail:FSS_dDP4_vic:rail:FSS_LI7_elevator_1",
+      "from_stop_id": "vic:rail:FSS_dDP4",
+      "to_stop_id": "vic:rail:FSS_LI7",
+      "pathway_mode": "5",
+      "is_bidirectional": "1",
+      "traversal_time": "120"
+    },
+    "least_sum_of_gtfs_traversal_times_seconds_both_directions": 96,
+    "example_path": [
+      {
+        "from_stop": "vic:rail:FSS_dDP4",
+        "to_stop": "11212",
+        "seconds": 90,
+        "mode": "2",
+        "pathway_id": "11212_vic:rail:FSS_dDP4_stairs_1"
+      },
+      {
+        "from_stop": "11212",
+        "to_stop": "vic:rail:FSS_LI7",
+        "seconds": 6,
+        "mode": "1",
+        "pathway_id": "11212_vic:rail:FSS_LI7_walkway_1"
+      }
+    ],
+    "connected_after_removing_stairs_escalators_lifts": false,
+    "limitation": "Station graph only. GTFS and OSM level labels have no assumed one-to-one correspondence. No elevator traversal or time is demonstrated by the street loop."
+  },
+  "paths": [
+    {
+      "stop_key": "2:15518",
+      "platform_code": "1",
+      "active_trip_records": 161,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 155973,
+      "link_mm": 766,
+      "steps_ways": [],
+      "turnstile_node_matches": []
+    },
+    {
+      "stop_key": "2:15519",
+      "platform_code": "2",
+      "active_trip_records": 163,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 117962,
+      "link_mm": 496,
+      "steps_ways": [
+        1392028872
+      ],
+      "turnstile_node_matches": [],
+      "conveying": [
+        {
+          "edge": 4368116,
+          "way": 1392028872,
+          "conveying": "yes",
+          "walk_relative_to_way": "forward",
+          "comparison": "unspecified"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:15520",
+      "platform_code": "3",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 119310,
+      "link_mm": 1761,
+      "steps_ways": [
+        1392028872
+      ],
+      "turnstile_node_matches": [],
+      "conveying": [
+        {
+          "edge": 4368116,
+          "way": 1392028872,
+          "conveying": "yes",
+          "walk_relative_to_way": "forward",
+          "comparison": "unspecified"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:15521",
+      "platform_code": "4",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 65977,
+      "link_mm": 167,
+      "steps_ways": [],
+      "turnstile_node_matches": [
+        6208159034
+      ]
+    },
+    {
+      "stop_key": "2:22240",
+      "platform_code": "",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 119018,
+      "link_mm": 1469,
+      "steps_ways": [
+        1392028872
+      ],
+      "turnstile_node_matches": [],
+      "conveying": [
+        {
+          "edge": 4368116,
+          "way": 1392028872,
+          "conveying": "yes",
+          "walk_relative_to_way": "forward",
+          "comparison": "unspecified"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:26171",
+      "platform_code": "Replacement bus",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 160067,
+      "link_mm": 1237,
+      "steps_ways": [
+        1392028868
+      ],
+      "turnstile_node_matches": []
+    },
+    {
+      "stop_key": "2:26508",
+      "platform_code": "5",
+      "active_trip_records": 170,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 66589,
+      "link_mm": 4943,
+      "steps_ways": [],
+      "turnstile_node_matches": [
+        6208159034
+      ]
+    },
+    {
+      "stop_key": "2:26509",
+      "platform_code": "6",
+      "active_trip_records": 171,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 127319,
+      "link_mm": 1680,
+      "steps_ways": [],
+      "turnstile_node_matches": []
+    },
+    {
+      "stop_key": "2:11212",
+      "platform_code": "1",
+      "active_trip_records": 334,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 106658,
+      "link_mm": 1216,
+      "steps_ways": [
+        46325052
+      ],
+      "turnstile_node_matches": []
+    },
+    {
+      "stop_key": "2:11213",
+      "platform_code": "2",
+      "active_trip_records": 211,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 130256,
+      "link_mm": 17029,
+      "steps_ways": [
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:11214",
+      "platform_code": "3",
+      "active_trip_records": 215,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 126026,
+      "link_mm": 17279,
+      "steps_ways": [
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:11215",
+      "platform_code": "4",
+      "active_trip_records": 116,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 144909,
+      "link_mm": 16462,
+      "steps_ways": [
+        185737820,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:11216",
+      "platform_code": "5",
+      "active_trip_records": 220,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 102946,
+      "link_mm": 16899,
+      "steps_ways": [
+        185737820,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:11217",
+      "platform_code": "6",
+      "active_trip_records": 226,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 126053,
+      "link_mm": 17771,
+      "steps_ways": [
+        1420649130,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ],
+      "conveying": [
+        {
+          "edge": 4406992,
+          "way": 1420649130,
+          "conveying": "forward",
+          "walk_relative_to_way": "forward",
+          "comparison": "matches"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:11218",
+      "platform_code": "7",
+      "active_trip_records": 62,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 125644,
+      "link_mm": 17309,
+      "steps_ways": [
+        185737816,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:12201",
+      "platform_code": "13",
+      "active_trip_records": 2,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 143219,
+      "link_mm": 1593,
+      "steps_ways": [
+        1388936529,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:12202",
+      "platform_code": "12",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 141113,
+      "link_mm": 153,
+      "steps_ways": [
+        1388936532,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ],
+      "conveying": [
+        {
+          "edge": 4361875,
+          "way": 1388936532,
+          "conveying": "yes",
+          "walk_relative_to_way": "backward",
+          "comparison": "unspecified"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:12203",
+      "platform_code": "10",
+      "active_trip_records": 218,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 167733,
+      "link_mm": 13257,
+      "steps_ways": [
+        1420636906,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ],
+      "conveying": [
+        {
+          "edge": 4406954,
+          "way": 1420636906,
+          "conveying": "forward",
+          "walk_relative_to_way": "forward",
+          "comparison": "matches"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:12204",
+      "platform_code": "9",
+      "active_trip_records": 166,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 142448,
+      "link_mm": 16821,
+      "steps_ways": [
+        1420649124,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ],
+      "conveying": [
+        {
+          "edge": 4406981,
+          "way": 1420649124,
+          "conveying": "forward",
+          "walk_relative_to_way": "backward",
+          "comparison": "opposes"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:12205",
+      "platform_code": "8",
+      "active_trip_records": 212,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 142094,
+      "link_mm": 16641,
+      "steps_ways": [
+        1420649122,
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ],
+      "conveying": [
+        {
+          "edge": 4406974,
+          "way": 1420649122,
+          "conveying": "forward",
+          "walk_relative_to_way": "forward",
+          "comparison": "matches"
+        }
+      ]
+    },
+    {
+      "stop_key": "2:22238",
+      "platform_code": "",
+      "active_trip_records": 0,
+      "replacement_labelled_trip_records": 0,
+      "path_mm": 78780,
+      "link_mm": 8437,
+      "steps_ways": [
+        46325052
+      ],
+      "turnstile_node_matches": [
+        6738750072
+      ]
+    },
+    {
+      "stop_key": "2:26170",
+      "platform_code": "Replacement bus",
+      "active_trip_records": 22,
+      "replacement_labelled_trip_records": 22,
+      "path_mm": 124204,
+      "link_mm": 836,
+      "steps_ways": [],
+      "turnstile_node_matches": []
+    }
+  ],
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "journeys_computed": 0,
+  "corrections_applied": [],
+  "production_routing_enabled": false,
+  "sources": [
+    "OpenStreetMap contributors, ODbL 1.0, via Geofabrik Victoria extract",
+    "State of Victoria, Department of Transport and Planning, Transport Victoria GTFS Schedule, CC BY 4.0"
+  ]
+}

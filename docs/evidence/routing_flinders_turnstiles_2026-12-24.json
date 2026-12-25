@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_turnstiles",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "8acea71bad3265e03e7ab25616e880bee0ccdc4c3faaef41829965d85f709387",
+  "supplement_sha256": "7957e9d71d00f72f1b0ff13300935330e7643d609c231bfbabcc8d690e5a45d1",
+  "gates": {
+    "fence": 717565131,
+    "candidates": [
+      {
+        "label": "G1",
+        "node": 6738695240,
+        "highway_ways": [
+          1420649145
+        ],
+        "from_previous_mm": null,
+        "to_marker_mm": 5498,
+        "to_feed_mm": 8862,
+        "plan_gap_to_corridor_mm": 0,
+        "facing_exit": "on_path",
+        "clear_width_mm": null
+      },
+      {
+        "label": "G2",
+        "node": 6738792185,
+        "highway_ways": [],
+        "from_previous_mm": 1305,
+        "to_marker_mm": 5589,
+        "to_feed_mm": 8775,
+        "plan_gap_to_corridor_mm": 1304,
+        "facing_exit": "left",
+        "clear_width_mm": null
+      },
+      {
+        "label": "G3",
+        "node": 6738792186,
+        "highway_ways": [],
+        "from_previous_mm": 1426,
+        "to_marker_mm": 6129,
+        "to_feed_mm": 9021,
+        "plan_gap_to_corridor_mm": 2729,
+        "facing_exit": "left",
+        "clear_width_mm": null
+      }
+    ],
+    "common_tags": {
+      "barrier": "turnstile",
+      "entrance": "yes",
+      "level": "0",
+      "name": "Myki Turnstile"
+    },
+    "marker_rank": {
+      "nearest_three": [
+        6738695240,
+        6738792185,
+        6738792186
+      ],
+      "first_margin_mm": 91,
+      "fourth_mm": 23203,
+      "g1_g2_plan_bisector_mm": 385
+    },
+    "feed_rank": {
+      "nearest_three": [
+        6738792185,
+        6738695240,
+        6738792186
+      ],
+      "first_margin_mm": 87,
+      "fourth_mm": 25252,
+      "g1_g2_plan_bisector_mm": 586
+    },
+    "marker_to_feed_mm": 3424,
+    "row_chord_mm": 2729,
+    "row_bearing_deg": 341.373,
+    "approach_bearing_deg": 71.056,
+    "exit_bearing_deg": 71.157,
+    "deviation_from_perpendicular_deg": 0.317,
+    "detached": {
+      "node": 6738750071,
+      "fence_gap_mm": 635,
+      "position_flagged": true
+    },
+    "detached_to_marker_mm": 11250,
+    "wide_lane_node": null,
+    "outbound_on_service_date": null,
+    "gate_seconds": null
+  },
+  "corridors": {
+    "scope": "undirected_highway_corridor_only",
+    "ways": 39,
+    "nodes": 77,
+    "edges": 84,
+    "assumed_upper_landing": 5856680745,
+    "simple_sequences": 144,
+    "mandatory_nodes": [
+      5856680745,
+      13055350562,
+      1964021911,
+      6738695240,
+      13316343402
+    ],
+    "sequences_after_node_removal": {
+      "6738695240": 0,
+      "6738792185": 144,
+      "6738792186": 144
+    },
+    "only_fence_intersection": 6738695240,
+    "ways_on_sequences": [
+      185737823,
+      185737824,
+      1388145058,
+      1388936528,
+      1420649139,
+      1420649143,
+      1420649144,
+      1420649145,
+      1420649146,
+      1420649147,
+      1420649148,
+      1420649149,
+      1420649150,
+      1420649151,
+      1420649152
+    ],
+    "ways_tagged_wheelchair_yes": [
+      185737823
+    ],
+    "ways_with_explicit_level": [],
+    "shortest_nodes": [
+      5856680745,
+      13055350562,
+      13055350578,
+      13055350576,
+      13055350563,
+      13055350574,
+      13055350572,
+      13055350564,
+      13055350570,
+      1964021911,
+      6738695240,
+      13316343402
+    ],
+    "shortest_mm": 80254,
+    "next_shortest_mm": 112805,
+    "legs": [
+      {
+        "start": 5856680745,
+        "end": 13055350562,
+        "way": 1420649139,
+        "length_mm": 8940,
+        "from_lift_mm": 8940
+      },
+      {
+        "start": 13055350562,
+        "end": 1964021911,
+        "way": 1388145058,
+        "length_mm": 47012,
+        "from_lift_mm": 55952
+      },
+      {
+        "start": 1964021911,
+        "end": 6738695240,
+        "way": 1420649145,
+        "length_mm": 18804,
+        "from_lift_mm": 74756
+      },
+      {
+        "start": 6738695240,
+        "end": 13316343402,
+        "way": 1420649145,
+        "length_mm": 5498,
+        "from_lift_mm": 80254
+      }
+    ],
+    "outbound_permission_verified": false
+  },
+  "feed_control": {
+    "walkway": {
+      "pathway": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+      "reverse": true,
+      "from_level": 1,
+      "to_level": 0,
+      "mode": "1",
+      "seconds": 84,
+      "grade": null,
+      "same_level": false
+    },
+    "chord_crosses_fence_edge": [
+      6738792188,
+      6738695240
+    ],
+    "nearest_on_fence_node": 6738695240,
+    "plan_gap_to_gate_mm": 13798,
+    "chord_used_as_walk": false,
+    "lane_inferred": false
+  },
+  "tactile": {
+    "keys": [
+      "tactile_paving",
+      "tactile_guiding_line",
+      "tactile_writing",
+      "tactile_map"
+    ],
+    "window_m": 1,
+    "node_hits": 0,
+    "shared_nodes": [],
+    "platform_edges": [
+      {
+        "way": 1476663839,
+        "name": "Platform 4",
+        "level": "-1",
+        "crosses_in_plan": true,
+        "gap_to_path_mm": 0
+      },
+      {
+        "way": 292492436,
+        "name": "Platform 5",
+        "level": "-1",
+        "crosses_in_plan": true,
+        "gap_to_path_mm": 0
+      },
+      {
+        "way": 1476663838,
+        "name": "Platform 6",
+        "level": "-1",
+        "crosses_in_plan": true,
+        "gap_to_path_mm": 0
+      },
+      {
+        "way": 113689450,
+        "name": "Platform 7",
+        "level": "-1",
+        "crosses_in_plan": true,
+        "gap_to_path_mm": 0
+      },
+      {
+        "way": 113689449,
+        "name": "Platform 8",
+        "level": "-1",
+        "crosses_in_plan": true,
+        "gap_to_path_mm": 0
+      },
+      {
+        "way": 1476663841,
+        "name": "Platform 9",
+        "level": "-1",
+        "crosses_in_plan": false,
+        "gap_to_path_mm": 352
+      }
+    ],
+    "guidance_line_identified": false
+  },
+  "physical_review": "partial",
+  "level_continuity_verified": false,
+  "continuous_access_verified": false,
+  "wide_lane_identity_verified": false,
+  "historical_operations_verified": false,
+  "feed_levels_changed": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

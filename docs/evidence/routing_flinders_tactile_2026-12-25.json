@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_tactile",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "22b1740aa3bfb7f8df25be0910c0bb6e7c37e4354d1357f90f7ad57ddc5ea52f",
+  "tour_sha256": "ff122a1d1f45849affc63822d35379da1474cac8ed729b400ac1fcff5e82d0fa",
+  "tour": {
+    "scene_count": 22,
+    "face_count": 49,
+    "build_year": 2021,
+    "capture_date": null,
+    "view_order": [
+      "P9-16",
+      "C14",
+      "C15",
+      "C16",
+      "C43",
+      "C17",
+      "C18",
+      "C19",
+      "C21",
+      "C20",
+      "C37",
+      "C35",
+      "C36",
+      "C31"
+    ],
+    "tactile_labels_in_selected_scenes": [
+      "C16",
+      "C17",
+      "C18",
+      "C21",
+      "C24",
+      "C28",
+      "C35",
+      "C36",
+      "C37",
+      "C43",
+      "P9-16"
+    ],
+    "wide_markers": [
+      {
+        "scene": "C20",
+        "marker": 15774,
+        "face": 0,
+        "xy": [
+          710.4,
+          1309.5
+        ]
+      },
+      {
+        "scene": "C20",
+        "marker": 15775,
+        "face": 1,
+        "xy": [
+          206.7,
+          1243.7
+        ]
+      },
+      {
+        "scene": "C20",
+        "marker": 32937,
+        "face": 3,
+        "xy": [
+          1058.6,
+          1125.9
+        ]
+      },
+      {
+        "scene": "C22",
+        "marker": 15781,
+        "face": 3,
+        "xy": [
+          1205.0,
+          1267.8
+        ]
+      },
+      {
+        "scene": "C25",
+        "marker": 15787,
+        "face": 0,
+        "xy": [
+          311.0,
+          1573.3
+        ]
+      },
+      {
+        "scene": "C27",
+        "marker": 32944,
+        "face": 2,
+        "xy": [
+          1216.6,
+          1153.4
+        ]
+      },
+      {
+        "scene": "C28",
+        "marker": 15799,
+        "face": 1,
+        "xy": [
+          1432.3,
+          1191.5
+        ]
+      },
+      {
+        "scene": "C30",
+        "marker": 32945,
+        "face": 3,
+        "xy": [
+          698.2,
+          1072.3
+        ]
+      },
+      {
+        "scene": "C37",
+        "marker": 29420,
+        "face": 1,
+        "xy": [
+          1210.3,
+          1152.8
+        ]
+      },
+      {
+        "scene": "C37",
+        "marker": 29424,
+        "face": 0,
+        "xy": [
+          1311.5,
+          1263.7
+        ]
+      },
+      {
+        "scene": "C38",
+        "marker": 32938,
+        "face": 2,
+        "xy": [
+          76.4,
+          1260.1
+        ]
+      }
+    ],
+    "links_used_as_walks": false
+  },
+  "gate": {
+    "reference": "ATM end of the long row in the historical tour",
+    "visible_housings": 10,
+    "manual_strip_gap_from_atms": [
+      7,
+      7
+    ],
+    "gap_from_atms": 7,
+    "thresholds": [
+      132,
+      154,
+      176
+    ],
+    "views": [
+      {
+        "scene": "C20",
+        "face": 3,
+        "marker": 32937,
+        "marker_xy": [
+          1058.6,
+          1125.9
+        ],
+        "indicator": "green",
+        "first_lit_housing": 2,
+        "gaps_by_threshold": [
+          7,
+          7,
+          7
+        ],
+        "lamp_bracket_px": [
+          1047.2,
+          1133.4
+        ],
+        "cross_ratios": [
+          1.33786,
+          1.33168,
+          1.33466,
+          1.42862,
+          1.19161,
+          1.42013
+        ],
+        "stress": {
+          "trials_per_shift": 19683,
+          "unique_wins_1px": 19683,
+          "unique_wins_2px": 19671
+        }
+      },
+      {
+        "scene": "C37",
+        "face": 1,
+        "marker": 29420,
+        "marker_xy": [
+          1210.3,
+          1152.8
+        ],
+        "indicator": "red",
+        "first_lit_housing": 1,
+        "gaps_by_threshold": [
+          7,
+          7,
+          7
+        ],
+        "lamp_bracket_px": [
+          1215.8,
+          1146.8
+        ],
+        "cross_ratios": [
+          1.32215,
+          1.33179,
+          1.33645,
+          1.33043,
+          1.43532,
+          1.18452
+        ],
+        "stress": {
+          "trials_per_shift": 19683,
+          "unique_wins_1px": 19683,
+          "unique_wins_2px": 18519
+        }
+      }
+    ],
+    "operator_lane_id": null,
+    "continuous_view_through_gate": false,
+    "inferred_width_mm": null
+  },
+  "corridors": [
+    {
+      "target": 13316343402,
+      "shared_gate": 6738695240,
+      "sequences": 144,
+      "sequences_via_all_four_in_order": 12,
+      "shortest_mm": 80254,
+      "shortest_lift_joins": [
+        "LI5",
+        "LI4",
+        "LI3"
+      ],
+      "to_fork_mm": 55952,
+      "beyond_gate": [
+        13316343402
+      ]
+    },
+    {
+      "target": 13293687371,
+      "shared_gate": 6738750072,
+      "sequences": 192,
+      "sequences_via_all_four_in_order": 24,
+      "shortest_mm": 93235,
+      "shortest_lift_joins": [
+        "LI5",
+        "LI4",
+        "LI3",
+        "LI2"
+      ],
+      "to_fork_mm": 55952,
+      "beyond_gate": [
+        4714436860,
+        13293687371
+      ]
+    }
+  ],
+  "unpaid_connection_to_sen2": false,
+  "connection_scope": "archived_indoor_corridors_after_clocks_gate",
+  "li5_upper_doors_visible_in_tour": true,
+  "upper_clearance_mm": null,
+  "manual_visual_review": true,
+  "physical_review": "partial",
+  "gate_node": null,
+  "clear_width_mm": null,
+  "arch_marker": null,
+  "outbound_on_service_date": null,
+  "li5_upper_landing_verified": false,
+  "tactile_continuity_verified": false,
+  "wide_lane_identity_verified": false,
+  "level_continuity_verified": false,
+  "historical_operations_verified": false,
+  "continuous_access_verified": false,
+  "feed_levels_changed": false,
+  "trip_seconds": null,
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "tour_attribution": "Metro Trains Melbourne, Flinders Street virtual tour via Turbo360",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

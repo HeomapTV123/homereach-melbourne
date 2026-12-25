@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-25",
+  "method": "Manual review of linked sources. Photo dates are capture dates where the publisher provides them. No photographs are redistributed.",
+  "records": [
+    {
+      "id": "plan",
+      "kind": "diagram",
+      "credit": "DTP Victoria",
+      "url": "https://www.ptv.vic.gov.au/assets/DTP1124-FlindersStreetStation-Precinct-Map_Degraves-Subway_web_Stage-1_v3.pdf#page=1",
+      "subject": "Stage 1 precinct map, page 1",
+      "captured": null,
+      "role": "layout",
+      "observation": "The schematic shows platform lifts, a mobility-aid exit towards Flinders and Swanston, police and customer service. Campbell Arcade is marked closed for works. It supplies no individual gate ID or measured walk."
+    },
+    {
+      "id": "guide",
+      "kind": "guide",
+      "credit": "Metro Trains Melbourne",
+      "url": "https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx.pdf",
+      "subject": "Station guide, pages 4 to 6 and 14",
+      "captured": null,
+      "role": "guidance",
+      "observation": "The guide describes a corner-side wide barrier with tactile guidance both towards the entrance and towards the platform lifts. The platform-level description puts 9 on the left and 8 on the right when leaving the lift. It gives no upper-door bearing or lane number."
+    },
+    {
+      "id": "degraves",
+      "kind": "published_photo",
+      "credit": "Victoria’s Big Build",
+      "url": "https://bigbuild.vic.gov.au/__data/assets/pdf_file/0011/915950/MT-TH-Construction-Update-Feb-2025.pdf#page=5",
+      "subject": "Town Hall construction update, February 2025, page 5",
+      "captured": null,
+      "role": "subway",
+      "observation": "An arch marked 8 and 9, lift doors and ribbed paving appear in the Degraves subway update. The caption identifies the subway connection. The photo date is unspecified."
+    },
+    {
+      "id": "H110_7087",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/flinders-street-station/H110_7087.jpg.html",
+      "subject": "Neighbouring lift, concourse side",
+      "captured": "2025-10-14",
+      "role": "adjacent_lift",
+      "observation": "The sign above the doors identifies platforms 6 and 7. A ribbed strip turns towards the lift. This illustrates LI4 only."
+    },
+    {
+      "id": "H113_8643",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/flinders-street-station/H113_8643.jpg.html",
+      "subject": "Neighbouring lift with numbered columns",
+      "captured": "2026-03-24",
+      "role": "adjacent_lift",
+      "observation": "Columns marked 7 and 6 flank the lift. Trolleys obscure part of the landing. No inference about LI5 clearance."
+    },
+    {
+      "id": "H113_8860",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/flinders-street-station/H113_8860.jpg.html",
+      "subject": "Clocks entrance",
+      "captured": "2026-03-24",
+      "role": "clocks",
+      "observation": "Steps and handrails lead up beneath the clocks. This view cannot document the level Swanston approach."
+    },
+    {
+      "id": "H110_7078",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/flinders-street-station/H110_7078.jpg.html",
+      "subject": "Main entrance, concourse view",
+      "captured": "2025-10-14",
+      "role": "main_bank",
+      "observation": "An Exit 1 sign appears above the main gate array with the checked police booth to the right. The photo cannot distinguish a particular accessible lane."
+    },
+    {
+      "id": "E120_7797",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/myki/E120_7797.jpg.html",
+      "subject": "Gate bank beside the police booth",
+      "captured": "2013-02-22",
+      "role": "corner_bank",
+      "observation": "The right-hand group has five visible reader fronts and four intervening spaces. A textured floor strip approaches that end of the group. The photo gives neither a measured opening nor a continuous trace through a specific lane."
+    },
+    {
+      "id": "H111_8270",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/melbourne-station-signs/H111_8270.jpg.html",
+      "subject": "Outward view under the Swanston sign",
+      "captured": "2025-11-26",
+      "role": "exit_sign",
+      "observation": "The Exit 2 sign includes a wheelchair symbol and Swanston Street. A checkered facade appears on the left. The frame cuts off the walking surface and most of the gates."
+    },
+    {
+      "id": "H111_8219",
+      "kind": "dated_photo",
+      "credit": "Marcus Wong",
+      "url": "https://railgallery.wongm.com/melbourne-station-signs/H111_8219.jpg.html",
+      "subject": "Inward view near the Rozzis storefront",
+      "captured": "2025-11-26",
+      "role": "retail_bank",
+      "observation": "The Rozzis sign is visible near the gate row. The shop is mapped near the southern entrance markers. The frame does not prove which individual lane connects to which exit."
+    },
+    {
+      "id": "wheeleasy",
+      "kind": "undated_photo",
+      "credit": "WheelEasy",
+      "url": "https://wheeleasy.org/explore/flinders-street-railway-station",
+      "subject": "View towards the Arts Centre",
+      "captured": null,
+      "role": "south_view",
+      "observation": "A band of tactile paving bends towards a group of gates. The caption describes the Arts Centre direction. No capture date or link to the corner bank is established."
+    }
+  ],
+  "historical_bank": {
+    "source": "E120_7797",
+    "visible_reader_fronts": 5,
+    "measured_clear_width_mm": null,
+    "assigned_node": null
+  },
+  "direct_observation": {
+    "li5_upper_doors": null,
+    "continuous_guidance": null,
+    "wide_lane_node": null,
+    "service_date_operation": null
+  }
+}

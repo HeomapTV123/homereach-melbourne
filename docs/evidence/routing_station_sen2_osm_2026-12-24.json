@@ -1,0 +1,820 @@
+{
+  "barriers": [
+    717565131,
+    1079618329,
+    1420649154,
+    1420649155
+  ],
+  "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0, via Geofabrik Victoria 2026-10-01",
+  "license": "https://www.openstreetmap.org/copyright",
+  "nodes": {
+    "13019912857": {
+      "point": [
+        144.9673455,
+        -37.8185394
+      ],
+      "tags": {}
+    },
+    "13038330043": {
+      "point": [
+        144.9673625,
+        -37.817838
+      ],
+      "tags": {}
+    },
+    "13055350562": {
+      "point": [
+        144.9673126,
+        -37.8184718
+      ],
+      "tags": {}
+    },
+    "13055350563": {
+      "point": [
+        144.9672425,
+        -37.8183276
+      ],
+      "tags": {}
+    },
+    "13055350564": {
+      "point": [
+        144.9671508,
+        -37.8181391
+      ],
+      "tags": {}
+    },
+    "13055350565": {
+      "point": [
+        144.9670922,
+        -37.8180042
+      ],
+      "tags": {}
+    },
+    "13055350566": {
+      "point": [
+        144.9670802,
+        -37.8179703
+      ],
+      "tags": {}
+    },
+    "13055350568": {
+      "point": [
+        144.9671094,
+        -37.8180456
+      ],
+      "tags": {}
+    },
+    "13055350570": {
+      "point": [
+        144.967134,
+        -37.818102
+      ],
+      "tags": {}
+    },
+    "13055350572": {
+      "point": [
+        144.9671726,
+        -37.8181838
+      ],
+      "tags": {}
+    },
+    "13055350574": {
+      "point": [
+        144.9672155,
+        -37.8182721
+      ],
+      "tags": {}
+    },
+    "13055350576": {
+      "point": [
+        144.9672671,
+        -37.8183781
+      ],
+      "tags": {}
+    },
+    "13055350578": {
+      "point": [
+        144.9672945,
+        -37.8184345
+      ],
+      "tags": {}
+    },
+    "13055350581": {
+      "point": [
+        144.9673282,
+        -37.8185039
+      ],
+      "tags": {}
+    },
+    "13055350582": {
+      "point": [
+        144.9674887,
+        -37.818492
+      ],
+      "tags": {}
+    },
+    "13055350583": {
+      "point": [
+        144.9674951,
+        -37.8184537
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "13055350584": {
+      "point": [
+        144.9674916,
+        -37.8184749
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "13055350585": {
+      "point": [
+        144.9674934,
+        -37.818464
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "13055350587": {
+      "point": [
+        144.967498,
+        -37.8184078
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "13055350589": {
+      "point": [
+        144.967494,
+        -37.8183988
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "13055350590": {
+      "point": [
+        144.9675996,
+        -37.8183532
+      ],
+      "tags": {}
+    },
+    "13055350591": {
+      "point": [
+        144.9676322,
+        -37.8184233
+      ],
+      "tags": {}
+    },
+    "13269201482": {
+      "point": [
+        144.9678075,
+        -37.8186603
+      ],
+      "tags": {}
+    },
+    "13293687371": {
+      "point": [
+        144.9671793,
+        -37.8177598
+      ],
+      "tags": {
+        "name": "Flinders Street",
+        "railway": "subway_entrance",
+        "ref": "1",
+        "wheelchair": "yes"
+      }
+    },
+    "13293687372": {
+      "point": [
+        144.9673631,
+        -37.8178394
+      ],
+      "tags": {}
+    },
+    "13306187130": {
+      "point": [
+        144.9675713,
+        -37.8184394
+      ],
+      "tags": {
+        "name": "Swanston Street",
+        "railway": "subway_entrance",
+        "ref": "2",
+        "wheelchair": "yes"
+      }
+    },
+    "13306187131": {
+      "point": [
+        144.967543,
+        -37.8183683
+      ],
+      "tags": {
+        "name": "Swanston Street",
+        "railway": "subway_entrance",
+        "ref": "2",
+        "wheelchair": "yes"
+      }
+    },
+    "13316343402": {
+      "point": [
+        144.9673833,
+        -37.8180051
+      ],
+      "tags": {
+        "name": "Flinders Street",
+        "railway": "subway_entrance",
+        "ref": "1",
+        "wheelchair": "yes"
+      }
+    },
+    "1964021897": {
+      "point": [
+        144.9676462,
+        -37.8184535
+      ],
+      "tags": {}
+    },
+    "1964021911": {
+      "point": [
+        144.9671222,
+        -37.8180761
+      ],
+      "tags": {}
+    },
+    "4714436860": {
+      "point": [
+        144.9671399,
+        -37.8178449
+      ],
+      "tags": {}
+    },
+    "5856680745": {
+      "point": [
+        144.9672162,
+        -37.8184971
+      ],
+      "tags": {
+        "highway": "elevator",
+        "indoor": "yes",
+        "level": "-1;0",
+        "wheelchair": "yes"
+      }
+    },
+    "591431015": {
+      "point": [
+        144.9674303,
+        -37.8179923
+      ],
+      "tags": {}
+    },
+    "591431017": {
+      "point": [
+        144.9673362,
+        -37.8177781
+      ],
+      "tags": {}
+    },
+    "591431019": {
+      "point": [
+        144.9671961,
+        -37.8177265
+      ],
+      "tags": {}
+    },
+    "591434140": {
+      "point": [
+        144.9677362,
+        -37.8186456
+      ],
+      "tags": {}
+    },
+    "591434142": {
+      "point": [
+        144.9677777,
+        -37.8186636
+      ],
+      "tags": {}
+    },
+    "6738695239": {
+      "point": [
+        144.9674877,
+        -37.8183847
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738695240": {
+      "point": [
+        144.9673242,
+        -37.8180211
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750069": {
+      "point": [
+        144.9672793,
+        -37.8179199
+      ],
+      "tags": {}
+    },
+    "6738750070": {
+      "point": [
+        144.9670529,
+        -37.817904
+      ],
+      "tags": {}
+    },
+    "6738750072": {
+      "point": [
+        144.9671097,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750073": {
+      "point": [
+        144.9671151,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750074": {
+      "point": [
+        144.9671186,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750075": {
+      "point": [
+        144.9671212,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750076": {
+      "point": [
+        144.9671238,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750077": {
+      "point": [
+        144.9671268,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750078": {
+      "point": [
+        144.9671299,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750079": {
+      "point": [
+        144.9671324,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750080": {
+      "point": [
+        144.9671352,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750081": {
+      "point": [
+        144.9671375,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750082": {
+      "point": [
+        144.9671398,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750083": {
+      "point": [
+        144.9671426,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738750084": {
+      "point": [
+        144.9671123,
+        -37.81792
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792185": {
+      "point": [
+        144.9673201,
+        -37.8180098
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792186": {
+      "point": [
+        144.9673143,
+        -37.8179978
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792188": {
+      "point": [
+        144.96748,
+        -37.8183674
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792189": {
+      "point": [
+        144.9674843,
+        -37.8183771
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792190": {
+      "point": [
+        144.967491,
+        -37.8183921
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792194": {
+      "point": [
+        144.9674967,
+        -37.818444
+      ],
+      "tags": {
+        "barrier": "turnstile",
+        "entrance": "yes",
+        "level": "0",
+        "name": "Myki Turnstile"
+      }
+    },
+    "6738792204": {
+      "point": [
+        144.9675013,
+        -37.8184151
+      ],
+      "tags": {}
+    },
+    "9896212005": {
+      "point": [
+        144.9678911,
+        -37.8176597
+      ],
+      "tags": {}
+    },
+    "9896212006": {
+      "point": [
+        144.9666956,
+        -37.8179742
+      ],
+      "tags": {}
+    }
+  },
+  "sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "ways": {
+    "1079618329": {
+      "refs": [
+        9896212005,
+        9896212006
+      ],
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "pole",
+        "layer": "-1"
+      }
+    },
+    "1163237368": {
+      "refs": [
+        591431015,
+        13293687372,
+        13038330043
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "footway",
+        "surface": "paving_stones"
+      }
+    },
+    "1388145058": {
+      "refs": [
+        13019912857,
+        13055350581,
+        13055350562,
+        13055350578,
+        13055350576,
+        13055350563,
+        13055350574,
+        13055350572,
+        13055350564,
+        13055350570,
+        1964021911
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649139": {
+      "refs": [
+        5856680745,
+        13055350562
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649145": {
+      "refs": [
+        1964021911,
+        6738695240,
+        13316343402,
+        591431015
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649154": {
+      "refs": [
+        13055350582,
+        13055350584,
+        13055350585,
+        13055350583,
+        6738792194
+      ],
+      "tags": {
+        "barrier": "fence",
+        "level": "0"
+      }
+    },
+    "1420649155": {
+      "refs": [
+        6738792204,
+        13055350587,
+        13055350589,
+        6738792190,
+        6738695239,
+        6738792189,
+        6738792188
+      ],
+      "tags": {
+        "barrier": "fence",
+        "level": "0"
+      }
+    },
+    "1420649157": {
+      "refs": [
+        13055350590,
+        13306187131,
+        13055350578
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "1420649158": {
+      "refs": [
+        13055350581,
+        13306187130,
+        13055350591
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "185737824": {
+      "refs": [
+        1964021911,
+        13055350568,
+        13055350565,
+        13055350566,
+        6738750072,
+        4714436860,
+        13293687371
+      ],
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "tunnel": "building_passage"
+      }
+    },
+    "46324976": {
+      "refs": [
+        13038330043,
+        591431017,
+        591431019
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "footway",
+        "surface": "paving_stones"
+      }
+    },
+    "46325052": {
+      "refs": [
+        591431019,
+        13293687371
+      ],
+      "tags": {
+        "foot": "yes",
+        "handrail": "yes",
+        "highway": "steps",
+        "incline": "up",
+        "name": "Flinders Street entrance",
+        "ramp": "no",
+        "step_count": "9",
+        "surface": "paving_stones",
+        "tactile_paving": "yes",
+        "width": "5 m"
+      }
+    },
+    "46330919": {
+      "refs": [
+        591431015,
+        13055350590,
+        13055350591,
+        1964021897,
+        591434140,
+        591434142,
+        13269201482
+      ],
+      "tags": {
+        "foot": "yes",
+        "highway": "footway",
+        "surface": "paving_stones"
+      }
+    },
+    "717565131": {
+      "refs": [
+        6738792188,
+        6738695240,
+        6738792185,
+        6738792186,
+        6738750069,
+        6738750083,
+        6738750082,
+        6738750081,
+        6738750080,
+        6738750079,
+        6738750078,
+        6738750077,
+        6738750076,
+        6738750075,
+        6738750074,
+        6738750073,
+        6738750084,
+        6738750072,
+        6738750070
+      ],
+      "tags": {
+        "barrier": "fence",
+        "level": "0"
+      }
+    }
+  }
+}

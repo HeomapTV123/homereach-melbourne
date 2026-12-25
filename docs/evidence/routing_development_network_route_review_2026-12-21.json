@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "stage": "development_network_route_comparison_review",
+  "status": "original_windows_inspection_failed_fix_verified_on_fixture_windows_rerun_pending",
+  "windows": {
+    "source_commit": "026221d1c875c20ad855139aa357a030600775c9",
+    "uploaded_filename": "routing-development-network-23535-1554.json",
+    "bytes": 540574,
+    "sha256": "649aee6b3cde6fd3d64f63d8497f336c270d412a49e187f74c72596754702c5e",
+    "crlf": 14309,
+    "reported_status": "failed",
+    "elapsed_seconds": 164.734,
+    "terminal_exit_separately_observed": false,
+    "reported_errors_reproduced": [
+      "Native development observation validation: Native route count differs from the full source."
+    ],
+    "worker_status": "completed",
+    "worker_loaded": true,
+    "source_hashes_verified": 18,
+    "r5py_pins_verified": 7,
+    "preparation_differences_from_accepted_windows_input": [
+      "started_at_utc",
+      "elapsed_seconds"
+    ],
+    "catalog": {
+      "source_feed_id": "train.gtfs",
+      "native_feed_ids": [
+        "train.gtfs"
+      ],
+      "source_stop_count": 2859,
+      "native_stop_count": 2859,
+      "native_stop_record_count": 2859,
+      "native_street_link_count": 2859,
+      "source_stops_sha256": "1f75d57ee672a50f78118966664cc3b8319ba86181961812273f4e6272781c9c",
+      "source_stop_ids_sha256": "8d8ab3a54c1e90eadb1d7c3c9162fa91864052cc4a048b470f0dcaacc8287774",
+      "expected_native_stop_ids_sha256": "e74de93feb1484e485ac812d5f40ffdf43b6acd2871e8164dcedf156e9ad1dbb",
+      "native_stop_ids_sha256": "e74de93feb1484e485ac812d5f40ffdf43b6acd2871e8164dcedf156e9ad1dbb",
+      "native_duplicate_stop_ids": [],
+      "missing_native_stop_ids": [],
+      "extra_native_stop_ids": [],
+      "native_stop_field_mismatches": [],
+      "route_count": 26,
+      "trip_pattern_count": 711,
+      "trip_schedule_count": 40556,
+      "service_count": 26,
+      "route_type_counts": {
+        "400": 26
+      },
+      "gtfs_transfer_source_count": 0
+    },
+    "source_inventory": {
+      "source_trip_records": 40556,
+      "active_trip_records": 2828,
+      "source_route_records": 36,
+      "active_route_records": 19,
+      "source_route_types": {
+        "400": 36
+      },
+      "active_route_types": {
+        "400": 19
+      },
+      "source_trip_route_types": {
+        "400": 40556
+      },
+      "active_trip_route_types": {
+        "400": 2828
+      },
+      "source_labelled_replacement_trip_records": 2397,
+      "active_labelled_replacement_trip_records": 52,
+      "active_service_ids": [
+        "T5+WD07",
+        "T5+dN",
+        "T5_1"
+      ],
+      "replacement_definition": "route_short_name casefold equals 'replacement bus'; not a route-mode classification"
+    },
+    "native_counts": {
+      "vertices": 1719205,
+      "directed_edges": 4765016
+    },
+    "selected_and_approaches_separately_replayed": true,
+    "station_observations": {
+      "origin": {
+        "selected": 39,
+        "groups": {
+          "station": 1,
+          "boarding_platforms": 8,
+          "other_descendants": 30
+        },
+        "linked": 39,
+        "approach_distance_to_edge_mm": 0,
+        "boarding_records_with_active_trip": 4
+      },
+      "destination": {
+        "selected": 59,
+        "groups": {
+          "station": 1,
+          "boarding_platforms": 14,
+          "other_descendants": 44
+        },
+        "linked": 59,
+        "approach_distance_to_edge_mm": 0,
+        "boarding_records_with_active_trip": 12
+      }
+    },
+    "preservation_and_cleanup": true,
+    "journeys_computed": 0,
+    "routing_ready": false,
+    "prior_report_lacks_route_id_inventory": true,
+    "reconstructed_worker_manifest": {
+      "size_bytes": 97679,
+      "sha256": "b8eac6100be9b39b58076ccd07181305aff5f816ba60645b9b5ba5bead7b2b76",
+      "matches_worker_and_parent": true
+    },
+    "inspection_complete": false,
+    "limits": [
+      "Schedule totals alone cannot identify retained routes or guarantee trip identity.",
+      "The links and approach points do not certify walks, public access, barriers or stairs.",
+      "No separate Windows terminal exit code was supplied. The inspection remains failed."
+    ],
+    "source_comparison": {
+      "declared_all": 36,
+      "native": 26,
+      "active_on_2026_10_13": 19,
+      "referenced_across_all_dates": null,
+      "unused_declarations": null
+    },
+    "original_report": "docs/evidence/routing_development_network_windows_failed_2026-12-21.json",
+    "revised_validator_accepts_original_observation": false
+  },
+  "corrected_contract": {
+    "expected": "All distinct source route IDs referenced by at least one trip across all dates, with source route type.",
+    "unused": "Retain every zero-trip route in the source inventory only.",
+    "actual": "Every unscoped RouteInfo ID and type, retaining duplicate rows for validation.",
+    "rejects": "Missing, extra, duplicated, or mistyped routes and inconsistent totals.",
+    "pinned_reference": "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/TransitLayer.java#L254-L320",
+    "native_id_reference": "https://github.com/r5py/r5/blob/v7.5.1-r5py/src/main/java/com/conveyal/r5/transit/RouteInfo.java#L18-L30"
+  },
+  "fictional_regression": {
+    "description": "Four route declarations, including one unused and one with trips only on another day. Both probe runs received the same PBF, train ZIP and JAR. The fixture deliberately has one unlinked location and one absent approach candidate.",
+    "input_sha256": {
+      "victoria-261001.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "train.gtfs.zip": "00f83b23af950d1525f722598046a907cc7e8bf8b438433a29f98ccd383793f0",
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+    },
+    "history": {
+      "before": {
+        "parent_status": "failed",
+        "worker_exit_code": 0,
+        "elapsed_seconds": 6.39,
+        "errors": [
+          "Native development observation validation: Native route count differs from the full source."
+        ],
+        "native_route_count": 3,
+        "source_route_count": 4,
+        "active_route_count": 2,
+        "independent_fixture_checks_passed": 101,
+        "preservation_and_cleanup": true,
+        "verification_capture": {
+          "bytes": 84504,
+          "sha256": "3983a0ae67f2120587ee3e7851c551fe467a6d520b01f6dd4b79d5b5dea495db"
+        }
+      },
+      "after": {
+        "parent_status": "passed",
+        "worker_exit_code": 0,
+        "elapsed_seconds": 6.787,
+        "errors": [],
+        "native_route_count": 3,
+        "source_route_count": 4,
+        "active_route_count": 2,
+        "independent_fixture_checks_passed": 103,
+        "preservation_and_cleanup": true,
+        "verification_capture": {
+          "bytes": 85557,
+          "sha256": "9d57e98268b4f5f2e902f11181f583ffbad9b3232bf60df43f12bd24575124f6"
+        }
+      }
+    },
+    "source_inventory": [
+      {
+        "route_id": "test:route:inactive",
+        "route_type": "400",
+        "source_trip_records": 1,
+        "active_trip_records": 0
+      },
+      {
+        "route_id": "test:route:rail",
+        "route_type": "400",
+        "source_trip_records": 1,
+        "active_trip_records": 1
+      },
+      {
+        "route_id": "test:route:replacement",
+        "route_type": "400",
+        "source_trip_records": 1,
+        "active_trip_records": 1
+      },
+      {
+        "route_id": "test:route:unused",
+        "route_type": "400",
+        "source_trip_records": 0,
+        "active_trip_records": 0
+      }
+    ],
+    "native_inventory": [
+      {
+        "route_id": "test:route:inactive",
+        "route_type": "400"
+      },
+      {
+        "route_id": "test:route:rail",
+        "route_type": "400"
+      },
+      {
+        "route_id": "test:route:replacement",
+        "route_type": "400"
+      }
+    ],
+    "probe_driver": "docs/evidence/routing_development_network_route_probe_2026-12-21.py.txt",
+    "probe_note": "Historical driver snapshot. Reproduction requires the pinned runtime, fixture, verified JAR and a private working folder outside the checkout.",
+    "corrected_capture": "docs/evidence/routing_development_network_route_fixture_linux_2026-12-21.json"
+  },
+  "focused_tests": {
+    "command": "python -B -m pytest -q -o addopts= tests/test_routing_development_gtfs.py tests/test_routing_development_inputs.py tests/test_routing_development_network_native.py tests/test_routing_development_network_validation.py tests/test_routing_development_network_runner.py --tb=short",
+    "before_fix": {
+      "failed": 5,
+      "passed": 193
+    },
+    "after_fix": {
+      "passed": 198,
+      "failed": 0,
+      "elapsed_seconds": 3.51
+    }
+  },
+  "package_checks": {
+    "steps": [
+      {
+        "name": "build",
+        "exit": 0,
+        "elapsed_seconds": 0.677
+      },
+      {
+        "name": "install",
+        "exit": 0,
+        "elapsed_seconds": 0.525
+      },
+      {
+        "name": "dependencies",
+        "exit": 0,
+        "elapsed_seconds": 0.271
+      },
+      {
+        "name": "imports",
+        "exit": 0,
+        "elapsed_seconds": 0.434
+      },
+      {
+        "name": "compile",
+        "exit": 0,
+        "elapsed_seconds": 0.466
+      }
+    ],
+    "package": "homereach_melbourne-0.1.0-py3-none-any.whl",
+    "sha256": "502f7dd070f2801123770a11941fc7da37caee0b9a1a067eac0da9407122676d",
+    "source_in_wheel_matches": true,
+    "readme_in_wheel_matches": true
+  },
+  "corrected_execution_source_sha256": {
+    "scripts/check_routing_development_network.py": "0e1af80d232b6cc39db80d6b9f343f68ea205144e94d01dc45ca6a4c4d414943",
+    "scripts/_routing_development_network_worker.py": "7901a07761ffe4342a2db91441395e2a96a39cd5f7eca2cc30522640b68097b0",
+    "scripts/routing_development_network_runtime.py": "74c1a8db25144de5427a6224eb029dfb8291c0b95f1a1a3525721bb8bb5b8c53",
+    "scripts/routing_development_network_native.py": "2ee648d3be4522851a4dd937dcadd8b75698a18d56fb3308ad04d7fb3bcb2031",
+    "scripts/routing_development_network_validation.py": "b1089717093ebb126248bec102213cf097dbd2b2d37c83f25bbee7305e6f3cb3",
+    "scripts/check_routing_runtime.py": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+    "src/homereach/__init__.py": "f8a307abdf5caa522e8e2825c2ce12d7325f5f7c588e87210d4419f56687fd59",
+    "src/homereach/routing/__init__.py": "a4aa0b3e782da54a5b0ff5ff52916abd6bdb50ca545483cc598dd75a67a29a5b",
+    "src/homereach/routing/development_inputs.py": "dd941f348b0b8db457f3bcc799456468081d64e29447357aa18def4fd573170e",
+    "src/homereach/routing/development_gtfs.py": "ae69dba862740bcbcd6c8555e29c17b3b9906d03a8afbf8346cc195ee952dff9",
+    "src/homereach/routing/preflight.py": "310e69a5adcf827a9308c858ba6af786ec766ffe7e12935959a519ae3eb59048",
+    "src/homereach/routing/timetable_audit.py": "a1ea4a51100b27fe2acf2d85d8a37080a5aa8fe8cf277272ef413ae75d32e31d",
+    "src/homereach/routing/stop_times_audit.py": "01cbbd9b4fb2965616738cec8ae14585b88416de97e362c993895d7f0d5fe01d",
+    "src/homereach/transport/__init__.py": "31272ff9a51b01ab37614c72e1bfdeac61f4c3c51841f21aff5d5af8542fbbfb",
+    "src/homereach/transport/gtfs.py": "fe068b2f29e1a543e9bca6395bd112b17d19cbd84b003c2cf595b36483f9a97d",
+    "src/homereach/transport/snapshot.py": "64513350b267c95ba3eaa616f2108f827eecc352296efccefff2c552771fd4de",
+    "src/homereach/transport/service.py": "a1abb7de4d4212fcb280306f61b400ab3daac5b4e2031424861aff29902cf37d",
+    "scripts/check_routing_development_inputs.py": "8e23cb67663eab51000f96809962c44ccc87603e69dc8f857f364b700b4d28ee"
+  },
+  "actual_melbourne_repeat_performed": false,
+  "journeys_computed": 0,
+  "routing_ready": false,
+  "production_correction": false
+}

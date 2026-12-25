@@ -1,0 +1,5235 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "review_timezone": "Asia/Saigon",
+  "status": "passed",
+  "milestone": "bounded_four_stop_python_transfer_chronology",
+  "parent_checkpoint_commit": "6c790e9e9caec4314b879b5cf93fe88e3a12eee6",
+  "baseline_implementation_commit": "926e4846cd49a71b242409e7f909ce97d147b35d",
+  "source_binding_note": "Native execution preceded publication; all 39 recorded source hashes match the reviewed candidate files. The prior 35 also match frozen baseline Git blobs.",
+  "linux_acceptance": "passed",
+  "windows_acceptance": "pending_complete_new_report",
+  "production_correction": false,
+  "routing_ready": false,
+  "pr_draft": true,
+  "pr_merged": false,
+  "native_execution": {
+    "exit_code": 0,
+    "raw_report": "docs/evidence/routing_python_interstop_chronology_linux_2026-12-09.json",
+    "bytes": 2760660,
+    "sha256": "86dc7dc1c08a8096e096dda529b9046cc2203822422d7a2c1eabfcc41b521297",
+    "lf_count": 87423,
+    "crlf_count": 0,
+    "started_at_utc": "2026-12-09T13:47:39.186420+00:00",
+    "elapsed_seconds": 16.124,
+    "cases_passed": 8,
+    "positive_cases_passed": 2,
+    "negative_cases_passed": 6,
+    "native_cases_passed": 8,
+    "corrected_python_cases_passed": 8,
+    "original_python_cases_passed": 6,
+    "original_problem_count": 304,
+    "corrected_problems": [],
+    "engine": {
+      "r5py": "1.1.7",
+      "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "jvm_started": true,
+      "java_version": "21.0.13.1",
+      "max_heap_bytes": 1073741824,
+      "classpath_verified": true,
+      "temporary_directory_verified": true,
+      "python_routing_jobs": 1,
+      "rasterio_imported": "1.5.2",
+      "default_configuration_files": [],
+      "python_guard_scope": "Python file mutations and socket operations; not a Java/native sandbox"
+    },
+    "runtime_packages": {
+      "r5py": {
+        "version": "1.1.7",
+        "status": "installed"
+      },
+      "jpype1": {
+        "version": "1.7.1",
+        "status": "installed"
+      },
+      "geopandas": {
+        "version": "1.2.0",
+        "status": "installed"
+      },
+      "pandas": {
+        "version": "3.1.1",
+        "status": "installed"
+      },
+      "numpy": {
+        "version": "2.5.4",
+        "status": "installed"
+      },
+      "shapely": {
+        "version": "2.2.0",
+        "status": "installed"
+      },
+      "pyproj": {
+        "version": "3.8.0",
+        "status": "installed"
+      },
+      "rasterio": {
+        "version": "1.5.2",
+        "status": "installed"
+      }
+    },
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true
+  },
+  "regression": {
+    "command": "python -B -m pytest --junitxml=<external-results.xml>",
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "passed": 2920,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_reported_seconds": 55.03,
+    "junit_seconds": 54.996,
+    "new_tests": 400,
+    "new_test_groups": {
+      "adapter": 114,
+      "independent_oracle": 206,
+      "process_and_provenance": 80
+    },
+    "python_sources_compiled_without_bytecode": 93,
+    "dependency_consistency": "No broken requirements found.",
+    "ci_lock_path": "requirements-ci-py312-linux.lock",
+    "ci_lock_sha256": "edd57f4ca8b2281e98a4de43cb89f4518a547a0cc477674aa9e2c2ffd6ee259a",
+    "pytest_log_sha256": "d47e575daf940aa8974ba1333f4a4be1ba28b2064b4271f1829dc1bff2bf7275",
+    "junit_sha256": "47f91a0703416b6d590c27b0047102a9ddee44c03e9946c4cb52bd09798e2ae5",
+    "tests_are_not_coverage_measurements": true
+  },
+  "preservation": {
+    "frozen_execution_sources_unchanged": 35,
+    "new_execution_sources": 4,
+    "prior_evidence_files_byte_identical": 58,
+    "existing_test_files_changed": false,
+    "old_native_engines_rerun_for_review": false,
+    "fixture_and_timetable_changes": false,
+    "native_routing_algorithm_changes": false,
+    "generated_transfer_cost_changes": false,
+    "real_project_datasets_read": 0,
+    "melbourne_journeys_computed": 0
+  },
+  "independent_replay": {
+    "schema_version": 1,
+    "review_date": "2026-12-09",
+    "status": "passed",
+    "report": {
+      "path": "docs/evidence/routing_python_interstop_chronology_linux_2026-12-09.json",
+      "bytes": 2760660,
+      "sha256": "86dc7dc1c08a8096e096dda529b9046cc2203822422d7a2c1eabfcc41b521297",
+      "lf_count": 87423,
+      "crlf_count": 0,
+      "started_at_utc": "2026-12-09T13:47:39.186420+00:00",
+      "elapsed_seconds": 16.124
+    },
+    "replay": {
+      "cleared_and_exactly_reproduced_derived_fields": [
+        "case_diagnostics",
+        "cases_passed",
+        "positive_cases_passed",
+        "negative_cases_passed",
+        "native_cases_passed",
+        "python_cases_passed",
+        "original_case_diagnostics",
+        "original_problems",
+        "original_cases_passed",
+        "original_positive_cases_passed",
+        "original_negative_cases_passed",
+        "original_native_cases_passed",
+        "original_python_cases_passed",
+        "chronology_cases_passed",
+        "chronology_options_checked",
+        "chronology_fields_changed",
+        "chronology_correction_verified",
+        "original_baseline_reproduced",
+        "projection_input_fingerprints_verified",
+        "adapter_source_fingerprints_verified",
+        "chronology_source_fingerprints_verified"
+      ],
+      "status_reset_to": "completed",
+      "problem_list_cleared": true,
+      "problems": [],
+      "parent_binding_problems": [],
+      "raw_observations_unchanged": true,
+      "native_cases_passed": 8,
+      "python_cases_passed": 8,
+      "positive_cases_passed": 2,
+      "negative_cases_passed": 6
+    },
+    "original_baseline": {
+      "frozen_implementation_commit": "926e4846cd49a71b242409e7f909ce97d147b35d",
+      "linux_sha256": "5787f4cf299771823aedcf9a8c15846e21e86f3731b44506cb76301eb76122a8",
+      "windows_sha256": "960a53d42a2c3042a5a867553ad73b2a3ecbae3f669b7d69d0f0621472e3c9d0",
+      "native_cases_passed": 8,
+      "python_cases_passed": 6,
+      "problem_count": 304,
+      "all_problems_match_both_frozen_platforms_exactly": true,
+      "all_original_case_diagnostics_match_both_frozen_platforms_exactly": true,
+      "all_eight_original_query_records_match_frozen_linux_exactly": true,
+      "all_eight_projection_ledgers_match_both_frozen_platforms_exactly": true
+    },
+    "sources": {
+      "current_execution_sources": 39,
+      "prior_frozen_sources": 35,
+      "new_execution_sources": 4,
+      "parent_inventory_matches_current_sources": true,
+      "entries": [
+        {
+          "path": "scripts/_routing_interstop_chronology_worker.py",
+          "sha256_normalized": "3197fa7394a1cc5bb0992d9d042dcba1a52a0086343d3c0077c797bd79c93a67",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": false
+        },
+        {
+          "path": "scripts/_routing_interstop_transfer_worker.py",
+          "sha256_normalized": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/_routing_itinerary_projection_worker.py",
+          "sha256_normalized": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/_routing_service_day_anchor_worker.py",
+          "sha256_normalized": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/_routing_service_day_worker.py",
+          "sha256_normalized": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/_routing_smoke_worker.py",
+          "sha256_normalized": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/_routing_transfer_itinerary_worker.py",
+          "sha256_normalized": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/check_routing_runtime.py",
+          "sha256_normalized": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_diagnostic_runner.py",
+          "sha256_normalized": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_interstop_chronology_adapter.py",
+          "sha256_normalized": "d1a99703133f707fa0f40501389393b17bb01aaabf8c7c6784fb9dbc0c02f3a1",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": false
+        },
+        {
+          "path": "scripts/routing_interstop_chronology_oracle.py",
+          "sha256_normalized": "130f6266f2c23891a1edf666f3f2675d06872092a030e65b4e88b9d9df0aa914",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": false
+        },
+        {
+          "path": "scripts/routing_interstop_transfer_adapter.py",
+          "sha256_normalized": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_interstop_transfer_fixture.py",
+          "sha256_normalized": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_interstop_transfer_oracle.py",
+          "sha256_normalized": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_itinerary_projection_adapter.py",
+          "sha256_normalized": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_itinerary_projection_oracle.py",
+          "sha256_normalized": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_leg_isolation.py",
+          "sha256_normalized": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_native/HomeReachStreetOrigins.java",
+          "sha256_normalized": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_native_transit_worker.py",
+          "sha256_normalized": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_service_day_anchor.py",
+          "sha256_normalized": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_service_day_fixture.py",
+          "sha256_normalized": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_service_day_projection.py",
+          "sha256_normalized": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_service_day_projection_oracle.py",
+          "sha256_normalized": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_service_day_transfer.py",
+          "sha256_normalized": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_smoke_fixture.py",
+          "sha256_normalized": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_street_geometry_correction.py",
+          "sha256_normalized": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_street_index_correction.py",
+          "sha256_normalized": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_street_origin_correction.py",
+          "sha256_normalized": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_transfer_itinerary_adapter.py",
+          "sha256_normalized": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_transfer_itinerary_fixture.py",
+          "sha256_normalized": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_transfer_itinerary_oracle.py",
+          "sha256_normalized": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/routing_walk_geometry.py",
+          "sha256_normalized": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/run_routing_interstop_chronology_test.py",
+          "sha256_normalized": "921b9044c192009f50da8b4b8949105e87a0fb8d86462b530c64ba44953adc76",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": false
+        },
+        {
+          "path": "scripts/run_routing_interstop_transfer_test.py",
+          "sha256_normalized": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/run_routing_itinerary_projection_test.py",
+          "sha256_normalized": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/run_routing_service_day_test.py",
+          "sha256_normalized": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/run_routing_smoke_test.py",
+          "sha256_normalized": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "scripts/run_routing_transfer_itinerary_test.py",
+          "sha256_normalized": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        },
+        {
+          "path": "tests/fixtures/routing_smoke/streets.osm",
+          "sha256_normalized": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+          "matches_current_source": true,
+          "prior_frozen_execution_source": true,
+          "matches_frozen_git_blob": true
+        }
+      ]
+    },
+    "inputs": {
+      "total_fingerprints": 19,
+      "match_both_frozen_platforms": true,
+      "offline_regenerated_files": {
+        "source-mixed_day_transfer.gtfs.zip": "8ffbc75722a9cdb304e738e8d5ce4345e104b18159ada140052492aff9faa4e5",
+        "projected-mixed_day_transfer.gtfs.zip": "7ba009ccfb962aa8f8c2ba78b582f9fc52fadf3bd88f3c758c0bda017b656e03",
+        "source-same_day_transfer.gtfs.zip": "9342a39edc51f2003a231fc1b1043642ed336804ef4210b3a6ff2036fa48b408",
+        "projected-same_day_transfer.gtfs.zip": "0d0bc34f9f86a0e9085227089161a52ea4c1b9a1aae49ef7f134bb30bc13938a",
+        "source-mixed_remove_first.gtfs.zip": "7a7449a4655565e0d590b9aed8c6c0b7ae8d08f9851115dbfd9574a8c63db885",
+        "projected-mixed_remove_first.gtfs.zip": "8b9364f5709fd300523be0431d23ef7bc58f23d20de7032cb3c5057365f2b11a",
+        "source-mixed_remove_second.gtfs.zip": "8403f2d5f83f2f8c0272da86982ebc616437873d11c2ab835e22185f66e3c226",
+        "projected-mixed_remove_second.gtfs.zip": "75432bb5c0814b393259c000640cb12651163f4b860fb24b20cf7fe6d92447e8",
+        "source-mixed_too_short_walk.gtfs.zip": "3c66e4d9d86f95e278bd21b5c09b546c112e1db62007dd99679f4b42407c1d57",
+        "projected-mixed_too_short_walk.gtfs.zip": "e5b9715ba56513bc444ace8a3e55bb08469886960cddb9605ae79659bdb9ff6d",
+        "source-same_day_remove_first.gtfs.zip": "751dbbc21ebf13bd461ac852b7313f6d203a31d09560412edc76ce88390b4740",
+        "projected-same_day_remove_first.gtfs.zip": "f33004bcccfc67f48a55d4434d5ff4f761ce3e9447bba3302d3b70fd45e5e102",
+        "source-same_day_remove_second.gtfs.zip": "08b39aa98344b56c73bb6f8d58b8cde496811f893ee6d6daac17c173a9ab6269",
+        "projected-same_day_remove_second.gtfs.zip": "e51a675a80a41fd181bd69e0af1cdc87042495af048be73d43394260cc439b58",
+        "source-same_day_too_short_walk.gtfs.zip": "e3f79163ec8a74b0ba0a83d3090f847beebd55dd8731c0b686629cc3eb5a1b2e",
+        "projected-same_day_too_short_walk.gtfs.zip": "7d0268227d8c09b8fcfb5f9612e767c9544dfbd37f146cb27c753622c7f93b49",
+        "interstop-transfer-projections.json": "f41f5b19434f69d2765e7126b3f662b0b2ae4a34e7176b0d7b95dc68625ed168"
+      },
+      "offline_regenerated_count": 17,
+      "complete_sidecar_matches_report": true,
+      "offline_workspace_removed": true,
+      "street_pbf_sha256": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "jar": {
+        "bytes": 64437972,
+        "sha256": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7"
+      }
+    },
+    "cases": [
+      {
+        "id": "mixed_day_transfer",
+        "native_samples": 60,
+        "native_paths": 38,
+        "original_options": 38,
+        "corrected_options": 38,
+        "legs": 190,
+        "changed_serialized_fields": 114,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "same_day_transfer",
+        "native_samples": 60,
+        "native_paths": 38,
+        "original_options": 38,
+        "corrected_options": 38,
+        "legs": 190,
+        "changed_serialized_fields": 114,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "mixed_remove_first",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "mixed_remove_second",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "mixed_too_short_walk",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "same_day_remove_first",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "same_day_remove_second",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      },
+      {
+        "id": "same_day_too_short_walk",
+        "native_samples": 60,
+        "native_paths": 0,
+        "original_options": 0,
+        "corrected_options": 0,
+        "legs": 0,
+        "changed_serialized_fields": 0,
+        "original_query_matches_frozen_linux_exactly": true,
+        "original_corrected_option_order_preserved": true,
+        "native_departure_multiset_matches": true,
+        "scope_restored": true
+      }
+    ],
+    "chronology": {
+      "native_samples": 480,
+      "native_paths": 76,
+      "complete_options_independently_checked": 76,
+      "serialized_leg_modes": {
+        "WALK": 228,
+        "BUS": 152
+      },
+      "changed_fields": {
+        "segment_2/departure_time": 76,
+        "segment_2/wait_time_seconds": 76,
+        "segment_3/wait_time_seconds": 76
+      },
+      "total_changed_fields": 228,
+      "native_transfer_seconds": 666,
+      "physical_transfer_seconds": 667,
+      "physical_transfer_distance_m": 667.059,
+      "total_walking_seconds": 691,
+      "transfer_departure": "2026-10-14T01:10:00",
+      "transfer_arrival": "2026-10-14T01:21:07",
+      "second_bus_departure": "2026-10-14T01:23:00",
+      "transfer_wait_seconds": 0,
+      "second_bus_wait_seconds": 113,
+      "explicit_egress_pad_seconds": 60,
+      "all_ordinary_waits_match_chronological_gaps": true,
+      "all_bus_gaps_strictly_exceed_60_seconds": true,
+      "all_elapsed_equal_travel_waits_and_explicit_pad": true,
+      "elapsed_range_seconds": [
+        1531.0,
+        1748.0
+      ]
+    },
+    "original_raw_files_unchanged": true,
+    "native_engine_rerun": false,
+    "native_modules_imported": [],
+    "repository_files_modified": [],
+    "limits": [
+      "Unit/regression tests are handled separately from this offline evidence review.",
+      "Original run protection, native restoration and cleanup are recorded execution observations; offline replay does not recreate its removed workspace.",
+      "Four new source hashes bind the current unpublished files; the prior 35 additionally match frozen Git blobs.",
+      "Windows correction execution remains pending; fixed fictional scope and false production readiness remain unchanged."
+    ]
+  },
+  "independent_comparison": {
+    "review_status": "passed",
+    "review_scope": "Independent parsed-observation comparison and chronological arithmetic; no candidate modules imported and no native engine rerun.",
+    "baseline": {
+      "path": "docs/evidence/routing_python_interstop_transfer_linux_2026-12-09.json",
+      "bytes": 1243714,
+      "sha256": "5787f4cf299771823aedcf9a8c15846e21e86f3731b44506cb76301eb76122a8",
+      "crlf_count": 0
+    },
+    "candidate": {
+      "path": "docs/evidence/routing_python_interstop_chronology_linux_2026-12-09.json",
+      "bytes": 2760660,
+      "sha256": "86dc7dc1c08a8096e096dda529b9046cc2203822422d7a2c1eabfcc41b521297",
+      "crlf_count": 0
+    },
+    "baseline_status": "failed",
+    "candidate_status": "passed",
+    "routing_ready": false,
+    "production_correction": false,
+    "native_cases_passed": 8,
+    "python_cases_passed": 8,
+    "original_native_cases_passed": 8,
+    "original_python_cases_passed": 6,
+    "original_problem_count": 304,
+    "candidate_problem_count": 0,
+    "case_count": 8,
+    "native_samples": 480,
+    "native_paths": 76,
+    "python_options": 76,
+    "serialized_legs": 380,
+    "walk_legs": 228,
+    "bus_legs": 152,
+    "walking_controls": 32,
+    "changed_table_fields": 228,
+    "changed_object_arrival_fields": 76,
+    "source_count": 39,
+    "frozen_source_count": 35,
+    "new_source_count": 4,
+    "staged_input_count": 19,
+    "projection_count": 8,
+    "metadata_differences": [
+      {
+        "path": "/runtime_inventory/next_check_command",
+        "baseline": "conda run --no-capture-output --prefix /workspace/scratch/97970248c8cf/homereach-routing python scripts/check_routing_runtime.py",
+        "candidate": "conda run --no-capture-output -n homereach-routing python scripts/check_routing_runtime.py"
+      },
+      {
+        "path": "/runtime_inventory/python/executable",
+        "baseline": "/workspace/scratch/97970248c8cf/homereach-routing/bin/python",
+        "candidate": "/workspace/scratch/97970248c8cf/homereach-routing-env/bin/python"
+      },
+      {
+        "path": "/runtime_inventory/python/prefix",
+        "baseline": "/workspace/scratch/97970248c8cf/homereach-routing",
+        "candidate": "/workspace/scratch/97970248c8cf/homereach-routing-env"
+      },
+      {
+        "path": "/started_at_utc",
+        "baseline": "2026-12-09T04:36:58.989369+00:00",
+        "candidate": "2026-12-09T13:47:39.186420+00:00"
+      },
+      {
+        "path": "/elapsed_seconds",
+        "baseline": 13.602,
+        "candidate": 16.124
+      },
+      {
+        "path": "/worker_log_tail",
+        "baseline": "",
+        "candidate": "<absent>",
+        "note": "The failed baseline launcher retained an empty log tail; successful candidate omits this field."
+      }
+    ],
+    "added_candidate_fields": {
+      "requested_chronology_correction": true,
+      "chronology_correction_used": true,
+      "original_serialization_retained": true,
+      "egress_padding_policy": "preserved_explicit_60_seconds",
+      "original_case_diagnostics": {
+        "type": "list",
+        "items": 8,
+        "canonical_sha256": "bdbc173f9b9c5931c615886df0b19e37da080f911181f717e264594812712e29"
+      },
+      "original_problems": {
+        "type": "list",
+        "items": 304,
+        "canonical_sha256": "68a007a92445600359065241e2b22ba3e6e7ce49233ef5b4290ed5f4341c853e"
+      },
+      "original_cases_passed": 6,
+      "original_positive_cases_passed": 0,
+      "original_negative_cases_passed": 6,
+      "original_native_cases_passed": 8,
+      "original_python_cases_passed": 6,
+      "chronology_cases_passed": 8,
+      "chronology_options_checked": 76,
+      "chronology_fields_changed": 228,
+      "chronology_correction_verified": true,
+      "original_baseline_reproduced": true,
+      "chronology_source_fingerprints_verified": true
+    },
+    "checks_passed": 1388,
+    "checks_failed": 0,
+    "case_records": [
+      {
+        "id": "mixed_day_transfer",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "dae8cde4fce80a450f528d5dba09fd3fd5d3b1ce81b41c8b04336fbe22f812d5",
+        "preserved_field_sha256": {
+          "native_control": "c1c649d83ac1c44c9e6265920dc2a120f9eea2eabe3777929940695c16a259ba",
+          "native_catalog_before": "30021001b1e9ef95da80d4484027e5ae22accbcba64759d4ffd4f522eca749f4",
+          "native_catalog_after": "30021001b1e9ef95da80d4484027e5ae22accbcba64759d4ffd4f522eca749f4",
+          "street_transfers_before": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "street_transfers_after": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "active_service_bits": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 38,
+        "python_options": 38,
+        "serialized_legs": 190,
+        "walk_legs": 114,
+        "bus_legs": 76,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 114,
+        "object_arrival_fields_changed": 38
+      },
+      {
+        "id": "same_day_transfer",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "64d7bd5603a20066180475863eea6202666a384614cd6a4ceab65a3797a47108",
+        "preserved_field_sha256": {
+          "native_control": "c1c649d83ac1c44c9e6265920dc2a120f9eea2eabe3777929940695c16a259ba",
+          "native_catalog_before": "adff081aeacc99ef63037c7439ad292969ceff2736ab7c4c5925caf5868252a5",
+          "native_catalog_after": "adff081aeacc99ef63037c7439ad292969ceff2736ab7c4c5925caf5868252a5",
+          "street_transfers_before": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "street_transfers_after": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "active_service_bits": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 38,
+        "python_options": 38,
+        "serialized_legs": 190,
+        "walk_legs": 114,
+        "bus_legs": 76,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 114,
+        "object_arrival_fields_changed": 38
+      },
+      {
+        "id": "mixed_remove_first",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "b8cd158f676e3fccb44a3566298862977f47224ccfb6cab71850bd9bc12ec772",
+        "preserved_field_sha256": {
+          "native_control": "594d91cfc847c2f51309dd498e7418f54768d9714a8b25a7a770bc21f0432dd5",
+          "native_catalog_before": "c64915536c7b039e646ebd8f19f2ed22c64a877f054ebae7b6cd3db646d4c682",
+          "native_catalog_after": "c64915536c7b039e646ebd8f19f2ed22c64a877f054ebae7b6cd3db646d4c682",
+          "street_transfers_before": "ec71c5ae8fc2338a3c6326d58d4e9a87fa98bc759928bd6782708d9b5c81ee21",
+          "street_transfers_after": "ec71c5ae8fc2338a3c6326d58d4e9a87fa98bc759928bd6782708d9b5c81ee21",
+          "active_service_bits": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      },
+      {
+        "id": "mixed_remove_second",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "343a9fdd94916b9d28458ab5af609287c55fc5e98e3c84c62909a9d8d1265d15",
+        "preserved_field_sha256": {
+          "native_control": "594d91cfc847c2f51309dd498e7418f54768d9714a8b25a7a770bc21f0432dd5",
+          "native_catalog_before": "2ef4dced080bf48cb2d94ce957bd0f0c76ae45f10da82cf5351b13f9e4da23a1",
+          "native_catalog_after": "2ef4dced080bf48cb2d94ce957bd0f0c76ae45f10da82cf5351b13f9e4da23a1",
+          "street_transfers_before": "48e576b202b9238eec874a5a34278442b457e1a31f8eb14771d9a215f1a0a973",
+          "street_transfers_after": "48e576b202b9238eec874a5a34278442b457e1a31f8eb14771d9a215f1a0a973",
+          "active_service_bits": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      },
+      {
+        "id": "mixed_too_short_walk",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "8fec938923a35351cc873066bd6a37d55ddd2f9f883eab1779142d3bd7b3cba8",
+        "preserved_field_sha256": {
+          "native_control": "81251906813c24e4c21871585f198d3a5d920e595e9ce0eee5ab00c77fe9f329",
+          "native_catalog_before": "b5b5fd3dc1383c4a7439cf3bd76ebd61ead846fb5d5269dce676b96226169629",
+          "native_catalog_after": "b5b5fd3dc1383c4a7439cf3bd76ebd61ead846fb5d5269dce676b96226169629",
+          "street_transfers_before": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "street_transfers_after": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "active_service_bits": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      },
+      {
+        "id": "same_day_remove_first",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "9e40121f971d05623ad633f56a399d3c39689b4d6d1c8e82cac52209197814f0",
+        "preserved_field_sha256": {
+          "native_control": "594d91cfc847c2f51309dd498e7418f54768d9714a8b25a7a770bc21f0432dd5",
+          "native_catalog_before": "9aa203ca3ddca79f406152d45b46b7f22ccc2f4f79faae11d170ca595ee3ff58",
+          "native_catalog_after": "9aa203ca3ddca79f406152d45b46b7f22ccc2f4f79faae11d170ca595ee3ff58",
+          "street_transfers_before": "ec71c5ae8fc2338a3c6326d58d4e9a87fa98bc759928bd6782708d9b5c81ee21",
+          "street_transfers_after": "ec71c5ae8fc2338a3c6326d58d4e9a87fa98bc759928bd6782708d9b5c81ee21",
+          "active_service_bits": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      },
+      {
+        "id": "same_day_remove_second",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "7d568f87423e0931de062a060747d2d4f87b74683ee5a28525b524dfadcd560c",
+        "preserved_field_sha256": {
+          "native_control": "594d91cfc847c2f51309dd498e7418f54768d9714a8b25a7a770bc21f0432dd5",
+          "native_catalog_before": "d7db9712d75f68452582a1c78b13c332fb7656938fb9f621a46fe9905946df40",
+          "native_catalog_after": "d7db9712d75f68452582a1c78b13c332fb7656938fb9f621a46fe9905946df40",
+          "street_transfers_before": "48e576b202b9238eec874a5a34278442b457e1a31f8eb14771d9a215f1a0a973",
+          "street_transfers_after": "48e576b202b9238eec874a5a34278442b457e1a31f8eb14771d9a215f1a0a973",
+          "active_service_bits": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      },
+      {
+        "id": "same_day_too_short_walk",
+        "complete_raw_query_matches": true,
+        "canonical_raw_query_sha256": "e723fe5b5b894f7a9920fc02120d3bc1c3ea852a1fd8380d3b43af22ccd07e66",
+        "preserved_field_sha256": {
+          "native_control": "81251906813c24e4c21871585f198d3a5d920e595e9ce0eee5ab00c77fe9f329",
+          "native_catalog_before": "05fa21b808c0764b0cc1b267b5fb362074154997d26cf36595b36a971b0fe518",
+          "native_catalog_after": "05fa21b808c0764b0cc1b267b5fb362074154997d26cf36595b36a971b0fe518",
+          "street_transfers_before": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "street_transfers_after": "92b17b0c9b8c746a12e909a91f40da32d8619349ff2e4bae5920ebe535af0f64",
+          "active_service_bits": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c",
+          "walking_index": "2d0917a0d28df9f8c1bef608323cefa628bc4622abc3d665e4f3fb49b1916e20",
+          "walking_limits": "3b918a50f5508d2b285d6c762673c82a786af7e7bb00b574812c6eb0b2279aec",
+          "clock_alignment": "beb1ae3198e3b46e34d3c63d28dac264c1f585f865c0771a1f299b6a0437191b",
+          "walking_controls": "3f1f5786b68221561844b472459f4261c933fea0299ae9a5b225f39db2f9d57c"
+        },
+        "native_samples": 60,
+        "native_paths": 0,
+        "python_options": 0,
+        "serialized_legs": 0,
+        "walk_legs": 0,
+        "bus_legs": 0,
+        "walking_controls": 4,
+        "corrected_table_fields_changed": 0,
+        "object_arrival_fields_changed": 0
+      }
+    ],
+    "source_bindings": [
+      {
+        "path": "scripts/routing_diagnostic_runner.py",
+        "candidate_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "current_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "current_matches": true,
+        "baseline_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "frozen_git_sha256": "2fd9a3d6b3df52eea6ebcaa3b3777b0941d553c43d5ca8e867bbcc067ab00740",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/run_routing_service_day_test.py",
+        "candidate_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "current_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "current_matches": true,
+        "baseline_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "frozen_git_sha256": "8a3b9b04a94fcb33d0863ccce27fb12c0268abe7f65bc8b98e784815df4dcaed",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_service_day_worker.py",
+        "candidate_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "current_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "current_matches": true,
+        "baseline_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "frozen_git_sha256": "e581f4edb41125529cf382b08917f1e9cb9406b6ee6fb4211b10595edf4dbb13",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_service_day_fixture.py",
+        "candidate_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "current_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "current_matches": true,
+        "baseline_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "frozen_git_sha256": "5a36a37d5077cff6b6cc79d7f54ba8f52cfb9238c30545a4f82d2404ea4dbdc5",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/run_routing_smoke_test.py",
+        "candidate_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "current_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "current_matches": true,
+        "baseline_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "frozen_git_sha256": "6585babf487026913071c79b33a5585c1b6f9c234d019cea174510821546b19e",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_smoke_worker.py",
+        "candidate_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "current_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "current_matches": true,
+        "baseline_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "frozen_git_sha256": "ebd3c90dd4e559faa2b487a53b5a74518c9ae36543ad434e368fdf213ca03ec7",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_smoke_fixture.py",
+        "candidate_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "current_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "current_matches": true,
+        "baseline_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "frozen_git_sha256": "2acb1be2583ebc09633e0bd202c21a4874f905762aba16d96c4269ff02bb59ec",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_walk_geometry.py",
+        "candidate_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "current_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "current_matches": true,
+        "baseline_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "frozen_git_sha256": "12dfbe416f8f306e9ad5516d247bec7a20c3b8d28bb8f482bf85592c8f95406a",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_leg_isolation.py",
+        "candidate_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "current_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "current_matches": true,
+        "baseline_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "frozen_git_sha256": "c480b503acda3502fed550c0477e326b0012b487c07a4e25c93641d56afdf4f1",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_street_index_correction.py",
+        "candidate_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "current_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "current_matches": true,
+        "baseline_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "frozen_git_sha256": "b2f89f7151bc992eada33c0749c7bb42cd93f2da1c56385f7cb78bfd01b515dd",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_street_origin_correction.py",
+        "candidate_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "current_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "current_matches": true,
+        "baseline_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "frozen_git_sha256": "aa3aa3bfd3ab285784a2cd75fb1858e3d478210d43b1b6cc81943767d483d40c",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_street_geometry_correction.py",
+        "candidate_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "current_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "current_matches": true,
+        "baseline_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "frozen_git_sha256": "e2ca593d35ae123d044ce419356dc1761da3a41eb1989f39ebc5870965f74e60",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_native/HomeReachStreetOrigins.java",
+        "candidate_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "current_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "current_matches": true,
+        "baseline_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "frozen_git_sha256": "f35f65457ba7dfeb976c50d874ffcbf0be4b4187f8bc55e88e62f31a72a6d5f5",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/check_routing_runtime.py",
+        "candidate_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "current_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "current_matches": true,
+        "baseline_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "frozen_git_sha256": "6cb44425ebfc6948efaffd59230c6f7338350d351a9d73f2cf5786111eaf6481",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_service_day_anchor_worker.py",
+        "candidate_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "current_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "current_matches": true,
+        "baseline_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "frozen_git_sha256": "b2f8c72752e4c024376a95a4334c7fb4bd38a2aee9b61b9fbcb0bf7539d48176",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_service_day_anchor.py",
+        "candidate_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "current_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "current_matches": true,
+        "baseline_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "frozen_git_sha256": "4296fe3850cf842783caff4776170817ea89669f87cef3e4765b3e39a16f7b36",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_native_transit_worker.py",
+        "candidate_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "current_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "current_matches": true,
+        "baseline_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "frozen_git_sha256": "cc5737139f7ea107d8cc6842a04631b08bb3337137aae9558aaf9ae3cf1f1e82",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_service_day_transfer.py",
+        "candidate_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "current_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "current_matches": true,
+        "baseline_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "frozen_git_sha256": "e60cd64fc57284058403436d783b23ddee7d156507367fdbdba0b08f5621a61f",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_service_day_projection.py",
+        "candidate_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "current_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "current_matches": true,
+        "baseline_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "frozen_git_sha256": "e9db804abbf8591897c5ffab9ef5831d8971470f7575c671c2da2a4ba765fdee",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_service_day_projection_oracle.py",
+        "candidate_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "current_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "current_matches": true,
+        "baseline_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "frozen_git_sha256": "4694366d7230b00e08d218941eb28004029b636b8e9b391a969368479ee910ba",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_itinerary_projection_adapter.py",
+        "candidate_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "current_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "current_matches": true,
+        "baseline_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "frozen_git_sha256": "6cda84dced652814537e5e72a6d749d9fee33923feca4fa8d2fad24b958083b0",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_itinerary_projection_oracle.py",
+        "candidate_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "current_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "current_matches": true,
+        "baseline_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "frozen_git_sha256": "4bc006fec4f1a0cfe5b187b8f7a6cbfc398f70ff9cff9c974852de5d35263df4",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_itinerary_projection_worker.py",
+        "candidate_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "current_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "current_matches": true,
+        "baseline_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "frozen_git_sha256": "9cd88876b37e73df2eec2437e1402c233ef0649253d3e95d7722a5d1fad8e659",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/run_routing_itinerary_projection_test.py",
+        "candidate_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "current_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "current_matches": true,
+        "baseline_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "frozen_git_sha256": "b12fb03387db098a21b5eec0499fb1b042adb1c5d26d794a987cc56b0c916ffc",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "tests/fixtures/routing_smoke/streets.osm",
+        "candidate_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "current_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "current_matches": true,
+        "baseline_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "frozen_git_sha256": "d6244955cb3a5e85fce78833749350bce47cf657b963374c74eb23ab78c64f3c",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_fixture.py",
+        "candidate_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "current_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "current_matches": true,
+        "baseline_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "frozen_git_sha256": "6dae16131c606939f383f074ca05ec9912c9e542bacc3d00f02aec1c8f1351eb",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_adapter.py",
+        "candidate_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "current_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "current_matches": true,
+        "baseline_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "frozen_git_sha256": "1c84cc8a5d5396ccecc705729db4c10d8dda5a70496bf646ad9bf4aa460df3ef",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_transfer_itinerary_oracle.py",
+        "candidate_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "current_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "current_matches": true,
+        "baseline_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "frozen_git_sha256": "faa4d11fc49567a37fb382f936654a62873a673f78b32386a1b44a046314ab2d",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_transfer_itinerary_worker.py",
+        "candidate_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "current_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "current_matches": true,
+        "baseline_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "frozen_git_sha256": "182864e2e245fb4fc36ead28eaef4f4b7b0ce453df937bd993f2b804ee38e92a",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/run_routing_transfer_itinerary_test.py",
+        "candidate_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "current_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "current_matches": true,
+        "baseline_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "frozen_git_sha256": "05a3f30d152bf260db42c6acd6109ba1462bbc613c27bc061a8c5469dd7fbc11",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_fixture.py",
+        "candidate_sha256": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+        "current_sha256": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+        "current_matches": true,
+        "baseline_sha256": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+        "frozen_git_sha256": "9f507d346cffe9c99da9cd13e99c1f75dfbcd9470102c53d682823d99e58e5ea",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_adapter.py",
+        "candidate_sha256": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+        "current_sha256": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+        "current_matches": true,
+        "baseline_sha256": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+        "frozen_git_sha256": "4664edc0955a0f7fe0826a743e78c4658774ac703912e29ae9f11e78ad63a920",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_interstop_transfer_oracle.py",
+        "candidate_sha256": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+        "current_sha256": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+        "current_matches": true,
+        "baseline_sha256": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+        "frozen_git_sha256": "a5ddcebfbe61a0d27b2e64f72aaff29674838f0603521c77a307c05344d0a851",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/_routing_interstop_transfer_worker.py",
+        "candidate_sha256": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+        "current_sha256": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+        "current_matches": true,
+        "baseline_sha256": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+        "frozen_git_sha256": "5f91a5c6e67a62ac361636c15e9ff3664a0f1f32ca3049f1f98a67ff05d3ada5",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/run_routing_interstop_transfer_test.py",
+        "candidate_sha256": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+        "current_sha256": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+        "current_matches": true,
+        "baseline_sha256": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+        "frozen_git_sha256": "7c0a72fd24397f0e54b5456b38aa1a33e9a4c50901aa66be46da4949bdca9802",
+        "frozen_baseline_source": true
+      },
+      {
+        "path": "scripts/routing_interstop_chronology_adapter.py",
+        "candidate_sha256": "d1a99703133f707fa0f40501389393b17bb01aaabf8c7c6784fb9dbc0c02f3a1",
+        "current_sha256": "d1a99703133f707fa0f40501389393b17bb01aaabf8c7c6784fb9dbc0c02f3a1",
+        "current_matches": true,
+        "frozen_baseline_source": false
+      },
+      {
+        "path": "scripts/routing_interstop_chronology_oracle.py",
+        "candidate_sha256": "130f6266f2c23891a1edf666f3f2675d06872092a030e65b4e88b9d9df0aa914",
+        "current_sha256": "130f6266f2c23891a1edf666f3f2675d06872092a030e65b4e88b9d9df0aa914",
+        "current_matches": true,
+        "frozen_baseline_source": false
+      },
+      {
+        "path": "scripts/_routing_interstop_chronology_worker.py",
+        "candidate_sha256": "3197fa7394a1cc5bb0992d9d042dcba1a52a0086343d3c0077c797bd79c93a67",
+        "current_sha256": "3197fa7394a1cc5bb0992d9d042dcba1a52a0086343d3c0077c797bd79c93a67",
+        "current_matches": true,
+        "frozen_baseline_source": false
+      },
+      {
+        "path": "scripts/run_routing_interstop_chronology_test.py",
+        "candidate_sha256": "921b9044c192009f50da8b4b8949105e87a0fb8d86462b530c64ba44953adc76",
+        "current_sha256": "921b9044c192009f50da8b4b8949105e87a0fb8d86462b530c64ba44953adc76",
+        "current_matches": true,
+        "frozen_baseline_source": false
+      }
+    ],
+    "staged_inputs": {
+      "r5-v7.5.1-r5py-all.jar": "d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7",
+      "streets.osm.pbf": "5d8eee5ad473e362142887d9ea41f135d804b6d1fba42576e9a66fc56cf12879",
+      "source-mixed_day_transfer.gtfs.zip": "8ffbc75722a9cdb304e738e8d5ce4345e104b18159ada140052492aff9faa4e5",
+      "projected-mixed_day_transfer.gtfs.zip": "7ba009ccfb962aa8f8c2ba78b582f9fc52fadf3bd88f3c758c0bda017b656e03",
+      "source-same_day_transfer.gtfs.zip": "9342a39edc51f2003a231fc1b1043642ed336804ef4210b3a6ff2036fa48b408",
+      "projected-same_day_transfer.gtfs.zip": "0d0bc34f9f86a0e9085227089161a52ea4c1b9a1aae49ef7f134bb30bc13938a",
+      "source-mixed_remove_first.gtfs.zip": "7a7449a4655565e0d590b9aed8c6c0b7ae8d08f9851115dbfd9574a8c63db885",
+      "projected-mixed_remove_first.gtfs.zip": "8b9364f5709fd300523be0431d23ef7bc58f23d20de7032cb3c5057365f2b11a",
+      "source-mixed_remove_second.gtfs.zip": "8403f2d5f83f2f8c0272da86982ebc616437873d11c2ab835e22185f66e3c226",
+      "projected-mixed_remove_second.gtfs.zip": "75432bb5c0814b393259c000640cb12651163f4b860fb24b20cf7fe6d92447e8",
+      "source-mixed_too_short_walk.gtfs.zip": "3c66e4d9d86f95e278bd21b5c09b546c112e1db62007dd99679f4b42407c1d57",
+      "projected-mixed_too_short_walk.gtfs.zip": "e5b9715ba56513bc444ace8a3e55bb08469886960cddb9605ae79659bdb9ff6d",
+      "source-same_day_remove_first.gtfs.zip": "751dbbc21ebf13bd461ac852b7313f6d203a31d09560412edc76ce88390b4740",
+      "projected-same_day_remove_first.gtfs.zip": "f33004bcccfc67f48a55d4434d5ff4f761ce3e9447bba3302d3b70fd45e5e102",
+      "source-same_day_remove_second.gtfs.zip": "08b39aa98344b56c73bb6f8d58b8cde496811f893ee6d6daac17c173a9ab6269",
+      "projected-same_day_remove_second.gtfs.zip": "e51a675a80a41fd181bd69e0af1cdc87042495af048be73d43394260cc439b58",
+      "source-same_day_too_short_walk.gtfs.zip": "e3f79163ec8a74b0ba0a83d3090f847beebd55dd8731c0b686629cc3eb5a1b2e",
+      "projected-same_day_too_short_walk.gtfs.zip": "7d0268227d8c09b8fcfb5f9612e767c9544dfbd37f146cb27c753622c7f93b49",
+      "interstop-transfer-projections.json": "f41f5b19434f69d2765e7126b3f662b0b2ae4a34e7176b0d7b95dc68625ed168"
+    },
+    "corrected_field_differences": [
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/2/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/2/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/3/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/7/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/7/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/8/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/12/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/12/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/13/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/17/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/17/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/18/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/22/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/22/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/23/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/27/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/27/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/28/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/32/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/32/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/33/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/37/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/37/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/38/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/42/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/42/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/43/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/47/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/47/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/48/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/52/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/52/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/53/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/57/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/57/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/58/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/62/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/62/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/63/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/67/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/67/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/68/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/72/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/72/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/73/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/77/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/77/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/78/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/82/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/82/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/83/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/87/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/87/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/88/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/92/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/92/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/93/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/97/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/97/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/98/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/102/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/102/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/103/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/107/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/107/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/108/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/112/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/112/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/113/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/117/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/117/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/118/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/122/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/122/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/123/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/127/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/127/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/128/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/132/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/132/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/133/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/137/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/137/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/138/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/142/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/142/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/143/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/147/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/147/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/148/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/152/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/152/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/153/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/157/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/157/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/158/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/162/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/162/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/163/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/167/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/167/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/168/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/172/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/172/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/173/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/177/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/177/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/178/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/182/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/182/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/183/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/187/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/187/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/188/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/2/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/2/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/3/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/7/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/7/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/8/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/12/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/12/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/13/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/17/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/17/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/18/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/22/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/22/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/23/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/27/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/27/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/28/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/32/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/32/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/33/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/37/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/37/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/38/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/42/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/42/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/43/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/47/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/47/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/48/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/52/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/52/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/53/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/57/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/57/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/58/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/62/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/62/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/63/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/67/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/67/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/68/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/72/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/72/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/73/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/77/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/77/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/78/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/82/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/82/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/83/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/87/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/87/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/88/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/92/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/92/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/93/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/97/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/97/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/98/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/102/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/102/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/103/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/107/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/107/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/108/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/112/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/112/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/113/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/117/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/117/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/118/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/122/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/122/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/123/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/127/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/127/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/128/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/132/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/132/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/133/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/137/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/137/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/138/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/142/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/142/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/143/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/147/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/147/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/148/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/152/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/152/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/153/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/157/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/157/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/158/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/162/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/162/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/163/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/167/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/167/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/168/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/172/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/172/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/173/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/177/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/177/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/178/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/182/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/182/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/183/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/187/departure_time",
+        "baseline": "2026-10-14T01:11:00",
+        "candidate": "2026-10-14T01:10:00"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/187/wait_time_seconds",
+        "baseline": 59.0,
+        "candidate": 0.0
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/188/wait_time_seconds",
+        "baseline": 114.0,
+        "candidate": 113.0
+      }
+    ],
+    "object_arrival_differences": [
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/2/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/7/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/12/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/17/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/22/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/27/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/32/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/37/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/42/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/47/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/52/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/57/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/62/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/67/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/72/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/77/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/82/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/87/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/92/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/97/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/102/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/107/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/112/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/117/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/122/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/127/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/132/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/137/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/142/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/147/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/152/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/157/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/162/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/167/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/172/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/177/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/182/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "path": "/187/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/2/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/7/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/12/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/17/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/22/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/27/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/32/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/37/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/42/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/47/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/52/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/57/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/62/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/67/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/72/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/77/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/82/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/87/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/92/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/97/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/102/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/107/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/112/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/117/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/122/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/127/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/132/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/137/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/142/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/147/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/152/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/157/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/162/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/167/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/172/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/177/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/182/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      },
+      {
+        "case_id": "same_day_transfer",
+        "path": "/187/arrival_time",
+        "baseline": "2026-10-14T01:22:07",
+        "candidate": "2026-10-14T01:21:07"
+      }
+    ],
+    "independent_chronology": [
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 0,
+        "departure": "2026-10-14T01:00:27",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1725.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 374.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1725.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 1,
+        "departure": "2026-10-14T01:03:41",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1531.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 180.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1531.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 2,
+        "departure": "2026-10-14T01:00:20",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1732.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 381.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1732.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 3,
+        "departure": "2026-10-14T01:03:33",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1539.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 188.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1539.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 4,
+        "departure": "2026-10-14T01:00:11",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1741.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 390.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1741.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 5,
+        "departure": "2026-10-14T01:03:25",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1547.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 196.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1547.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 6,
+        "departure": "2026-10-14T01:03:21",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1551.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 200.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1551.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 7,
+        "departure": "2026-10-14T01:03:17",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1555.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 204.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1555.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 8,
+        "departure": "2026-10-14T01:03:12",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1560.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 209.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1560.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 9,
+        "departure": "2026-10-14T01:03:09",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1563.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 212.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1563.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 10,
+        "departure": "2026-10-14T01:03:04",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1568.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 217.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1568.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 11,
+        "departure": "2026-10-14T01:02:58",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1574.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 223.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1574.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 12,
+        "departure": "2026-10-14T01:02:51",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1581.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 230.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1581.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 13,
+        "departure": "2026-10-14T01:02:48",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1584.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 233.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1584.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 14,
+        "departure": "2026-10-14T01:00:16",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1736.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 385.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1736.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 15,
+        "departure": "2026-10-14T01:02:42",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1590.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 239.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1590.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 16,
+        "departure": "2026-10-14T01:02:37",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1595.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 244.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1595.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 17,
+        "departure": "2026-10-14T01:02:31",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1601.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 250.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1601.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 18,
+        "departure": "2026-10-14T01:02:24",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1608.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 257.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1608.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 19,
+        "departure": "2026-10-14T01:02:16",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1616.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 265.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1616.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 20,
+        "departure": "2026-10-14T01:00:50",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1702.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 351.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1702.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 21,
+        "departure": "2026-10-14T01:02:10",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1622.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 271.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1622.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 22,
+        "departure": "2026-10-14T01:02:07",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1625.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 274.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1625.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 23,
+        "departure": "2026-10-14T01:02:01",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1631.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 280.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1631.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 24,
+        "departure": "2026-10-14T01:01:57",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1635.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 284.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1635.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 25,
+        "departure": "2026-10-14T01:01:51",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1641.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 290.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1641.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 26,
+        "departure": "2026-10-14T01:01:43",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1649.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 298.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1649.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 27,
+        "departure": "2026-10-14T01:01:36",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1656.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 305.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1656.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 28,
+        "departure": "2026-10-14T01:00:04",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1748.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 397.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1748.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 29,
+        "departure": "2026-10-14T01:01:28",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1664.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 313.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1664.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 30,
+        "departure": "2026-10-14T01:01:21",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1671.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 320.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1671.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 31,
+        "departure": "2026-10-14T01:01:17",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1675.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 324.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1675.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 32,
+        "departure": "2026-10-14T01:01:09",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1683.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 332.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1683.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 33,
+        "departure": "2026-10-14T01:01:02",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1690.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 339.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1690.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 34,
+        "departure": "2026-10-14T01:00:55",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1697.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 346.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1697.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 35,
+        "departure": "2026-10-14T01:00:43",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1709.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 358.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1709.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 36,
+        "departure": "2026-10-14T01:00:39",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1713.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 362.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1713.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "mixed_day_transfer",
+        "option": 37,
+        "departure": "2026-10-14T01:00:31",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1721.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 370.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1721.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 0,
+        "departure": "2026-10-14T01:00:27",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1725.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 374.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1725.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 1,
+        "departure": "2026-10-14T01:03:41",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1531.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 180.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1531.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 2,
+        "departure": "2026-10-14T01:00:20",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1732.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 381.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1732.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 3,
+        "departure": "2026-10-14T01:03:33",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1539.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 188.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1539.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 4,
+        "departure": "2026-10-14T01:00:11",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1741.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 390.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1741.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 5,
+        "departure": "2026-10-14T01:03:25",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1547.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 196.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1547.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 6,
+        "departure": "2026-10-14T01:03:21",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1551.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 200.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1551.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 7,
+        "departure": "2026-10-14T01:03:17",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1555.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 204.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1555.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 8,
+        "departure": "2026-10-14T01:03:12",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1560.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 209.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1560.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 9,
+        "departure": "2026-10-14T01:03:09",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1563.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 212.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1563.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 10,
+        "departure": "2026-10-14T01:03:04",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1568.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 217.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1568.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 11,
+        "departure": "2026-10-14T01:02:58",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1574.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 223.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1574.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 12,
+        "departure": "2026-10-14T01:02:51",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1581.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 230.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1581.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 13,
+        "departure": "2026-10-14T01:02:48",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1584.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 233.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1584.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 14,
+        "departure": "2026-10-14T01:00:16",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1736.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 385.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1736.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 15,
+        "departure": "2026-10-14T01:02:42",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1590.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 239.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1590.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 16,
+        "departure": "2026-10-14T01:02:37",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1595.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 244.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1595.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 17,
+        "departure": "2026-10-14T01:02:31",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1601.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 250.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1601.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 18,
+        "departure": "2026-10-14T01:02:24",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1608.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 257.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1608.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 19,
+        "departure": "2026-10-14T01:02:16",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1616.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 265.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1616.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 20,
+        "departure": "2026-10-14T01:00:50",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1702.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 351.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1702.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 21,
+        "departure": "2026-10-14T01:02:10",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1622.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 271.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1622.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 22,
+        "departure": "2026-10-14T01:02:07",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1625.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 274.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1625.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 23,
+        "departure": "2026-10-14T01:02:01",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1631.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 280.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1631.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 24,
+        "departure": "2026-10-14T01:01:57",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1635.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 284.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1635.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 25,
+        "departure": "2026-10-14T01:01:51",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1641.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 290.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1641.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 26,
+        "departure": "2026-10-14T01:01:43",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1649.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 298.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1649.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 27,
+        "departure": "2026-10-14T01:01:36",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1656.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 305.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1656.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 28,
+        "departure": "2026-10-14T01:00:04",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1748.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 397.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1748.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 29,
+        "departure": "2026-10-14T01:01:28",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1664.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 313.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1664.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 30,
+        "departure": "2026-10-14T01:01:21",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1671.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 320.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1671.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 31,
+        "departure": "2026-10-14T01:01:17",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1675.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 324.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1675.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 32,
+        "departure": "2026-10-14T01:01:09",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1683.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 332.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1683.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 33,
+        "departure": "2026-10-14T01:01:02",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1690.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 339.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1690.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 34,
+        "departure": "2026-10-14T01:00:55",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1697.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 346.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1697.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 35,
+        "departure": "2026-10-14T01:00:43",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1709.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 358.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1709.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 36,
+        "departure": "2026-10-14T01:00:39",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1713.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 362.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1713.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      },
+      {
+        "case_id": "same_day_transfer",
+        "option": 37,
+        "departure": "2026-10-14T01:00:31",
+        "arrival": "2026-10-14T01:29:12",
+        "elapsed_seconds": 1721.0,
+        "travel_seconds": 1291.0,
+        "waiting_seconds": 370.0,
+        "egress_pad_seconds": 60.0,
+        "accounted_seconds": 1721.0,
+        "walking_seconds": 691.0,
+        "native_transfer_seconds": 666,
+        "physical_transfer_seconds": 667.0,
+        "second_bus_wait_seconds": 113.0,
+        "raw_wait_minus_gap_seconds": [
+          0.0,
+          -1.0,
+          61.0,
+          -60.0
+        ],
+        "corrected_wait_minus_gap_seconds": [
+          0.0,
+          0.0,
+          0.0,
+          -60.0
+        ]
+      }
+    ],
+    "original_diagnostics_canonical_sha256": "bdbc173f9b9c5931c615886df0b19e37da080f911181f717e264594812712e29",
+    "original_problems_canonical_sha256": "68a007a92445600359065241e2b22ba3e6e7ce49233ef5b4290ed5f4341c853e",
+    "elapsed_seconds_range": [
+      1531.0,
+      1748.0
+    ],
+    "walking_seconds_values": [
+      691.0
+    ],
+    "native_runtime_versions_unchanged": true,
+    "execution_times_are_not_controlled_benchmark": true,
+    "frozen_source_reference_commit": "6c790e9e9caec4314b879b5cf93fe88e3a12eee6",
+    "baseline_implementation_commit": "926e4846cd49a71b242409e7f909ce97d147b35d",
+    "checks_summary": {
+      "total": 1388,
+      "passed": 1388,
+      "failed_checks": [],
+      "categories": [
+        "Full original query and diagnostic equality",
+        "39 current and 35 frozen source fingerprints",
+        "19 staged-input fingerprints and eight projection ledgers",
+        "Complete row-order and field-difference classification",
+        "Physical path and feed/object-attribute preservation",
+        "Per-option chronological gaps, strict slack, explicit egress pad and total duration",
+        "Runtime metadata and complete root-field classification",
+        "Raw file byte preservation",
+        "Candidate derived per-option accounting and eight verdicts agree with independent arithmetic"
+      ]
+    },
+    "candidate_derived_accounting_independently_verified_options": 76,
+    "candidate_derived_case_verdicts_independently_verified": 8
+  },
+  "review_limits": [
+    "Actual native evidence covers the same fixed eight-case fictional fixture and its 113-second corrected transfer gap.",
+    "Integer-rounding and 59/60/61-second physical boarding gaps are independently declared test observations, not additional native executions.",
+    "The original egress row is unchanged; its 60-second gap is a separately accounted pad rather than reported waiting or walking.",
+    "The separate adapter rejects physically insufficient boarding slack without filtering options or changing native costs.",
+    "Windows correction acceptance requires the complete new Windows report. Existing completed baseline reviews need no repetition.",
+    "General dates, DST, arbitrary feeds, station/platform access, accessibility and real Melbourne production routing remain unvalidated."
+  ]
+}

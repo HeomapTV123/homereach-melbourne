@@ -1,0 +1,4767 @@
+{
+  "schema_version": 1,
+  "stage": "station_equipment",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "mode": "direct_train_only",
+  "start_window_seconds": [
+    25200,
+    32400
+  ],
+  "interval_s": 1,
+  "csv_interval_s": 60,
+  "duration_limit_s": 3600,
+  "boarding": "platform_wait_s > margin_s",
+  "margin_s": 60,
+  "p90": "nearest_rank",
+  "street_speed_mm_s": 1000,
+  "comparison_order": [
+    "bridge_up",
+    "bridge_down",
+    "flinders_up"
+  ],
+  "control": "stairs_stairs_escalator",
+  "csv_profiles": [
+    "stairs_stairs_escalator",
+    "escalator_stairs_escalator",
+    "escalator_escalator_escalator",
+    "lift_lift_escalator",
+    "lift_lift_lift",
+    "stairs_stairs_stairs"
+  ],
+  "results": {
+    "Hyde Street": {
+      "stairs_stairs_stairs": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1579,
+          "median_s": 1800.0,
+          "p90_s": 2028,
+          "max_s": 2118,
+          "within_30_min": 3612
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "d17ce0bda9fb2d8db93037385f40b18c2f0b163b07f5ff39ee0397e7fb8c2e5e"
+      },
+      "stairs_stairs_escalator": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1555,
+          "median_s": 1776.0,
+          "p90_s": 2004,
+          "max_s": 2094,
+          "within_30_min": 4152
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 7200,
+          "later": 0,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "2923196fa72f11a76fcb96f9dfc4821161d09170bd0e8942d36c283bab2d821e"
+      },
+      "stairs_stairs_lift": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1597,
+          "median_s": 1818.0,
+          "p90_s": 2046,
+          "max_s": 2136,
+          "within_30_min": 3144
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "7e7b92793cdbd8884726cb6f3c1e66e261431e3c13bf005c252bb5a28d5173e8"
+      },
+      "stairs_escalator_stairs": {
+        "street_s": 468,
+        "access_s": 150,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 618,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1585,
+          "median_s": 1806.0,
+          "p90_s": 2034,
+          "max_s": 2124,
+          "within_30_min": 3456
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "e0e61e4f40f362baae49bcca6ef3c41c78541743b5bcf6cceb6bebd001515698"
+      },
+      "stairs_escalator_escalator": {
+        "street_s": 468,
+        "access_s": 150,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 618,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1561,
+          "median_s": 1782.0,
+          "p90_s": 2010,
+          "max_s": 2100,
+          "within_30_min": 4080
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 0,
+          "tied": 7044,
+          "later": 156,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "b174f36a646eaad818087d24a18f816483784e71ea5ab4927cce4ee739434298"
+      },
+      "stairs_escalator_lift": {
+        "street_s": 468,
+        "access_s": 150,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 618,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1603,
+          "median_s": 1824.0,
+          "p90_s": 2052,
+          "max_s": 2142,
+          "within_30_min": 2988
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "d6311d8fdb0552fd82f073fa7d916179808cbd7e0a508d2ae4096f58aea4ce1a"
+      },
+      "stairs_lift_stairs": {
+        "street_s": 468,
+        "access_s": 198,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 666,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1633,
+          "median_s": 1854.0,
+          "p90_s": 2082,
+          "max_s": 2172,
+          "within_30_min": 2208
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "d1bf610da96f7983e03827d904274dc32ab578d0794b910ae15a40d98d1f55d1"
+      },
+      "stairs_lift_escalator": {
+        "street_s": 468,
+        "access_s": 198,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 666,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1609,
+          "median_s": 1830.0,
+          "p90_s": 2058,
+          "max_s": 2148,
+          "within_30_min": 2832
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 5796,
+          "later": 1404,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "63d0be52f23ea57f253d67a269ffd1e9cd563dce5145b83ffe368900a20e2b2f"
+      },
+      "stairs_lift_lift": {
+        "street_s": 468,
+        "access_s": 198,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 666,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1651,
+          "median_s": 1872.0,
+          "p90_s": 2100,
+          "max_s": 2190,
+          "within_30_min": 1740
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "4ef2e3c5a2f3227f76b5489c4e6be440be02ab11b9dad60b7dd24cc1dd83d4b0"
+      },
+      "escalator_stairs_stairs": {
+        "street_s": 468,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 606,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1573,
+          "median_s": 1794.0,
+          "p90_s": 2022,
+          "max_s": 2112,
+          "within_30_min": 3768
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 0,
+          "later": 7044,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "792799b1f592c9809f81f06f0e99940242c4bbffb4ce814d9760cbdf293ead9e"
+      },
+      "escalator_stairs_escalator": {
+        "street_s": 468,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 606,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1549,
+          "median_s": 1770.0,
+          "p90_s": 1998,
+          "max_s": 2088,
+          "within_30_min": 4224
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 7044,
+          "later": 0,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "4577a4fd32b75dc5347c50e7dcdec29dfdc7fe629bf9a5d6867d5936f6cac356"
+      },
+      "escalator_stairs_lift": {
+        "street_s": 468,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 606,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1591,
+          "median_s": 1812.0,
+          "p90_s": 2040,
+          "max_s": 2130,
+          "within_30_min": 3300
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 0,
+          "later": 7044,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "93772e3b947790a5cd72b36a5a880c98260feafa6832dc40aa675249a2c4a1b3"
+      },
+      "escalator_escalator_stairs": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1579,
+          "median_s": 1800.0,
+          "p90_s": 2028,
+          "max_s": 2118,
+          "within_30_min": 3612
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "d17ce0bda9fb2d8db93037385f40b18c2f0b163b07f5ff39ee0397e7fb8c2e5e"
+      },
+      "escalator_escalator_escalator": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1555,
+          "median_s": 1776.0,
+          "p90_s": 2004,
+          "max_s": 2094,
+          "within_30_min": 4152
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 7200,
+          "later": 0,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "2923196fa72f11a76fcb96f9dfc4821161d09170bd0e8942d36c283bab2d821e"
+      },
+      "escalator_escalator_lift": {
+        "street_s": 468,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 612,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1597,
+          "median_s": 1818.0,
+          "p90_s": 2046,
+          "max_s": 2136,
+          "within_30_min": 3144
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "7e7b92793cdbd8884726cb6f3c1e66e261431e3c13bf005c252bb5a28d5173e8"
+      },
+      "escalator_lift_stairs": {
+        "street_s": 468,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 660,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1627,
+          "median_s": 1848.0,
+          "p90_s": 2076,
+          "max_s": 2166,
+          "within_30_min": 2364
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "f7076b56d88a667980eee52fb2507dce14a55af0489e483ace05807730fde200"
+      },
+      "escalator_lift_escalator": {
+        "street_s": 468,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 660,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1603,
+          "median_s": 1824.0,
+          "p90_s": 2052,
+          "max_s": 2142,
+          "within_30_min": 2988
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 5952,
+          "later": 1248,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "c7e78b792b9c80efe884bad8bb41c8262f264f26aee5ef2c87cf0a616b97dc92"
+      },
+      "escalator_lift_lift": {
+        "street_s": 468,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 660,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1645,
+          "median_s": 1866.0,
+          "p90_s": 2094,
+          "max_s": 2184,
+          "within_30_min": 1896
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "62e6f56c6450d78e5151e0d8ecde60ae5dcd71e94b0933806be77c91b05e8526"
+      },
+      "lift_stairs_stairs": {
+        "street_s": 502,
+        "access_s": 174,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 676,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1643,
+          "median_s": 1864.0,
+          "p90_s": 2092,
+          "max_s": 2182,
+          "within_30_min": 1948
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5536,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "87cb40d22b53a67e20db45afb8c06ee5bb9a3858af287f03f9267be32bab1ceb"
+      },
+      "lift_stairs_escalator": {
+        "street_s": 502,
+        "access_s": 174,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 676,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1619,
+          "median_s": 1840.0,
+          "p90_s": 2068,
+          "max_s": 2158,
+          "within_30_min": 2572
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5536,
+          "earlier": 0,
+          "tied": 5536,
+          "later": 1664,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "13c569738f5636e87f8a50b2a0b53b0d43ae7de638c02216988afebf449fcdec"
+      },
+      "lift_stairs_lift": {
+        "street_s": 502,
+        "access_s": 174,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 676,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1661,
+          "median_s": 1882.0,
+          "p90_s": 2110,
+          "max_s": 2200,
+          "within_30_min": 1480
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5536,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "9edc66c44c8ec608052784f0c71eea1175d2b0296445f2dd9d10d901e54acfb8"
+      },
+      "lift_escalator_stairs": {
+        "street_s": 502,
+        "access_s": 180,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 682,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1649,
+          "median_s": 1870.0,
+          "p90_s": 2098,
+          "max_s": 2188,
+          "within_30_min": 1792
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5380,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "afa46d9882fd5e5b5a53c6808925851038cddf7e9dee2b9e72753dd43d1d02ba"
+      },
+      "lift_escalator_escalator": {
+        "street_s": 502,
+        "access_s": 180,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 682,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1625,
+          "median_s": 1846.0,
+          "p90_s": 2074,
+          "max_s": 2164,
+          "within_30_min": 2416
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5380,
+          "earlier": 0,
+          "tied": 5380,
+          "later": 1820,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "36c5c53611a247ac34b40ee85b66692624f7e092fddf61809220144f25b7558d"
+      },
+      "lift_escalator_lift": {
+        "street_s": 502,
+        "access_s": 180,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 682,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1667,
+          "median_s": 1888.0,
+          "p90_s": 2116,
+          "max_s": 2206,
+          "within_30_min": 1324
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5380,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "c38f3a1994b2b991eeb421cae3677e71f97508a29b89cdb07cb48ff1a285a0b1"
+      },
+      "lift_lift_stairs": {
+        "street_s": 502,
+        "access_s": 228,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 730,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1697,
+          "median_s": 1918.0,
+          "p90_s": 2146,
+          "max_s": 2236,
+          "within_30_min": 736
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4132,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "9b40ee3c27c4dfba31e9dbc6297722ee387a68503e878e5e7628a0b3ffb1b531"
+      },
+      "lift_lift_escalator": {
+        "street_s": 502,
+        "access_s": 228,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 730,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1673,
+          "median_s": 1894.0,
+          "p90_s": 2122,
+          "max_s": 2212,
+          "within_30_min": 1168
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4132,
+          "earlier": 0,
+          "tied": 4132,
+          "later": 3068,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "c3ba129a66f771c1618ef7096a1519927f3a96d8bd8bcb09f2bffbeab27880b9"
+      },
+      "lift_lift_lift": {
+        "street_s": 502,
+        "access_s": 228,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 730,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1715,
+          "median_s": 1936.0,
+          "p90_s": 2164,
+          "max_s": 2254,
+          "within_30_min": 484
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4132,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "88befc6edac9c927f8c6b1c803ef3d899736ee9e2543421dd25d16f119c6abc1"
+      },
+      "escalator_stairs_escalator_mapped_base": {
+        "street_s": 475,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 613,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1556,
+          "median_s": 1777.0,
+          "p90_s": 2005,
+          "max_s": 2095,
+          "within_30_min": 4140
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7174,
+          "earlier": 0,
+          "tied": 7174,
+          "later": 26,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "7217bbdbef11be5a41d4d4fb6d256d7ed5345cb723e40d12185fe48cf0b3007c"
+      },
+      "escalator_escalator_escalator_mapped_base": {
+        "street_s": 475,
+        "access_s": 144,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 619,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1562,
+          "median_s": 1783.0,
+          "p90_s": 2011,
+          "max_s": 2101,
+          "within_30_min": 4054
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7018,
+          "earlier": 0,
+          "tied": 7018,
+          "later": 182,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "48d32b35b9f11e48b81b22aa27c8576d2ff343017ff2cfe96a6dcc5f44574fbb"
+      },
+      "lift_lift_lift_plus_30s_each": {
+        "street_s": 502,
+        "access_s": 228,
+        "extra_before_boarding_s": 60,
+        "to_platform_s": 790,
+        "extra_after_train_s": 30,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1805,
+          "median_s": 2026.0,
+          "p90_s": 2254,
+          "max_s": 2344,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 2572,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -192.0
+        },
+        "selections_sha256": "be93e73c1e7a64f67a4c98935816cd867512f0a28ca98dce17fb85a2436bcfbe"
+      }
+    },
+    "Railway Place": {
+      "stairs_stairs_stairs": {
+        "street_s": 642,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 780,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1747,
+          "median_s": 1968.0,
+          "p90_s": 2196,
+          "max_s": 2286,
+          "within_30_min": 108
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "39cccb48722d7d6acd315ab393a1bf23d33098b26940402fe76484a1bd4577a9"
+      },
+      "stairs_stairs_escalator": {
+        "street_s": 642,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 780,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1723,
+          "median_s": 1944.0,
+          "p90_s": 2172,
+          "max_s": 2262,
+          "within_30_min": 372
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 7200,
+          "later": 0,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "23a461e9e61397506beb318489da7c7229caaec82a81bd5c16dc2705dac55347"
+      },
+      "stairs_stairs_lift": {
+        "street_s": 642,
+        "access_s": 138,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 780,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1765,
+          "median_s": 1986.0,
+          "p90_s": 2214,
+          "max_s": 2304,
+          "within_30_min": 72
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7200,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "f9608115036bf22f3d4830583255f79e14b79ad5a403b1722d0dd15b02b1211e"
+      },
+      "stairs_escalator_stairs": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1801,
+          "median_s": 2022.0,
+          "p90_s": 2250,
+          "max_s": 2340,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "2dceaaaf949711a47f53b93a8b74282d073372a228e346c77d7522d0f9776353"
+      },
+      "stairs_escalator_escalator": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1777,
+          "median_s": 1998.0,
+          "p90_s": 2226,
+          "max_s": 2316,
+          "within_30_min": 48
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 5796,
+          "later": 1404,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "0a2674a83789e45a677a3096bac60059096777581e1a5243005c3f6e1193a4a3"
+      },
+      "stairs_escalator_lift": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1819,
+          "median_s": 2040.0,
+          "p90_s": 2268,
+          "max_s": 2358,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "3aae05d4cfd4d8174928c4aa9b5a53833c36d91b843e13e7e9e8a3219c3c4759"
+      },
+      "stairs_lift_stairs": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1801,
+          "median_s": 2022.0,
+          "p90_s": 2250,
+          "max_s": 2340,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "2dceaaaf949711a47f53b93a8b74282d073372a228e346c77d7522d0f9776353"
+      },
+      "stairs_lift_escalator": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1777,
+          "median_s": 1998.0,
+          "p90_s": 2226,
+          "max_s": 2316,
+          "within_30_min": 48
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 5796,
+          "later": 1404,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "0a2674a83789e45a677a3096bac60059096777581e1a5243005c3f6e1193a4a3"
+      },
+      "stairs_lift_lift": {
+        "street_s": 642,
+        "access_s": 192,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 834,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1819,
+          "median_s": 2040.0,
+          "p90_s": 2268,
+          "max_s": 2358,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5796,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "3aae05d4cfd4d8174928c4aa9b5a53833c36d91b843e13e7e9e8a3219c3c4759"
+      },
+      "escalator_stairs_stairs": {
+        "street_s": 642,
+        "access_s": 132,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 774,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1741,
+          "median_s": 1962.0,
+          "p90_s": 2190,
+          "max_s": 2280,
+          "within_30_min": 120
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 0,
+          "later": 7044,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "cd77408d4058aed703a485f7e7aa23a807e2cb34d39ce51e30b34b41f87f634f"
+      },
+      "escalator_stairs_escalator": {
+        "street_s": 642,
+        "access_s": 132,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 774,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1717,
+          "median_s": 1938.0,
+          "p90_s": 2166,
+          "max_s": 2256,
+          "within_30_min": 456
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 7044,
+          "later": 0,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "ba08419bf7149f0589170e6db55b37c63039982f407fd71916bbc4af5f7af505"
+      },
+      "escalator_stairs_lift": {
+        "street_s": 642,
+        "access_s": 132,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 774,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1759,
+          "median_s": 1980.0,
+          "p90_s": 2208,
+          "max_s": 2298,
+          "within_30_min": 84
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7044,
+          "earlier": 156,
+          "tied": 0,
+          "later": 7044,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "b2a0eefa5ef9e52fb4782c50e83affb1f9bd31c3b1f256f34f6132c00ba16a8e"
+      },
+      "escalator_escalator_stairs": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1795,
+          "median_s": 2016.0,
+          "p90_s": 2244,
+          "max_s": 2334,
+          "within_30_min": 12
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "85ea25abb6aa0b24ac315967027d85923e42ba9d36ba7420dd67b815d8c397a7"
+      },
+      "escalator_escalator_escalator": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1771,
+          "median_s": 1992.0,
+          "p90_s": 2220,
+          "max_s": 2310,
+          "within_30_min": 60
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 5952,
+          "later": 1248,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "5713e52be349d210e332c54375337bebb4e156c44c6658dd79ca06df017a75b3"
+      },
+      "escalator_escalator_lift": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1813,
+          "median_s": 2034.0,
+          "p90_s": 2262,
+          "max_s": 2352,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "0f3ebaa537de80deb50e0176fcd9afaee60a7ed94ab38d593ee8fa682c23c4f0"
+      },
+      "escalator_lift_stairs": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1795,
+          "median_s": 2016.0,
+          "p90_s": 2244,
+          "max_s": 2334,
+          "within_30_min": 12
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "85ea25abb6aa0b24ac315967027d85923e42ba9d36ba7420dd67b815d8c397a7"
+      },
+      "escalator_lift_escalator": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1771,
+          "median_s": 1992.0,
+          "p90_s": 2220,
+          "max_s": 2310,
+          "within_30_min": 60
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 5952,
+          "later": 1248,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "5713e52be349d210e332c54375337bebb4e156c44c6658dd79ca06df017a75b3"
+      },
+      "escalator_lift_lift": {
+        "street_s": 642,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 828,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1813,
+          "median_s": 2034.0,
+          "p90_s": 2262,
+          "max_s": 2352,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5952,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "0f3ebaa537de80deb50e0176fcd9afaee60a7ed94ab38d593ee8fa682c23c4f0"
+      },
+      "lift_stairs_stairs": {
+        "street_s": 650,
+        "access_s": 168,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 818,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1785,
+          "median_s": 2006.0,
+          "p90_s": 2234,
+          "max_s": 2324,
+          "within_30_min": 32
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 6212,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "1d0463ad0a33ba75f4d64beb739e65ffec9a69639a68b94b6dfcdf5ca368095c"
+      },
+      "lift_stairs_escalator": {
+        "street_s": 650,
+        "access_s": 168,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 818,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1761,
+          "median_s": 1982.0,
+          "p90_s": 2210,
+          "max_s": 2300,
+          "within_30_min": 80
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 6212,
+          "earlier": 0,
+          "tied": 6212,
+          "later": 988,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "7b3138becf3a43fd0bd4b39e431b8cde7ade9283d39be0a5e41ec66979230f05"
+      },
+      "lift_stairs_lift": {
+        "street_s": 650,
+        "access_s": 168,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 818,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1803,
+          "median_s": 2024.0,
+          "p90_s": 2252,
+          "max_s": 2342,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 6212,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "1221566ffdf810079245cca9bfdf53f12fb4ab22d866ba63d764e58ab42b855d"
+      },
+      "lift_escalator_stairs": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1839,
+          "median_s": 2060.0,
+          "p90_s": 2288,
+          "max_s": 2378,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "74f9e0c91eccbf76b6b46e12d6cf076fdbe2f1f4edf906716d4c203913af99bf"
+      },
+      "lift_escalator_escalator": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1815,
+          "median_s": 2036.0,
+          "p90_s": 2264,
+          "max_s": 2354,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 4808,
+          "later": 2392,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "1007e15a93f0c994b8962c7cb5425a1a4d956da564f067d661e96847387739d7"
+      },
+      "lift_escalator_lift": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1857,
+          "median_s": 2078.0,
+          "p90_s": 2306,
+          "max_s": 2396,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "44a3a76f33d7abf6d645199a97082fc216f2ca43ca73263b5e86c3c4a1786282"
+      },
+      "lift_lift_stairs": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1839,
+          "median_s": 2060.0,
+          "p90_s": 2288,
+          "max_s": 2378,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -24.0
+        },
+        "selections_sha256": "74f9e0c91eccbf76b6b46e12d6cf076fdbe2f1f4edf906716d4c203913af99bf"
+      },
+      "lift_lift_escalator": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1815,
+          "median_s": 2036.0,
+          "p90_s": 2264,
+          "max_s": 2354,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 4808,
+          "later": 2392,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "1007e15a93f0c994b8962c7cb5425a1a4d956da564f067d661e96847387739d7"
+      },
+      "lift_lift_lift": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 872,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1857,
+          "median_s": 2078.0,
+          "p90_s": 2306,
+          "max_s": 2396,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 4808,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -42.0
+        },
+        "selections_sha256": "44a3a76f33d7abf6d645199a97082fc216f2ca43ca73263b5e86c3c4a1786282"
+      },
+      "escalator_stairs_escalator_mapped_base": {
+        "street_s": 649,
+        "access_s": 132,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 781,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1724,
+          "median_s": 1945.0,
+          "p90_s": 2173,
+          "max_s": 2263,
+          "within_30_min": 358
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 7174,
+          "earlier": 0,
+          "tied": 7174,
+          "later": 26,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "93e9057ce8ecbf949b77b423817a0506224511970114b3aa1c61fbafd8122869"
+      },
+      "escalator_escalator_escalator_mapped_base": {
+        "street_s": 649,
+        "access_s": 186,
+        "extra_before_boarding_s": 0,
+        "to_platform_s": 835,
+        "extra_after_train_s": 0,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1778,
+          "median_s": 1999.0,
+          "p90_s": 2227,
+          "max_s": 2317,
+          "within_30_min": 46
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 5770,
+          "earlier": 0,
+          "tied": 5770,
+          "later": 1430,
+          "median_saved_s": 0.0
+        },
+        "selections_sha256": "2e5054688f67c40ef267e29105c7191644d21712f484b21c6cb9cff94fc69083"
+      },
+      "lift_lift_lift_plus_30s_each": {
+        "street_s": 650,
+        "access_s": 222,
+        "extra_before_boarding_s": 60,
+        "to_platform_s": 932,
+        "extra_after_train_s": 30,
+        "summary": {
+          "starts": 7200,
+          "served": 7200,
+          "unserved": 0,
+          "distinct_trains": 27,
+          "min_s": 1947,
+          "median_s": 2168.0,
+          "p90_s": 2396,
+          "max_s": 2486,
+          "within_30_min": 0
+        },
+        "vs_control": {
+          "both_served": 7200,
+          "same_train": 3248,
+          "earlier": 0,
+          "tied": 0,
+          "later": 7200,
+          "median_saved_s": -192.0
+        },
+        "selections_sha256": "b3cc36c2c19b6a2a6fb809d2585a5db0e583f205d88edd5b2615f4e00b9f725a"
+      }
+    }
+  },
+  "evidence": {
+    "mapped": {
+      "approaches": {
+        "Hyde Street": {
+          "stairs": {
+            "branch": 12888161651,
+            "start": 13751814167,
+            "street_mm": 467184,
+            "connection": {
+              "nodes": [
+                12888161651,
+                9515662128,
+                9515662129
+              ],
+              "ways": [
+                263351078,
+                1032787629
+              ],
+              "mm": 6953
+            },
+            "equipment": {
+              "way": 1032787630,
+              "start": 9515662129,
+              "end": 9515662126,
+              "conveying": null
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  9515662126,
+                  655123970,
+                  655123861,
+                  2382446612
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  229676858
+                ],
+                "mm": 43759
+              },
+              "escalator": {
+                "nodes": [
+                  9515662126,
+                  655123970,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 57675
+              },
+              "lift": {
+                "nodes": [
+                  9515662126,
+                  655123970,
+                  655123861,
+                  2382446612,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 55099
+              }
+            }
+          },
+          "escalator": {
+            "branch": 12888161651,
+            "start": 13751814167,
+            "street_mm": 467184,
+            "connection": {
+              "nodes": [
+                12888161651,
+                9515662128,
+                655123843
+              ],
+              "ways": [
+                263351078,
+                1032787629
+              ],
+              "mm": 7471
+            },
+            "equipment": {
+              "way": 51335779,
+              "start": 655123843,
+              "end": 655123842,
+              "conveying": "yes"
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  655123842,
+                  655123970,
+                  655123861,
+                  2382446612
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  229676858
+                ],
+                "mm": 43817
+              },
+              "escalator": {
+                "nodes": [
+                  655123842,
+                  655123970,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 57733
+              },
+              "lift": {
+                "nodes": [
+                  655123842,
+                  655123970,
+                  655123861,
+                  2382446612,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1032787628,
+                  229676858,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 55157
+              }
+            }
+          },
+          "lift": {
+            "branch": 12888161651,
+            "start": 13751814167,
+            "street_mm": 501591,
+            "connection": {
+              "nodes": [
+                12888161651,
+                12888161652,
+                12948838046,
+                12908836157,
+                12888161644,
+                12888161643
+              ],
+              "ways": [
+                1392282723,
+                1392282723,
+                1392282723,
+                1392282723,
+                1392282724
+              ],
+              "mm": 34407
+            },
+            "equipment": {
+              "node": 12888161643,
+              "start": 12888161643,
+              "end": 12888161643,
+              "levels": "0;1"
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  12888161643,
+                  13095715283,
+                  655123970,
+                  655123861,
+                  2382446612
+                ],
+                "ways": [
+                  1424726649,
+                  1424726649,
+                  229676858,
+                  229676858
+                ],
+                "mm": 47654
+              },
+              "escalator": {
+                "nodes": [
+                  12888161643,
+                  13095715283,
+                  655123970,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1424726649,
+                  1424726649,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 61570
+              },
+              "lift": {
+                "nodes": [
+                  12888161643,
+                  13095715283,
+                  655123970,
+                  655123861,
+                  2382446612,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1424726649,
+                  1424726649,
+                  229676858,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 58994
+              }
+            }
+          }
+        },
+        "Railway Place": {
+          "stairs": {
+            "branch": 13003647730,
+            "start": 13816381486,
+            "street_mm": 641998,
+            "connection": {
+              "nodes": [
+                13003647730,
+                12885987590
+              ],
+              "ways": [
+                1415089840
+              ],
+              "mm": 4991
+            },
+            "equipment": {
+              "way": 1392028868,
+              "start": 12885987590,
+              "end": 13095715282,
+              "conveying": null
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  13095715282,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612
+                ],
+                "ways": [
+                  1415089841,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858
+                ],
+                "mm": 40929
+              },
+              "escalator": {
+                "nodes": [
+                  13095715282,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1415089841,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 96437
+              },
+              "lift": {
+                "nodes": [
+                  13095715282,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1415089841,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 46073
+              }
+            }
+          },
+          "escalator": {
+            "branch": 13003647730,
+            "start": 13816381486,
+            "street_mm": 641998,
+            "connection": {
+              "nodes": [
+                13003647730,
+                12885987588
+              ],
+              "ways": [
+                1412090320
+              ],
+              "mm": 6134
+            },
+            "equipment": {
+              "way": 1392028869,
+              "start": 12885987588,
+              "end": 13095715280,
+              "conveying": "yes"
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  13095715280,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612
+                ],
+                "ways": [
+                  1424726648,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858
+                ],
+                "mm": 42468
+              },
+              "escalator": {
+                "nodes": [
+                  13095715280,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1424726648,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 97976
+              },
+              "lift": {
+                "nodes": [
+                  13095715280,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1424726648,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 47612
+              }
+            }
+          },
+          "lift": {
+            "branch": 12885987592,
+            "start": 13816381486,
+            "street_mm": 649439,
+            "connection": {
+              "nodes": [
+                12885987592,
+                13944217548,
+                12885987585
+              ],
+              "ways": [
+                1392028870,
+                1529942855
+              ],
+              "mm": 17913
+            },
+            "equipment": {
+              "node": 12885987585,
+              "start": 12885987585,
+              "end": 12885987585,
+              "levels": null
+            },
+            "deck": {
+              "stairs": {
+                "nodes": [
+                  12885987585,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612
+                ],
+                "ways": [
+                  1424726647,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858
+                ],
+                "mm": 47839
+              },
+              "escalator": {
+                "nodes": [
+                  12885987585,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  2382446612,
+                  655123861,
+                  655123969,
+                  9515662123,
+                  9515662131
+                ],
+                "ways": [
+                  1424726647,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  229676858,
+                  229676858,
+                  51335811,
+                  51335811,
+                  51335811
+                ],
+                "mm": 103347
+              },
+              "lift": {
+                "nodes": [
+                  12885987585,
+                  6004987048,
+                  13095715281,
+                  12886033104,
+                  2486260369,
+                  12888161639,
+                  12888161640,
+                  13095715279,
+                  12888161638
+                ],
+                "ways": [
+                  1424726647,
+                  1392028876,
+                  1392028876,
+                  1392028876,
+                  229676858,
+                  229676858,
+                  1412090321,
+                  1412090321
+                ],
+                "mm": 52983
+              }
+            }
+          }
+        }
+      },
+      "descents": {
+        "stairs": {
+          "equipment": {
+            "way": 51335781,
+            "start": 2382446612,
+            "end": 655123860,
+            "conveying": null
+          },
+          "forecourt": {
+            "nodes": [
+              655123860,
+              2492542319
+            ],
+            "ways": [
+              241661384
+            ],
+            "mm": 8103
+          }
+        },
+        "escalator": {
+          "equipment": {
+            "way": 1392282720,
+            "start": 9515662131,
+            "end": 2492542331,
+            "conveying": "yes"
+          },
+          "forecourt": {
+            "nodes": [
+              2492542331,
+              2492542325,
+              2492542319
+            ],
+            "ways": [
+              241661385,
+              241661384
+            ],
+            "mm": 17176
+          }
+        },
+        "lift": {
+          "equipment": {
+            "node": 12888161638,
+            "start": 12888161638,
+            "end": 12888161638,
+            "levels": "0;1"
+          },
+          "forecourt": {
+            "nodes": [
+              12888161638,
+              12888161632,
+              12888161631,
+              2492542319
+            ],
+            "ways": [
+              1392282717,
+              1392282715,
+              1161956935
+            ],
+            "mm": 42940
+          }
+        }
+      },
+      "exits": {
+        "8": {
+          "stairs": {
+            "equipment": {
+              "way": 185737817,
+              "start": 1964021887,
+              "end": 13055350535,
+              "conveying": null
+            },
+            "platform": {
+              "nodes": [
+                10786862353,
+                13055350537,
+                1964021887
+              ],
+              "ways": [
+                1159871374,
+                1159871374
+              ],
+              "mm": 4756
+            },
+            "concourse": {
+              "nodes": [
+                13055350535,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649125,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 67904
+            }
+          },
+          "escalator": {
+            "equipment": {
+              "way": 1420649122,
+              "start": 13055350537,
+              "end": 13055350538,
+              "conveying": "forward"
+            },
+            "platform": {
+              "nodes": [
+                10786862353,
+                13055350537
+              ],
+              "ways": [
+                1159871374
+              ],
+              "mm": 3322
+            },
+            "concourse": {
+              "nodes": [
+                13055350538,
+                13055350535,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649123,
+                1420649125,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 69132
+            }
+          },
+          "lift": {
+            "equipment": {
+              "node": 5856680745,
+              "start": 5856680745,
+              "end": 5856680745,
+              "levels": "-1;0"
+            },
+            "platform": {
+              "nodes": [
+                10846033635,
+                10846033634,
+                5856680745
+              ],
+              "ways": [
+                1166108780,
+                1166108781
+              ],
+              "mm": 10393
+            },
+            "concourse": {
+              "nodes": [
+                5856680745,
+                13055350562,
+                13055350578,
+                13055350576,
+                13055350563,
+                13055350574,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649139,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 55952
+            }
+          }
+        },
+        "9": {
+          "stairs": {
+            "equipment": {
+              "way": 185737817,
+              "start": 1964021887,
+              "end": 13055350535,
+              "conveying": null
+            },
+            "platform": {
+              "nodes": [
+                13055350534,
+                13055350540,
+                1964021887
+              ],
+              "ways": [
+                1159871374,
+                1159871374
+              ],
+              "mm": 5267
+            },
+            "concourse": {
+              "nodes": [
+                13055350535,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649125,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 67904
+            }
+          },
+          "escalator": {
+            "equipment": {
+              "way": 1420649122,
+              "start": 13055350537,
+              "end": 13055350538,
+              "conveying": "forward"
+            },
+            "platform": {
+              "nodes": [
+                13055350534,
+                13055350540,
+                1964021887,
+                13055350537
+              ],
+              "ways": [
+                1159871374,
+                1159871374,
+                1159871374
+              ],
+              "mm": 6701
+            },
+            "concourse": {
+              "nodes": [
+                13055350538,
+                13055350535,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649123,
+                1420649125,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 69132
+            }
+          },
+          "lift": {
+            "equipment": {
+              "node": 5856680745,
+              "start": 5856680745,
+              "end": 5856680745,
+              "levels": "-1;0"
+            },
+            "platform": {
+              "nodes": [
+                10846033633,
+                10846033634,
+                5856680745
+              ],
+              "ways": [
+                1166108780,
+                1166108781
+              ],
+              "mm": 10367
+            },
+            "concourse": {
+              "nodes": [
+                5856680745,
+                13055350562,
+                13055350578,
+                13055350576,
+                13055350563,
+                13055350574,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649139,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 55952
+            }
+          }
+        },
+        "10": {
+          "stairs": {
+            "equipment": {
+              "way": 185737822,
+              "start": 1964021908,
+              "end": 13055253867,
+              "conveying": null
+            },
+            "platform": {
+              "nodes": [
+                9892925633,
+                13055253868,
+                1964021908
+              ],
+              "ways": [
+                1159871375,
+                1159871375
+              ],
+              "mm": 4440
+            },
+            "concourse": {
+              "nodes": [
+                13055253867,
+                13055350536,
+                12856909796,
+                1964021917,
+                13055350580,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649118,
+                1420649119,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 96831
+            }
+          },
+          "escalator": {
+            "equipment": {
+              "way": 1420636906,
+              "start": 13055253868,
+              "end": 13055253869,
+              "conveying": "forward"
+            },
+            "platform": {
+              "nodes": [
+                9892925633,
+                13055253868
+              ],
+              "ways": [
+                1159871375
+              ],
+              "mm": 3013
+            },
+            "concourse": {
+              "nodes": [
+                13055253869,
+                13055253867,
+                13055350536,
+                12856909796,
+                1964021917,
+                13055350580,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649120,
+                1420649118,
+                1420649119,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 98181
+            }
+          },
+          "lift": {
+            "equipment": {
+              "node": 12856944708,
+              "start": 12856944708,
+              "end": 12856944708,
+              "levels": "0;-1"
+            },
+            "platform": {
+              "nodes": [
+                12856944710,
+                12856944708
+              ],
+              "ways": [
+                1388936534
+              ],
+              "mm": 4198
+            },
+            "concourse": {
+              "nodes": [
+                12856944708,
+                13055350533,
+                13055350536,
+                12856909796,
+                1964021917,
+                13055350580,
+                1964021891,
+                13055350579,
+                13055350577,
+                1964021910,
+                13055350575,
+                13055350573,
+                13055350572,
+                13055350564,
+                13055350570,
+                1964021911
+              ],
+              "ways": [
+                1420649119,
+                1420649119,
+                1420649119,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                185737823,
+                1420649147,
+                1388145058,
+                1388145058,
+                1388145058
+              ],
+              "mm": 85713
+            }
+          }
+        }
+      },
+      "excluded_intersections": [
+        10209020947,
+        12908836153
+      ]
+    },
+    "routes": {
+      "approaches": {
+        "Hyde Street": {
+          "stairs_stairs": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 144,
+            "unresolved_level_walks": []
+          },
+          "stairs_escalator": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 150,
+            "unresolved_level_walks": []
+          },
+          "stairs_lift": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 198,
+            "unresolved_level_walks": []
+          },
+          "escalator_stairs": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 138,
+            "unresolved_level_walks": []
+          },
+          "escalator_escalator": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 144,
+            "unresolved_level_walks": []
+          },
+          "escalator_lift": {
+            "stops": [
+              "vic:rail:FSY_EN11",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN11_vic:rail:FSY_DP9_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 192,
+            "unresolved_level_walks": []
+          },
+          "lift_stairs": {
+            "stops": [
+              "vic:rail:FSY_LI4",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI4_vic:rail:FSY_DP9_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 174,
+            "unresolved_level_walks": []
+          },
+          "lift_escalator": {
+            "stops": [
+              "vic:rail:FSY_LI4",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI4_vic:rail:FSY_DP9_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 180,
+            "unresolved_level_walks": []
+          },
+          "lift_lift": {
+            "stops": [
+              "vic:rail:FSY_LI4",
+              "vic:rail:FSY_DP9",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI4_vic:rail:FSY_DP9_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 228,
+            "unresolved_level_walks": []
+          }
+        },
+        "Railway Place": {
+          "stairs_stairs": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 138,
+            "unresolved_level_walks": []
+          },
+          "stairs_escalator": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 192,
+            "unresolved_level_walks": []
+          },
+          "stairs_lift": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 192,
+            "unresolved_level_walks": []
+          },
+          "escalator_stairs": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 132,
+            "unresolved_level_walks": []
+          },
+          "escalator_escalator": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 186,
+            "unresolved_level_walks": []
+          },
+          "escalator_lift": {
+            "stops": [
+              "vic:rail:FSY_EN4",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_EN4_vic:rail:FSY_CN1_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 186,
+            "unresolved_level_walks": []
+          },
+          "lift_stairs": {
+            "stops": [
+              "vic:rail:FSY_LI1",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_EN7",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI1_vic:rail:FSY_CN1_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 30,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN7_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 168,
+            "unresolved_level_walks": []
+          },
+          "lift_escalator": {
+            "stops": [
+              "vic:rail:FSY_LI1",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_DP6",
+              "vic:rail:FSY_DP7",
+              "vic:rail:FSY_DP8",
+              "vic:rail:FSY_EN8",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI1_vic:rail:FSY_CN1_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP5_vic:rail:FSY_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 24,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP6_vic:rail:FSY_DP7_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP7_vic:rail:FSY_DP8_walkway_1",
+                "mode": "1",
+                "seconds": 12,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_DP8_escalator_1",
+                "mode": "4",
+                "seconds": 24,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN8_vic:rail:FSY_EN9_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 222,
+            "unresolved_level_walks": []
+          },
+          "lift_lift": {
+            "stops": [
+              "vic:rail:FSY_LI1",
+              "vic:rail:FSY_CN1",
+              "vic:rail:FSY_DP4",
+              "vic:rail:FSY_DP5",
+              "vic:rail:FSY_LI3",
+              "vic:rail:FSY_EN9",
+              "26508"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "vic:rail:FSY_LI1_vic:rail:FSY_CN1_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_CN1_vic:rail:FSY_DP4_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_DP4_vic:rail:FSY_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 18,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSY_LI3_vic:rail:FSY_DP5_elevator_1",
+                "mode": "5",
+                "seconds": 60,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_vic:rail:FSY_LI3_walkway_1",
+                "mode": "1",
+                "seconds": 36,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSY_EN9_26508_fare_gate_0",
+                "mode": "6",
+                "seconds": 30,
+                "reverse": false
+              }
+            ],
+            "seconds": 222,
+            "unresolved_level_walks": []
+          }
+        }
+      },
+      "exits": {
+        "8": {
+          "stairs": {
+            "stops": [
+              "12205",
+              "vic:rail:FSS_DP5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12205_vic:rail:FSS_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 90,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 84,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 186,
+            "unresolved_level_walks": []
+          },
+          "escalator": {
+            "stops": [
+              "12205",
+              "vic:rail:FSS_DP5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12205_vic:rail:FSS_DP5_escalator_1",
+                "mode": "4",
+                "seconds": 66,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 84,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 162,
+            "unresolved_level_walks": []
+          },
+          "lift": {
+            "stops": [
+              "12205",
+              "vic:rail:FSS_LI5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12205_vic:rail:FSS_LI5_elevator_1",
+                "mode": "5",
+                "seconds": 120,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_LI5_walkway_1",
+                "mode": "1",
+                "seconds": 72,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 204,
+            "unresolved_level_walks": []
+          }
+        },
+        "9": {
+          "stairs": {
+            "stops": [
+              "12204",
+              "vic:rail:FSS_DP5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12204_vic:rail:FSS_DP5_stairs_1",
+                "mode": "2",
+                "seconds": 90,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 84,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 186,
+            "unresolved_level_walks": []
+          },
+          "escalator": {
+            "stops": [
+              "12204",
+              "vic:rail:FSS_DP5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12204_vic:rail:FSS_DP5_escalator_1",
+                "mode": "4",
+                "seconds": 66,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP5_walkway_1",
+                "mode": "1",
+                "seconds": 84,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 162,
+            "unresolved_level_walks": []
+          },
+          "lift": {
+            "stops": [
+              "12204",
+              "vic:rail:FSS_LI5",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12204_vic:rail:FSS_LI5_elevator_1",
+                "mode": "5",
+                "seconds": 120,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_LI5_walkway_1",
+                "mode": "1",
+                "seconds": 72,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 204,
+            "unresolved_level_walks": []
+          }
+        },
+        "10": {
+          "stairs": {
+            "stops": [
+              "12203",
+              "vic:rail:FSS_DP6",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12203_vic:rail:FSS_DP6_stairs_1",
+                "mode": "2",
+                "seconds": 90,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 102,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 204,
+            "unresolved_level_walks": []
+          },
+          "escalator": {
+            "stops": [
+              "12203",
+              "vic:rail:FSS_DP6",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12203_vic:rail:FSS_DP6_escalator_1",
+                "mode": "4",
+                "seconds": 66,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 102,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 180,
+            "unresolved_level_walks": []
+          },
+          "lift": {
+            "stops": [
+              "12203",
+              "vic:rail:FSS_DP6",
+              "vic:rail:FSS_CN1",
+              "vic:rail:FSS_sEN1"
+            ],
+            "levels": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "arcs": [
+              {
+                "id": "12203_vic:rail:FSS_DP6_elevator_1",
+                "mode": "5",
+                "seconds": 120,
+                "reverse": false
+              },
+              {
+                "id": "vic:rail:FSS_CN1_vic:rail:FSS_DP6_walkway_1",
+                "mode": "1",
+                "seconds": 102,
+                "reverse": true
+              },
+              {
+                "id": "vic:rail:FSS_sEN1_vic:rail:FSS_CN1_stairs_1",
+                "mode": "2",
+                "seconds": 12,
+                "reverse": true
+              }
+            ],
+            "seconds": 234,
+            "unresolved_level_walks": []
+          }
+        }
+      },
+      "lift_exit_screen": {
+        "8": {
+          "sEN1": {
+            "name": "Flinders St",
+            "strict_path": null,
+            "diagnostic_only": null,
+            "used_for_commute": false
+          },
+          "sEN2": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12205",
+                "vic:rail:FSS_LI5",
+                "vic:rail:FSS_sEN2"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12205_vic:rail:FSS_LI5_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+                  "mode": "1",
+                  "seconds": 84,
+                  "reverse": true
+                }
+              ],
+              "seconds": 204,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          },
+          "sEN3": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12205",
+                "vic:rail:FSS_LI5",
+                "vic:rail:FSS_sEN3"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12205_vic:rail:FSS_LI5_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN3_vic:rail:FSS_LI5_walkway_1",
+                  "mode": "1",
+                  "seconds": 90,
+                  "reverse": true
+                }
+              ],
+              "seconds": 210,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN3_vic:rail:FSS_LI5_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          }
+        },
+        "9": {
+          "sEN1": {
+            "name": "Flinders St",
+            "strict_path": null,
+            "diagnostic_only": null,
+            "used_for_commute": false
+          },
+          "sEN2": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12204",
+                "vic:rail:FSS_LI5",
+                "vic:rail:FSS_sEN2"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12204_vic:rail:FSS_LI5_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1",
+                  "mode": "1",
+                  "seconds": 84,
+                  "reverse": true
+                }
+              ],
+              "seconds": 204,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN2_vic:rail:FSS_LI5_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          },
+          "sEN3": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12204",
+                "vic:rail:FSS_LI5",
+                "vic:rail:FSS_sEN3"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12204_vic:rail:FSS_LI5_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN3_vic:rail:FSS_LI5_walkway_1",
+                  "mode": "1",
+                  "seconds": 90,
+                  "reverse": true
+                }
+              ],
+              "seconds": 210,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN3_vic:rail:FSS_LI5_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          }
+        },
+        "10": {
+          "sEN1": {
+            "name": "Flinders St",
+            "strict_path": null,
+            "diagnostic_only": null,
+            "used_for_commute": false
+          },
+          "sEN2": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12203",
+                "vic:rail:FSS_DP6",
+                "vic:rail:FSS_sEN2"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12203_vic:rail:FSS_DP6_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN2_vic:rail:FSS_DP6_walkway_1",
+                  "mode": "1",
+                  "seconds": 102,
+                  "reverse": true
+                }
+              ],
+              "seconds": 222,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN2_vic:rail:FSS_DP6_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          },
+          "sEN3": {
+            "name": "Swanston St",
+            "strict_path": null,
+            "diagnostic_only": {
+              "stops": [
+                "12203",
+                "vic:rail:FSS_DP6",
+                "vic:rail:FSS_sEN3"
+              ],
+              "levels": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "arcs": [
+                {
+                  "id": "12203_vic:rail:FSS_DP6_elevator_1",
+                  "mode": "5",
+                  "seconds": 120,
+                  "reverse": false
+                },
+                {
+                  "id": "vic:rail:FSS_sEN3_vic:rail:FSS_DP6_walkway_1",
+                  "mode": "1",
+                  "seconds": 54,
+                  "reverse": true
+                }
+              ],
+              "seconds": 174,
+              "unresolved_level_walks": [
+                "vic:rail:FSS_sEN3_vic:rail:FSS_DP6_walkway_1"
+              ]
+            },
+            "used_for_commute": false
+          }
+        }
+      }
+    },
+    "reference_gaps": {
+      "Hyde Street": {
+        "stairs": {
+          "bottom_mm": 4179,
+          "top_mm": 5415
+        },
+        "escalator": {
+          "bottom_mm": 4200,
+          "top_mm": 5625
+        },
+        "lift": {
+          "bottom_mm": 1653,
+          "top_mm": 8378
+        }
+      },
+      "Railway Place": {
+        "stairs": {
+          "bottom_mm": 4873,
+          "top_mm": 3503
+        },
+        "escalator": {
+          "bottom_mm": 6142,
+          "top_mm": 5049
+        },
+        "lift": {
+          "bottom_mm": 4834,
+          "top_mm": 10367
+        }
+      },
+      "McNab descent": {
+        "stairs": {
+          "top_mm": 4253,
+          "bottom_mm": 351
+        },
+        "escalator": {
+          "top_mm": 7290,
+          "bottom_mm": 1406
+        },
+        "lift": {
+          "top_mm": 8609,
+          "bottom_mm": 1588
+        }
+      },
+      "Platform 8": {
+        "stairs": {
+          "top_mm": 4230
+        },
+        "escalator": {
+          "top_mm": 4254
+        },
+        "lift": {
+          "top_mm": 6963
+        }
+      },
+      "Platform 9": {
+        "stairs": {
+          "top_mm": 4230
+        },
+        "escalator": {
+          "top_mm": 4254
+        },
+        "lift": {
+          "top_mm": 6963
+        }
+      },
+      "Platform 10": {
+        "stairs": {
+          "top_mm": 14511
+        },
+        "escalator": {
+          "top_mm": 14427
+        },
+        "lift": {
+          "top_mm": 3547
+        }
+      }
+    },
+    "swanston_diagnostics": [
+      {
+        "exit": "sEN2",
+        "marker": 13316343402,
+        "gap_mm": 3424,
+        "turnstile_on_trace": 6738695240,
+        "from_lift": {
+          "nodes": [
+            5856680745,
+            13055350562,
+            13055350578,
+            13055350576,
+            13055350563,
+            13055350574,
+            13055350572,
+            13055350564,
+            13055350570,
+            1964021911,
+            6738695240,
+            13316343402
+          ],
+          "ways": [
+            1420649139,
+            1388145058,
+            1388145058,
+            1388145058,
+            1388145058,
+            1388145058,
+            1388145058,
+            1388145058,
+            1388145058,
+            1420649145,
+            1420649145
+          ],
+          "mm": 80254
+        },
+        "to_original_finish": {
+          "nodes": [
+            13316343402,
+            591431015,
+            13293687372,
+            13038330043,
+            591431017,
+            591431019
+          ],
+          "ways": [
+            1420649145,
+            1163237368,
+            1163237368,
+            46324976,
+            46324976
+          ],
+          "mm": 43152
+        },
+        "used_for_commute": false,
+        "level_continuity_verified": false,
+        "gate_operation_verified": false
+      },
+      {
+        "exit": "sEN3",
+        "marker": 13306187130,
+        "gap_mm": 3329,
+        "turnstile_on_trace": null,
+        "from_lift": {
+          "nodes": [
+            5856680745,
+            13055350562,
+            13055350581,
+            13306187130
+          ],
+          "ways": [
+            1420649139,
+            1388145058,
+            1420649158
+          ],
+          "mm": 35328
+        },
+        "to_original_finish": {
+          "nodes": [
+            13306187130,
+            13055350591,
+            13055350590,
+            591431015,
+            13293687372,
+            13038330043,
+            591431017,
+            591431019
+          ],
+          "ways": [
+            1420649158,
+            46330919,
+            46330919,
+            1163237368,
+            1163237368,
+            46324976,
+            46324976
+          ],
+          "mm": 95463
+        },
+        "used_for_commute": false,
+        "level_continuity_verified": false,
+        "gate_operation_verified": false
+      },
+      {
+        "exit": "sEN3",
+        "marker": 13306187131,
+        "gap_mm": 9237,
+        "turnstile_on_trace": null,
+        "from_lift": {
+          "nodes": [
+            5856680745,
+            13055350562,
+            13055350578,
+            13306187131
+          ],
+          "ways": [
+            1420649139,
+            1388145058,
+            1420649157
+          ],
+          "mm": 36457
+        },
+        "to_original_finish": {
+          "nodes": [
+            13306187131,
+            13055350590,
+            591431015,
+            13293687372,
+            13038330043,
+            591431017,
+            591431019
+          ],
+          "ways": [
+            1420649157,
+            46330919,
+            1163237368,
+            1163237368,
+            46324976,
+            46324976
+          ],
+          "mm": 86776
+        },
+        "used_for_commute": false,
+        "level_continuity_verified": false,
+        "gate_operation_verified": false
+      }
+    ],
+    "lifts_open_on_date": null,
+    "escalators_in_required_direction_on_date": null
+  },
+  "access": {
+    "layout_review": "supported",
+    "physical_review": "partial",
+    "historical_operations_verified": false,
+    "exact_gate_identity_verified": false,
+    "gate_operation_assumed": true,
+    "entry": {
+      "gate": 6208159034,
+      "direction": "unpaid_to_paid",
+      "platform_stop": "26508",
+      "gtfs_gate": "vic:rail:FSY_EN9_26508_fare_gate_0",
+      "open_on_service_date": null
+    },
+    "exit": {
+      "gate": 6738750072,
+      "direction": "paid_to_unpaid",
+      "gtfs_gate": null,
+      "open_on_service_date": null,
+      "extra_gate_s": null,
+      "exit_steps": 9
+    },
+    "bridge_stairs_open_on_service_date": null,
+    "measured_stair_times_s": null
+  },
+  "equipment_operation_verified": false,
+  "footscray_escalator_direction_verified": false,
+  "assumed_equipment_available": true,
+  "observed_lift_wait_s": null,
+  "fixed_finish_node": 591431019,
+  "final_stairs_required": true,
+  "previous_sha256": "c822ea0b94285c08356ba35e3de804200497456b7fc8e814cf2fd56d400421f3",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "osm_supplement_sha256": "41830ee39961c781b535c5c5ada10787d56629d0889ed9f8f4f099526b6e0e57",
+  "station_paths_sha256": "4be9aff97717316b02781398053928610c802001db4490f0b7471ea84f4ff7fc",
+  "csv_sha256": "01ed3a6ac960f3841e887fdb37039ad1d52129211c06e9396600c219d948ca28",
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "physical_review": "partial",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

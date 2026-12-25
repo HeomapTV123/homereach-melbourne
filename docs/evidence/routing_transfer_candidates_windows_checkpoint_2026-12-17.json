@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "checkpoint": "routing_transfer_candidates_windows",
+  "review_date": "2026-12-17",
+  "review_timezone": "Asia/Saigon",
+  "review_status": "passed",
+  "status": "passed",
+  "implementation_commit": "dd5b936f76e2681231dcd261fe12851e4fd6736b",
+  "branch": "feat/commute-location-review",
+  "supplied_terminal": {
+    "provided": false,
+    "exit_code": null,
+    "git_commit": null,
+    "uploaded_filename": "routing-transfer-candidates-10384-19563(1).json"
+  },
+  "report_summary": {
+    "status": "passed",
+    "transfer_candidates_verified": true,
+    "cases_passed": 8,
+    "native_queries_attempted": 8,
+    "networks_attempted": 8,
+    "walking_queries_attempted": 32,
+    "native_samples": 480,
+    "native_options": 304,
+    "candidate_options": 1040,
+    "candidate_legs": 5200,
+    "added_options": 736,
+    "final_options": 304,
+    "no_path_samples": 176,
+    "improved_options": 152,
+    "retained_options": 152,
+    "saved_60_seconds": 76,
+    "saved_1_second": 76,
+    "input_fingerprints_verified": true,
+    "source_fingerprints_verified": true,
+    "protected_inputs_unchanged": true,
+    "temporary_workspace_removed": true,
+    "problems": []
+  },
+  "raw_report": {
+    "path": "docs/evidence/routing_transfer_candidates_windows_2026-12-17.json",
+    "bytes": 6033485,
+    "sha256": "47291826dde4ea3fa32a6d49944a747e11ceb5c21b1926a730656ee0dc120b70",
+    "lf_bytes": 206280,
+    "crlf_line_endings": 206280,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-17T14:41:00.366978+00:00",
+    "elapsed_seconds": 30.593
+  },
+  "raw_report_matches_uploaded_bytes": true,
+  "linux_report": {
+    "path": "docs/evidence/routing_transfer_candidates_linux_2026-12-15.json",
+    "bytes": 5828129,
+    "sha256": "e6ec2a52da79e6ca6e96c9bf7fae1de90658ac4b8df5cf64c3cb85c1a676cdf6",
+    "lf_bytes": 206280,
+    "crlf_line_endings": 0,
+    "utf8_bom": false,
+    "started_at_utc": "2026-12-15T10:58:04.269409+00:00",
+    "elapsed_seconds": 14.555
+  },
+  "linux_implementation_review": "docs/evidence/routing_transfer_candidates_review_2026-12-15.json",
+  "platform_comparison": "docs/evidence/routing_transfer_candidates_platform_comparison_2026-12-17.json",
+  "platform_comparison_sha256": "2ff2ea32f533b184a76c504a595180b9956ad23cfe730baea0cc276ec970dbb0",
+  "platform_comparison_counts": {
+    "total_parsed_differences": 2096,
+    "bus_distance_fields": 2080,
+    "bus_distance_fields_by_array": {
+      "rows": 2080
+    },
+    "runtime_or_execution_metadata_fields": 16,
+    "unclassified_differences": 0
+  },
+  "maximum_bus_distance_difference_m": 1.1641532182693481e-10,
+  "case_diagnostics": [
+    {
+      "id": "mixed_express",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 38,
+      "retained_options": 0,
+      "saved_60_seconds": 38,
+      "saved_1_second": 0
+    },
+    {
+      "id": "mixed_faster",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 38,
+      "retained_options": 0,
+      "saved_60_seconds": 0,
+      "saved_1_second": 38
+    },
+    {
+      "id": "mixed_tied",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 0,
+      "retained_options": 38,
+      "saved_60_seconds": 0,
+      "saved_1_second": 0
+    },
+    {
+      "id": "mixed_slower",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 0,
+      "retained_options": 38,
+      "saved_60_seconds": 0,
+      "saved_1_second": 0
+    },
+    {
+      "id": "same_day_express",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 38,
+      "retained_options": 0,
+      "saved_60_seconds": 38,
+      "saved_1_second": 0
+    },
+    {
+      "id": "same_day_faster",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 38,
+      "retained_options": 0,
+      "saved_60_seconds": 0,
+      "saved_1_second": 38
+    },
+    {
+      "id": "same_day_tied",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 0,
+      "retained_options": 38,
+      "saved_60_seconds": 0,
+      "saved_1_second": 0
+    },
+    {
+      "id": "same_day_slower",
+      "native_samples": 60,
+      "native_options": 38,
+      "candidate_options": 130,
+      "candidate_legs": 650,
+      "added_options": 92,
+      "final_options": 38,
+      "no_path_samples": 22,
+      "improved_options": 0,
+      "retained_options": 38,
+      "saved_60_seconds": 0,
+      "saved_1_second": 0
+    }
+  ],
+  "warnings": [
+    "The currently loaded GTFS data sets do not define any services on 2026-10-14."
+  ],
+  "warnings_match_linux": true,
+  "replay": {
+    "reports": [
+      {
+        "report": "routing_transfer_candidates_linux_2026-12-15.json",
+        "binding_problems": [],
+        "validation_problems": [],
+        "exact_report_reproduced": true,
+        "derived_fields_reproduced": [
+          "transfer_candidates_verified",
+          "case_diagnostics",
+          "cases_passed",
+          "native_samples",
+          "native_options",
+          "candidate_options",
+          "candidate_legs",
+          "added_options",
+          "final_options",
+          "no_path_samples",
+          "improved_options",
+          "retained_options",
+          "saved_60_seconds",
+          "saved_1_second",
+          "input_fingerprints_verified",
+          "source_fingerprints_verified"
+        ]
+      },
+      {
+        "report": "routing-transfer-candidates-10384-19563(1).json",
+        "binding_problems": [],
+        "validation_problems": [],
+        "exact_report_reproduced": true,
+        "derived_fields_reproduced": [
+          "transfer_candidates_verified",
+          "case_diagnostics",
+          "cases_passed",
+          "native_samples",
+          "native_options",
+          "candidate_options",
+          "candidate_legs",
+          "added_options",
+          "final_options",
+          "no_path_samples",
+          "improved_options",
+          "retained_options",
+          "saved_60_seconds",
+          "saved_1_second",
+          "input_fingerprints_verified",
+          "source_fingerprints_verified"
+        ]
+      }
+    ],
+    "execution_sources": 77,
+    "matching_staged_input_hashes": 19,
+    "regenerated_fixture_files": 17,
+    "regenerated_file_names": [
+      "source-mixed_express.gtfs.zip",
+      "projected-mixed_express.gtfs.zip",
+      "source-mixed_faster.gtfs.zip",
+      "projected-mixed_faster.gtfs.zip",
+      "source-mixed_tied.gtfs.zip",
+      "projected-mixed_tied.gtfs.zip",
+      "source-mixed_slower.gtfs.zip",
+      "projected-mixed_slower.gtfs.zip",
+      "source-same_day_express.gtfs.zip",
+      "projected-same_day_express.gtfs.zip",
+      "source-same_day_faster.gtfs.zip",
+      "projected-same_day_faster.gtfs.zip",
+      "source-same_day_tied.gtfs.zip",
+      "projected-same_day_tied.gtfs.zip",
+      "source-same_day_slower.gtfs.zip",
+      "projected-same_day_slower.gtfs.zip",
+      "valid-alternatives-projections.json"
+    ],
+    "regenerated_projection_ledgers": 8,
+    "native_engine_rerun_for_review": false
+  },
+  "independent_observation_review": {
+    "status": "passed",
+    "method": "Standard-library arithmetic with no repository imports. Reconstruct all service-day clocks and feasible bus pairs, check every complete five-leg geometry and chronology, rank by destination arrival and deterministic boarding/identity ties, and compare raw before/after native observations.",
+    "reports": {
+      "linux": {
+        "checks": {
+          "assertions": 79736,
+          "candidate_chronologies_recomputed": 1040,
+          "deterministic_winners_recomputed": 304,
+          "immutable_case_sets": 8,
+          "leg_chronologies_recomputed": 5200,
+          "leg_geometries_checked": 5200,
+          "native_chains_checked": 304,
+          "no_paths_recomputed": 176,
+          "sample_candidate_sets_recomputed": 480,
+          "service_instances_recomputed": 128
+        },
+        "problems": [],
+        "report_sha256": "e6ec2a52da79e6ca6e96c9bf7fae1de90658ac4b8df5cf64c3cb85c1a676cdf6",
+        "scope": "Independent fixed-fixture report arithmetic; no routing execution or repository imports",
+        "status": "passed",
+        "tie_break": [
+          "destination_arrival",
+          "first_boarding",
+          "onward_boarding",
+          "first_scoped_trip_id",
+          "onward_scoped_trip_id"
+        ],
+        "totals": {
+          "added_options": 736,
+          "candidate_legs": 5200,
+          "candidate_options": 1040,
+          "final_options": 304,
+          "improved_options": 152,
+          "native_options": 304,
+          "native_samples": 480,
+          "no_path_samples": 176,
+          "retained_options": 152,
+          "saved_1_second": 76,
+          "saved_60_seconds": 76
+        }
+      },
+      "windows": {
+        "checks": {
+          "assertions": 79736,
+          "candidate_chronologies_recomputed": 1040,
+          "deterministic_winners_recomputed": 304,
+          "immutable_case_sets": 8,
+          "leg_chronologies_recomputed": 5200,
+          "leg_geometries_checked": 5200,
+          "native_chains_checked": 304,
+          "no_paths_recomputed": 176,
+          "sample_candidate_sets_recomputed": 480,
+          "service_instances_recomputed": 128
+        },
+        "problems": [],
+        "report_sha256": "47291826dde4ea3fa32a6d49944a747e11ceb5c21b1926a730656ee0dc120b70",
+        "scope": "Independent fixed-fixture report arithmetic; no routing execution or repository imports",
+        "status": "passed",
+        "tie_break": [
+          "destination_arrival",
+          "first_boarding",
+          "onward_boarding",
+          "first_scoped_trip_id",
+          "onward_scoped_trip_id"
+        ],
+        "totals": {
+          "added_options": 736,
+          "candidate_legs": 5200,
+          "candidate_options": 1040,
+          "final_options": 304,
+          "improved_options": 152,
+          "native_options": 304,
+          "native_samples": 480,
+          "no_path_samples": 176,
+          "retained_options": 152,
+          "saved_1_second": 76,
+          "saved_60_seconds": 76
+        }
+      }
+    },
+    "audit_source_sha256": "c847a2cc5e6393ad486b24c9d0771c3686a4ba2401a8e576dc97dbd5883b07a6"
+  },
+  "linux_regression": {
+    "status": "passed",
+    "initial_full_run": {
+      "exit_code": 1,
+      "passed": 4663,
+      "failed": 1,
+      "summary": "1 failed, 4663 passed in 131.74s (0:02:11)",
+      "failure": "tests/test_explorer_release.py::test_no_build_only_imports_in_release_runtime",
+      "classification": "Environment setup: the local package had not yet been installed in the new isolated environment.",
+      "error": "ModuleNotFoundError: No module named 'homereach'"
+    },
+    "environment_repair": "Built the local wheel offline and installed it using its SHA-256, following .github/workflows/ci.yml. No source or test change was made for this failure.",
+    "focused_recheck": {
+      "exit_code": 0,
+      "summary": "1 passed in 1.18s"
+    },
+    "compilation": "passed",
+    "pip_check": "passed",
+    "full_suite": 4664,
+    "full_summary": "4664 passed in 119.47s (0:01:59)",
+    "full_exit_code": 0,
+    "full_command": "python -m pytest",
+    "focused_refactored_tests": 346,
+    "focused_summary": "346 passed in 8.94s",
+    "environment": "Isolated Python 3.12.16 environment with requirements-ci-py312-linux.lock installed using wheel hashes and the local project built/installed offline.",
+    "integration_scope": "Windows evidence/documentation plus behavior-preserving test helper extraction; all 77 execution-source hashes remain unchanged."
+  },
+  "production_correction": false,
+  "routing_ready": false,
+  "real_project_datasets_read": 0,
+  "melbourne_journeys_computed": 0,
+  "native_engine_rerun_for_review": false,
+  "repeat_windows_run_required": false,
+  "evidence_limits": [
+    "The supplied JSON has no Git HEAD or original checkout cleanliness attestation, and no terminal transcript was supplied in this chat. All 77 normalized source fingerprints match the specified frozen Git commit.",
+    "This is an offline review of retained Windows and Linux observations. It cannot inspect the original Windows JVM or its removed temporary directory.",
+    "All 19 staged input fingerprints agree across reports; 17 timetable/sidecar files were regenerated. JAR and street PBF fingerprints are checked against their recorded pins, not a fresh native run.",
+    "The final engine section records the actual started JVM. The runtime inventory is an earlier prerequisite snapshot.",
+    "Separate execution durations do not establish a platform performance comparison.",
+    "The fixed four-stop fixture covers one transfer and two scheduled buses per corridor; it does not establish arbitrary-network completeness, additional transfers, frequencies, DST, or real Melbourne routing."
+  ]
+}

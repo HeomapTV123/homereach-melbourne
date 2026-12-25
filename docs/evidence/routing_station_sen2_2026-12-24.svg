@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 896" width="1340" height="896" role="img" aria-labelledby="title desc">
+<title id="title">Flinders Street Station, from the platforms 8 and 9 lift to the foot of the clocks stairs</title>
+<desc id="desc">The sEN2 trace has a mapped turnstile 5.498 metres before its entrance marker. The GTFS location projects another 3.327 metres along the route. Two alternative traces for sEN3 cross fences without a shared node. The reference path through sEN1 uses nine steps. Continuous step-free access remains unverified.</desc>
+<rect width="1340" height="896" fill="white"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="42" y="40" font-size="16" font-weight="700" fill="#006A60" text-anchor="start">HOMEREACH    /    FOOTSCRAY TO FLINDERS STREET</text>
+<text x="1298" y="40" font-size="16" font-weight="700" fill="#476071" text-anchor="end">STATION ACCESS REVIEW     •     13 OCT 2026 SERVICE</text>
+<text x="42" y="92" font-size="36" font-weight="700" fill="#142F42" text-anchor="start">Where the Swanston Street route crosses the fare gates</text>
+<text x="42" y="130" font-size="20" font-weight="400" fill="#476071" text-anchor="start">The sEN2 path avoids the nine steps under the clocks. The wide lane and continuous level access still need verification.</text>
+<rect x="40.00" y="160.00" width="608.00" height="597.00" rx="16" fill="#F1F6F7"/>
+<text x="66" y="195" font-size="15" font-weight="700" fill="#476071" text-anchor="start">FLINDERS STREET STATION</text>
+<polyline points="600.00,230.00 600.00,201.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#142F42" stroke-width="2"/>
+<polyline points="592.00,210.00 600.00,199.00 608.00,210.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#142F42" stroke-width="2"/>
+<text x="600" y="191" font-size="14" font-weight="700" fill="#142F42" text-anchor="middle">N</text>
+<polyline points="532.00,254.00 588.00,254.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#142F42" stroke-width="3"/>
+<polyline points="532.00,249.00 532.00,259.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#142F42" stroke-width="2"/>
+<polyline points="588.00,249.00 588.00,259.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#142F42" stroke-width="2"/>
+<text x="560" y="241" font-size="14" font-weight="400" fill="#142F42" text-anchor="middle">10 m</text>
+<polyline points="197.97,446.39 191.25,427.58 182.21,402.04 175.83,381.10 189.70,349.53 203.57,302.53 221.84,249.23" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<polyline points="437.05,613.47 409.36,623.46 287.75,667.26" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<polyline points="305.30,710.02 424.27,667.34 454.07,656.68" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<polyline points="305.30,710.02 297.18,690.24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<polyline points="348.71,391.02 437.05,613.47 454.07,656.68" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<polyline points="229.67,228.36 221.84,249.23" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="7"/>
+<polyline points="378.29,623.57 296.80,410.05 294.63,403.07 291.61,395.68 273.30,347.65 205.91,349.17 204.53,349.20 203.40,349.23 202.27,349.25 200.89,349.28 199.65,349.31 198.13,349.34 196.65,349.38 195.36,349.40 194.08,349.43 192.36,349.47 190.98,349.50 189.70,349.53 161.48,340.19" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="2.5"/>
+<polyline points="384.26,700.91 385.46,690.25 386.20,683.46 386.90,677.04 387.56,670.99" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="2.5"/>
+<polyline points="389.43,652.99 387.71,648.49 385.61,642.94 384.04,638.80 382.32,634.24 380.54,629.55 378.29,623.57" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="2.5"/>
+<polyline points="250.00,707.00 297.18,690.24 287.75,667.26 273.48,632.51 260.67,601.39 246.61,567.19 224.27,512.78 212.92,485.24 204.14,462.36 197.97,446.39 296.80,410.05 325.72,399.47 348.71,391.02 313.52,296.72 313.21,295.86 299.43,258.92 229.67,228.36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-width="11"/>
+<polyline points="250.00,707.00 297.18,690.24 287.75,667.26 273.48,632.51 260.67,601.39 246.61,567.19 224.27,512.78 212.92,485.24 204.14,462.36 197.97,446.39 296.80,410.05 325.72,399.47 348.71,391.02 313.52,296.72 313.21,295.86 299.43,258.92 229.67,228.36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#006A60" stroke-width="6"/>
+<path d="M296.80,401.05l9,9 -9,9 -9,-9Z" fill="#B44B28" stroke="white" stroke-width="2"/>
+<path d="M189.70,340.53l9,9 -9,9 -9,-9Z" fill="#B44B28" stroke="white" stroke-width="2"/>
+<circle cx="386.48" cy="680.90" r="8" fill="white" stroke="white" stroke-width="1"/>
+<polyline points="381.48,675.90 391.48,685.90" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<polyline points="381.48,685.90 391.48,675.90" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<circle cx="381.97" cy="633.32" r="8" fill="white" stroke="white" stroke-width="1"/>
+<polyline points="376.97,628.32 386.97,638.32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<polyline points="376.97,638.32 386.97,628.32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<circle cx="424.27" cy="667.34" r="5" fill="#8598AA" stroke="white" stroke-width="2"/>
+<circle cx="409.36" cy="623.46" r="5" fill="#8598AA" stroke="white" stroke-width="2"/>
+<circle cx="250.00" cy="707.00" r="9" fill="#006A60" stroke="white" stroke-width="2"/>
+<circle cx="229.67" cy="228.36" r="9" fill="#006A60" stroke="white" stroke-width="2"/>
+<circle cx="325.72" cy="399.47" r="7" fill="white" stroke="#006A60" stroke-width="3"/>
+<polyline points="229.67,228.36 267.00,221.00 292.00,221.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#476071" stroke-width="1.35"/>
+<text x="301" y="227" font-size="17" font-weight="700" fill="#142F42" text-anchor="start">Foot of clocks stairs</text>
+<polyline points="222.00,242.00 193.00,264.00 155.00,264.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#476071" stroke-width="1.3"/>
+<text x="66" y="261" font-size="17" font-weight="700" fill="#476071" text-anchor="start">sEN1</text>
+<text x="66" y="283" font-size="16" font-weight="700" fill="#B44B28" text-anchor="start">9 steps</text>
+<text x="72" y="379" font-size="15" font-weight="700" fill="#476071" text-anchor="start">Clocks gate</text>
+<polyline points="177.00,374.00 188.00,363.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#476071" stroke-width="1.2"/>
+<polyline points="332.00,394.00 362.00,350.00 380.00,350.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#006A60" stroke-width="1.4"/>
+<text x="389" y="355" font-size="18" font-weight="700" fill="#006A60" text-anchor="start">sEN2 marker</text>
+<text x="389" y="378" font-size="16" font-weight="400" fill="#476071" text-anchor="start">Swanston Street</text>
+<polyline points="304.00,414.00 340.00,450.00 408.00,450.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="1.4"/>
+<text x="418" y="454" font-size="18" font-weight="700" fill="#B44B28" text-anchor="start">Myki turnstile</text>
+<text x="418" y="478" font-size="16" font-weight="400" fill="#476071" text-anchor="start">Shared map node</text>
+<text x="69" y="477" font-size="16" font-weight="700" fill="#476071" text-anchor="start">Paid</text>
+<text x="69" y="499" font-size="16" font-weight="700" fill="#476071" text-anchor="start">concourse</text>
+<text x="471" y="625" font-size="17" font-weight="700" fill="#476071" text-anchor="start">sEN3</text>
+<text x="471" y="649" font-size="16" font-weight="400" fill="#476071" text-anchor="start">Two crossings</text>
+<text x="471" y="671" font-size="16" font-weight="400" fill="#476071" text-anchor="start">without a shared</text>
+<text x="471" y="693" font-size="16" font-weight="400" fill="#476071" text-anchor="start">gate node</text>
+<text x="71" y="697" font-size="17" font-weight="700" fill="#142F42" text-anchor="start">Platforms 8 / 9</text>
+<text x="71" y="720" font-size="16" font-weight="400" fill="#476071" text-anchor="start">Lift landing</text>
+<polyline points="200.00,706.00 235.00,706.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#476071" stroke-width="1.3"/>
+<text x="691" y="192" font-size="16" font-weight="700" fill="#006A60" text-anchor="start">DETAIL    /    OUTBOUND WALK</text>
+<text x="691" y="230" font-size="26" font-weight="700" fill="#142F42" text-anchor="start">Gate, entrance and footway</text>
+<text x="691" y="258" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Distances follow the mapped route from the lift landing.</text>
+<rect x="1023.65" y="364.00" width="168.01" height="40.00" rx="4" fill="#EEEAF9"/>
+<polyline points="700.00,384.00 1281.00,384.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#006A60" stroke-width="5"/>
+<polyline points="1271.00,377.00 1283.00,384.00 1271.00,391.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#006A60" stroke-width="3"/>
+<path d="M746.00,373.00l11,11 -11,11 -11,-11Z" fill="#B44B28" stroke="white" stroke-width="2"/>
+<circle cx="1023.65" cy="384.00" r="8" fill="white" stroke="#006A60" stroke-width="3"/>
+<rect x="1184.66" y="377.00" width="14.00" height="14.00" rx="2" fill="#6651A2"/>
+<circle cx="1244.59" cy="384.00" r="8" fill="#006A60" stroke="white" stroke-width="2"/>
+<polyline points="746.00,367.00 746.00,338.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B9CBD2" stroke-width="1.6"/>
+<polyline points="1023.65,367.00 1023.65,338.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B9CBD2" stroke-width="1.6"/>
+<polyline points="1244.59,367.00 1244.59,338.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B9CBD2" stroke-width="1.6"/>
+<text x="746.0" y="306" font-size="17" font-weight="700" fill="#B44B28" text-anchor="middle">Myki gate</text>
+<text x="746.0" y="329" font-size="16" font-weight="400" fill="#476071" text-anchor="middle">74.756 m</text>
+<text x="1023.649" y="306" font-size="17" font-weight="700" fill="#006A60" text-anchor="middle">Map marker</text>
+<text x="1023.649" y="329" font-size="16" font-weight="400" fill="#476071" text-anchor="middle">80.254 m</text>
+<text x="1244.5865" y="306" font-size="17" font-weight="700" fill="#006A60" text-anchor="middle">Footway</text>
+<text x="1244.5865" y="329" font-size="16" font-weight="400" fill="#476071" text-anchor="middle">84.629 m</text>
+<text x="884.8245" y="370" font-size="17" font-weight="700" fill="#476071" text-anchor="middle">5.498 m</text>
+<rect x="1035.65" y="370.00" width="144.01" height="28.00" rx="4" fill="#EEEAF9"/>
+<text x="1107.65575" y="390" font-size="16" font-weight="700" fill="#6651A2" text-anchor="middle">3.327 m</text>
+<polyline points="1191.66,398.00 1191.66,425.00 1128.00,425.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#6651A2" stroke-width="1.5"/>
+<text x="1116" y="431" font-size="17" font-weight="700" fill="#6651A2" text-anchor="end">GTFS sEN2 projection</text>
+<text x="1116" y="453" font-size="16" font-weight="400" fill="#476071" text-anchor="end">83.581 m along the route</text>
+<polyline points="691.00,479.00 1297.00,479.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B9CBD2" stroke-width="1.4"/>
+<text x="691" y="519" font-size="23" font-weight="700" fill="#142F42" text-anchor="start">Distance left to the same finish</text>
+<text x="691" y="557" font-size="18" font-weight="400" fill="#142F42" text-anchor="start">From the map marker</text>
+<text x="1293" y="557" font-size="18" font-weight="700" fill="#142F42" text-anchor="end">43.152 m</text>
+<text x="691" y="592" font-size="18" font-weight="400" fill="#142F42" text-anchor="start">From the projected feed point</text>
+<text x="1293" y="592" font-size="18" font-weight="700" fill="#142F42" text-anchor="end">39.825 m</text>
+<text x="691" y="627" font-size="18" font-weight="700" fill="#6651A2" text-anchor="start">Possible overlap</text>
+<text x="1293" y="627" font-size="18" font-weight="700" fill="#6651A2" text-anchor="end">3.327 m</text>
+<rect x="686.00" y="653.00" width="612.00" height="104.00" rx="10" fill="#F1EFF9"/>
+<text x="704" y="683" font-size="17" font-weight="700" fill="#6651A2" text-anchor="start">The feed point lies 0.804 m off the mapped path.</text>
+<text x="704" y="711" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">The exact end of the 84-second walk is uncertain.</text>
+<text x="704" y="735" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">Neither distance has been added to the trip time.</text>
+<polyline points="48.00,794.00 88.00,794.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#006A60" stroke-width="5"/>
+<text x="102" y="800" font-size="17" font-weight="700" fill="#142F42" text-anchor="start">sEN2 candidate</text>
+<polyline points="300.00,794.00 345.00,794.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8598AA" stroke-width="4" stroke-dasharray="7 6"/>
+<text x="359" y="800" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">Other exits</text>
+<polyline points="511.00,794.00 553.00,794.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="2.5"/>
+<text x="568" y="800" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">Level 0 fence</text>
+<path d="M764.00,785.00l9,9 -9,9 -9,-9Z" fill="#B44B28" stroke="white" stroke-width="2"/>
+<text x="782" y="800" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">Shared turnstile</text>
+<circle cx="994.00" cy="794.00" r="8" fill="white" stroke="white" stroke-width="1"/>
+<polyline points="989.00,789.00 999.00,799.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<polyline points="989.00,799.00 999.00,789.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B44B28" stroke-width="3.5"/>
+<text x="1012" y="800" font-size="17" font-weight="400" fill="#142F42" text-anchor="start">Fence crossing only</text>
+<polyline points="42.00,823.00 1298.00,823.00" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B9CBD2" stroke-width="1"/>
+<text x="42" y="850" font-size="15" font-weight="400" fill="#476071" text-anchor="start">Research only. The plan shows selected paths and fare fences. A separate fence on layer −1 is omitted. Distances exclude lift travel.</text>
+<text x="42" y="875" font-size="15" font-weight="400" fill="#476071" text-anchor="start">© OpenStreetMap contributors (ODbL 1.0) via Geofabrik, 1 Oct 2026   •   State of Victoria, Department of Transport and Planning, GTFS (CC BY 4.0)</text>
+</g></svg>
