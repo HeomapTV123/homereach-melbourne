@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from cmath import phase, rect
-from itertools import pairwise, product
+from itertools import chain, pairwise, product
 from math import isfinite, radians
 from statistics import mean, median
 
@@ -24,7 +24,7 @@ FACES = {"straight": (72, 73), "angled": (74, 75), "clocks": (76, 1)}
 
 def sheet_review(record):
     pages = record["pages"]
-    ids = sum((pages[k] for k in ("2", "3", "4")), [])
+    ids = list(chain.from_iterable(pages[k] for k in ("2", "3", "4")))
     require(record["id"] == "P33487" and record["scope"] == "Degraves upgrade" and set(pages) == {"2", "3", "4"}
             and record["issue"] == "2021-11-29" and len(set(ids)) == len(ids) == 35
             and ids == sorted(ids) and all(k in ids for k in ("A0551", "A1010", "A2002", "A2003")),
