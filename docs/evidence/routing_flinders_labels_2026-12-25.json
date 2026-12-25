@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "stage": "flinders_labels",
+  "status": "passed",
+  "service_date": "2026-10-13",
+  "timezone": "Australia/Melbourne",
+  "source_gtfs_sha256": "c88af3abcaf0872e45196dcc1d5af9bc20a82c54a00a9dfef46c809ec2e34814",
+  "source_pbf_sha256": "5e775844a1b4424dc3c549e601c4a014f4d2816fe7f0ea3fda7d1b39fb966cc0",
+  "prior_sha256": "fb1a1a3e6b306b5fe632641c0b628046530fc5a7ba18cb6c83a3fed261198f11",
+  "sources_sha256": "abb365218906e953345bba6709b18f57a5fafdad24a66834785361ab8ade3a28",
+  "tour_build_year": 2021,
+  "tour_capture_date": null,
+  "manual_visual_review": true,
+  "photographs": {
+    "H110_7078": {
+      "role": "long",
+      "gallery_day": "2025-10-14",
+      "days_from_service": -364
+    },
+    "H110_7238": {
+      "role": "long_end",
+      "gallery_day": "2025-10-15",
+      "days_from_service": -363
+    },
+    "H111_7954": {
+      "role": "split",
+      "gallery_day": "2025-11-25",
+      "days_from_service": -322
+    },
+    "H111_8202": {
+      "role": "divider",
+      "gallery_day": "2025-11-26",
+      "days_from_service": -321
+    },
+    "H111_8219": {
+      "role": "shop",
+      "gallery_day": "2025-11-26",
+      "days_from_service": -321
+    },
+    "H112_8807": {
+      "role": "wall",
+      "gallery_day": "2026-01-23",
+      "days_from_service": -263
+    },
+    "H117_7048": {
+      "role": "dusk",
+      "gallery_day": "2026-11-10",
+      "days_from_service": 28
+    }
+  },
+  "complete_readings": {
+    "H111_7954": {
+      "EG-140": [
+        "bakery divider"
+      ]
+    },
+    "H111_8219": {
+      "EG-142": [
+        "left"
+      ]
+    },
+    "H112_8807": {
+      "EG-142": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "repeated_in_one_frame": {
+    "H112_8807": {
+      "EG-142": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "service_date_photos": 0,
+  "long_row": {
+    "C20": {
+      "omitted": "H7",
+      "rms_px_by_omission": {
+        "H2": 29.123,
+        "H3": 28.453,
+        "H4": 46.526,
+        "H5": 37.471,
+        "H6": 26.144,
+        "H7": 3.381,
+        "H8": 38.147,
+        "H9": 47.019
+      },
+      "margin_px": 22.763,
+      "historical_x_px": 1120.8,
+      "swapped_x_px": 1153.5,
+      "corners": [
+        {
+          "shift_px": 2,
+          "same_unique_minimum": 512,
+          "cases": 512
+        },
+        {
+          "shift_px": 5,
+          "same_unique_minimum": 512,
+          "cases": 512
+        }
+      ]
+    },
+    "C37": {
+      "omitted": "H7",
+      "rms_px_by_omission": {
+        "H2": 25.727,
+        "H3": 24.233,
+        "H4": 38.008,
+        "H5": 33.896,
+        "H6": 24.996,
+        "H7": 2.33,
+        "H8": 38.885,
+        "H9": 46.289
+      },
+      "margin_px": 21.903,
+      "historical_x_px": 1117.7,
+      "swapped_x_px": 1160.8,
+      "corners": [
+        {
+          "shift_px": 2,
+          "same_unique_minimum": 512,
+          "cases": 512
+        },
+        {
+          "shift_px": 5,
+          "same_unique_minimum": 512,
+          "cases": 512
+        }
+      ]
+    }
+  },
+  "reverse_end_rms_px": 1.148,
+  "five_front_comparison": {
+    "split_bakery": {
+      "expected": "B1-B5",
+      "rms_px": {
+        "B1-B5": {
+          "C22": 0.665,
+          "C30": 0.44
+        },
+        "M1-M5": {
+          "C20": 6.503,
+          "C38": 6.86,
+          "C30": 8.374
+        }
+      },
+      "corners": [
+        {
+          "shift_px": 2,
+          "all_expected_fits_better": 32,
+          "cases": 32
+        },
+        {
+          "shift_px": 5,
+          "all_expected_fits_better": 26,
+          "cases": 32
+        }
+      ]
+    },
+    "split_middle": {
+      "expected": "M1-M5",
+      "rms_px": {
+        "B1-B5": {
+          "C22": 5.548,
+          "C30": 5.07
+        },
+        "M1-M5": {
+          "C20": 0.568,
+          "C38": 0.514,
+          "C30": 0.5
+        }
+      },
+      "corners": [
+        {
+          "shift_px": 2,
+          "all_expected_fits_better": 32,
+          "cases": 32
+        },
+        {
+          "shift_px": 5,
+          "all_expected_fits_better": 24,
+          "cases": 32
+        }
+      ]
+    },
+    "dusk_middle": {
+      "expected": "M1-M5",
+      "rms_px": {
+        "B1-B5": {
+          "C22": 7.215,
+          "C30": 6.656
+        },
+        "M1-M5": {
+          "C20": 1.678,
+          "C38": 1.694,
+          "C30": 0.881
+        }
+      },
+      "corners": [
+        {
+          "shift_px": 2,
+          "all_expected_fits_better": 32,
+          "cases": 32
+        },
+        {
+          "shift_px": 5,
+          "all_expected_fits_better": 26,
+          "cases": 32
+        }
+      ]
+    }
+  },
+  "seven_front_rms_px": {
+    "shop": {
+      "C27": {
+        "inward": 0.89,
+        "reversed": 10.202
+      },
+      "C28": {
+        "inward": 1.1,
+        "reversed": 9.905
+      }
+    },
+    "wall": {
+      "C27": {
+        "inward": 1.071,
+        "reversed": 18.792
+      },
+      "C28": {
+        "inward": 1.057,
+        "reversed": 17.812
+      }
+    }
+  },
+  "tactile_candidate": "H7-H8",
+  "tour_hotspots": {
+    "C20": 32937,
+    "C37": 29420
+  },
+  "archived_fence_offset_m": 9.73,
+  "observed_target_code": null,
+  "operator_crosswalk_verified": false,
+  "dated_boundary_verified": false,
+  "outbound_on_service_date_verified": false,
+  "official_gate_id": null,
+  "passable_lane_count": null,
+  "physical_review": "partial",
+  "second_physical_gate": null,
+  "gate_node": null,
+  "arch_marker": null,
+  "new_edges": 0,
+  "clear_width_mm": null,
+  "threshold_mm": null,
+  "trip_seconds": null,
+  "tactile_continuity_verified": false,
+  "wide_lane_identity_verified": false,
+  "unpaid_connection_to_sen2_verified": false,
+  "continuous_access_verified": false,
+  "historical_operations_verified": false,
+  "feed_levels_changed": false,
+  "credits": "Photographs by Marcus Wong, Wongm's Rail Gallery. Historical panoramas by Metro Trains Melbourne / Turbo360. Links and manual observations only.",
+  "street_attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0. Victoria 2026-10-01 via Geofabrik.",
+  "gtfs_attribution": "State of Victoria, Department of Transport and Planning, GTFS Schedule, CC BY 4.0.",
+  "research_only": true,
+  "eligible_for_estimates": false,
+  "routing_ready": false,
+  "production_correction": false,
+  "entrance_identity_verified": false,
+  "physical_access_verified": false,
+  "paid_access_verified": false,
+  "step_free_access_verified": false,
+  "passenger_estimates_published": 0
+}

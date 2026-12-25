@@ -20,6 +20,10 @@ assigned.
 [Complete results](evidence/routing_flinders_fareline_2026-12-25.json) ·
 [Previous four-bollard fit](commute_flinders_architecture.md)
 
+The [dated equipment review](commute_flinders_labels.md) compares the
+three rows with later photographs, checks repeated base labels and tests
+two possible positions for H7 behind an obstruction.
+
 ## What the drawings establish
 
 The [Our Station Flinders Street project](https://flindersstreetstation.com.au/about.php)

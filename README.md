@@ -783,8 +783,11 @@ two candidate openings along Swanston Street. The [fare boundary
 review](docs/commute_flinders_fareline.md) checks a third column against
 two historical plans and pairs eight tour markers with four candidate
 wide openings. The tactile strip approaches H7–H8 in the local count.
-All five plan fits still cross the archived fare fence. The official
-lane number and street entrance remain unassigned.
+All five plan fits still cross the archived fare fence. The [dated
+equipment review](docs/commute_flinders_labels.md) tests seven photographs.
+The best view of the long row hides H7. `EG-142` appears twice in one
+image of a different group. The official lane number and street
+entrance remain unassigned.
 Continuous step-free access remains unverified.
 Passenger estimates and production routing remain disabled.
 
