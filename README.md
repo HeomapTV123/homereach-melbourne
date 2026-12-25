@@ -773,9 +773,11 @@ lane remains unknown. The [plan and photo review](docs/commute_flinders_landmark
 distinguishes the two lifts serving platforms 8 and 9 and compares
 landmarks at both Swanston entrances. The [tactile guidance review](docs/commute_flinders_tactile.md)
 locates the upper 8/9 lift doors in Metro’s tour and a candidate wide
-barrier in the long row opposite the arches. The connection beyond
-that row to the Swanston arch still needs a survey. Continuous
-step-free access remains unverified.
+barrier in the long row opposite the arches. The [unpaid concourse
+review](docs/commute_flinders_concourse.md) traces the strip in overlapping
+views to a two-bollard arch. All five photo overlays cross the archived
+fare fence away from the photographed opening. The gate and arch remain
+unassigned. Continuous step-free access remains unverified.
 Passenger estimates and production routing remain disabled.
 
 ## Sources, attribution and project ownership

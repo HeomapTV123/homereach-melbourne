@@ -17,6 +17,12 @@ are visible in detail. A through passage and availability on 13 October
 [Calculated results](evidence/routing_flinders_tactile_2026-12-25.json) ·
 [Earlier landmark review](commute_flinders_landmarks.md)
 
+**Follow-up** — The [unpaid concourse review](commute_flinders_concourse.md)
+extends the count past the ten housings in the ATM-end group to four more
+before the divider. The same opening remains between 7 and 8. Overlapping
+views trace the strip towards the arch, but its position conflicts with
+the archived fare fence.
+
 ## Inspect the route
 
 [Metro’s tour index](https://www.metrotrains.com.au/station-accessibility-features/virtual-station-tours/)
