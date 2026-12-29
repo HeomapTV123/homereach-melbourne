@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import sys
-from typing import Any
+from typing import Any, Literal, TypedDict
 
 import numpy as np
 import pandas as pd
@@ -51,6 +51,10 @@ def table_schema(frame: pd.DataFrame) -> dict:
             "dtypes": {c: str(frame[c].dtype) for c in frame}}
 
 
+class _CsvOptions(TypedDict, total=False):
+    float_precision: Literal["round_trip"]
+
+
 def read_table(path: Path, schema: dict) -> pd.DataFrame:
     """Restore CSV types, including missing numeric ratios and nanosecond dates."""
     dates, types = [], {}
@@ -66,7 +70,7 @@ def read_table(path: Path, schema: dict) -> pd.DataFrame:
     # Older pandas needs round_trip for exact stored decimals. Since 3.1 all
     # precision modes share one converter and the keyword is deprecated.
     version = tuple(int(part) for part in pd.__version__.split(".")[:2])
-    precision = {"float_precision": "round_trip"} if version < (3, 1) else {}
+    precision: _CsvOptions = {"float_precision": "round_trip"} if version < (3, 1) else {}
     result = pd.read_csv(path, dtype=types, parse_dates=dates, keep_default_na=False,
                          na_values=numeric_na, **precision)
     for c in dates:
@@ -107,19 +111,19 @@ def validate_geometry_payload(payload: dict, areas: pd.DataFrame) -> None:
 def create_geometry(path: Path, geo_spec: dict, areas: pd.DataFrame) -> dict:
     # Build-only dependencies; the frozen release reads existing GeoJSON.
     import geopandas as gpd
-    import pyproj
+    from pyproj import network
     native = gpd.read_file(path, engine="pyogrio")
     require(native.crs is not None and native.crs.to_epsg() == geo_spec["native_epsg"], "Unexpected native CRS.")
     require(native[CODE].is_unique and len(native) == len(areas), "Native area inventory changed.")
     native[CODE] = native[CODE].astype("string")
     expected = areas.set_index(CODE).abs_lga_name.to_dict()
     require(native.set_index(CODE).abs_lga_name.to_dict() == expected, "Native code/name inventory changed.")
-    network_before = pyproj.network.is_network_enabled()
-    pyproj.network.set_network_enabled(False)
+    network_before = network.is_network_enabled()
+    network.set_network_enabled(False)
     try:
         web = native[[CODE, "abs_lga_name", "geometry"]].to_crs(epsg=4326)
     finally:
-        pyproj.network.set_network_enabled(network_before)
+        network.set_network_enabled(network_before)
     # No simplification, repair, snapping, raw-file edits or external map downloads.
     payload = json.loads(web.set_index(CODE, drop=False).sort_index().to_json(drop_id=False))
     validate_geometry_payload(payload, areas)
@@ -143,11 +147,22 @@ def validate_bundle_tables(tables: dict[str, pd.DataFrame]) -> None:
     require(not any(c.startswith("am_") or c.startswith("transport_") for c in history),
             "Historical rent must not be backfilled with newer transport features.")
     require(len(tables["lga_service_categories.csv"]) == 248, "Incomplete service category grid.")
-    require(int(areas.am_departure_events.sum()) == 158932, "AM event total changed.")
+    events = areas["am_departure_events"].sum(skipna=False)
+    trips = areas["am_unique_trip_records"].sum(skipna=False)
+    require(pd.notna(events) and events == 158932, "AM event total changed.")
+    require(pd.notna(trips) and trips == 12546, "AM LGA trip sum changed.")
     network = tables["study_area_reconciliation.csv"]
     am = network.loc[network.window.eq(AM_WINDOW)]
-    require(len(am) == 1 and int(am.iloc[0].distinct_study_area_trips) == 5768,
-            "Distinct study-area trips must not be computed by summing LGA counts.")
+    require(len(am) == 1, "Expected one AM reconciliation row.")
+    row = am.iloc[0]
+    expected = {
+        "distinct_study_area_trips": 5768,
+        "sum_of_lga_trip_counts_not_a_study_area_total": trips,
+        "eligible_departure_events": events,
+    }
+    for field, total in expected.items():
+        value = row.get(field)
+        require(pd.notna(value) and value == total, f"AM reconciliation mismatch for {field}.")
 
 
 def run_build(root: Path, *, check_only: bool = False) -> dict:

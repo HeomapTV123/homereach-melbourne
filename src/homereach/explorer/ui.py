@@ -68,6 +68,8 @@ def render_compare(bundle: ExplorerBundle) -> None:
         sort_label = st.selectbox("Sort the comparison", list(sort_options), key="compare_sort")
     st.caption("The ceiling filters an area's published median. It does not establish that an available property "
                "meets your budget or that this area is affordable relative to your income.")
+    st.caption("We count each trip once per area if it has a scheduled departure there from 7 am to before 9 am, "
+               "Melbourne time. More trips don’t guarantee a faster or more reliable journey.")
     field, direction = sort_options[sort_label]
     selected = filter_comparison(areas, regions=regions, maximum_rent=float(ceiling) if use_ceiling else None,
                                  minimum_am_trips=int(minimum), sort_by=field, ascending=direction)
@@ -80,9 +82,20 @@ def render_compare(bundle: ExplorerBundle) -> None:
     c3.metric("Highest displayed LGA median", f"${selected.median_weekly_rent.max():,.0f}/week")
     fields = ["rental_area_name", "median_weekly_rent", "published_count", "am_unique_trip_records",
               "am_departure_events", "am_served_stop_records", "quarter", "transport_service_date"]
+    full_count = len(selected.columns)
+    download_label = f"Download full CSV ({full_count} columns)"
+    st.markdown(f"Use **{download_label}** below the table for the complete file. "
+                "The table toolbar has a separate “Download as CSV” action.")
     formatted_table(selected, fields)
     st.caption("Distinct trips can visit multiple LGAs. Do not add the LGA trip counts to estimate a study-area total.")
-    st.download_button("Download the displayed comparison (CSV)", csv_bytes(selected),
+    st.markdown(f"The full CSV includes every matching area and {full_count} columns. "
+                f"You get the table’s {len(fields)} default columns plus source references and service details. "
+                "**Sort the comparison** sets the file order. "
+                "Sorting or hiding columns in the table leaves this file unchanged.\n\n"
+                "Rent covers 2025Q3. Scheduled services cover 13 October 2026. "
+                "The table counts trips from 7 am to before 9 am, Melbourne time. "
+                "The file also includes full service-day figures.")
+    st.download_button(download_label, csv_bytes(selected),
                        file_name="homereach_comparison_rent_2025Q3_transport_2026-10-13.csv",
                        mime="text/csv", key="compare_download")
     st.subheader("Published rent versus scheduled morning trips")
@@ -155,6 +168,19 @@ def render_map(bundle: ExplorerBundle) -> None:
         formatted_table(bundle.areas, ["rental_area_name", CODE, "median_weekly_rent", "published_count", "quarter"])
 
 
+def render_morning_counts(bundle: ExplorerBundle) -> None:
+    totals = bundle.tables["study_area_reconciliation.csv"]
+    am = totals.loc[totals.window.eq(AM_WINDOW)].iloc[0]
+    st.markdown(
+        f"- **{int(am.distinct_study_area_trips):,} distinct morning trips.** "
+        "Each trip counts once across the whole study area.\n"
+        f"- **{int(am.sum_of_lga_trip_counts_not_a_study_area_total):,} when we add the LGA trip counts.** "
+        "A trip with eligible departures in two LGAs counts twice, once in each LGA.\n"
+        f"- **{int(am.eligible_departure_events):,} scheduled departure events.** "
+        "Each eligible departure at a stop counts once. One trip can have departures at several stops."
+    )
+
+
 def render_method(bundle: ExplorerBundle) -> None:
     st.title("Data and methodology")
     period_banner()
@@ -166,12 +192,8 @@ def render_method(bundle: ExplorerBundle) -> None:
     st.write("An active feed/trip/stop-sequence record is counted when ordinary pickup is allowed, the complete trip "
              "has a later stop, and the stop is inside a selected LGA. Terminal detection happens before geographic "
              "or time filtering. Calendar exceptions are applied. Labelled replacement buses stay separate.")
-    st.subheader("A trip may serve several LGAs")
-    totals = bundle.tables["study_area_reconciliation.csv"]
-    am = totals.loc[totals.window.eq(AM_WINDOW)].iloc[0]
-    st.write(f"Across the whole 31-LGA study area there are **{int(am.distinct_study_area_trips):,} distinct counted "
-             f"AM trips**. Adding the LGA-specific trip counts gives "
-             f"**{int(am.sum_of_lga_trip_counts_not_a_study_area_total):,}**, which double-counts trips visiting multiple areas.")
+    st.subheader("Why the morning totals differ")
+    render_morning_counts(bundle)
     st.subheader("Limits that remain visible")
     st.markdown("""
 - Rents are historical nominal area medians, not available listings, fixed-property histories or a household-income affordability measure.
@@ -189,10 +211,10 @@ def render_method(bundle: ExplorerBundle) -> None:
     st.download_button("Download the explorer build manifest", __import__("json").dumps(manifest, indent=2),
                        file_name="explorer_manifest.json", mime="application/json", key="manifest_download")
     st.subheader("Original sources")
-    for row in periods.itertuples(index=False):
-        st.markdown(f"**{row.component.capitalize()}** · {row.period}")
-        st.write(row.publisher_page)
-        st.caption(f"Source file: {row.source_file} · SHA-256: {row.source_sha256}")
+    for row in periods.to_dict(orient="records"):
+        st.markdown(f"**{row['component'].capitalize()}** · {row['period']}")
+        st.write(row["publisher_page"])
+        st.caption(f"Source file: {row['source_file']} · SHA-256: {row['source_sha256']}")
     st.info("The original synthetic demo remains at app/Home.py and is not loaded anywhere in this explorer.")
 
 

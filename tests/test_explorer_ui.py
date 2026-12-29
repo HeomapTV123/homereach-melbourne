@@ -1,7 +1,7 @@
 """Streamlit AppTest checks with fictional data; official datasets are never needed.
 
 Skipped as a module only when Streamlit is not installed. In the full homereach
-or CI environment these ten cases must run, not be treated as already passed.
+or CI environment these cases must run, not be treated as already passed.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -30,9 +30,10 @@ def fixture_bundle():
                      "source_file": "fictional.xlsx", "source_sheet": "Fixture", "source_median_cell": "D4", "source_count_cell": "C4"})
     areas = pd.DataFrame(rows)
     history = []
+    quarters = pd.period_range("2025Q1", periods=3, freq="Q")
     for row in rows:
-        for q, value in [("2025Q1", 350), ("2025Q2", 375), ("2025Q3", row["median_weekly_rent"])]:
-            history.append({**row, "quarter": q, "quarter_end": pd.Period(q, freq="Q").end_time.normalize(), "median_weekly_rent": value})
+        for q, value in zip(quarters, (350, 375, row["median_weekly_rent"]), strict=True):
+            history.append({**row, "quarter": str(q), "quarter_end": q.end_time.normalize(), "median_weekly_rent": value})
     categories = []
     for row in rows:
         for window in (AM_WINDOW, DAY_WINDOW):
@@ -47,8 +48,12 @@ def fixture_bundle():
                          "geometry": mapping(Polygon([(x,y),(x+.05,y),(x+.05,y+.05),(x,y+.05)]))})
     tables = {"rent_transport_comparison.csv": areas, "rental_history.csv": pd.DataFrame(history),
               "lga_service_categories.csv": pd.DataFrame(categories),
-              "study_area_reconciliation.csv": pd.DataFrame([{"window": AM_WINDOW, "distinct_study_area_trips": 25,
-                                                             "sum_of_lga_trip_counts_not_a_study_area_total": 35}]),
+              "study_area_reconciliation.csv": pd.DataFrame([
+                  {"window": DAY_WINDOW, "distinct_study_area_trips": 108,
+                   "sum_of_lga_trip_counts_not_a_study_area_total": 149, "eligible_departure_events": 1710},
+                  {"window": AM_WINDOW, "distinct_study_area_trips": 25,
+                   "sum_of_lga_trip_counts_not_a_study_area_total": 35, "eligible_departure_events": 350},
+              ]),
               "source_periods.csv": pd.DataFrame([{"component": "rent", "period": "2025Q3", "scope": "Fictional test input",
                                                    "publisher_page": "https://example.com", "source_file": "fixture.csv", "source_sha256": "0"*64}])}
     manifest = {"created_at_utc": "2026-10-22T00:00:00+00:00", "quality": {"fixture": True}, "notebook_tables_compared": []}
@@ -76,6 +81,76 @@ def test_rent_filter_updates_table(fixture_bundle):
     assert not at.exception
     assert len(at.dataframe[0].value) == 1
     assert at.dataframe[0].value.iloc[0]["Rental-source LGA"] == "Fixture A"
+
+
+def test_methodology_preserves_source_details_when_columns_move(fixture_bundle):
+    periods = fixture_bundle.tables["source_periods.csv"]
+    periods.loc[1] = {"component": "transport", "period": "2026-10-13", "scope": "Fixture",
+                      "publisher_page": "https://example.org/trips", "source_file": "trips.zip",
+                      "source_sha256": "1" * 64}
+    fixture_bundle.tables["source_periods.csv"] = periods.iloc[:, ::-1]
+    at = page("render_method", fixture_bundle)
+    assert not at.exception
+    assert [m.value for m in at.markdown][-4:] == [
+        "**Rent** · 2025Q3", "https://example.com",
+        "**Transport** · 2026-10-13", "https://example.org/trips",
+    ]
+    assert [c.value for c in at.caption if c.value.startswith("Source file:")] == [
+        "Source file: fixture.csv · SHA-256: " + "0" * 64,
+        "Source file: trips.zip · SHA-256: " + "1" * 64,
+    ]
+
+
+def test_comparison_distinguishes_table_and_full_csv(fixture_bundle):
+    at = page("render_compare", fixture_bundle)
+    assert not at.exception
+    assert len(at.dataframe[0].value.columns) == 8
+    # The fictional bundle has fewer source fields than the frozen release.
+    full_count = len(fixture_bundle.areas.columns)
+    (download,) = at.get("download_button")
+    assert download.label == f"Download full CSV ({full_count} columns)"
+
+    # The toolbar is reachable before the renter gets to the full download.
+    elements = list(at.main)
+    table = elements.index(at.dataframe[0])
+    button = elements.index(download)
+    guide = elements[table - 1].value
+    assert download.label in guide and "Download as CSV" in guide
+    assert table < button
+    explanation = " ".join(item.value for item in elements[table + 1:button]
+                           if item.type in {"caption", "markdown"})
+    for phrase in ("every matching area", "8 default columns", f"{full_count} columns",
+                   "source references", "service details", "Sort the comparison",
+                   "Sorting or hiding columns", "2025Q3", "13 October 2026",
+                   "7 am to before 9 am, Melbourne time", "full service-day"):
+        assert phrase in explanation
+
+
+def test_comparison_keeps_context_and_restores_download(fixture_bundle):
+    at = page("render_compare", fixture_bundle)
+    at.checkbox(key="compare_use_ceiling").check().run()
+    assert not at.exception
+    at.number_input(key="compare_min_trips").set_value(20).run()
+    assert not at.exception
+    assert at.dataframe[0].value["Rental-source LGA"].tolist() == ["Fixture B"]
+    assert len(at.get("download_button")) == 1
+
+    at.number_input(key="compare_ceiling").set_value(590).run()
+    assert not at.exception and at.warning
+    context = " ".join(item.value for item in at.main if item.type in {"caption", "markdown"})
+    assert "once per area" in context and "7 am to before 9 am, Melbourne time" in context
+    assert "faster or more reliable journey" in context
+    assert "published median" in context and "2025Q3" in context and "13 OCT 2026" in context
+    assert "CSV" not in context and "source references" not in context
+    assert not at.metric and not at.dataframe and not at.get("plotly_chart")
+    assert not at.get("download_button")
+
+    at.number_input(key="compare_ceiling").set_value(600).run()
+    assert not at.exception and not at.warning
+    assert at.number_input(key="compare_min_trips").value == 20
+    assert at.dataframe[0].value["Rental-source LGA"].tolist() == ["Fixture B"]
+    assert len(at.get("download_button")) == 1
+    assert any("source references" in item.value for item in at.markdown)
 
 
 def test_empty_rent_filter_is_explained(fixture_bundle):

@@ -20,11 +20,12 @@ def fake_tables():
     """Hard-coded audited dimensions with deliberately FICTIONAL names/values."""
     codes=[str(20001+i) for i in range(31)]
     counts=[5000]*30+[8932]
+    trips=[400]*30+[546]
     areas=pd.DataFrame({CODE:codes, 'rental_area_name':[f'Fixture {i:02}' for i in range(31)],
         'abs_lga_name':[f'Fixture {i:02}' for i in range(31)], 'source_region':['Fixture region']*31,
         'quarter':[RENT_QUARTER]*31, 'property_type':['2 bedroom flats']*31,
         'transport_service_date':[SERVICE_DATE]*31, 'median_weekly_rent':[500.]*31,
-        'published_count':[10]*31, 'am_departure_events':counts, 'am_unique_trip_records':[10]*31,
+        'published_count':[10]*31, 'am_departure_events':counts, 'am_unique_trip_records':trips,
         'am_served_stop_records':[1]*31, 'assigned_stop_records':[2]*31,
         'assigned_records_without_counted_am_event':[1]*31,
         'mean_am_events_per_assigned_stop_record':[n/2 for n in counts],
@@ -42,12 +43,12 @@ def fake_tables():
             for cat in CATEGORY_LABELS:
                 n=counts[i] if cat=='tram' else 0
                 cats.append({CODE:code,'window':window,'service_category':cat,'eligible_departure_events':n,
-                             'unique_trip_records':int(n>0)*10,'served_stop_records':int(n>0),'unique_route_records':int(n>0)})
+                             'unique_trip_records':trips[i] if n else 0,'served_stop_records':int(n>0),'unique_route_records':int(n>0)})
     tables={name:pd.DataFrame({'fixture':['fixture']}) for name in TABLE_NAMES}
     tables.update({'rent_transport_comparison.csv':areas,'rental_history.csv':pd.DataFrame(history),
        'lga_service_categories.csv':pd.DataFrame(cats),
        'study_area_reconciliation.csv':pd.DataFrame([{'window':AM_WINDOW,'distinct_study_area_trips':5768,
-        'sum_of_lga_trip_counts_not_a_study_area_total':12546}]),
+        'sum_of_lga_trip_counts_not_a_study_area_total':12546,'eligible_departure_events':158932}]),
        'source_periods.csv':pd.DataFrame({'component':['rent','transport','boundaries'],'period':[RENT_QUARTER,SERVICE_DATE,'2025'],
          'scope':['fictional test data']*3,'publisher_page':['https://example.org']*3,'source_file':['fixture']*3,'source_sha256':['0'*64]*3})})
     return tables
@@ -212,8 +213,39 @@ def test_semantic_corruption_rejected(problem):
     with pytest.raises(ValueError):validate_release_tables(t)
 
 
+@pytest.mark.parametrize("field", [
+    "distinct_study_area_trips", "eligible_departure_events", "sum_of_lga_trip_counts_not_a_study_area_total",
+])
+def test_rejects_inconsistent_morning_counts(field):
+    tables = fake_tables()
+    tables["study_area_reconciliation.csv"].loc[0, field] += 1
+    with pytest.raises(ValueError, match="AM reconciliation"):
+        validate_release_tables(tables)
+
+
+def test_matching_edits_to_both_trip_totals_cannot_change_the_reviewed_sum():
+    tables = fake_tables()
+    tables["rent_transport_comparison.csv"].loc[0, "am_unique_trip_records"] += 1
+    tables["study_area_reconciliation.csv"].loc[0, "sum_of_lga_trip_counts_not_a_study_area_total"] += 1
+    with pytest.raises(ValueError, match="LGA trip sum"):
+        validate_release_tables(tables)
+
+
+@pytest.mark.parametrize("problem", ["missing", "null"])
+def test_rejects_missing_morning_departure_total(problem):
+    tables = fake_tables()
+    totals = tables["study_area_reconciliation.csv"]
+    if problem == "missing":
+        del totals["eligible_departure_events"]
+    else:
+        totals["eligible_departure_events"] = pd.NA
+    with pytest.raises(ValueError, match="AM reconciliation"):
+        validate_release_tables(tables)
+
+
 def test_no_build_only_imports_in_release_runtime():
     script="""import builtins
+from importlib.util import find_spec
 real_import=builtins.__import__
 def check(name,*args,**kwargs):
     if name.split('.')[0] in {'geopandas','pyogrio','pyproj','openpyxl','sklearn'}:
@@ -221,6 +253,8 @@ def check(name,*args,**kwargs):
     return real_import(name,*args,**kwargs)
 builtins.__import__=check
 from homereach.explorer.release import load_release
+if find_spec("streamlit") is not None:
+    from homereach.explorer.release_ui import run_release_app
 print('OK')
 """
     result=subprocess.run([sys.executable,'-c',script],capture_output=True,text=True)

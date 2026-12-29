@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, TypedDict
 import hashlib
 import json
 import re
@@ -30,7 +30,27 @@ MAX_FILE_BYTES = 40 * 1024 * 1024
 MAX_TOTAL_BYTES = 80 * 1024 * 1024
 HEX = re.compile(r'[0-9a-f]{64}')
 LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/'
-ATTRIBUTIONS = {
+
+
+class SourceAttribution(TypedDict):
+    component: str
+    publisher: str
+    dataset: str
+    source_url: str
+    licence_evidence: str
+    licence: str
+    licence_url: str
+    changes: str
+
+
+class ReleaseAttributions(TypedDict):
+    reviewed_on: str
+    licence_scope: str
+    endorsement: str
+    sources: list[SourceAttribution]
+
+
+ATTRIBUTIONS: ReleaseAttributions = {
     'reviewed_on': '2026-10-26',
     'licence_scope': 'Source data only; not logos, website design or HomeReach source-code licensing.',
     'endorsement': 'Independent student project. No endorsement by the source publishers is implied.',
