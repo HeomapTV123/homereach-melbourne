@@ -168,6 +168,19 @@ def render_map(bundle: ExplorerBundle) -> None:
         formatted_table(bundle.areas, ["rental_area_name", CODE, "median_weekly_rent", "published_count", "quarter"])
 
 
+def render_morning_counts(bundle: ExplorerBundle) -> None:
+    totals = bundle.tables["study_area_reconciliation.csv"]
+    am = totals.loc[totals.window.eq(AM_WINDOW)].iloc[0]
+    st.markdown(
+        f"- **{int(am.distinct_study_area_trips):,} distinct morning trips.** "
+        "Each trip counts once across the whole study area.\n"
+        f"- **{int(am.sum_of_lga_trip_counts_not_a_study_area_total):,} when we add the LGA trip counts.** "
+        "A trip with eligible departures in two LGAs counts twice, once in each LGA.\n"
+        f"- **{int(am.eligible_departure_events):,} scheduled departure events.** "
+        "Each eligible departure at a stop counts once. One trip can have departures at several stops."
+    )
+
+
 def render_method(bundle: ExplorerBundle) -> None:
     st.title("Data and methodology")
     period_banner()
@@ -179,12 +192,8 @@ def render_method(bundle: ExplorerBundle) -> None:
     st.write("An active feed/trip/stop-sequence record is counted when ordinary pickup is allowed, the complete trip "
              "has a later stop, and the stop is inside a selected LGA. Terminal detection happens before geographic "
              "or time filtering. Calendar exceptions are applied. Labelled replacement buses stay separate.")
-    st.subheader("A trip may serve several LGAs")
-    totals = bundle.tables["study_area_reconciliation.csv"]
-    am = totals.loc[totals.window.eq(AM_WINDOW)].iloc[0]
-    st.write(f"Across the whole 31-LGA study area there are **{int(am.distinct_study_area_trips):,} distinct counted "
-             f"AM trips**. Adding the LGA-specific trip counts gives "
-             f"**{int(am.sum_of_lga_trip_counts_not_a_study_area_total):,}**, which double-counts trips visiting multiple areas.")
+    st.subheader("Why the morning totals differ")
+    render_morning_counts(bundle)
     st.subheader("Limits that remain visible")
     st.markdown("""
 - Rents are historical nominal area medians, not available listings, fixed-property histories or a household-income affordability measure.

@@ -47,8 +47,12 @@ def fixture_bundle():
                          "geometry": mapping(Polygon([(x,y),(x+.05,y),(x+.05,y+.05),(x,y+.05)]))})
     tables = {"rent_transport_comparison.csv": areas, "rental_history.csv": pd.DataFrame(history),
               "lga_service_categories.csv": pd.DataFrame(categories),
-              "study_area_reconciliation.csv": pd.DataFrame([{"window": AM_WINDOW, "distinct_study_area_trips": 25,
-                                                             "sum_of_lga_trip_counts_not_a_study_area_total": 35}]),
+              "study_area_reconciliation.csv": pd.DataFrame([
+                  {"window": DAY_WINDOW, "distinct_study_area_trips": 108,
+                   "sum_of_lga_trip_counts_not_a_study_area_total": 149, "eligible_departure_events": 1710},
+                  {"window": AM_WINDOW, "distinct_study_area_trips": 25,
+                   "sum_of_lga_trip_counts_not_a_study_area_total": 35, "eligible_departure_events": 350},
+              ]),
               "source_periods.csv": pd.DataFrame([{"component": "rent", "period": "2025Q3", "scope": "Fictional test input",
                                                    "publisher_page": "https://example.com", "source_file": "fixture.csv", "source_sha256": "0"*64}])}
     manifest = {"created_at_utc": "2026-10-22T00:00:00+00:00", "quality": {"fixture": True}, "notebook_tables_compared": []}

@@ -143,11 +143,22 @@ def validate_bundle_tables(tables: dict[str, pd.DataFrame]) -> None:
     require(not any(c.startswith("am_") or c.startswith("transport_") for c in history),
             "Historical rent must not be backfilled with newer transport features.")
     require(len(tables["lga_service_categories.csv"]) == 248, "Incomplete service category grid.")
-    require(int(areas.am_departure_events.sum()) == 158932, "AM event total changed.")
+    events = areas["am_departure_events"].sum(skipna=False)
+    trips = areas["am_unique_trip_records"].sum(skipna=False)
+    require(pd.notna(events) and events == 158932, "AM event total changed.")
+    require(pd.notna(trips) and trips == 12546, "AM LGA trip sum changed.")
     network = tables["study_area_reconciliation.csv"]
     am = network.loc[network.window.eq(AM_WINDOW)]
-    require(len(am) == 1 and int(am.iloc[0].distinct_study_area_trips) == 5768,
-            "Distinct study-area trips must not be computed by summing LGA counts.")
+    require(len(am) == 1, "Expected one AM reconciliation row.")
+    row = am.iloc[0]
+    expected = {
+        "distinct_study_area_trips": 5768,
+        "sum_of_lga_trip_counts_not_a_study_area_total": trips,
+        "eligible_departure_events": events,
+    }
+    for field, total in expected.items():
+        value = row.get(field)
+        require(pd.notna(value) and value == total, f"AM reconciliation mismatch for {field}.")
 
 
 def run_build(root: Path, *, check_only: bool = False) -> dict:

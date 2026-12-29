@@ -18,6 +18,25 @@ def test_release_method_renders_licences_and_no_local_paths(fixture_bundle):
     assert 'CC BY 4.0' in text and 'frozen' in text.lower()
 
 
+@pytest.mark.parametrize("renderer", ["ui.render_method", "release_ui.render_release_method"])
+def test_methodology_explains_morning_counts_in_visible_text(fixture_bundle, renderer):
+    fixture_bundle.manifest["release_id"] = "a" * 64
+    at = AppTest.from_string(
+        "import streamlit as st\n"
+        "from homereach.explorer import ui, release_ui\n"
+        f"{renderer}(st.session_state['_fixture'])", default_timeout=30,
+    )
+    at.session_state["_fixture"] = fixture_bundle
+    at.run()
+    assert not at.exception
+    # The full service day comes first. A manifest field alone cannot satisfy this check.
+    text = " ".join(m.value for m in at.markdown).replace("**", "")
+    assert "350 scheduled departure events" in text
+    assert "25 distinct morning trips" in text
+    assert "35 when we add the LGA trip counts" in text
+    assert "counts twice, once in each LGA" in text and "several stops" in text
+
+
 def test_release_missing_fails_closed(tmp_path):
     app="from pathlib import Path\nfrom homereach.explorer.release_ui import run_release_app\nrun_release_app(Path("+repr(str(tmp_path/'missing'))+"))"
     at=AppTest.from_string(app,default_timeout=30).run()

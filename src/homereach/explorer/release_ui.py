@@ -4,8 +4,7 @@ import streamlit as st
 from packaging.version import Version
 from .bundle import ExplorerBundle
 from .release import ATTRIBUTIONS, load_release, release_signature
-from .ui import render_compare, render_area, render_map, period_banner
-from .analysis import AM_WINDOW
+from .ui import render_compare, render_area, render_map, render_morning_counts, period_banner
 import json
 
 @st.cache_data(show_spinner=False, max_entries=2)
@@ -27,11 +26,7 @@ def render_release_method(bundle: ExplorerBundle) -> None:
              'a later stop in the complete trip and a stop assigned to one selected LGA. '
              'Calendar exceptions apply; labelled replacement buses stay separate. '
              'The morning window is 07:00 inclusive to 09:00 exclusive. Complete service days retain times after 24:00.')
-    totals = bundle.tables['study_area_reconciliation.csv']
-    am = totals.loc[totals.window.eq(AM_WINDOW)].iloc[0]
-    st.write(f'Distinct study-area morning trips: **{int(am.distinct_study_area_trips):,}**. '
-             f'Adding LGA trip counts instead gives **{int(am.sum_of_lga_trip_counts_not_a_study_area_total):,}**, '
-             'which counts trips visiting multiple LGAs more than once.')
+    render_morning_counts(bundle)
     st.warning('Area medians are not live listings or household affordability measures. Scheduled counts are not '
                'vehicles, riders, actual performance, waiting times or commute times. LGA size and stop placement '
                'affect raw counts. No scores, forecasts or area recommendations are produced.')
