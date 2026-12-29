@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import sys
-from typing import Any
+from typing import Any, Literal, TypedDict
 
 import numpy as np
 import pandas as pd
@@ -51,6 +51,10 @@ def table_schema(frame: pd.DataFrame) -> dict:
             "dtypes": {c: str(frame[c].dtype) for c in frame}}
 
 
+class _CsvOptions(TypedDict, total=False):
+    float_precision: Literal["round_trip"]
+
+
 def read_table(path: Path, schema: dict) -> pd.DataFrame:
     """Restore CSV types, including missing numeric ratios and nanosecond dates."""
     dates, types = [], {}
@@ -66,7 +70,7 @@ def read_table(path: Path, schema: dict) -> pd.DataFrame:
     # Older pandas needs round_trip for exact stored decimals. Since 3.1 all
     # precision modes share one converter and the keyword is deprecated.
     version = tuple(int(part) for part in pd.__version__.split(".")[:2])
-    precision = {"float_precision": "round_trip"} if version < (3, 1) else {}
+    precision: _CsvOptions = {"float_precision": "round_trip"} if version < (3, 1) else {}
     result = pd.read_csv(path, dtype=types, parse_dates=dates, keep_default_na=False,
                          na_values=numeric_na, **precision)
     for c in dates:
@@ -107,19 +111,19 @@ def validate_geometry_payload(payload: dict, areas: pd.DataFrame) -> None:
 def create_geometry(path: Path, geo_spec: dict, areas: pd.DataFrame) -> dict:
     # Build-only dependencies; the frozen release reads existing GeoJSON.
     import geopandas as gpd
-    import pyproj
+    from pyproj import network
     native = gpd.read_file(path, engine="pyogrio")
     require(native.crs is not None and native.crs.to_epsg() == geo_spec["native_epsg"], "Unexpected native CRS.")
     require(native[CODE].is_unique and len(native) == len(areas), "Native area inventory changed.")
     native[CODE] = native[CODE].astype("string")
     expected = areas.set_index(CODE).abs_lga_name.to_dict()
     require(native.set_index(CODE).abs_lga_name.to_dict() == expected, "Native code/name inventory changed.")
-    network_before = pyproj.network.is_network_enabled()
-    pyproj.network.set_network_enabled(False)
+    network_before = network.is_network_enabled()
+    network.set_network_enabled(False)
     try:
         web = native[[CODE, "abs_lga_name", "geometry"]].to_crs(epsg=4326)
     finally:
-        pyproj.network.set_network_enabled(network_before)
+        network.set_network_enabled(network_before)
     # No simplification, repair, snapping, raw-file edits or external map downloads.
     payload = json.loads(web.set_index(CODE, drop=False).sort_index().to_json(drop_id=False))
     validate_geometry_payload(payload, areas)

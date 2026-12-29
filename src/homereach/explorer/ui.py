@@ -211,10 +211,10 @@ def render_method(bundle: ExplorerBundle) -> None:
     st.download_button("Download the explorer build manifest", __import__("json").dumps(manifest, indent=2),
                        file_name="explorer_manifest.json", mime="application/json", key="manifest_download")
     st.subheader("Original sources")
-    for row in periods.itertuples(index=False):
-        st.markdown(f"**{row.component.capitalize()}** · {row.period}")
-        st.write(row.publisher_page)
-        st.caption(f"Source file: {row.source_file} · SHA-256: {row.source_sha256}")
+    for row in periods.to_dict(orient="records"):
+        st.markdown(f"**{row['component'].capitalize()}** · {row['period']}")
+        st.write(row["publisher_page"])
+        st.caption(f"Source file: {row['source_file']} · SHA-256: {row['source_sha256']}")
     st.info("The original synthetic demo remains at app/Home.py and is not loaded anywhere in this explorer.")
 
 

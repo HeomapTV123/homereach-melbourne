@@ -10,7 +10,7 @@ import pytest
 from shapely.geometry import Polygon, mapping
 from homereach.explorer.analysis import (CODE, safe_ratio, complete_one_to_one, aggregate_lgas, filter_comparison)
 from homereach.explorer.bundle import (GEOJSON, MANIFEST, TABLE_NAMES, REPORTS, table_schema, read_table,
-                                       compare_csv, validate_geometry_payload, bundle_signature, fingerprint)
+                                       compare_csv, create_geometry, validate_geometry_payload, bundle_signature, fingerprint)
 from homereach.explorer.charts import rent_service_scatter, rent_history_chart, category_chart, rent_map
 
 
@@ -182,6 +182,43 @@ def test_comparison_detects_changed_export(tmp_path, change):
 
 def test_map_payload_valid(areas):
     validate_geometry_payload(geo_for(areas), areas)
+
+
+@pytest.fixture
+def native_areas(areas, tmp_path):
+    import geopandas as gpd
+
+    path = tmp_path / "areas.gpkg"
+    native = gpd.GeoDataFrame.from_features(geo_for(areas)["features"], crs=7844)
+    native.to_file(path, driver="GPKG", engine="pyogrio")
+    return path
+
+
+def test_projection_preserves_areas_and_network_setting(areas, native_areas):
+    from pyproj import network
+
+    before = network.is_network_enabled()
+    payload = create_geometry(native_areas, {"native_epsg": 7844}, areas)
+    assert network.is_network_enabled() == before
+    assert [feature["id"] for feature in payload["features"]] == areas[CODE].tolist()
+
+
+def test_projection_restores_network_setting_on_failure(areas, native_areas, monkeypatch):
+    import geopandas as gpd
+    from pyproj import network
+
+    changes = []
+    monkeypatch.setattr(network, "is_network_enabled", lambda: True)
+    monkeypatch.setattr(network, "set_network_enabled", changes.append)
+
+    def fail_projection(self, *, epsg):
+        assert epsg == 4326 and changes == [False]
+        raise ValueError("fixture projection failed")
+
+    monkeypatch.setattr(gpd.GeoDataFrame, "to_crs", fail_projection)
+    with pytest.raises(ValueError, match="fixture projection failed"):
+        create_geometry(native_areas, {"native_epsg": 7844}, areas)
+    assert changes == [False, True]
 
 
 @pytest.mark.parametrize("problem", ["missing", "duplicate", "name", "type", "coordinates", "feature_id"])

@@ -30,9 +30,10 @@ def fixture_bundle():
                      "source_file": "fictional.xlsx", "source_sheet": "Fixture", "source_median_cell": "D4", "source_count_cell": "C4"})
     areas = pd.DataFrame(rows)
     history = []
+    quarters = pd.period_range("2025Q1", periods=3, freq="Q")
     for row in rows:
-        for q, value in [("2025Q1", 350), ("2025Q2", 375), ("2025Q3", row["median_weekly_rent"])]:
-            history.append({**row, "quarter": q, "quarter_end": pd.Period(q, freq="Q").end_time.normalize(), "median_weekly_rent": value})
+        for q, value in zip(quarters, (350, 375, row["median_weekly_rent"]), strict=True):
+            history.append({**row, "quarter": str(q), "quarter_end": q.end_time.normalize(), "median_weekly_rent": value})
     categories = []
     for row in rows:
         for window in (AM_WINDOW, DAY_WINDOW):
@@ -80,6 +81,24 @@ def test_rent_filter_updates_table(fixture_bundle):
     assert not at.exception
     assert len(at.dataframe[0].value) == 1
     assert at.dataframe[0].value.iloc[0]["Rental-source LGA"] == "Fixture A"
+
+
+def test_methodology_preserves_source_details_when_columns_move(fixture_bundle):
+    periods = fixture_bundle.tables["source_periods.csv"]
+    periods.loc[1] = {"component": "transport", "period": "2026-10-13", "scope": "Fixture",
+                      "publisher_page": "https://example.org/trips", "source_file": "trips.zip",
+                      "source_sha256": "1" * 64}
+    fixture_bundle.tables["source_periods.csv"] = periods.iloc[:, ::-1]
+    at = page("render_method", fixture_bundle)
+    assert not at.exception
+    assert [m.value for m in at.markdown][-4:] == [
+        "**Rent** · 2025Q3", "https://example.com",
+        "**Transport** · 2026-10-13", "https://example.org/trips",
+    ]
+    assert [c.value for c in at.caption if c.value.startswith("Source file:")] == [
+        "Source file: fixture.csv · SHA-256: " + "0" * 64,
+        "Source file: trips.zip · SHA-256: " + "1" * 64,
+    ]
 
 
 def test_comparison_distinguishes_table_and_full_csv(fixture_bundle):

@@ -5,17 +5,29 @@ st=pytest.importorskip('streamlit',reason='Streamlit is required for the frozen-
 from streamlit.testing.v1 import AppTest
 # Share purely fictional fixtures from the existing UI test module.
 from test_explorer_ui import fixture_bundle
+from homereach.explorer.release import ATTRIBUTIONS
 from homereach.explorer.release_ui import render_release_method
 
 
 def test_release_method_renders_licences_and_no_local_paths(fixture_bundle):
     fixture_bundle.manifest['release_id']='a'*64
+    fixture_bundle.tables["source_periods.csv"]["source_file"] = "/private-fixture/source.csv"
     at=AppTest.from_string("import streamlit as st\nfrom homereach.explorer.release_ui import render_release_method\nrender_release_method(st.session_state['_fixture'])",default_timeout=30)
     at.session_state['_fixture']=fixture_bundle
     at.run()
     assert not at.exception
     text=' '.join(m.value for m in at.markdown)
     assert 'CC BY 4.0' in text and 'frozen' in text.lower()
+    captions = [c.value for c in at.caption]
+    assert "private-fixture" not in text + " ".join(captions)
+    assert list(at.dataframe[0].value.columns) == ["component", "period", "scope"]
+    assert len(ATTRIBUTIONS["sources"]) == 3
+    for source in ATTRIBUTIONS["sources"]:
+        assert source["publisher"] in text and source["dataset"] in text
+        assert f"[Source dataset]({source['source_url']})" in text
+        assert f"[Licence evidence]({source['licence_evidence']})" in text
+        assert f"[CC BY 4.0]({source['licence_url']})" in text
+        assert "HomeReach processing: " + source["changes"] in captions
 
 
 @pytest.mark.parametrize("renderer", ["ui.render_method", "release_ui.render_release_method"])

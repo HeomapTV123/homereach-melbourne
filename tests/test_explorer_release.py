@@ -245,6 +245,7 @@ def test_rejects_missing_morning_departure_total(problem):
 
 def test_no_build_only_imports_in_release_runtime():
     script="""import builtins
+from importlib.util import find_spec
 real_import=builtins.__import__
 def check(name,*args,**kwargs):
     if name.split('.')[0] in {'geopandas','pyogrio','pyproj','openpyxl','sklearn'}:
@@ -252,6 +253,8 @@ def check(name,*args,**kwargs):
     return real_import(name,*args,**kwargs)
 builtins.__import__=check
 from homereach.explorer.release import load_release
+if find_spec("streamlit") is not None:
+    from homereach.explorer.release_ui import run_release_app
 print('OK')
 """
     result=subprocess.run([sys.executable,'-c',script],capture_output=True,text=True)
