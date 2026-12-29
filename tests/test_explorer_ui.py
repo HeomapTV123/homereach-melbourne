@@ -1,7 +1,7 @@
 """Streamlit AppTest checks with fictional data; official datasets are never needed.
 
 Skipped as a module only when Streamlit is not installed. In the full homereach
-or CI environment these ten cases must run, not be treated as already passed.
+or CI environment these cases must run, not be treated as already passed.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -76,6 +76,58 @@ def test_rent_filter_updates_table(fixture_bundle):
     assert not at.exception
     assert len(at.dataframe[0].value) == 1
     assert at.dataframe[0].value.iloc[0]["Rental-source LGA"] == "Fixture A"
+
+
+def test_comparison_distinguishes_table_and_full_csv(fixture_bundle):
+    at = page("render_compare", fixture_bundle)
+    assert not at.exception
+    assert len(at.dataframe[0].value.columns) == 8
+    # The fictional bundle has fewer source fields than the frozen release.
+    full_count = len(fixture_bundle.areas.columns)
+    (download,) = at.get("download_button")
+    assert download.label == f"Download full CSV ({full_count} columns)"
+
+    # The toolbar is reachable before the renter gets to the full download.
+    elements = list(at.main)
+    table = elements.index(at.dataframe[0])
+    button = elements.index(download)
+    guide = elements[table - 1].value
+    assert download.label in guide and "Download as CSV" in guide
+    assert table < button
+    explanation = " ".join(item.value for item in elements[table + 1:button]
+                           if item.type in {"caption", "markdown"})
+    for phrase in ("every matching area", "8 default columns", f"{full_count} columns",
+                   "source references", "service details", "Sort the comparison",
+                   "Sorting or hiding columns", "2025Q3", "13 October 2026",
+                   "7 am to before 9 am, Melbourne time", "full service-day"):
+        assert phrase in explanation
+
+
+def test_comparison_keeps_context_and_restores_download(fixture_bundle):
+    at = page("render_compare", fixture_bundle)
+    at.checkbox(key="compare_use_ceiling").check().run()
+    assert not at.exception
+    at.number_input(key="compare_min_trips").set_value(20).run()
+    assert not at.exception
+    assert at.dataframe[0].value["Rental-source LGA"].tolist() == ["Fixture B"]
+    assert len(at.get("download_button")) == 1
+
+    at.number_input(key="compare_ceiling").set_value(590).run()
+    assert not at.exception and at.warning
+    context = " ".join(item.value for item in at.main if item.type in {"caption", "markdown"})
+    assert "once per area" in context and "7 am to before 9 am, Melbourne time" in context
+    assert "faster or more reliable journey" in context
+    assert "published median" in context and "2025Q3" in context and "13 OCT 2026" in context
+    assert "CSV" not in context and "source references" not in context
+    assert not at.metric and not at.dataframe and not at.get("plotly_chart")
+    assert not at.get("download_button")
+
+    at.number_input(key="compare_ceiling").set_value(600).run()
+    assert not at.exception and not at.warning
+    assert at.number_input(key="compare_min_trips").value == 20
+    assert at.dataframe[0].value["Rental-source LGA"].tolist() == ["Fixture B"]
+    assert len(at.get("download_button")) == 1
+    assert any("source references" in item.value for item in at.markdown)
 
 
 def test_empty_rent_filter_is_explained(fixture_bundle):

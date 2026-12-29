@@ -68,6 +68,8 @@ def render_compare(bundle: ExplorerBundle) -> None:
         sort_label = st.selectbox("Sort the comparison", list(sort_options), key="compare_sort")
     st.caption("The ceiling filters an area's published median. It does not establish that an available property "
                "meets your budget or that this area is affordable relative to your income.")
+    st.caption("We count each trip once per area if it has a scheduled departure there from 7 am to before 9 am, "
+               "Melbourne time. More trips don’t guarantee a faster or more reliable journey.")
     field, direction = sort_options[sort_label]
     selected = filter_comparison(areas, regions=regions, maximum_rent=float(ceiling) if use_ceiling else None,
                                  minimum_am_trips=int(minimum), sort_by=field, ascending=direction)
@@ -80,9 +82,20 @@ def render_compare(bundle: ExplorerBundle) -> None:
     c3.metric("Highest displayed LGA median", f"${selected.median_weekly_rent.max():,.0f}/week")
     fields = ["rental_area_name", "median_weekly_rent", "published_count", "am_unique_trip_records",
               "am_departure_events", "am_served_stop_records", "quarter", "transport_service_date"]
+    full_count = len(selected.columns)
+    download_label = f"Download full CSV ({full_count} columns)"
+    st.markdown(f"Use **{download_label}** below the table for the complete file. "
+                "The table toolbar has a separate “Download as CSV” action.")
     formatted_table(selected, fields)
     st.caption("Distinct trips can visit multiple LGAs. Do not add the LGA trip counts to estimate a study-area total.")
-    st.download_button("Download the displayed comparison (CSV)", csv_bytes(selected),
+    st.markdown(f"The full CSV includes every matching area and {full_count} columns. "
+                f"You get the table’s {len(fields)} default columns plus source references and service details. "
+                "**Sort the comparison** sets the file order. "
+                "Sorting or hiding columns in the table leaves this file unchanged.\n\n"
+                "Rent covers 2025Q3. Scheduled services cover 13 October 2026. "
+                "The table counts trips from 7 am to before 9 am, Melbourne time. "
+                "The file also includes full service-day figures.")
+    st.download_button(download_label, csv_bytes(selected),
                        file_name="homereach_comparison_rent_2025Q3_transport_2026-10-13.csv",
                        mime="text/csv", key="compare_download")
     st.subheader("Published rent versus scheduled morning trips")
